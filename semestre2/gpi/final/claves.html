@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+<title>Palabras Clave · TutorFISC · Idea, problema y Acta</title>
+<style>
+:root{
+  --bg:#0a1410; --bg-grid:#0d1a15; --surface:#101f19; --surface-2:#152720; --line:#1f3a2e; --line-soft:#16281f;
+  --text:#e9f3ec; --text-dim:#a9c2b6; --text-faint:#6f8c7e;
+  --accent:#4ade80; --accent-dim:#1f5233; --cyan:#5ecbe8; --cyan-dim:#173842; --amber:#f5b942; --amber-dim:#4a3510;
+  --red:#f38080; --red-dim:#4a1f1f; --violet:#c9a6f0; --violet-dim:#2e2144;
+  --mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",Menlo,monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html{scroll-behavior:smooth;}
+body{margin:0;font-family:var(--sans);color:var(--text);background-color:var(--bg);
+  background-image:linear-gradient(var(--bg-grid) 1px,transparent 1px),linear-gradient(90deg,var(--bg-grid) 1px,transparent 1px);
+  background-size:28px 28px;font-size:clamp(15px,1rem + 0.2vw,18px);line-height:1.5;overflow-wrap:anywhere;
+  padding-bottom:calc(90px + env(safe-area-inset-bottom,0px));}
+h1,h2,h3,p{margin:0;}
+a{color:var(--cyan);}
+header.top{position:sticky;top:0;z-index:50;background:rgba(10,20,16,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);
+  padding:calc(8px + env(safe-area-inset-top,0px)) 16px 8px;}
+.hd{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.hd h1{font-size:clamp(1rem,.95rem + .5vw,1.3rem);flex:1;min-width:150px;}
+.hd h1 em{font-style:normal;color:var(--accent);}
+.back{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;border:1px solid var(--line);border-radius:22px;color:var(--text);text-decoration:none;background:var(--surface);font-weight:700;padding:0 12px;}
+.tot{font-family:var(--mono);font-size:.78rem;color:var(--amber);white-space:nowrap;}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:30px;padding:8px 14px;min-height:44px;font:700 .82rem var(--sans);cursor:pointer;text-decoration:none;}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:#06140c;}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:var(--surface);}
+.seg button{border:none;background:transparent;color:var(--text-dim);font:700 .78rem var(--sans);padding:0 12px;min-height:40px;cursor:pointer;}
+.seg button.on{background:var(--accent-dim);color:var(--text);}
+.lbl{font-family:var(--mono);font-size:.66rem;letter-spacing:.07em;color:var(--text-faint);margin:12px 0 5px;}
+.tblwrap{overflow-x:auto;margin-top:6px;border:1px solid var(--line);border-radius:10px;}
+table{border-collapse:collapse;width:100%;font-size:.82rem;}
+caption{caption-side:top;text-align:left;font-family:var(--mono);font-size:.68rem;color:var(--accent);padding:8px 10px 4px;letter-spacing:.04em;}
+th,td{padding:7px 10px;border-bottom:1px solid var(--line-soft);text-align:left;vertical-align:top;}
+th{font-family:var(--mono);font-size:.68rem;color:var(--text-faint);background:var(--surface-2);}
+td{color:var(--text-dim);}
+td:first-child{color:var(--text);font-weight:600;}
+details>summary{cursor:pointer;min-height:36px;display:flex;align-items:center;gap:6px;}
+details>summary::-webkit-details-marker{display:none;}
+details>summary::before{content:"▸";color:var(--accent);font-size:.8em;transition:transform .2s;}
+details[open]>summary::before{transform:rotate(90deg);}
+footer{max-width:1180px;margin:28px auto 0;padding:0 16px;font-size:.74rem;color:var(--text-faint);text-align:center;}
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible,textarea:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+input,textarea,select{font-size:16px;}
+/* voz */
+.kit-tts{background:var(--cyan-dim);border:1px solid #1f4d5c;color:var(--cyan);border-radius:20px;font:700 .72rem var(--sans);padding:6px 10px;cursor:pointer;white-space:nowrap;flex-shrink:0;min-height:36px;}
+.tts-on{outline:2px solid var(--cyan);outline-offset:3px;border-radius:6px;background:rgba(94,203,232,.08);}
+#vozPlayer{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:170;display:none;gap:6px;align-items:center;background:rgba(16,31,25,.97);border:1px solid #1f4d5c;border-radius:30px;padding:6px 8px;box-shadow:0 8px 24px -6px rgba(0,0,0,.6);max-width:calc(100% - 32px);}
+#vozPlayer.show{display:flex;}
+#vozPlayer button,#vozPlayer select{background:var(--surface-2);border:1px solid var(--line);color:var(--text);border-radius:20px;font:700 .8rem var(--sans);padding:7px 11px;cursor:pointer;min-height:40px;}
+#vozPlayer .now{flex:1;min-width:0;font-size:.72rem;color:var(--cyan);max-width:160px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+@media (max-width:430px){#vozPlayer .now{display:none;}}
+@media (hover:hover){ .btn:hover,.back:hover,.seg button:hover,.kit-tts:hover{filter:brightness(1.15);} }
+@media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto;} *{transition:none!important;animation:none!important;} }
+
+nav.chips{max-width:1180px;margin:8px auto 0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;}
+nav.chips::-webkit-scrollbar{display:none;}
+nav.chips a{flex-shrink:0;font-size:.74rem;font-weight:700;text-decoration:none;color:var(--text-dim);background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:7px 11px;}
+main{max-width:1100px;margin:0 auto;padding:0 16px;}
+.hint{font-size:.8rem;color:var(--text-faint);margin:14px 0 0;}
+section{margin-top:22px;scroll-margin-top:130px;}
+section h2{font-family:var(--mono);font-size:.8rem;letter-spacing:.06em;color:var(--amber);margin-bottom:8px;display:flex;gap:8px;align-items:center;}
+.num{font-size:.7rem;font-weight:800;color:#06140c;background:var(--accent);border-radius:6px;padding:2px 7px;}
+.kws{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;}
+.kws span{font-family:var(--mono);font-size:.72rem;color:var(--amber);background:var(--amber-dim);border-radius:7px;padding:3px 8px;}
+.grid{display:grid;gap:8px;grid-template-columns:1fr;}
+@media (min-width:1024px){ .grid{grid-template-columns:1fr 1fr;} }
+.s{display:flex;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;align-items:flex-start;}
+.k{font-family:var(--mono);font-weight:900;font-size:1rem;color:var(--accent);min-width:74px;max-width:40%;}
+.k.a{color:var(--amber);} .k.c{color:var(--red);} .k.v{color:var(--violet);}
+.b{flex:1;min-width:0;}
+.tt{font-size:.72rem;color:var(--text-faint);font-family:var(--mono);}
+.x{font-size:.9rem;}
+.x b{color:var(--accent);}
+.m{font-size:.82rem;color:var(--text-dim);font-style:italic;margin-top:2px;}
+body.prac .x,body.prac .m{filter:blur(6px);cursor:pointer;user-select:none;}
+body.prac .s.rev .x,body.prac .s.rev .m{filter:none;}
+
+</style>
+</head>
+<body>
+<header class="top"><div class="hd">
+  <a class="back" href="index.html" aria-label="Volver al menú de la charla">←</a>
+  <h1>Palabras clave · <em>Idea, problema y Acta</em></h1>
+  <button class="btn" type="button" id="prac" aria-pressed="false">🙈 Modo práctica</button>
+</div><nav class="chips" aria-label="Puntos"><a href="#k-intro">0 Arranque y agenda</a><a href="#k-problema">1 El problema</a><a href="#k-solucion">2 La solución: TutorFISC</a><a href="#k-smart">3 Objetivos SMART</a><a href="#k-alcance">4 Alcance: incluye y excluye</a><a href="#k-interesados">5 Interesados</a><a href="#k-cierre">FIN Cierre y pase a la EDT</a><a href="#k-secuencia">🧭 Secuencia</a><a href="#k-numeros">🔢 Números</a><a href="#k-noconf">⚠️ No confundir</a></nav></header>
+<main>
+<p class="hint">Lo que no puede faltar en cada punto. Con <b>🙈 Modo práctica</b> se ocultan las definiciones: intenta decirlas y toca para revelar.</p>
+<section id="k-intro"><h2><span class="num">0</span> Arranque y agenda</h2><div class="kws"><span>TutorFISC</span><span>plataforma de tutorías entre estudiantes</span><span>plan de gestión</span><span>cinco partes</span></div><div class="grid"><div class="s"><span class="k">TutorFISC</span><div class="b"><div class="tt">El proyecto</div><div class="x"><b>Plataforma de tutorías entre estudiantes</b> · presentamos su <b>plan de gestión</b></div><div class="m">Tutor + FISC: tutorías de la facultad</div></div></div><div class="s"><span class="k v">5 partes</span><div class="b"><div class="tt">La agenda</div><div class="x">Idea y Acta (tú) · EDT · Cronograma y RACI · Presupuesto y riesgos · Calidad y cierre</div><div class="m">Qué · Cómo · Cuándo · Cuánto · Con qué calidad</div></div></div><div class="s"><span class="k a">18 min</span><div class="b"><div class="tt">Duración total</div><div class="x">18 minutos + preguntas; tu parte: <b>0:00 a 3:30</b></div></div></div></div></section>
+<section id="k-problema"><h2><span class="num">1</span> El problema</h2><div class="kws"><span>primer año de la FISC</span><span>apoyo académico oportuno</span><span>sin registro de tutores</span><span>sin validación</span><span>sin agenda ni evaluación</span><span>sin datos para decidir</span><span>7 días → menos de 48 horas</span></div><div class="grid"><div class="s"><span class="k">R·V·A·D</span><div class="b"><div class="tt">Las 4 carencias</div><div class="x">sin <b>R</b>egistro de tutores · sin <b>V</b>alidación · sin <b>A</b>genda ni evaluación · sin <b>D</b>atos para decidir</div><div class="m">Del tutor a la sesión y a la coordinación</div></div></div><div class="s"><span class="k a">7 d → 48 h</span><div class="b"><div class="tt">Hoy vs. meta</div><div class="x">Hoy <b>7 días</b> para conseguir tutoría (línea base supuesta) → meta <b>menos de 48 h</b></div><div class="m">Una semana → dos días</div></div></div><div class="s"><span class="k">OPORTUNO</span><div class="b"><div class="tt">La frase del problema</div><div class="x">Primer año de la FISC <b>sin apoyo académico oportuno</b></div><div class="m">La ayuda llega tarde: cerca de los parciales</div></div></div></div></section>
+<section id="k-solucion"><h2><span class="num">2</span> La solución: TutorFISC</h2><div class="kws"><span>aplicación web responsive</span><span>validados por materia</span><span>registro y validación</span><span>búsqueda</span><span>agenda y recordatorios</span><span>evaluación y reportes</span><span>Decanato de la FISC</span><span>5 meses · híbrido</span></div><div class="grid"><div class="s"><span class="k">R·B·A·E</span><div class="b"><div class="tt">Las 4 capacidades</div><div class="x"><b>R</b>egistro y validación · <b>B</b>úsqueda · <b>A</b>genda y recordatorios · <b>E</b>valuación y reportes</div><div class="m">Me registro, busco, agendo, evalúo</div></div></div><div class="s"><span class="k">WEB</span><div class="b"><div class="tt">Tipo de solución</div><div class="x"><b>Aplicación web responsive</b>; tutores <b>validados por materia</b> (nota e índice); cuenta @utp.ac.pa</div><div class="m">No es app nativa</div></div></div><div class="s"><span class="k">DECANATO</span><div class="b"><div class="tt">Patrocinador</div><div class="x"><b>Decanato de la FISC</b></div><div class="m">Quien paga y aprueba</div></div></div><div class="s"><span class="k a">5 m · H</span><div class="b"><div class="tt">Plazo y enfoque</div><div class="x"><b>5 meses</b> (04-ene a 04-jun-2027) · <b>Híbrido</b>: predictivo + Scrum</div></div></div></div></section>
+<section id="k-smart"><h2><span class="num">3</span> Objetivos SMART</h2><div class="kws"><span>objetivo general</span><span>B/. 65,111.76</span><span>40 tutores · 12 materias</span><span>120 sesiones · 100 estudiantes</span><span>menos de 48 horas</span><span>más del 80 % · SUS 70</span><span>CPI y SPI ≥ 0.95</span></div><div class="grid"><div class="s"><span class="k a">40·120·48·80·0.95</span><div class="b"><div class="tt">Un número por objetivo</div><div class="x">OE1 <b>40</b> tutores (12 materias) · OE2 <b>120</b> sesiones (100 estudiantes) · OE3 <b>48</b> h · OE4 <b>80</b> % (SUS 70) · OE5 <b>0.95</b> CPI y SPI</div><div class="m">Cuenta con los dedos</div></div></div><div class="s"><span class="k">SMART</span><div class="b"><div class="tt">Qué significa</div><div class="x"><b>E</b>specíficos · <b>M</b>edibles · <b>A</b>lcanzables · <b>R</b>elevantes · con <b>T</b>iempo (piloto: mayo 2027)</div></div></div><div class="s"><span class="k a">B/. 65,111.76</span><div class="b"><div class="tt">Presupuesto del objetivo general</div><div class="x">5 meses y <b>B/. 65,111.76</b>: encontrar, reservar y evaluar tutorías</div><div class="m">65 mil y pico: el mismo número en Acta y presupuesto</div></div></div><div class="s"><span class="k c">CPI · SPI</span><div class="b"><div class="tt">OE5</div><div class="x">CPI = desempeño del <b>costo</b> · SPI = desempeño del <b>cronograma</b>; ambos ≥ 0.95</div><div class="m">C de costo, S de schedule</div></div></div></div></section>
+<section id="k-alcance"><h2><span class="num">4</span> Alcance: incluye y excluye</h2><div class="kws"><span>qué incluye y qué no</span><span>pruebas, capacitación y piloto</span><span>sin pagos</span><span>sin videollamada</span><span>sin app nativa</span><span>soporte pasa a la DITIC</span><span>riesgo R05</span></div><div class="grid"><div class="s"><span class="k">Pa·Vi·A·Ma·So</span><div class="b"><div class="tt">Las 5 exclusiones</div><div class="x"><b>Pa</b>gos · <b>Vi</b>deollamada integrada · <b>A</b>pp nativa · <b>Ma</b>trícula en línea · <b>So</b>porte posterior (pasa a la DITIC)</div></div></div><div class="s"><span class="k">+ PCP</span><div class="b"><div class="tt">Lo que incluye además de los módulos</div><div class="x"><b>P</b>ruebas · <b>C</b>apacitación · <b>P</b>iloto</div></div></div><div class="s"><span class="k c">R05</span><div class="b"><div class="tt">Por qué excluir</div><div class="x">Protege del <b>crecimiento no controlado del alcance</b> (estrategia Evitar)</div></div></div></div></section>
+<section id="k-interesados"><h2><span class="num">5</span> Interesados</h2><div class="kws"><span>matriz poder / interés</span><span>gestionar de cerca</span><span>mantener satisfecho</span><span>mantener informado</span><span>monitorear</span></div><div class="grid"><div class="s"><span class="k v">PODER/INTERÉS</span><div class="b"><div class="tt">La matriz</div><div class="x">Cuatro cuadrantes según <b>poder</b> e <b>interés</b></div></div></div><div class="s"><span class="k">CERCA</span><div class="b"><div class="tt">Poder alto · interés alto</div><div class="x"><b>Decanato</b> y <b>Coordinación académica</b>: aprobación en hitos e informe quincenal</div></div></div><div class="s"><span class="k">SATISFECHO</span><div class="b"><div class="tt">Poder alto · interés bajo</div><div class="x"><b>DITIC</b> y <b>Secretaría General</b>: consultar en seguridad e integración</div></div></div><div class="s"><span class="k">INFORMADO</span><div class="b"><div class="tt">Poder bajo · interés alto</div><div class="x"><b>Estudiantes de primer año</b> y <b>tutores</b>: encuestas, usabilidad y difusión</div></div></div><div class="s"><span class="k">MONITOREAR</span><div class="b"><div class="tt">Poder bajo · interés bajo</div><div class="x"><b>Docentes de primer año</b>: comunicados en momentos clave</div></div></div></div></section>
+<section id="k-cierre"><h2><span class="num">FIN</span> Cierre y pase a la EDT</h2><div class="kws"><span>problema real · solución acotada · objetivos medibles</span><span>cómo lo dividimos en trabajo concreto</span><span>EDT</span></div><div class="grid"><div class="s"><span class="k">RAM</span><div class="b"><div class="tt">Frase de cierre</div><div class="x">Problema <b>R</b>eal · solución <b>A</b>cotada · objetivos <b>M</b>edibles</div><div class="m">La memoria RAM de tu parte</div></div></div><div class="s"><span class="k v">→ EDT</span><div class="b"><div class="tt">Transición</div><div class="x">«Con el alcance claro, veamos <b>cómo lo dividimos en trabajo concreto</b>.» Sigue la Persona 2</div></div></div></div></section>
+<section id="k-secuencia"><h2>🧭 SECUENCIA DE LA CHARLA</h2><div class="grid"><div class="s"><span class="k v">P·S·O·A·I</span><div class="b"><div class="tt">Orden de tu parte</div><div class="x"><b>P</b>roblema → <b>S</b>olución → <b>O</b>bjetivos → <b>A</b>lcance → <b>I</b>nteresados</div><div class="m">«Pocos Sabemos Organizar Al Inicio»</div></div></div><div class="s"><span class="k v">1→7 · P2</span><div class="b"><div class="tt">Dónde va tu parte</div><div class="x">Abres tú (láminas 1–7) · luego Persona 2 (EDT, 8–10) · Persona 3 (11–13) · Persona 4 (14–17) · Persona 5 (18–23)</div></div></div></div></section>
+<section id="k-numeros"><h2>🔢 NÚMEROS Y DATOS CLAVE</h2><div class="grid"><div class="s"><span class="k a">7 días</span><div class="b"><div class="x">Lo que tarda hoy conseguir tutoría (línea base supuesta)</div></div></div><div class="s"><span class="k a">48 h</span><div class="b"><div class="x">Meta: de la búsqueda a la sesión (OE3)</div></div></div><div class="s"><span class="k a">40 · 12</span><div class="b"><div class="x">Tutores y materias (OE1)</div></div></div><div class="s"><span class="k a">120 · 100</span><div class="b"><div class="x">Sesiones y estudiantes en el piloto (OE2)</div></div></div><div class="s"><span class="k a">80 % · 70</span><div class="b"><div class="x">Satisfacción y puntaje SUS (OE4)</div></div></div><div class="s"><span class="k a">0.95</span><div class="b"><div class="x">CPI y SPI mínimos (OE5)</div></div></div><div class="s"><span class="k a">B/. 65,111.76</span><div class="b"><div class="x">Presupuesto total del proyecto</div></div></div><div class="s"><span class="k a">5 meses</span><div class="b"><div class="x">04-ene a 04-jun-2027 · 107 días hábiles</div></div></div><div class="s"><span class="k a">24 h · 1 h</span><div class="b"><div class="x">Recordatorios antes de la sesión</div></div></div><div class="s"><span class="k a">1 a 5</span><div class="b"><div class="x">Escala de calificación del tutor</div></div></div><div class="s"><span class="k a">3:30</span><div class="b"><div class="x">Duración de tu parte</div></div></div></div></section>
+<section id="k-noconf"><h2>⚠️ NO CONFUNDIR</h2><div class="grid"><div class="s"><span class="k c">≠</span><div class="b"><div class="tt">7 días ≠ 48 horas</div><div class="x">7 días es lo que tarda hoy; menos de 48 h es la meta del OE3.</div></div></div><div class="s"><span class="k c">≠</span><div class="b"><div class="tt">Patrocinador ≠ Product Owner</div><div class="x">Patrocinador: Decanato de la FISC. Product Owner: la Coordinación académica, delegada en el Analista de Sistemas.</div></div></div><div class="s"><span class="k c">≠</span><div class="b"><div class="tt">Objetivo general ≠ objetivos SMART</div><div class="x">El general es uno (5 meses, B/. 65,111.76, la plataforma); los SMART son cinco, cada uno con su indicador.</div></div></div><div class="s"><span class="k c">≠</span><div class="b"><div class="tt">CPI ≠ SPI</div><div class="x">CPI mide el costo; SPI mide el cronograma.</div></div></div><div class="s"><span class="k c">≠</span><div class="b"><div class="tt">Mantener satisfecho ≠ mantener informado</div><div class="x">Satisfecho: poder alto, interés bajo (DITIC, Secretaría). Informado: poder bajo, interés alto (estudiantes, tutores).</div></div></div><div class="s"><span class="k c">≠</span><div class="b"><div class="tt">Videollamada excluida ≠ sin modalidad virtual</div><div class="x">Se registra un enlace externo; lo que no se construye es la videollamada integrada.</div></div></div><div class="s"><span class="k c">≠</span><div class="b"><div class="tt">App nativa ≠ web responsive</div><div class="x">TutorFISC es web responsive (se usa desde el celular en el navegador); la app nativa está excluida.</div></div></div></div></section>
+<footer>Palabras clave generadas solo a partir de tus láminas 1–7 y el plan de gestión de TutorFISC · UTP · uso académico.</footer>
+</main>
+
+<script>
+(function(){
+  var b = document.getElementById("prac");
+  b.addEventListener("click", function(){ var on = document.body.classList.toggle("prac"); b.setAttribute("aria-pressed", on); b.textContent = on ? "👀 Mostrar todo" : "🙈 Modo práctica"; document.querySelectorAll(".s.rev").forEach(function(s){ s.classList.remove("rev"); }); });
+  document.querySelectorAll(".s").forEach(function(s){ s.addEventListener("click", function(){ if(document.body.classList.contains("prac")) s.classList.toggle("rev"); }); });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+<title>Resumen por Punto · TutorFISC · Idea, problema y Acta</title>
+<style>
+:root{
+  --bg:#0a1410; --bg-grid:#0d1a15; --surface:#101f19; --surface-2:#152720; --line:#1f3a2e; --line-soft:#16281f;
+  --text:#e9f3ec; --text-dim:#a9c2b6; --text-faint:#6f8c7e;
+  --accent:#4ade80; --accent-dim:#1f5233; --cyan:#5ecbe8; --cyan-dim:#173842; --amber:#f5b942; --amber-dim:#4a3510;
+  --red:#f38080; --red-dim:#4a1f1f; --violet:#c9a6f0; --violet-dim:#2e2144;
+  --mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",Menlo,monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html{scroll-behavior:smooth;}
+body{margin:0;font-family:var(--sans);color:var(--text);background-color:var(--bg);
+  background-image:linear-gradient(var(--bg-grid) 1px,transparent 1px),linear-gradient(90deg,var(--bg-grid) 1px,transparent 1px);
+  background-size:28px 28px;font-size:clamp(15px,1rem + 0.2vw,18px);line-height:1.5;overflow-wrap:anywhere;
+  padding-bottom:calc(90px + env(safe-area-inset-bottom,0px));}
+h1,h2,h3,p{margin:0;}
+a{color:var(--cyan);}
+header.top{position:sticky;top:0;z-index:50;background:rgba(10,20,16,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);
+  padding:calc(8px + env(safe-area-inset-top,0px)) 16px 8px;}
+.hd{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.hd h1{font-size:clamp(1rem,.95rem + .5vw,1.3rem);flex:1;min-width:150px;}
+.hd h1 em{font-style:normal;color:var(--accent);}
+.back{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;border:1px solid var(--line);border-radius:22px;color:var(--text);text-decoration:none;background:var(--surface);font-weight:700;padding:0 12px;}
+.tot{font-family:var(--mono);font-size:.78rem;color:var(--amber);white-space:nowrap;}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:30px;padding:8px 14px;min-height:44px;font:700 .82rem var(--sans);cursor:pointer;text-decoration:none;}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:#06140c;}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:var(--surface);}
+.seg button{border:none;background:transparent;color:var(--text-dim);font:700 .78rem var(--sans);padding:0 12px;min-height:40px;cursor:pointer;}
+.seg button.on{background:var(--accent-dim);color:var(--text);}
+.lbl{font-family:var(--mono);font-size:.66rem;letter-spacing:.07em;color:var(--text-faint);margin:12px 0 5px;}
+.tblwrap{overflow-x:auto;margin-top:6px;border:1px solid var(--line);border-radius:10px;}
+table{border-collapse:collapse;width:100%;font-size:.82rem;}
+caption{caption-side:top;text-align:left;font-family:var(--mono);font-size:.68rem;color:var(--accent);padding:8px 10px 4px;letter-spacing:.04em;}
+th,td{padding:7px 10px;border-bottom:1px solid var(--line-soft);text-align:left;vertical-align:top;}
+th{font-family:var(--mono);font-size:.68rem;color:var(--text-faint);background:var(--surface-2);}
+td{color:var(--text-dim);}
+td:first-child{color:var(--text);font-weight:600;}
+details>summary{cursor:pointer;min-height:36px;display:flex;align-items:center;gap:6px;}
+details>summary::-webkit-details-marker{display:none;}
+details>summary::before{content:"▸";color:var(--accent);font-size:.8em;transition:transform .2s;}
+details[open]>summary::before{transform:rotate(90deg);}
+footer{max-width:1180px;margin:28px auto 0;padding:0 16px;font-size:.74rem;color:var(--text-faint);text-align:center;}
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible,textarea:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+input,textarea,select{font-size:16px;}
+/* voz */
+.kit-tts{background:var(--cyan-dim);border:1px solid #1f4d5c;color:var(--cyan);border-radius:20px;font:700 .72rem var(--sans);padding:6px 10px;cursor:pointer;white-space:nowrap;flex-shrink:0;min-height:36px;}
+.tts-on{outline:2px solid var(--cyan);outline-offset:3px;border-radius:6px;background:rgba(94,203,232,.08);}
+#vozPlayer{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:170;display:none;gap:6px;align-items:center;background:rgba(16,31,25,.97);border:1px solid #1f4d5c;border-radius:30px;padding:6px 8px;box-shadow:0 8px 24px -6px rgba(0,0,0,.6);max-width:calc(100% - 32px);}
+#vozPlayer.show{display:flex;}
+#vozPlayer button,#vozPlayer select{background:var(--surface-2);border:1px solid var(--line);color:var(--text);border-radius:20px;font:700 .8rem var(--sans);padding:7px 11px;cursor:pointer;min-height:40px;}
+#vozPlayer .now{flex:1;min-width:0;font-size:.72rem;color:var(--cyan);max-width:160px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+@media (max-width:430px){#vozPlayer .now{display:none;}}
+@media (hover:hover){ .btn:hover,.back:hover,.seg button:hover,.kit-tts:hover{filter:brightness(1.15);} }
+@media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto;} *{transition:none!important;animation:none!important;} }
+
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px;}
+main{max-width:720px;margin:0 auto;}
+aside.side{display:none;}
+.tools{max-width:1180px;margin:8px auto 0;display:flex;gap:8px;flex-wrap:wrap;align-items:center;}
+.tools input[type=search]{flex:1;min-width:180px;min-height:44px;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:22px;padding:0 14px;}
+nav.chips{max-width:1180px;margin:8px auto 0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;}
+nav.chips::-webkit-scrollbar{display:none;}
+nav.chips a{flex-shrink:0;font-size:.74rem;font-weight:700;text-decoration:none;color:var(--text-dim);background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:7px 11px;}
+.hint{font-size:.8rem;color:var(--text-faint);margin:14px 0 0;}
+.notice{font-size:.8rem;margin-top:8px;padding:8px 12px;border-radius:10px;background:var(--amber-dim);border:1px solid #5c4515;}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;}
+.pt{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:14px;scroll-margin-top:150px;}
+.ph{display:flex;align-items:center;gap:8px;cursor:pointer;flex-wrap:wrap;}
+.ph h2{font-size:1.05rem;flex:1;min-width:140px;}
+.num{font-family:var(--mono);font-size:.72rem;font-weight:800;color:#06140c;background:var(--accent);border-radius:6px;padding:3px 7px;}
+.car{color:var(--text-faint);transition:transform .2s;}
+.pt.closed .car{transform:rotate(-90deg);}
+.pt.closed .body{display:none;}
+.pt .kit-tts{margin-left:auto;}
+.src{font-size:.76rem;color:var(--cyan);margin-top:10px;}
+ul.det{padding-left:20px;margin:8px 0 0;}
+ul.det li{margin:6px 0;max-width:70ch;color:var(--text-dim);}
+ul.det b{color:var(--text);}
+blockquote.q{margin:12px 0 0;border-left:3px solid var(--cyan);background:var(--cyan-dim);padding:8px 12px;border-radius:0 10px 10px 0;font-style:italic;}
+.mnemo{display:flex;gap:12px;align-items:flex-start;margin-top:12px;background:var(--violet-dim);border:1px solid #47336b;border-radius:12px;padding:10px 12px;}
+.mk{font-family:var(--mono);font-weight:900;color:var(--violet);font-size:1.05rem;white-space:nowrap;}
+.mt{font-size:.72rem;color:var(--text-faint);font-family:var(--mono);}
+.mx{font-size:.88rem;}
+.mx b{color:var(--violet);}
+.mm{font-size:.82rem;color:var(--text-dim);font-style:italic;margin-top:2px;}
+.error{margin-top:10px;background:var(--red-dim);border:1px solid #5c2a2a;border-radius:12px;padding:10px 12px;font-size:.86rem;color:var(--text-dim);}
+.error b{color:var(--red);}
+.qs{margin-top:12px;border-top:1px solid var(--line);}
+details.qa{background:var(--surface-2);border:1px solid var(--line-soft);border-radius:10px;padding:2px 10px;margin-top:6px;}
+details.qa summary{font-size:.88rem;font-weight:600;}
+details.qa .ans{font-size:.86rem;color:var(--text-dim);padding:2px 0 8px 14px;}
+.pausa{display:none;font-size:.8rem;color:var(--amber);text-align:center;margin-top:16px;border:1px dashed #5c4515;border-radius:10px;padding:8px;}
+body.transit .pausa{display:block;}
+.nores{display:none;text-align:center;color:var(--text-dim);margin-top:24px;}
+mark{background:var(--amber);color:#2a1c08;border-radius:3px;}
+@media (min-width:561px){ .mnemo{padding:12px 14px;} }
+@media (min-width:1024px){
+  .wrap{display:grid;grid-template-columns:240px 1fr;gap:28px;}
+  main{max-width:800px;margin:0;}
+  nav.chips{display:none;}
+  aside.side{display:block;position:sticky;top:120px;align-self:start;max-height:calc(100vh - 140px);overflow:auto;padding-top:14px;}
+  aside.side a{display:block;text-decoration:none;color:var(--text-dim);font-size:.84rem;padding:7px 10px;border-radius:10px;border-left:3px solid transparent;}
+  aside.side a b{font-family:var(--mono);color:var(--accent);margin-right:4px;}
+  aside.side a.cur{background:var(--surface);border-left-color:var(--accent);color:var(--text);}
+}
+
+</style>
+</head>
+<body>
+<header class="top"><div class="hd">
+  <a class="back" href="index.html" aria-label="Volver al menú de la charla">←</a>
+  <h1>Resumen por punto · <em>Idea, problema y Acta</em></h1>
+  <div class="seg" role="group" aria-label="Modo de estudio"><button type="button" data-m="office">🏢 Oficina</button><button type="button" data-m="transit">🚌 Transporte</button></div>
+</div>
+<div class="tools"><input type="search" id="q" placeholder="Buscar: SMART, DITIC, R05, 48 h…" aria-label="Buscar en los puntos"><button class="btn" type="button" id="fold">Plegar todo</button></div>
+<nav class="chips" aria-label="Puntos"><a href="#p-intro">0 Arranque y agenda</a><a href="#p-problema">1 El problema</a><a href="#p-solucion">2 La solución: TutorFISC</a><a href="#p-smart">3 Objetivos SMART</a><a href="#p-alcance">4 Alcance: incluye y excluye</a><a href="#p-interesados">5 Interesados</a><a href="#p-cierre">FIN Cierre y pase a la EDT</a></nav>
+</header>
+<div class="wrap">
+<aside class="side" aria-label="Puntos"><a href="#p-intro" data-id="p-intro"><b>0</b> Arranque y agenda</a><a href="#p-problema" data-id="p-problema"><b>1</b> El problema</a><a href="#p-solucion" data-id="p-solucion"><b>2</b> La solución: TutorFISC</a><a href="#p-smart" data-id="p-smart"><b>3</b> Objetivos SMART</a><a href="#p-alcance" data-id="p-alcance"><b>4</b> Alcance: incluye y excluye</a><a href="#p-interesados" data-id="p-interesados"><b>5</b> Interesados</a><a href="#p-cierre" data-id="p-cierre"><b>FIN</b> Cierre y pase a la EDT</a></aside>
+<main>
+<p class="hint">Basado en <b>TutorFISC_Exposicion_Final_AzulBeis.pdf</b> (láminas 1–7) y en <b>Plan_Gestion_Tutorias.pdf</b> (introducción, 1 · Ficha de la idea y 2 · Acta de constitución). Todo lo que dice el material de cada punto, por si te preguntan.</p>
+<div class="notice" id="notice"></div>
+<div class="actions" id="actions"><button class="btn" type="button" id="btnCont">▶ Continuar donde quedé</button></div>
+<section class="pt" id="p-intro"><div class="ph" role="button" tabindex="0" aria-expanded="true"><span class="num">0</span><h2>Arranque y agenda</h2><span class="car" aria-hidden="true">▾</span></div><div class="body"><div class="src">🖥️ Láminas 1–2 · 📄 Portada e introducción del plan</div><ul class="det"><li>Lámina 1: <b>TutorFISC · Plataforma de tutorías entre estudiantes</b> · «Plan de gestión del proyecto · Exposición final» · UTP, FISC · Gerencia de Proyectos Informáticos (8469) · Grupo 1LS241 · II Semestre 2026.</li><li>Lámina 2: agenda de <b>18 minutos + preguntas</b>, en <b>cinco partes</b> de unos 3.5 minutos cada una.</li><li>Introducción del documento: el plan sigue un <b>enfoque híbrido</b>: la iniciación y la planificación siguen la Guía del PMBOK (acta, EDT, cronograma con ruta crítica, RACI, presupuesto, riesgos y calidad) y la construcción se organiza en <b>cuatro sprints de Scrum</b> con un Product Backlog vinculado a la EDT.</li><li>Todos los entregables se generaron desde <b>una única fuente de datos</b>: códigos de la EDT, fechas, asignaciones y montos son idénticos en cada sección.</li></ul><div class="tblwrap"><table><caption>AGENDA (LÁMINA 2)</caption><thead><tr><th>Parte</th><th>Tema</th><th>Tiempo</th></tr></thead><tbody><tr><td>01 · tú</td><td>Idea, problema y Acta de constitución</td><td>0:00 – 3:30</td></tr><tr><td>02</td><td>EDT y lista de actividades</td><td>3:30 – 7:00</td></tr><tr><td>03</td><td>Cronograma, ruta crítica y RACI</td><td>7:00 – 10:30</td></tr><tr><td>04</td><td>Presupuesto y matriz de riesgos</td><td>10:30 – 14:00</td></tr><tr><td>05</td><td>Calidad, backlog, Sprint 1 y cierre</td><td>14:00 – 18:00</td></tr></tbody></table></div><div class="qs"><div class="lbl">🙋 POSIBLES PREGUNTAS DEL PÚBLICO</div><details class="qa"><summary>¿Hay que programar el sistema?</summary><div class="ans">No: el entregable del curso es el plan de gestión del proyecto, no el producto terminado (catálogo de ideas del curso).</div></details><details class="qa"><summary>¿Por qué se llama TutorFISC?</summary><div class="ans">Porque es una plataforma de tutorías entre estudiantes de la FISC.</div></details></div></div></section>
+<section class="pt" id="p-problema"><div class="ph" role="button" tabindex="0" aria-expanded="true"><span class="num">1</span><h2>El problema</h2><span class="car" aria-hidden="true">▾</span></div><div class="body"><div class="src">🖥️ Lámina 3 · 📄 Ficha de la idea: Problema</div><ul class="det"><li>Lámina: «Los estudiantes de primer año de la FISC <b>no encuentran apoyo académico oportuno</b>».</li><li><b>Sin registro de tutores</b>: la ayuda depende de contactos personales y grupos informales de mensajería.</li><li><b>Sin validación</b>: nadie verifica que el tutor domine la materia que explica.</li><li><b>Sin agenda ni evaluación</b>: no hay forma de reservar, recordar o calificar una sesión.</li><li><b>Sin datos para decidir</b>: la coordinación no sabe qué materias necesitan más apoyo.</li><li>Hoy: <b>7 días</b> tarda un estudiante en conseguir tutoría · meta del proyecto: <b>menos de 48 h</b> entre la búsqueda y la sesión. Línea base supuesta, a confirmar con la encuesta del paquete 1.2.1.</li><li>Documento: como consecuencia, el estudiante busca ayuda <b>tarde, usualmente cerca de los parciales</b>.</li><li>Justificación del Acta: en primer año se concentran la <b>reprobación y la deserción</b>; hay estudiantes avanzados dispuestos a apoyar, pero no hay un mecanismo que conecte oferta con demanda, garantice la idoneidad del tutor y genere datos. Una plataforma de bajo costo lo resuelve <b>sin contratar personal docente adicional</b>.</li></ul><div class="mnemo"><span class="mk">R · V · A · D</span><div><div class="mt">Las 4 carencias de la lámina</div><div class="mx">sin <b>R</b>egistro · sin <b>V</b>alidación · sin <b>A</b>genda ni evaluación · sin <b>D</b>atos</div><div class="mm">Del tutor (registro, validación) a la sesión (agenda) y a la coordinación (datos)</div></div></div><div class="error"><b>⚠️ No confundir: 7 días ≠ 48 horas</b><br>7 días es lo que tarda hoy (línea base supuesta); menos de 48 horas es la meta (OE3).</div><div class="qs"><div class="lbl">🙋 POSIBLES PREGUNTAS DEL PÚBLICO</div><details class="qa"><summary>¿Cómo saben que tarda 7 días?</summary><div class="ans">Es una línea base supuesta; se confirma con la encuesta del levantamiento de requisitos (paquete 1.2.1).</div></details><details class="qa"><summary>¿Por qué primer año?</summary><div class="ans">Porque ahí se concentran la reprobación y la deserción (justificación del Acta).</div></details></div></div></section>
+<section class="pt" id="p-solucion"><div class="ph" role="button" tabindex="0" aria-expanded="true"><span class="num">2</span><h2>La solución: TutorFISC</h2><span class="car" aria-hidden="true">▾</span></div><div class="body"><div class="src">🖥️ Lámina 4 · 📄 Ficha de la idea y Acta: datos generales</div><ul class="det"><li><b>Aplicación web responsive</b> en la que estudiantes avanzados de la FISC, <b>validados por materia</b>, ofrecen tutorías a estudiantes de primer año, que los buscan, reservan sesiones y los evalúan.</li><li><b>Registro y validación</b>: tutores validados por nota e índice; ingreso con cuenta <b>@utp.ac.pa</b>.</li><li><b>Búsqueda</b>: filtros por materia, horario y modalidad, con perfil y calificación.</li><li><b>Agenda y recordatorios</b>: reserva, cancelación y avisos <b>24 h y 1 h antes</b>.</li><li><b>Evaluación y reportes</b>: calificación de 1 a 5 y tablero de indicadores.</li><li>Patrocinador: <b>Decanato de la FISC</b> · plazo: <b>5 meses</b>, lunes 4 de enero a viernes 4 de junio de 2027 (107 días hábiles) · enfoque <b>híbrido</b>: planificación predictiva y construcción con Scrum en <b>4 sprints de 2 semanas</b>.</li><li>Cliente/patrocinador según la ficha: la FISC de la UTP. Gerente de Proyecto: el del equipo simulado, con autoridad para asignar los recursos aprobados en el Acta.</li></ul><div class="mnemo"><span class="mk">Me registro → busco → agendo → evalúo</span><div><div class="mt">Las 4 capacidades, como el camino del estudiante</div><div class="mx"><b>R</b>egistro y validación · <b>B</b>úsqueda · <b>A</b>genda y recordatorios · <b>E</b>valuación y reportes</div></div></div><div class="error"><b>⚠️ No confundir: patrocinador ≠ Product Owner</b><br>Patrocinador: Decanato de la FISC. Product Owner: la Coordinación académica, delegada en el Analista de Sistemas.</div><div class="qs"><div class="lbl">🙋 POSIBLES PREGUNTAS DEL PÚBLICO</div><details class="qa"><summary>¿Por qué web y no app?</summary><div class="ans">La solución es web responsive; la app móvil nativa está fuera del alcance.</div></details><details class="qa"><summary>¿Qué significa enfoque híbrido?</summary><div class="ans">Planificación predictiva (EDT, cronograma, costos) y construcción ágil con Scrum en 4 sprints de 2 semanas.</div></details></div></div></section>
+<div class="pausa">🚏 Pausa segura: si llegas a tu parada, retoma aquí</div>
+<section class="pt" id="p-smart"><div class="ph" role="button" tabindex="0" aria-expanded="true"><span class="num">3</span><h2>Objetivos SMART</h2><span class="car" aria-hidden="true">▾</span></div><div class="body"><div class="src">🖥️ Lámina 5 · 📄 Acta: objetivo general y objetivos específicos</div><blockquote class="q">Implementar, en un plazo de 5 meses y con un presupuesto de B/. 65,111.76, una plataforma web responsive que permita a los estudiantes de primer año de la FISC encontrar, reservar y evaluar tutorías impartidas por estudiantes avanzados validados por materia, y que proporcione a la coordinación indicadores para gestionar el programa.</blockquote><div class="tblwrap"><table><caption>LOS 5 OBJETIVOS SMART (ACTA)</caption><thead><tr><th>ID</th><th>Objetivo</th><th>Indicador</th></tr></thead><tbody><tr><td>OE1</td><td>Registrar y validar al menos <b>40 tutores</b> que cubran como mínimo <b>12 materias</b> de primer año al finalizar el piloto (26-may-2027).</td><td>N.º de tutores aprobados y materias cubiertas (reporte HU20).</td></tr><tr><td>OE2</td><td>Al menos <b>100 estudiantes</b> registrados y al menos <b>120 sesiones</b> durante las dos semanas del piloto.</td><td>Estudiantes registrados y sesiones con asistencia marcada.</td></tr><tr><td>OE3</td><td>Reducir el tiempo para conseguir tutoría de <b>7 días</b> a <b>menos de 48 horas</b>, medido en el piloto.</td><td>Promedio de horas entre la reserva y la sesión.</td></tr><tr><td>OE4</td><td>Satisfacción <b>mayor al 80 %</b> y puntaje <b>SUS ≥ 70</b> al cierre del piloto.</td><td>Encuesta posterior a la sesión y cuestionario SUS.</td></tr><tr><td>OE5</td><td>Plataforma en producción y cierre a más tardar el <b>04-jun-2027</b> con <b>CPI ≥ 0.95 y SPI ≥ 0.95</b>.</td><td>Acta de cierre e informe de valor ganado.</td></tr></tbody></table></div><ul class="det"><li>SMART: <b>específicos, medibles, alcanzables, relevantes y con tiempo definido</b> (piloto: mayo 2027).</li><li>Criterios de éxito del Acta: cumplir OE1 a OE5; plataforma en producción con <b>0 defectos críticos</b>; cierre a más tardar el 04-jun-2027 con variación de costo <b>no mayor al 5 %</b>; acta de aceptación y acta de cierre firmadas por el patrocinador.</li></ul><div class="mnemo"><span class="mk">40 · 120 · 48 · 80 · 0.95</span><div><div class="mt">Un número por objetivo</div><div class="mx"><b>40</b> tutores (12 materias) · <b>120</b> sesiones (100 estudiantes) · <b>48</b> h · <b>80</b> % (SUS 70) · <b>0.95</b> CPI y SPI</div></div></div><div class="error"><b>⚠️ No confundir: CPI ≠ SPI</b><br>CPI: desempeño del costo. SPI: desempeño del cronograma. Ambos ≥ 0.95 en el OE5.</div><div class="qs"><div class="lbl">🙋 POSIBLES PREGUNTAS DEL PÚBLICO</div><details class="qa"><summary>¿Cómo se mide el OE1?</summary><div class="ans">Con el número de tutores aprobados y materias cubiertas del reporte de la historia HU20.</div></details><details class="qa"><summary>¿Qué es el puntaje SUS?</summary><div class="ans">El resultado del cuestionario SUS de usabilidad; la meta es 70 o más (OE4).</div></details><details class="qa"><summary>¿Por qué 40 tutores?</summary><div class="ans">Es la meta del OE1; el Acta supone que existen al menos 40 estudiantes avanzados interesados.</div></details></div></div></section>
+<section class="pt" id="p-alcance"><div class="ph" role="button" tabindex="0" aria-expanded="true"><span class="num">4</span><h2>Alcance: incluye y excluye</h2><span class="car" aria-hidden="true">▾</span></div><div class="body"><div class="src">🖥️ Lámina 6 · 📄 Acta: alcance de alto nivel y restricciones</div><div class="tblwrap"><table><caption>ALCANCE DE ALTO NIVEL</caption><thead><tr><th>Incluye</th><th>Excluye</th></tr></thead><tbody><tr><td>Registro y validación de tutores por materia (nota aprobada e índice mínimo)</td><td>Pagos a tutores o cobros a estudiantes</td></tr><tr><td>Registro de estudiantes con credenciales institucionales</td><td>Videollamada integrada (se registra un enlace externo)</td></tr><tr><td>Búsqueda de tutores</td><td>Aplicación móvil nativa (la solución es web responsive)</td></tr><tr><td>Agenda y reserva de sesiones</td><td>Integración en línea con el sistema de matrícula</td></tr><tr><td>Notificaciones y recordatorios</td><td>Soporte y mantenimiento posteriores al cierre (se transfieren a la DITIC)</td></tr><tr><td>Evaluación y calificación del tutor</td><td>—</td></tr><tr><td>Reportes para la coordinación</td><td>—</td></tr><tr><td>Pruebas, capacitación y piloto</td><td>—</td></tr></tbody></table></div><ul class="det"><li>Lámina: «Las exclusiones explícitas protegen el proyecto del <b>crecimiento no controlado del alcance (riesgo R05)</b>».</li><li>Restricciones del Acta: <b>tiempo</b> 5 meses (04-ene-2027 a 04-jun-2027); <b>costo</b> máximo B/. 65,111.76 con reservas; <b>alcance</b> sin pagos, sin videollamada y sin app nativa; <b>normativa</b> Ley 81 de 2019 de protección de datos personales y políticas de seguridad de la UTP; <b>tecnología</b> web responsive compatible con navegadores actuales y con el correo institucional.</li><li>El riesgo R05 (nivel 12) se responde con la estrategia <b>Evitar</b>: alcance excluido explícito en el Acta, control integrado de cambios y el Product Owner prioriza el backlog.</li></ul><div class="mnemo"><span class="mk">Pa · Vi · A · Ma · So</span><div><div class="mt">Las 5 exclusiones</div><div class="mx"><b>Pa</b>gos · <b>Vi</b>deollamada · <b>A</b>pp nativa · <b>Ma</b>trícula · <b>So</b>porte posterior</div></div></div><div class="error"><b>⚠️ No confundir: videollamada excluida ≠ sesiones virtuales prohibidas</b><br>Hay modalidad virtual: el tutor registra un aula o un enlace externo de reunión; lo que no se construye es la videollamada dentro de la plataforma.</div><div class="qs"><div class="lbl">🙋 POSIBLES PREGUNTAS DEL PÚBLICO</div><details class="qa"><summary>¿Y si el patrocinador pide pagos?</summary><div class="ans">Es crecimiento del alcance (R05): pasa por el control integrado de cambios.</div></details><details class="qa"><summary>¿Quién da soporte después?</summary><div class="ans">La DITIC: el soporte posterior al cierre se transfiere a ella.</div></details></div></div></section>
+<div class="pausa">🚏 Pausa segura: si llegas a tu parada, retoma aquí</div>
+<section class="pt" id="p-interesados"><div class="ph" role="button" tabindex="0" aria-expanded="true"><span class="num">5</span><h2>Interesados</h2><span class="car" aria-hidden="true">▾</span></div><div class="body"><div class="src">🖥️ Lámina 7 · 📄 Acta: interesados (matriz poder / interés)</div><div class="tblwrap"><table><caption>MATRIZ PODER / INTERÉS (ACTA)</caption><thead><tr><th>Interesado</th><th>Poder</th><th>Interés</th><th>Estrategia</th></tr></thead><tbody><tr><td>Decanato de la FISC (patrocinador)</td><td>Alto</td><td>Alto</td><td>Gestionar de cerca: aprobaciones en hitos, informe quincenal</td></tr><tr><td>Coordinación académica de la FISC</td><td>Alto</td><td>Alto</td><td>Gestionar de cerca: Product Owner delegado, asiste a cada Sprint Review</td></tr><tr><td>DITIC de la UTP</td><td>Alto</td><td>Bajo</td><td>Mantener satisfecho: consultar en seguridad e integración</td></tr><tr><td>Secretaría General (calificaciones)</td><td>Alto</td><td>Bajo</td><td>Mantener satisfecho: solicitud formal de datos académicos</td></tr><tr><td>Estudiantes de primer año</td><td>Bajo</td><td>Alto</td><td>Mantener informado: encuestas, pruebas de usabilidad y difusión</td></tr><tr><td>Estudiantes tutores</td><td>Bajo</td><td>Alto</td><td>Mantener informado: grupo focal, capacitación y reconocimiento</td></tr><tr><td>Docentes de primer año</td><td>Bajo</td><td>Bajo</td><td>Monitorear: comunicados en momentos clave</td></tr></tbody></table></div><ul class="det"><li>En la ficha, los docentes de primer año aparecen como <b>promotores</b>, y la DITIC como proveedor de credenciales e infraestructura.</li><li>Equipo del proyecto (Acta): Gerente de Proyecto (también Scrum Master), Analista de Sistemas, Diseñador UX/UI, Desarrollador 1, Desarrollador 2 y QA / Tester.</li></ul><div class="mnemo"><span class="mk">Cerca · Satisfecho · Informado · Monitorear</span><div><div class="mt">Los 4 cuadrantes</div><div class="mx">Poder <b>alto</b>: de <b>cerca</b> (si interés alto) o <b>satisfecho</b> (si bajo) · Poder <b>bajo</b>: <b>informado</b> (si interés alto) o <b>monitorear</b> (si bajo)</div><div class="mm">Decanato y Coordinación · DITIC y Secretaría · estudiantes y tutores · docentes</div></div></div><div class="error"><b>⚠️ No confundir: mantener satisfecho ≠ mantener informado</b><br>Satisfecho: mucho poder y poco interés (DITIC, Secretaría). Informado: poco poder y mucho interés (estudiantes, tutores).</div><div class="qs"><div class="lbl">🙋 POSIBLES PREGUNTAS DEL PÚBLICO</div><details class="qa"><summary>¿Por qué la DITIC tiene poder alto?</summary><div class="ans">Porque autoriza el ingreso con las credenciales institucionales y la infraestructura; su demora es el riesgo R03.</div></details><details class="qa"><summary>¿Por qué la Secretaría General?</summary><div class="ans">Porque entrega el archivo autorizado de calificaciones para validar a los tutores.</div></details></div></div></section>
+<section class="pt" id="p-cierre"><div class="ph" role="button" tabindex="0" aria-expanded="true"><span class="num">FIN</span><h2>Cierre y pase a la EDT</h2><span class="car" aria-hidden="true">▾</span></div><div class="body"><div class="src">🖥️ Final de la lámina 7 · 📄 Guion de exposición del plan</div><ul class="det"><li>Cierre de tu parte: <b>problema real, solución acotada y objetivos medibles</b>.</li><li>Transición del guion del plan: «<b>Con el alcance claro, veamos cómo lo dividimos en trabajo concreto.</b>»</li><li>Sigue la <b>Persona 2</b> con la lámina 8: la <b>EDT</b> (9 entregables y 21 paquetes), el diccionario y las actividades e hitos.</li></ul><div class="qs"><div class="lbl">🙋 POSIBLES PREGUNTAS DEL PÚBLICO</div><details class="qa"><summary>¿Cómo se conecta el Acta con la EDT?</summary><div class="ans">Todo el alcance del Acta está en algún paquete de la EDT y no hay trabajo fuera del alcance: es la regla del 100 %.</div></details></div></div></section>
+<p class="nores" id="nores">😶 Sin resultados. Prueba con otra palabra.</p>
+<footer>Resumen por punto generado solo a partir del PPT y el plan de gestión de TutorFISC · UTP · uso académico.</footer>
+</main></div>
+
+<script src="audio/puntos.js"></script>
+<script src="audio/voz.js"></script>
+<script>
+(function(){
+"use strict";
+function load(k){ try{ var v = localStorage.getItem(k); return v ? JSON.parse(v) : null; }catch(e){ return null; } }
+function save(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+function $(id){ return document.getElementById(id); }
+function fmt(s){ s = Math.max(0, Math.round(s)); var m = Math.floor(s/60), r = s%60; return m+":"+(r<10?"0":"")+r; }
+
+var PRE = "gpi_charlafinal_";
+var pts = Array.prototype.slice.call(document.querySelectorAll("section.pt"));
+var mode = load(PRE+"modo_v1") || (matchMedia("(max-width:560px)").matches ? "transit" : "office");
+function setOpen(s, open){ s.classList.toggle("closed", !open); s.querySelector(".ph").setAttribute("aria-expanded", open ? "true" : "false"); if(open) save(PRE+"puntos_pos_v1", s.id); }
+function applyMode(){
+  document.body.classList.toggle("transit", mode === "transit");
+  Array.prototype.forEach.call(document.querySelectorAll(".seg button"), function(b){ var on = b.getAttribute("data-m") === mode; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
+  $("notice").textContent = mode === "transit" ? "🚌 Activa No Molestar · música instrumental o silencio, nada con letra." : "🏢 Teléfono fuera de la vista y notificaciones en silencio.";
+  $("btnCont").style.display = mode === "transit" ? "" : "none";
+  pts.forEach(function(s){ setOpenQuiet(s, mode !== "transit"); });
+}
+function setOpenQuiet(s, open){ s.classList.toggle("closed", !open); s.querySelector(".ph").setAttribute("aria-expanded", open ? "true" : "false"); }
+Array.prototype.forEach.call(document.querySelectorAll(".seg button"), function(b){ b.addEventListener("click", function(){ mode = b.getAttribute("data-m"); save(PRE+"modo_v1", mode); applyMode(); }); });
+pts.forEach(function(s){
+  var h = s.querySelector(".ph");
+  function tog(e){ if(e.target.closest(".kit-tts")) return; setOpen(s, s.classList.contains("closed")); }
+  h.addEventListener("click", tog);
+  h.addEventListener("keydown", function(e){ if(e.key === "Enter" || e.key === " "){ e.preventDefault(); tog(e); } });
+});
+applyMode();
+$("fold").addEventListener("click", function(){
+  var anyOpen = pts.some(function(s){ return !s.classList.contains("closed"); });
+  pts.forEach(function(s){ setOpenQuiet(s, !anyOpen); });
+  $("fold").textContent = anyOpen ? "Desplegar todo" : "Plegar todo";
+});
+$("btnCont").addEventListener("click", function(){ var id = load(PRE+"puntos_pos_v1"), s = id && $(id); if(!s) s = pts[0]; setOpen(s, true); s.scrollIntoView({behavior:"smooth", block:"start"}); });
+document.querySelectorAll("nav.chips a, aside.side a").forEach(function(a){ a.addEventListener("click", function(){ var s = $(a.getAttribute("href").slice(1)); if(s) setOpen(s, true); }); });
+
+/* buscador */
+function norm(s){ return String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
+$("q").addEventListener("input", function(){
+  var q = norm(this.value.trim()), n = 0;
+  pts.forEach(function(s){
+    var hit = !q || norm(s.textContent).indexOf(q) >= 0;
+    s.style.display = hit ? "" : "none"; if(hit) n++;
+    if(q && hit) setOpenQuiet(s, true);
+  });
+  document.querySelectorAll(".pausa").forEach(function(p){ p.style.visibility = q ? "hidden" : ""; });
+  $("nores").style.display = n ? "none" : "block";
+});
+
+/* barra lateral */
+var side = document.querySelectorAll("aside.side a");
+addEventListener("scroll", function(){
+  var cur = null; pts.forEach(function(s){ if(s.style.display !== "none" && s.getBoundingClientRect().top < 180) cur = s; });
+  if(cur) Array.prototype.forEach.call(side, function(a){ a.classList.toggle("cur", a.getAttribute("data-id") === cur.id); });
+}, {passive:true});
+
+if(window.Voz){
+  Voz.init({
+    sections: pts, key: function(s){ return s.id; },
+    title: function(s){ return s.querySelector(".num").textContent + " · " + s.querySelector("h2").textContent; },
+    blocks: "ul.det li, blockquote, tr, .mnemo, .error", skip: ".qs, caption",
+    target: function(s){ return s.querySelector(".ph"); },
+    onOpen: function(s){ if(s.classList.contains("closed")) setOpen(s, true); },
+    playerId: "vozPlayer", btnClass: "kit-tts", allClass: "btn", allTarget: $("actions"),
+    rateKey: PRE+"tts_rate_v1", artist: "Resumen por punto · TutorFISC"
+  });
+}
+})();
+</script>
+</body>
+</html>

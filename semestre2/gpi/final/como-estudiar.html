@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+<title>Cómo Estudiar · Charla TutorFISC</title>
+<style>
+:root{
+  --bg:#0a1410; --bg-grid:#0d1a15; --surface:#101f19; --surface-2:#152720; --line:#1f3a2e; --line-soft:#16281f;
+  --text:#e9f3ec; --text-dim:#a9c2b6; --text-faint:#6f8c7e;
+  --accent:#4ade80; --accent-dim:#1f5233; --cyan:#5ecbe8; --cyan-dim:#173842; --amber:#f5b942; --amber-dim:#4a3510;
+  --red:#f38080; --red-dim:#4a1f1f; --violet:#c9a6f0; --violet-dim:#2e2144;
+  --mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",Menlo,monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html{scroll-behavior:smooth;}
+body{margin:0;font-family:var(--sans);color:var(--text);background-color:var(--bg);
+  background-image:linear-gradient(var(--bg-grid) 1px,transparent 1px),linear-gradient(90deg,var(--bg-grid) 1px,transparent 1px);
+  background-size:28px 28px;font-size:clamp(15px,1rem + 0.2vw,18px);line-height:1.55;overflow-wrap:anywhere;
+  padding-bottom:calc(40px + env(safe-area-inset-bottom,0px));}
+a{color:var(--cyan);}
+header{position:sticky;top:0;z-index:50;background:rgba(10,20,16,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);
+  padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px;}
+.hd{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:10px;}
+.hd h1{margin:0;font-size:clamp(1.05rem,1rem + .6vw,1.4rem);flex:1;}
+.hd h1 em{font-style:normal;color:var(--accent);}
+.back{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;border:1px solid var(--line);border-radius:22px;color:var(--text);text-decoration:none;background:var(--surface);font-weight:700;padding:0 12px;}
+nav.chips{max-width:1100px;margin:8px auto 0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;}
+nav.chips::-webkit-scrollbar{display:none;}
+nav.chips a{flex-shrink:0;font-size:.74rem;font-weight:700;text-decoration:none;color:var(--text-dim);background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:7px 11px;}
+main{max-width:1100px;margin:0 auto;padding:16px;}
+.hero{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:18px;}
+.hero h2{margin:0 0 6px;font-size:clamp(1.15rem,1rem + .8vw,1.6rem);}
+.hero p{margin:0;color:var(--text-dim);max-width:70ch;}
+section{margin:26px 0;scroll-margin-top:120px;}
+section > h2{font-family:var(--mono);font-size:.8rem;letter-spacing:.1em;color:var(--amber);margin:0 0 10px;}
+p.lead{color:var(--text-dim);margin:0 0 12px;max-width:70ch;}
+.grid{display:grid;gap:12px;grid-template-columns:1fr;}
+@media (min-width:561px){ .grid{grid-template-columns:1fr 1fr;} }
+@media (min-width:1024px){ .grid.g3{grid-template-columns:repeat(3,1fr);} }
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;}
+.card h3{margin:0 0 6px;font-size:1rem;display:flex;gap:8px;align-items:flex-start;}
+.card p,.card li{color:var(--text-dim);font-size:.92rem;}
+.card p{margin:6px 0;}
+.card ul,.card ol{margin:6px 0 0;padding-left:20px;}
+.card li{margin:4px 0;}
+.n{font-family:var(--mono);font-weight:800;color:#06140c;background:var(--accent);border-radius:8px;padding:1px 8px;font-size:.8rem;flex-shrink:0;}
+.ej{margin-top:8px;background:var(--cyan-dim);border:1px solid #1f4d5c;border-radius:10px;padding:8px 10px;font-size:.86rem;color:var(--text);}
+.ej b{color:var(--cyan);}
+.no{background:var(--red-dim);border-color:#5c2a2a;}
+.no h3{color:var(--red);}
+.si{background:var(--accent-dim);border-color:#265c3a;}
+/* selector de sesión */
+.picker{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px;}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px;}
+.seg button{flex:1 1 120px;min-height:44px;background:var(--bg);border:1px solid var(--line);color:var(--text-dim);border-radius:12px;font:700 .88rem var(--sans);cursor:pointer;padding:8px 10px;}
+.seg button small{display:block;font-weight:400;font-size:.7rem;color:var(--text-faint);}
+.seg button.on{border-color:var(--accent);background:var(--accent-dim);color:var(--text);}
+.lbl{font-family:var(--mono);font-size:.68rem;color:var(--text-faint);letter-spacing:.08em;}
+#plan{border-top:1px dashed var(--line);padding-top:12px;}
+#plan h3{margin:0 0 4px;font-size:1.05rem;}
+#plan .meta{font-size:.8rem;color:var(--amber);margin-bottom:8px;}
+.steps{list-style:none;padding:0;margin:0;counter-reset:s;}
+.steps li{counter-increment:s;display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--line-soft);font-size:.92rem;color:var(--text-dim);}
+.steps li:last-child{border-bottom:none;}
+.steps li::before{content:counter(s);flex-shrink:0;width:26px;height:26px;border-radius:50%;background:var(--cyan-dim);color:var(--cyan);font:800 .78rem var(--mono);display:flex;align-items:center;justify-content:center;}
+.steps li b{color:var(--text);}
+.steps .t{font-family:var(--mono);font-size:.72rem;color:var(--accent);white-space:nowrap;margin-left:auto;padding-left:8px;}
+.tip{margin-top:10px;font-size:.86rem;background:var(--amber-dim);border:1px solid #5c4515;border-radius:10px;padding:8px 10px;}
+/* tablas */
+.tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface);}
+table{border-collapse:collapse;width:100%;font-size:.86rem;}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line-soft);text-align:left;vertical-align:top;}
+th{font-family:var(--mono);font-size:.7rem;color:var(--accent);letter-spacing:.05em;background:var(--surface-2);}
+td{color:var(--text-dim);}
+td b{color:var(--text);}
+/* checklist */
+.check{list-style:none;padding:0;margin:0;}
+.check label{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line-soft);cursor:pointer;font-size:.92rem;color:var(--text-dim);min-height:44px;}
+.check input{width:22px;height:22px;accent-color:var(--accent);flex-shrink:0;margin-top:1px;}
+.check input:checked + span{color:var(--text);text-decoration:line-through;text-decoration-color:var(--accent);}
+.bar{height:8px;background:var(--surface-2);border-radius:8px;overflow:hidden;margin:8px 0 4px;}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s;}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:.82rem;color:var(--text-dim);}
+.btn{min-height:40px;background:var(--surface-2);border:1px solid var(--line);color:var(--text);border-radius:20px;font:700 .8rem var(--sans);padding:0 14px;cursor:pointer;}
+footer{max-width:1100px;margin:20px auto 0;padding:0 16px;font-size:.78rem;color:var(--text-faint);text-align:center;}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+@media (hover:hover){ .seg button:hover,.btn:hover,nav.chips a:hover{border-color:var(--accent);} }
+@media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto;} .bar i{transition:none;} }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hd">
+    <a class="back" href="index.html" aria-label="Volver al menú de la charla">←</a>
+    <h1>Cómo <em>preparar</em> la charla</h1>
+  </div>
+  <nav class="chips" aria-label="Secciones">
+    <a href="#elige">⏱️ Elige tu sesión</a><a href="#reglas">📜 10 reglas</a><a href="#lugar">🏢 Oficina · 🚌 Transporte</a>
+    <a href="#paginas">🧭 Cada página</a><a href="#tecnicas">🧠 Técnicas</a><a href="#semana">📅 Plan</a><a href="#evita">🚫 Evita</a><a href="#hoy">✅ Hoy</a>
+  </nav>
+</header>
+
+<main>
+  <div class="hero">
+    <h2>Reglas y rutinas para dominar tus 3:30 · Idea, problema y Acta de TutorFISC</h2>
+    <p>Para exponer bien no hace falta memorizar palabra por palabra: necesitas el <b>orden</b>, las <b>transiciones</b> y las <b>palabras clave</b> de cada punto, y haberlo <b>dicho en voz alta</b> varias veces. Además abres la exposición: tu arranque marca el tono de todo el grupo. Elige abajo dónde estás y cuánto tiempo tienes, y sigue la rutina.</p>
+  </div>
+
+  <section id="elige">
+    <h2>⏱️ ELIGE TU SESIÓN DE HOY</h2>
+    <div class="picker">
+      <div class="lbl">¿DÓNDE ESTÁS?</div>
+      <div class="seg" id="segLugar" role="group" aria-label="Lugar">
+        <button type="button" data-v="transit" aria-pressed="false">🚌 Transporte<small>celular · audífonos · cortes</small></button>
+        <button type="button" data-v="office" aria-pressed="false">🏢 Oficina / casa<small>puedes hablar en voz alta</small></button>
+      </div>
+      <div class="lbl">¿CUÁNTO TIEMPO TIENES?</div>
+      <div class="seg" id="segTiempo" role="group" aria-label="Tiempo disponible">
+        <button type="button" data-v="5" aria-pressed="false">5 min<small>una parada</small></button>
+        <button type="button" data-v="15" aria-pressed="false">15 min<small>un trayecto corto</small></button>
+        <button type="button" data-v="30" aria-pressed="false">30 min<small>un pomodoro</small></button>
+        <button type="button" data-v="90" aria-pressed="false">60–90 min<small>sesión larga</small></button>
+      </div>
+      <div id="plan" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section id="reglas">
+    <h2>📜 LAS 10 REGLAS QUE DEBES CUMPLIR</h2>
+    <div class="grid">
+      <div class="card"><h3><span class="n">1</span>Primero el orden, después los detalles</h3><p>Si sabes qué punto sigue, nunca te quedas en blanco.</p><div class="ej"><b>Ejemplo:</b> Problema → Solución → Objetivos → Alcance → Interesados: «Pocos Sabemos Organizar Al Inicio».</div></div>
+      <div class="card"><h3><span class="n">2</span>Dilo antes de leerlo</h3><p>Antes de abrir un bloque, di lo que recuerdas. Equivocarte antes de leer hace que se te quede.</p><div class="ej"><b>Ejemplo:</b> antes de abrir «1 · El problema», intenta decir las cuatro carencias: registro, validación, agenda y datos.</div></div>
+      <div class="card"><h3><span class="n">3</span>Palabras clave, no párrafos</h3><p>Memoriza las palabras en verde del guion y arma la frase en el momento.</p><div class="ej"><b>Ejemplo:</b> en los SMART te basta «40 · 120 · 48 · 80 · 0.95».</div></div>
+      <div class="card"><h3><span class="n">4</span>Domina el arranque y el pase</h3><p>Abres tú: las primeras dos frases y la frase con la que le pasas la palabra a la Persona 2 deben salir perfectas.</p><div class="ej"><b>Ejemplo:</b> «Con el alcance claro, veamos cómo lo dividimos en trabajo concreto».</div></div>
+      <div class="card"><h3><span class="n">5</span>Ensaya en voz alta y de pie</h3><p>Pensarlo no es lo mismo que decirlo: en voz alta descubres dónde te trabas.</p><div class="ej"><b>Ejemplo:</b> «sesenta y cinco mil ciento once balboas» se traba: ensáyalo varias veces o di «unos sesenta y cinco mil balboas».</div></div>
+      <div class="card"><h3><span class="n">6</span>Cronométrate</h3><p>Son 3:30. Usa el <a href="ensayo.html">Ensayo</a>: te dice qué bloque se pasa.</p><div class="ej"><b>Ejemplo:</b> los SMART (0:45) son el bloque más largo; si te pasas, di solo el número de cada objetivo.</div></div>
+      <div class="card"><h3><span class="n">7</span>Repasa espaciado</h3><p>Mejor varios ensayos cortos separados que uno largo. La pestaña <b>📅 Hoy</b> de las flashcards programa los repasos.</p></div>
+      <div class="card"><h3><span class="n">8</span>Un dato por punto, con su gancho</h3><p>El público recuerda pocos datos: domina uno por punto.</p><div class="ej"><b>Ejemplo:</b> Problema «7 días → 48 h» · Solución «Decanato, 5 meses» · Alcance «Pa·Vi·A·Ma·So» · Interesados «de cerca: Decanato y Coordinación».</div></div>
+      <div class="card"><h3><span class="n">9</span>Prepárate para preguntas de todo el proyecto</h3><p>Te pueden preguntar del presupuesto o del cronograma aunque no sea tu parte. Lee el Resumen Completo del Tema.</p><div class="ej"><b>Ejemplo:</b> «¿Cuánto cuesta?» → B/. 65,111.76, con contingencia de 4,750 sacada del EMV de los riesgos.</div></div>
+      <div class="card"><h3><span class="n">10</span>Duerme y anota tus dudas</h3><p>Dormir fija lo ensayado. Lo que no entiendas, anótalo en <a href="dudas.html">Mis Dudas</a>.</p></div>
+    </div>
+  </section>
+
+  <section id="lugar">
+    <h2>🏢 OFICINA VS. 🚌 TRANSPORTE</h2>
+    <div class="grid">
+      <div class="card"><h3>🚌 En el transporte</h3><ul>
+        <li><b>🎧 Escuchar todo el guion</b> (~3:30): sigue sonando con la pantalla apagada.</li>
+        <li>Resumen por Punto y Resumen Completo en modo <b>🚌 Transporte</b>, con <b>▶ Continuar donde quedé</b>.</li>
+        <li><b>🚌 Ensayo mental</b>: cada bloque en silencio y marcas las palabras clave.</li>
+        <li><b>FlashCards</b> de 📅 Hoy y <b>Palabras Clave</b> con 🙈.</li></ul>
+        <div class="ej"><b>Ejemplo:</b> 3 paradas = 🎧 tu parte dos veces + las 7 tarjetas de «Orden».</div></div>
+      <div class="card"><h3>🏢 En la oficina o en casa</h3><ul>
+        <li><b>🎤 Ensayo completo en voz alta</b>, de pie, con cronómetro.</li>
+        <li>Guion con <b>🔠 Letra grande</b> y <b>🎭 Ocultar notas</b>, como el día de la charla.</li>
+        <li>Grábate y escúchate: ¿se entiende? ¿corres en los números?</li>
+        <li>Pasa las láminas 1–7 del PDF mientras hablas.</li></ul>
+        <div class="ej"><b>Ejemplo:</b> ensayo completo → revisas los bloques en rojo → los repites con ⚡ Ensayo rápido.</div></div>
+    </div>
+  </section>
+
+  <section id="paginas">
+    <h2>🧭 PARA QUÉ SIRVE CADA PÁGINA</h2>
+    <div class="tblwrap"><table>
+      <thead><tr><th>Página</th><th>Úsala para…</th><th>Mejor en</th><th>Tiempo</th></tr></thead>
+      <tbody>
+        <tr><td><a href="guion.html"><b>Guion</b></a></td><td>Aprender lo que dices, en texto hablado, con notas de escena y respuestas «por si preguntan»</td><td>🏢 y 🚌</td><td>10 min la primera vez</td></tr>
+        <tr><td><a href="claves.html"><b>Palabras Clave</b></a></td><td>Memorizar números, mnemotecnias y «No confundir» con 🙈</td><td>🚌</td><td>5 min</td></tr>
+        <tr><td><a href="tema.html"><b>Resumen Completo del Tema</b></a></td><td>Entender las 23 láminas del grupo para responder cualquier pregunta</td><td>🏢 y 🚌</td><td>20 min</td></tr>
+        <tr><td><a href="resumen.html"><b>Resumen General</b></a></td><td>Ver tu parte entera, qué dice cada compañero y tu plan de repaso</td><td>🏢 y 🚌</td><td>3 min</td></tr>
+        <tr><td><a href="puntos.html"><b>Resumen por Punto</b></a></td><td>Todo lo que dice el plan de cada punto y las preguntas del público</td><td>🏢</td><td>10 min</td></tr>
+        <tr><td><a href="flash.html"><b>FlashCards</b></a></td><td>Recordar sin mirar el orden, los números y las transiciones</td><td>🚌</td><td>5–10 min</td></tr>
+        <tr><td><a href="ensayo.html"><b>Ensayo</b></a></td><td>Medirte: 🎤 en voz alta, 🚌 mental, ⚡ rápido de tus puntos débiles</td><td>🏢 voz alta · 🚌 mental</td><td>4–6 min</td></tr>
+        <tr><td><a href="dudas.html"><b>Mis Dudas</b></a></td><td>Anotar y resolver lo que no entiendas</td><td>🏢</td><td>cuando surja</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section id="tecnicas">
+    <h2>🧠 TÉCNICAS CON EJEMPLOS DE TU CHARLA</h2>
+    <div class="grid g3">
+      <div class="card"><h3>🏛️ Palacio de la memoria</h3><p>Asocia cada punto a un lugar del camino a la UTP.</p><div class="ej"><b>Ejemplo:</b> la parada del bus llena de estudiantes perdidos = Problema · la puerta de la FISC con un cartel «TutorFISC» = Solución · el tablero de notas = Objetivos · la cerca del edificio = Alcance · la oficina del Decanato = Interesados.</div></div>
+      <div class="card"><h3>🧒 Explícalo a alguien</h3><p>Cuéntaselo en 1 minuto a alguien que no estudia sistemas.</p><div class="ej"><b>Ejemplo:</b> «Los de primer año tardan una semana en encontrar quién les explique; hacemos una web donde los mejores estudiantes, ya verificados, ofrecen tutorías y uno reserva en minutos».</div></div>
+      <div class="card"><h3>🔗 Analogía propia</h3><p>Si la inventas tú, se te olvida menos.</p><div class="ej"><b>Alcance:</b> es como pedir una pizza: dices qué ingredientes lleva y cuáles no; si después piden piña (pagos), es un cambio y se cobra aparte (control de cambios).</div></div>
+      <div class="card"><h3>✍️ Hoja en blanco</h3><p>En 2 minutos escribe sin mirar: las 4 carencias, las 4 capacidades, los 5 números SMART, las 5 exclusiones y los 4 cuadrantes. Compara con Palabras Clave.</p></div>
+      <div class="card"><h3>🎙️ Grábate</h3><p>Grábate y escúchate en el bus. Detectas muletillas y dónde corres.</p><div class="ej"><b>Ejemplo:</b> si en los SMART dices los números sin decir qué miden, el público se pierde.</div></div>
+      <div class="card"><h3>❓ Anticipa preguntas</h3><p>¿Qué preguntaría el profesor? Responde en una frase.</p><div class="ej"><b>Ejemplo:</b> «¿De dónde sale el dato de 7 días?» → es una línea base supuesta que se confirma con la encuesta del paquete 1.2.1.</div></div>
+    </div>
+  </section>
+
+  <section id="semana">
+    <h2>📅 PLAN HASTA LA CHARLA</h2>
+    <p class="lead">La exposición final es en las semanas 15 y 16. Pon la fecha en el <a href="resumen.html#r-plan">📅 Plan de repaso</a> del Resumen General y se arma con fechas reales. Si la charla es hoy, sigue el plan exprés:</p>
+    <div class="tblwrap"><table>
+      <thead><tr><th>Cuándo</th><th>Qué hacer</th><th>Ejemplo</th></tr></thead>
+      <tbody>
+        <tr><td><b>Primero (10 min)</b></td><td>Leer el guion hablado completo dos veces, en voz alta</td><td>«Pocos Sabemos Organizar Al Inicio»</td></tr>
+        <tr><td><b>Luego (10 min)</b></td><td>🎧 Escuchar tu parte + flashcards de «Orden»</td><td>El arranque y la frase de pase</td></tr>
+        <tr><td><b>Luego (15 min)</b></td><td>Tres 🎤 ensayos cronometrados + ⚡ rápido de los débiles</td><td>Si los SMART pasan de 0:45, di solo los números</td></tr>
+        <tr><td><b>Antes de entrar</b></td><td>Un 🚌 ensayo mental y un vistazo al Resumen Completo del Tema</td><td>Total, días hábiles y riesgos altos, por si te preguntan</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section id="evita">
+    <h2>🚫 LO QUE DEBES EVITAR</h2>
+    <div class="grid">
+      <div class="card no"><h3>📖 Leer la lámina</h3><p>El público ya la ve. Dilo de memoria y usa la lámina como apoyo.</p></div>
+      <div class="card no"><h3>📝 Memorizar palabra por palabra</h3><p>Si olvidas una palabra te bloqueas. Memoriza el orden y lo que va en verde.</p></div>
+      <div class="card no"><h3>🔢 Decir los SMART sin qué miden</h3><p>«40, 120, 48» solo no dice nada: «40 tutores», «120 sesiones», «48 horas».</p></div>
+      <div class="card no"><h3>⏩ Ignorar el reloj</h3><p>Son 3:30. Si te pasas, le quitas tiempo a la Persona 2.</p></div>
+      <div class="card no"><h3>🧩 Robarle la EDT a la Persona 2</h3><p>No expliques entregables ni paquetes: solo di que «veamos cómo lo dividimos en trabajo concreto».</p></div>
+      <div class="card no"><h3>📱 Ensayar con notificaciones</h3><p>Cada interrupción rompe el hilo. Modo No Molestar siempre.</p></div>
+    </div>
+  </section>
+
+  <section id="hoy">
+    <h2>✅ CHECKLIST DE HOY</h2>
+    <div class="card">
+      <p style="margin-top:0">Marca lo que cumpliste. Se reinicia solo cada día y se guarda en este dispositivo.</p>
+      <ul class="check" id="check">
+        <li><label><input type="checkbox" data-i="0"><span>Activé No Molestar antes de empezar</span></label></li>
+        <li><label><input type="checkbox" data-i="1"><span>Dije mis láminas 1–7 sin mirar</span></label></li>
+        <li><label><input type="checkbox" data-i="2"><span>Hice mis tarjetas de 📅 Hoy</span></label></li>
+        <li><label><input type="checkbox" data-i="3"><span>Hice un ensayo (🎤 en voz alta o 🚌 mental)</span></label></li>
+        <li><label><input type="checkbox" data-i="4"><span>Dije el arranque y el pase a la Persona 2 de memoria</span></label></li>
+        <li><label><input type="checkbox" data-i="5"><span>Respondí al menos 2 preguntas «por si preguntan»</span></label></li>
+        <li><label><input type="checkbox" data-i="6"><span>Leí una parte de otro compañero en el Resumen Completo</span></label></li>
+        <li><label><input type="checkbox" data-i="7"><span>Anoté mis dudas en Mis Dudas</span></label></li>
+      </ul>
+      <div class="bar"><i id="checkBar"></i></div>
+      <div class="row"><span id="checkTxt">0 de 8</span><button class="btn" type="button" id="checkReset">↺ Reiniciar</button></div>
+    </div>
+  </section>
+</main>
+
+<footer>Charla · TutorFISC · Idea, problema y Acta · Guía de método de estudio · <a href="index.html">← Menú de la charla</a></footer>
+
+<script>
+(function(){
+  "use strict";
+  function load(k){ try{ var v = localStorage.getItem(k); return v ? JSON.parse(v) : null; }catch(e){ return null; } }
+  function save(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+  var $ = function(id){ return document.getElementById(id); };
+
+  /* ---------- rutinas por lugar y tiempo ---------- */
+  var R = {
+    transit: {
+      "5": {t:"🚌 5 minutos · una parada", s:[
+        ["Abre el <b>Guion</b> y toca 🔊 en un solo bloque", "0:30"],
+        ["Escúchalo con los ojos cerrados", "1:00"],
+        ["Di en tu mente sus <b>palabras en verde</b> y la frase con la que pasas al siguiente", "2:30"],
+        ["Al bajarte, repite el orden: Problema → Solución → Objetivos → Alcance → Interesados", "1:00"]],
+        ej:"Ejemplo: bloque «3 · Objetivos SMART» → en tu mente: «40 tutores, 120 sesiones, 48 horas, 80 por ciento, 0.95».",
+        tip:"Si prefieres pantalla: 8 tarjetas de 📅 Hoy en FlashCards."},
+      "15": {t:"🚌 15 minutos · un trayecto corto", s:[
+        ["<b>🎧 Escuchar todo el guion</b> dos veces (sigue con la pantalla apagada)", "7:00"],
+        ["<b>🚌 Ensayo mental</b>: cada bloque en silencio, revelas y marcas las palabras clave", "4:00"],
+        ["Repasa en <b>Palabras Clave</b> (🙈) el punto con menos claves", "4:00"]],
+        ej:"Ejemplo: en el ensayo mental olvidas «soporte» en el Alcance → repasas «Pa·Vi·A·Ma·So».",
+        tip:"Si se corta el viaje, el ensayo queda guardado: «⏸️ Tienes un ensayo en curso»."},
+      "30": {t:"🚌 30 minutos · trayecto largo", s:[
+        ["<b>Resumen por Punto</b> en 🚌: abre cada punto y lee las 🙋 preguntas", "10:00"],
+        ["<b>FlashCards</b> de 📅 Hoy", "8:00"],
+        ["<b>Resumen Completo del Tema</b>: las partes de las Personas 2 a 5", "12:00"]],
+        ej:"Ejemplo: 🙋 «¿Cómo se valida a un tutor?» → nota A o B e índice de 2.0 o más, y la coordinación aprueba.",
+        tip:"En cada 🚏 Pausa segura puedes bajarte sin perder el hilo."},
+      "90": {t:"🚌 Viaje de una hora o más", s:[
+        ["<b>🎧 Escuchar todo el guion</b> tres veces seguidas", "11:00"],
+        ["<b>Resumen Completo del Tema</b> con 🎧 Escuchar todo", "25:00"],
+        ["Pausa: mira por la ventana, sin pantalla", "5:00"],
+        ["<b>🚌 Ensayo mental</b> completo dos veces", "8:00"],
+        ["<b>FlashCards</b> y <b>Palabras Clave</b> (🙈) de tus puntos débiles", "15:00"]],
+        ej:"Ejemplo: tu punto débil son los Interesados → Palabras Clave «CERCA · SATISFECHO · INFORMADO · MONITOREAR» y el filtro de FlashCards «5 · Interesados».",
+        tip:"Alterna audio y pantalla para no cansar la vista."}
+    },
+    office: {
+      "5": {t:"🏢 5 minutos · entre tareas", s:[
+        ["Abre el <b>Guion</b> con <b>🔠 Letra grande</b>", "0:30"],
+        ["Di en voz baja el <b>arranque</b> y el <b>cierre</b>", "2:30"],
+        ["Repite de memoria la frase de pase a la Persona 2", "2:00"]],
+        ej:"Ejemplo: «Buenos días. Somos el equipo del proyecto TutorFISC…» y «…veamos cómo lo dividimos en trabajo concreto».",
+        tip:"Abres la exposición: tu primera frase tiene que salir sin pensar."},
+      "15": {t:"🏢 15 minutos · un hueco en el día", s:[
+        ["<b>🎤 Ensayo completo en voz alta</b> con cronómetro, dos veces", "8:00"],
+        ["Revisa el resultado: bloques en ámbar o rojo y palabras clave olvidadas", "2:00"],
+        ["<b>⚡ Ensayo rápido</b> solo de los puntos débiles", "3:00"],
+        ["Abre «📜 Ver en el guion» del peor bloque y léelo una vez en voz alta", "2:00"]],
+        ej:"Ejemplo: «3 · Objetivos SMART» en 1:10 de 0:45 → en el ensayo rápido di solo el número y qué mide.",
+        tip:"Hazlo de pie, como el día de la exposición."},
+      "30": {t:"🏢 30 minutos · un pomodoro", s:[
+        ["<b>Guion</b> en voz alta con las láminas 1–7 del PDF abiertas", "8:00"],
+        ["Grábate con el teléfono diciendo tu parte completa", "4:00"],
+        ["Escúchate y anota dónde dudaste o corriste", "6:00"],
+        ["Pausa de 5 min lejos de la pantalla", "5:00"],
+        ["Responde en voz alta las «💬 por si preguntan» del guion", "7:00"]],
+        ej:"Ejemplo: al escucharte notas que dices «eh…» antes del presupuesto → di «unos sesenta y cinco mil balboas».",
+        tip:"Si te surge una duda («¿qué es el SUS?»), anótala en Mis Dudas y sigue."},
+      "90": {t:"🏢 60–90 minutos · sesión larga", s:[
+        ["Bloque 1 (25 min): <b>Resumen Completo del Tema</b>, las 23 láminas", "25:00"],
+        ["Pausa 5 min", "5:00"],
+        ["Bloque 2 (25 min): <b>4 ensayos 🎤 en voz alta</b> seguidos, cronometrados", "25:00"],
+        ["Pausa 5 min", "5:00"],
+        ["Bloque 3 (20 min): ensaya frente a alguien o grabándote; responde 3 preguntas de cualquier parte del proyecto", "20:00"],
+        ["Cierre: hoja en blanco con tus 5 puntos y checklist de hoy", "5:00"]],
+        ej:"Ejemplo: te preguntan «¿cuál es la ruta crítica?» → pasa por los 4 sprints; A05 tiene 13 días de holgura.",
+        tip:"Más de 90 minutos seguidos rinde menos: mejor dos sesiones con una pausa larga."}
+    }
+  };
+  var K = "gpi_charlafinal_metodo_sel_v1", sel = load(K) || {};
+  if(!sel.l) sel.l = window.matchMedia("(max-width:560px)").matches ? "transit" : "office";
+  if(!sel.t) sel.t = "15";
+  function draw(){
+    [["segLugar","l"],["segTiempo","t"]].forEach(function(p){
+      Array.prototype.forEach.call($(p[0]).children, function(b){
+        var on = b.getAttribute("data-v") === sel[p[1]];
+        b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+    });
+    var r = R[sel.l][sel.t];
+    $("plan").innerHTML = '<h3>'+r.t+'</h3><div class="meta">Sigue los pasos en orden · el tiempo es aproximado</div>'+
+      '<ol class="steps">'+r.s.map(function(x){ return '<li><span>'+x[0]+'</span><span class="t">'+x[1]+'</span></li>'; }).join("")+'</ol>'+
+      '<div class="ej">💡 '+r.ej+'</div><div class="tip">⚠️ '+r.tip+'</div>';
+  }
+  $("segLugar").addEventListener("click", function(e){ var b = e.target.closest("button"); if(!b) return; sel.l = b.getAttribute("data-v"); save(K, sel); draw(); });
+  $("segTiempo").addEventListener("click", function(e){ var b = e.target.closest("button"); if(!b) return; sel.t = b.getAttribute("data-v"); save(K, sel); draw(); });
+  draw();
+
+  /* ---------- checklist diaria ---------- */
+  var CK = "gpi_charlafinal_metodo_check_v1", d = new Date(), today = d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();
+  var ck = load(CK); if(!ck || ck.d !== today) ck = {d:today, v:{}};
+  var boxes = document.querySelectorAll("#check input");
+  function upd(){
+    var n = 0; Array.prototype.forEach.call(boxes, function(b){ if(b.checked) n++; });
+    $("checkBar").style.width = (n/boxes.length*100)+"%";
+    $("checkTxt").textContent = n+" de "+boxes.length+(n === boxes.length ? " · ¡Día cumplido! 🎉" : "");
+  }
+  Array.prototype.forEach.call(boxes, function(b){
+    b.checked = !!ck.v[b.getAttribute("data-i")];
+    b.addEventListener("change", function(){ ck.v[b.getAttribute("data-i")] = b.checked; save(CK, ck); upd(); });
+  });
+  $("checkReset").addEventListener("click", function(){ ck.v = {}; save(CK, ck); Array.prototype.forEach.call(boxes, function(b){ b.checked = false; }); upd(); });
+  upd();
+})();
+</script>
+</body>
+</html>
