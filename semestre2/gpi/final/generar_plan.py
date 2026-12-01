@@ -1350,6 +1350,10 @@ figure{margin:16px 0;text-align:center}figure img{max-width:100%;border:1px soli
 .note{border-left:4px solid var(--verde);background:var(--verde2);padding:8px 12px}nav.toc ol{columns:2;column-gap:32px}nav.toc a{color:var(--verde);text-decoration:none}
 .top{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);padding:6px 16px;font-size:.85rem;z-index:2}.top a{color:var(--verde);margin-right:14px}
 @media print{.top{display:none}h2{break-before:page}.portada{min-height:auto;height:100vh}body{font-size:11pt}}
+
+/* ajuste móvil */
+body{overflow-wrap:anywhere;}
+html,body{overflow-x:clip;}
 """
 partes = ['<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">',
           "<title>Plan de Gestión TutorFISC</title><style>{}</style></head><body>".format(CSS),
@@ -1397,15 +1401,37 @@ sec.page_width, sec.page_height = Cm(21.59), Cm(27.94)
 for m in ("left_margin", "right_margin"):
     setattr(sec, m, Cm(2.2))
 sec.top_margin = sec.bottom_margin = Cm(2.0)
+AZUL = RGBColor(0x1F, 0x4E, 0x79)
+
+def fuente_arial(estilo):
+    # quita las fuentes de tema (asciiTheme…) para que Arial se aplique de verdad
+    rf = estilo.element.get_or_add_rPr().get_or_add_rFonts()
+    for a in ("w:asciiTheme", "w:hAnsiTheme", "w:eastAsiaTheme", "w:cstheme"):
+        rf.attrib.pop(qn(a), None)
+    for a in ("w:ascii", "w:hAnsi", "w:eastAsia", "w:cs"):
+        rf.set(qn(a), "Arial")
+
+# Mismo estilo que los trabajos de la UTP: Arial 12, interlineado 1.5, títulos en azul
 st = doc.styles["Normal"]
-st.font.name = "Calibri"
-st.font.size = Pt(11)
-st.element.rPr.rFonts.set(qn("w:eastAsia"), "Calibri")
-for nombre, tam in (("Heading 1", 16), ("Heading 2", 13), ("Heading 3", 11.5), ("Heading 4", 11)):
+st.font.size = Pt(12)
+fuente_arial(st)
+st.paragraph_format.line_spacing = 1.5
+st.paragraph_format.space_after = Pt(6)
+for nombre in ("Heading 1", "Heading 2", "Heading 3", "Heading 4"):
     hs = doc.styles[nombre]
-    hs.font.color.rgb = RGBColor(0x1F, 0x4E, 0x79)
-    hs.font.size = Pt(tam)
-    hs.font.name = "Calibri"
+    fuente_arial(hs)
+    hs.font.color.rgb = AZUL
+    hs.font.size = Pt(12)
+    hs.font.bold = True
+    hs.font.italic = False
+    hs.paragraph_format.space_before = Pt(12)
+    hs.paragraph_format.space_after = Pt(4)
+    hs.paragraph_format.line_spacing = 1.15
+for nombre in ("TOC 1", "TOC 2"):
+    try:
+        fuente_arial(doc.styles[nombre])
+    except KeyError:
+        pass
 
 def runs(par, texto, size=None, bold=False):
     for i, trozo in enumerate(re.split(r"\*\*(.+?)\*\*", texto)):
@@ -1494,24 +1520,52 @@ def docx_bloques(bloques, base):
                         sombrear(cells[j], "FDE2DF")
             doc.add_paragraph()
 
-# Portada
-for txt, tam, neg in [("Universidad Tecnológica de Panamá", 18, True), ("Facultad de Ingeniería de Sistemas Computacionales", 13, False),
-                      ("Gerencia de Proyectos Informáticos (8469) · Grupo 1LS241 · II Semestre 2026", 11, False), ("", 11, False),
-                      ("PLAN DE GESTIÓN DEL PROYECTO", 22, True), (PROYECTO, 15, False), ("", 11, False)]:
-    par = doc.add_paragraph()
+# Portada (formato UTP: logo UTP a la izquierda, logo FISC a la derecha, todo en Arial negrita 12)
+def linea_portada(par, txt, bold=True, after=Pt(14)):
     par.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    r = par.add_run(txt); r.font.size = Pt(tam); r.bold = neg
-    if neg:
-        r.font.color.rgb = RGBColor(0x1F, 0x4E, 0x79)
-t = doc.add_table(rows=0, cols=2); t.style = "Table Grid"; t.alignment = WD_TABLE_ALIGNMENT.CENTER
-for a_, b_ in [("Equipo N.º", "______"), ("Integrantes", "\n".join(["______________________________"] * 5)),
-               ("Docente", "______________________________"), ("Fecha de entrega", "______________________________"),
-               ("Período del proyecto simulado", "{} – {}".format(fdate(INICIO), fdate(FIN)))]:
-    c = t.add_row().cells
-    c[0].text = a_; c[0].paragraphs[0].runs[0].bold = True
-    c[1].text = b_
+    par.paragraph_format.line_spacing = 1.0
+    par.paragraph_format.space_after = after
+    if txt:
+        r = par.add_run(txt); r.bold = bold; r.font.size = Pt(12)
+
+cab = doc.add_table(rows=1, cols=3)
+cab.autofit = False
+ANCHOS = (Cm(3.3), Cm(13.8), Cm(3.3))  # la tabla se sale 2.0 cm del margen para que los logos queden en los bordes
+for celda, ancho in zip(cab.rows[0].cells, ANCHOS):
+    celda.width = ancho
+for gc, ancho in zip(cab._tbl.tblGrid.findall(qn("w:gridCol")), ANCHOS):
+    gc.set(qn("w:w"), str(int(ancho.twips)))
+tblPr = cab._tbl.tblPr
+ind = OxmlElement("w:tblInd"); ind.set(qn("w:w"), str(int(Cm(-2.0).twips))); ind.set(qn("w:type"), "dxa"); tblPr.append(ind)
+lay = OxmlElement("w:tblLayout"); lay.set(qn("w:type"), "fixed"); tblPr.append(lay)
+cl, cc, cr = cab.rows[0].cells
+for celda, logo, alin in ((cl, "logo_utp.png", WD_ALIGN_PARAGRAPH.LEFT), (cr, "logo_fisc.png", WD_ALIGN_PARAGRAPH.RIGHT)):
+    par = celda.paragraphs[0]; par.alignment = alin
+    par.paragraph_format.line_spacing = 1.0; par.paragraph_format.space_after = Pt(0)
+    par.add_run().add_picture(os.path.join(D_IMG, logo), width=Cm(2.9))
+from docx.enum.table import WD_CELL_VERTICAL_ALIGNMENT
+for celda in (cl, cc, cr):
+    celda.vertical_alignment = WD_CELL_VERTICAL_ALIGNMENT.CENTER
+linea_portada(cc.paragraphs[0], "UNIVERSIDAD TECNOLÓGICA DE PANAMÁ")
+linea_portada(cc.add_paragraph(), "FACULTAD DE INGENIERÍA DE SISTEMAS COMPUTACIONALES")
+linea_portada(cc.add_paragraph(), "LICENCIATURA EN DESARROLLO DE SOFTWARE", after=Pt(0))
+
+PORTADA = [
+    ("", None), ("MATERIA:", None), ("GERENCIA DE PROYECTOS INFORMÁTICOS (8469) · GRUPO 1LS241", None),
+    ("", None), ("TRABAJO:", None), ("PROYECTO FINAL: Plan de Gestión del Proyecto", None), (PROYECTO, None),
+    ("", None), ("DOCENTE:", None), ("PROF. ______________________________", None),
+    ("", None), ("INTEGRANTES:", None),
+    ("PAGE, JONATHAN (8-976-1568)", None),
+    ("______________________________", None), ("______________________________", None),
+    ("______________________________", None), ("______________________________", None),
+    ("", None), ("FECHA:", None), ("______________________________", None),
+]
+for txt, _ in PORTADA:
+    linea_portada(doc.add_paragraph(), txt, after=Pt(10))
 doc.add_page_break()
-doc.add_heading("Índice", level=1)
+tit = doc.add_paragraph()
+tit.paragraph_format.line_spacing = 1.0
+r = tit.add_run("Contenido"); r.bold = True; r.font.size = Pt(12); r.font.color.rgb = AZUL
 campo(doc.add_paragraph(), 'TOC \\o "1-2" \\h \\z \\u')
 doc.add_page_break()
 doc.add_heading("Introducción", level=1)
@@ -1537,6 +1591,17 @@ for tipo, txt in (("begin", None), (None, "PAGE"), ("end", None)):
         e = OxmlElement("w:fldChar"); e.set(qn("w:fldCharType"), tipo); r._r.append(e)
     else:
         e = OxmlElement("w:instrText"); e.set(qn("xml:space"), "preserve"); e.text = txt; r._r.append(e)
+r.font.size = Pt(11)
+# tablas e imágenes con interlineado sencillo (el 1.5 es solo para el texto corrido)
+for tb in doc.tables[1:]:
+    for fila in tb.rows:
+        for celda in fila.cells:
+            for par in celda.paragraphs:
+                par.paragraph_format.line_spacing = 1.0
+                par.paragraph_format.space_after = Pt(0)
+for par in doc.paragraphs:
+    if par._p.xpath(".//w:drawing"):
+        par.paragraph_format.line_spacing = 1.0
 doc.save(os.path.join(BASE, "Plan_Gestion_Tutorias.docx"))
 
 # Documento integrador también en Markdown
