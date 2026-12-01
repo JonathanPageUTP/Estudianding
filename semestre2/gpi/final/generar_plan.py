@@ -1059,7 +1059,7 @@ from matplotlib.patches import FancyBboxPatch, Patch
 from matplotlib.lines import Line2D
 
 C_CRIT, C_NORM, C_LOE, C_INK, C_MUTED, C_GRID = "#c0392b", "#2f6db5", "#9aa5b1", "#1f2933", "#52606d", "#e4e7eb"
-VERDE = "#0b6b3a"
+VERDE = "#1f4e79"
 
 def fig_gantt():
     acts = list(A.values())
@@ -1119,7 +1119,7 @@ def fig_edt():
     for i, c in enumerate(n2):
         x = i + 0.5
         ax.plot([x, x], [8.35, 8.0], color=C_MUTED, lw=1)
-        caja(x, 7.45, 0.92, 1.1, c + "\n" + textwrap.fill(EDT_N2[c], 15), "#d9efe2", VERDE, col=C_INK, fs=7.2, bold=True)
+        caja(x, 7.45, 0.92, 1.1, c + "\n" + textwrap.fill(EDT_N2[c], 15), "#dbe7f5", VERDE, col=C_INK, fs=7.2, bold=True)
         hijos = [p for p in PT if p.startswith(c + ".")]
         for j, p in enumerate(hijos):
             y = 5.9 - j * 1.75
@@ -1336,7 +1336,7 @@ def render_html(bloques):
 
 ORDEN = [s for s in SECCIONES if s["num"] != 14] + [s for s in SECCIONES if s["num"] == 14]
 CSS = """
-:root{--verde:#0b6b3a;--verde2:#e3f1e8;--ink:#1f2933;--muted:#52606d;--line:#cbd2d9;--bg:#ffffff;--crit:#fde2df}
+:root{--verde:#1f4e79;--verde2:#e3edf8;--ink:#1f2933;--muted:#52606d;--line:#cbd2d9;--bg:#ffffff;--crit:#fde2df}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Segoe UI",Calibri,Arial,sans-serif}
 main{max-width:1050px;margin:0 auto;padding:24px 16px 80px}
 .portada{min-height:92vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;border-bottom:3px solid var(--verde);margin-bottom:32px}
@@ -1344,7 +1344,7 @@ main{max-width:1050px;margin:0 auto;padding:24px 16px 80px}
 .portada table{margin:24px auto;border-collapse:collapse;min-width:min(520px,100%)}.portada td{border:1px solid var(--line);padding:6px 10px;text-align:left}
 h2{color:var(--verde);border-bottom:2px solid var(--verde);padding-bottom:4px;margin-top:2.4em;break-after:avoid}h3{color:var(--verde);margin-top:1.6em}h4{margin-top:1.3em}
 .tw{overflow-x:auto;margin:12px 0}table{border-collapse:collapse;width:100%}th{background:var(--verde);color:#fff;text-align:left;padding:6px 8px;font-weight:600}
-td{border:1px solid var(--line);padding:5px 8px;vertical-align:top}tbody tr:nth-child(even) td{background:#f7faf8}table.small{font-size:.82rem}
+td{border:1px solid var(--line);padding:5px 8px;vertical-align:top}tbody tr:nth-child(even) td{background:#f6f9fc}table.small{font-size:.82rem}
 tr.crit td{background:var(--crit)!important}pre{background:#f5f7fa;border:1px solid var(--line);padding:12px;overflow-x:auto;font-size:.85rem;line-height:1.35}
 figure{margin:16px 0;text-align:center}figure img{max-width:100%;border:1px solid var(--line)}figcaption{color:var(--muted);font-size:.85rem;font-style:italic}
 .note{border-left:4px solid var(--verde);background:var(--verde2);padding:8px 12px}nav.toc ol{columns:2;column-gap:32px}nav.toc a{color:var(--verde);text-decoration:none}
@@ -1403,7 +1403,7 @@ st.font.size = Pt(11)
 st.element.rPr.rFonts.set(qn("w:eastAsia"), "Calibri")
 for nombre, tam in (("Heading 1", 16), ("Heading 2", 13), ("Heading 3", 11.5), ("Heading 4", 11)):
     hs = doc.styles[nombre]
-    hs.font.color.rgb = RGBColor(0x0B, 0x6B, 0x3A)
+    hs.font.color.rgb = RGBColor(0x1F, 0x4E, 0x79)
     hs.font.size = Pt(tam)
     hs.font.name = "Calibri"
 
@@ -1480,7 +1480,7 @@ def docx_bloques(bloques, base):
                 c.text = ""
                 runs(c.paragraphs[0], e, size=fs, bold=True)
                 c.paragraphs[0].runs[0].font.color.rgb = RGBColor(0xFF, 0xFF, 0xFF)
-                sombrear(c, "0B6B3A")
+                sombrear(c, "1F4E79")
             repetir_encabezado(t.rows[0])
             for i, f in enumerate(filas):
                 cells = t.add_row().cells
@@ -1502,7 +1502,7 @@ for txt, tam, neg in [("Universidad Tecnológica de Panamá", 18, True), ("Facul
     par.alignment = WD_ALIGN_PARAGRAPH.CENTER
     r = par.add_run(txt); r.font.size = Pt(tam); r.bold = neg
     if neg:
-        r.font.color.rgb = RGBColor(0x0B, 0x6B, 0x3A)
+        r.font.color.rgb = RGBColor(0x1F, 0x4E, 0x79)
 t = doc.add_table(rows=0, cols=2); t.style = "Table Grid"; t.alignment = WD_TABLE_ALIGNMENT.CENTER
 for a_, b_ in [("Equipo N.º", "______"), ("Integrantes", "\n".join(["______________________________"] * 5)),
                ("Docente", "______________________________"), ("Fecha de entrega", "______________________________"),
