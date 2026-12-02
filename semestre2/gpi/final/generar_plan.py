@@ -1357,7 +1357,7 @@ html,body{overflow-x:clip;}
 """
 partes = ['<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">',
           "<title>Plan de Gestión TutorFISC</title><style>{}</style></head><body>".format(CSS),
-          '<div class="top"><a href="../index.html">← GPI</a><a href="Plan_Gestion_Tutorias.docx?v=20261201">Descargar Word</a><a href="cronograma/Cronograma_MSProject.xml">Gantt (XML)</a><a href="cronograma/Cronograma_PlanificadorGantt.csv">Gantt (CSV)</a></div><main>',
+          '<div class="top"><a href="../index.html">← GPI</a><a href="Plan_Gestion_Tutorias.docx?v=20261202">Descargar Word</a><a href="cronograma/Cronograma_MSProject.xml">Gantt (XML)</a><a href="cronograma/Cronograma_PlanificadorGantt.csv">Gantt (CSV)</a></div><main>',
           '<section class="portada"><div class="u">Universidad Tecnológica de Panamá</div><div>Facultad de Ingeniería de Sistemas Computacionales</div>',
           "<div>Gerencia de Proyectos Informáticos (8469) · Grupo 1LS241 · II Semestre 2026</div>",
           "<h1>Plan de Gestión del Proyecto</h1><div style='font-size:1.2rem'>{}</div>".format(html.escape(PROYECTO)),
@@ -1553,12 +1553,12 @@ linea_portada(cc.add_paragraph(), "LICENCIATURA EN DESARROLLO DE SOFTWARE", afte
 PORTADA = [
     ("", None), ("MATERIA:", None), ("GERENCIA DE PROYECTOS INFORMÁTICOS (8469) · GRUPO 1LS241", None),
     ("", None), ("TRABAJO:", None), ("PROYECTO FINAL: Plan de Gestión del Proyecto", None), (PROYECTO, None),
-    ("", None), ("DOCENTE:", None), ("PROF. ______________________________", None),
+    ("", None), ("DOCENTE:", None), ("PROF. Henry De Gracia", None),
     ("", None), ("INTEGRANTES:", None),
-    ("PAGE, JONATHAN (8-976-1568)", None),
-    ("______________________________", None), ("______________________________", None),
-    ("______________________________", None), ("______________________________", None),
-    ("", None), ("FECHA:", None), ("______________________________", None),
+    ("Allison Meneses, 20-53-4801", None), ("Jonathan Page, 8-976-1568", None),
+    ("Jimmy Ye, 4-817-2479", None), ("Alexander Moreno, 8-1005-116", None),
+    ("Sergio Caballero, 8-844-2325", None),
+    ("", None), ("FECHA:", None), ("02/12/2026", None),
 ]
 for txt, _ in PORTADA:
     linea_portada(doc.add_paragraph(), txt, after=Pt(10))
