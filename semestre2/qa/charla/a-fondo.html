@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+<title>A fondo · Alternativas a DefectDojo</title>
+<style>
+:root{
+  --bg:#0a1410; --bg-grid:#0d1a15; --surface:#101f19; --surface-2:#152720; --line:#1f3a2e; --line-soft:#16281f;
+  --text:#e9f3ec; --text-dim:#a9c2b6; --text-faint:#6f8c7e;
+  --accent:#4ade80; --accent-dim:#1f5233; --cyan:#5ecbe8; --cyan-dim:#173842; --amber:#f5b942; --amber-dim:#4a3510;
+  --red:#f38080; --red-dim:#4a1f1f; --violet:#c9a6f0; --violet-dim:#2e2144; --blue:#7aa7ff; --blue-dim:#1b2a4a;
+  --mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",Menlo,monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html{scroll-behavior:smooth;scroll-padding-top:120px;}
+body{margin:0;font-family:var(--sans);color:var(--text);background-color:var(--bg);
+  background-image:linear-gradient(var(--bg-grid) 1px,transparent 1px),linear-gradient(90deg,var(--bg-grid) 1px,transparent 1px);
+  background-size:28px 28px;font-size:clamp(15px,1rem + 0.2vw,18px);line-height:1.6;overflow-wrap:anywhere;
+  padding-bottom:calc(60px + env(safe-area-inset-bottom,0px));}
+h1,h2,h3,h4,p{margin:0;}
+a{color:var(--cyan);}
+header.top{position:sticky;top:0;z-index:50;background:rgba(10,20,16,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);
+  padding:calc(8px + env(safe-area-inset-top,0px)) 16px 8px;}
+.hd{max-width:1000px;margin:0 auto;display:flex;align-items:center;gap:10px;}
+.hd h1{font-size:clamp(1rem,.95rem + .5vw,1.3rem);flex:1;min-width:0;}
+.hd h1 em{font-style:normal;color:var(--accent);}
+.back{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;border:1px solid var(--line);border-radius:22px;color:var(--text);text-decoration:none;background:var(--surface);font-weight:700;padding:0 12px;flex-shrink:0;}
+nav.chips{position:relative;max-width:1000px;margin:8px auto 0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;}
+nav.chips::-webkit-scrollbar{display:none;}
+nav.chips a{flex-shrink:0;text-decoration:none;color:var(--text-dim);border:1px solid var(--line);background:var(--surface);border-radius:20px;padding:6px 12px;font-size:.78rem;font-weight:700;min-height:36px;display:inline-flex;align-items:center;}
+nav.chips a.on{background:var(--accent-dim);color:var(--text);border-color:var(--accent);}
+main{max-width:860px;margin:0 auto;padding:0 16px;}
+section{margin-top:34px;}
+.num{font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;color:var(--accent);text-transform:uppercase;}
+h2{font-size:clamp(1.25rem,1.1rem + .8vw,1.7rem);line-height:1.25;margin:4px 0 12px;}
+h3{font-size:1.05rem;margin:18px 0 8px;color:var(--text);}
+h4{font-size:.95rem;margin:12px 0 4px;color:var(--accent);}
+p{color:var(--text-dim);margin:8px 0;}
+p b,li b,td b{color:var(--text);}
+ul,ol{color:var(--text-dim);padding-left:22px;margin:8px 0;}
+li{margin:4px 0;}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0;}
+.hero{background:linear-gradient(135deg,#123022,#0f1f2a);border:1px solid var(--accent-dim);border-radius:16px;padding:20px 18px;margin-top:20px;}
+.hero h2{margin-top:0;}
+.big{font-size:clamp(1.05rem,1rem + .4vw,1.25rem);color:var(--text);line-height:1.5;}
+.box{border-radius:12px;padding:12px 14px;margin:12px 0;border:1px solid;}
+.box .t{font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;display:block;margin-bottom:4px;}
+.box p{margin:4px 0;}
+.analogia{background:var(--violet-dim);border-color:#4a3570;} .analogia .t{color:var(--violet);}
+.truco{background:var(--amber-dim);border-color:#6b4e17;} .truco .t{color:var(--amber);}
+.decir{background:var(--cyan-dim);border-color:#1f4d5c;} .decir .t{color:var(--cyan);}
+.decir p{color:var(--text);font-style:italic;}
+.ojo{background:var(--red-dim);border-color:#6b2c2c;} .ojo .t{color:var(--red);}
+.clave{background:var(--accent-dim);border-color:#2f7a4c;} .clave .t{color:var(--accent);}
+.clave p{color:var(--text);}
+.tblwrap{overflow-x:auto;margin:10px 0;border:1px solid var(--line);border-radius:10px;background:var(--surface);}
+table{border-collapse:collapse;width:100%;font-size:.86rem;}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line-soft);text-align:left;vertical-align:top;}
+th{font-family:var(--mono);font-size:.7rem;color:var(--text-faint);background:var(--surface-2);white-space:nowrap;}
+td{color:var(--text-dim);}
+td:first-child{color:var(--text);font-weight:700;}
+tr:last-child td{border-bottom:none;}
+code{font-family:var(--mono);font-size:.86em;background:var(--surface-2);border:1px solid var(--line);border-radius:5px;padding:1px 5px;color:var(--accent);}
+pre{font-family:var(--mono);font-size:.82rem;background:#06100c;border:1px solid var(--line);border-radius:10px;padding:12px 14px;overflow-x:auto;color:#cdeedd;margin:8px 0;line-height:1.5;white-space:pre;}
+pre .c{color:var(--text-faint);}
+.pill{display:inline-block;font-family:var(--mono);font-size:.7rem;font-weight:700;border-radius:6px;padding:1px 7px;border:1px solid;white-space:nowrap;}
+.p-crit{color:#ff9a9a;border-color:#8a2c2c;background:#3a1414;}
+.p-high{color:#ffb27a;border-color:#8a4a1c;background:#3a2210;}
+.p-med{color:var(--amber);border-color:#8a6a1c;background:var(--amber-dim);}
+.p-low{color:var(--blue);border-color:#2f4a80;background:var(--blue-dim);}
+.p-info{color:var(--text-dim);border-color:var(--line);background:var(--surface-2);}
+details{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin:10px 0;padding:0 14px;}
+details>summary{cursor:pointer;min-height:48px;display:flex;align-items:center;gap:8px;font-weight:700;color:var(--text);list-style:none;}
+details>summary::-webkit-details-marker{display:none;}
+details>summary::before{content:"▸";color:var(--accent);font-size:.85em;transition:transform .2s;flex-shrink:0;}
+details[open]>summary::before{transform:rotate(90deg);}
+details[open]{padding-bottom:12px;}
+.steps{counter-reset:s;list-style:none;padding:0;}
+.steps>li{counter-increment:s;position:relative;padding:12px 14px 12px 54px;background:var(--surface);border:1px solid var(--line);border-radius:12px;margin:10px 0;}
+.steps>li::before{content:counter(s);position:absolute;left:12px;top:12px;width:30px;height:30px;border-radius:50%;background:var(--accent-dim);color:var(--accent);font-weight:800;display:flex;align-items:center;justify-content:center;font-family:var(--mono);}
+.steps>li h4{margin-top:2px;}
+.flow{display:flex;align-items:stretch;gap:8px;flex-wrap:wrap;margin:12px 0;}
+.flow .f{flex:1;min-width:130px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;}
+.flow .f b{display:block;color:var(--accent);font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;}
+.flow .f span{color:var(--text-dim);font-size:.88rem;}
+.flow .arr{align-self:center;color:var(--accent);font-weight:800;}
+@media (max-width:600px){.flow{flex-direction:column}.flow .arr{transform:rotate(90deg);align-self:center}}
+.tree{font-family:var(--mono);font-size:.84rem;background:#06100c;border:1px solid var(--line);border-radius:10px;padding:12px 14px;overflow-x:auto;white-space:pre;color:#cdeedd;line-height:1.7;}
+.tree .k{color:var(--amber);} .tree .v{color:var(--cyan);}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;}
+.mini{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;}
+.mini h4{margin-top:0;}
+.mini p{font-size:.9rem;margin:4px 0;}
+.finding{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:12px;padding:14px 16px;margin:14px 0;}
+.finding.med{border-left-color:var(--amber);}
+.finding h3{margin:6px 0 6px;}
+.finding .meta{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:.8rem;color:var(--text-faint);}
+.qa dt{font-weight:700;color:var(--text);margin-top:14px;}
+.qa dd{margin:4px 0 0 0;color:var(--text-dim);padding-left:12px;border-left:2px solid var(--accent-dim);}
+.check li{list-style:none;margin-left:-22px;padding-left:28px;position:relative;}
+.check li::before{content:"☐";position:absolute;left:4px;color:var(--accent);}
+.toc{columns:2;column-gap:20px;}
+@media (max-width:560px){.toc{columns:1}}
+.toc a{color:var(--text-dim);text-decoration:none;}
+.toc a:hover{color:var(--accent);}
+footer{max-width:860px;margin:40px auto 0;padding:0 16px;font-size:.76rem;color:var(--text-faint);text-align:center;}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+@media (hover:hover){ .back:hover,nav.chips a:hover{filter:brightness(1.2);} }
+@media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto;} *{transition:none!important;} }
+@media print{
+  header.top{position:static;} nav.chips{display:none;}
+  body{background:#fff;color:#000;} details{break-inside:avoid;} details:not([open])>*:not(summary){display:block;}
+}
+</style>
+<style>
+.tag{display:inline-block;font-family:var(--mono);font-size:.66rem;font-weight:800;border-radius:6px;padding:1px 7px;margin-left:4px;vertical-align:middle;white-space:nowrap;}
+.t-doc{background:var(--accent-dim);color:var(--accent);}
+.t-new{background:var(--blue-dim);color:var(--blue);}
+.alt{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--cyan);border-radius:12px;padding:12px 16px;margin:12px 0;}
+.alt.os{border-left-color:var(--accent);} .alt.com{border-left-color:var(--amber);} .alt.plat{border-left-color:var(--violet);} .alt.infra{border-left-color:var(--red);}
+.alt h3{margin:2px 0 6px;}
+.alt .meta{font-size:.78rem;color:var(--text-faint);font-family:var(--mono);}
+.alt dl{margin:8px 0 0;display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:.9rem;}
+.alt dt{color:var(--text);font-weight:700;white-space:nowrap;}
+.alt dd{margin:0;color:var(--text-dim);min-width:0;}
+@media (max-width:520px){.alt dl{grid-template-columns:1fr}.alt dt{margin-top:6px}}
+.yes{color:var(--accent);font-weight:800;} .no{color:var(--red);font-weight:800;} .mid{color:var(--amber);font-weight:800;}
+.legend{display:flex;flex-wrap:wrap;gap:8px;font-size:.78rem;color:var(--text-faint);margin:6px 0;}
+.legend span{display:inline-flex;align-items:center;gap:6px;}
+.legend i{width:12px;height:12px;border-radius:3px;display:inline-block;}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="hd">
+    <a class="back" href="index.html" aria-label="Volver al menú de la charla">←</a>
+    <h1>A fondo · <em>alternativas</em> y todo lo demás</h1>
+  </div>
+  <nav class="chips" aria-label="Secciones">
+    <a href="#minuto">1 minuto</a>
+    <a href="#capas">Dónde encaja</a>
+    <a href="#familias">Mapa</a>
+    <a href="#fichas">Cada alternativa</a>
+    <a href="#comparar">Comparación</a>
+    <a href="#elegir">Cuál elegir</a>
+    <a href="#juntos">Se combinan</a>
+    <a href="#escaneres">Escáneres</a>
+    <a href="#motor">DefectDojo por dentro</a>
+    <a href="#calidad">Calidad y normas</a>
+    <a href="#preguntas">Preguntas difíciles</a>
+    <a href="#mitos">Errores comunes</a>
+  </nav>
+</header>
+
+<main>
+
+<!-- ================= 1 MINUTO ================= -->
+<section id="minuto" class="hero">
+  <span class="num">00 · Si solo lees esto</span>
+  <h2>Las alternativas en 1 minuto</h2>
+  <p class="big">DefectDojo es un <b>gestor de vulnerabilidades</b>: no busca fallas, <b>organiza las que encuentran otros</b>. Sus alternativas se dividen en <b>4 familias</b>:</p>
+  <ol>
+    <li><b>Gestores gratuitos parecidos:</b> Faraday, SecObserve, ArcherySec y, para librerías, Dependency-Track.</li>
+    <li><b>Plataformas comerciales:</b> DefectDojo Pro, Snyk, Cisco Vulnerability Management (antes Kenna) o ThreadFix.</li>
+    <li><b>Lo que ya trae la plataforma de código:</b> GitHub Advanced Security o el panel de seguridad de GitLab.</li>
+    <li><b>Gestores de infraestructura:</b> Nessus, Qualys, Rapid7 o Greenbone/OpenVAS, que escanean servidores y redes.</li>
+  </ol>
+  <p class="big">La idea clave para defenderlo: <b>DefectDojo gana cuando un equipo usa muchas herramientas distintas</b> y necesita verlas todas juntas, gratis. Y muchas "alternativas" en realidad <b>se le pueden conectar</b>.</p>
+  <div class="box clave"><span class="t">Cómo leer esta página</span>
+    <p><span class="tag t-doc">TRABAJO</span> = está en nuestro documento o en la sustentación. <span class="tag t-new">EXTRA</span> = investigación adicional para responder preguntas; no está en el trabajo, así que dilo como "también investigamos que…".</p>
+  </div>
+</section>
+
+<!-- ================= CAPAS ================= -->
+<section id="capas">
+  <span class="num">01 · Contexto</span>
+  <h2>Dónde encaja DefectDojo en el mundo de la seguridad</h2>
+  <p>Para hablar de alternativas, primero hay que tener claro <b>qué tipo de herramienta es</b>. En la seguridad de software hay tres capas:</p>
+  <div class="flow">
+    <div class="f"><b>1 · Detectar</b><span>Escáneres que buscan fallas: SAST, DAST, SCA. Ej.: ZAP, SonarQube, Trivy.</span></div>
+    <div class="arr">→</div>
+    <div class="f"><b>2 · Gestionar</b><span>Juntar, quitar duplicados, priorizar y dar seguimiento. <b>Aquí está DefectDojo.</b></span></div>
+    <div class="arr">→</div>
+    <div class="f"><b>3 · Corregir</b><span>Las tareas del equipo de desarrollo. Ej.: tickets en Jira.</span></div>
+  </div>
+  <p>Por eso <b>ZAP o SonarQube no son alternativas a DefectDojo</b>: son las herramientas que lo <b>alimentan</b>. Las verdaderas alternativas son otras herramientas de la <b>capa 2</b>. <span class="tag t-doc">TRABAJO</span></p>
+  <div class="box analogia"><span class="t">Analogía</span>
+    <p>Los escáneres son los <b>laboratorios</b> que hacen exámenes. DefectDojo es el <b>expediente clínico</b>. Las alternativas son <b>otros sistemas de expedientes</b>: unos para un solo tipo de examen, otros más caros con más funciones, y otros que ya vienen dentro del hospital.</p>
+  </div>
+  <h3>Nombres que se usan para esta categoría <span class="tag t-new">EXTRA</span></h3>
+  <div class="tblwrap"><table>
+    <tr><th>Término</th><th>Qué significa</th></tr>
+    <tr><td>Vulnerability Management</td><td>Gestión de vulnerabilidades: el ciclo de encontrar, priorizar, corregir y verificar fallas de seguridad.</td></tr>
+    <tr><td>ASPM</td><td><i>Application Security Posture Management</i>: tener una vista completa del estado de seguridad de todas las aplicaciones, juntando lo de muchas herramientas. El propio DefectDojo se describe hoy como herramienta DevSecOps, ASPM y de gestión de vulnerabilidades.</td></tr>
+    <tr><td>Orquestación</td><td>Coordinar varias pruebas de seguridad y sus resultados desde un solo lugar.</td></tr>
+    <tr><td>Agregador / normalizador</td><td>Toma reportes en formatos distintos (XML, JSON, SARIF…) y los convierte en un formato común.</td></tr>
+  </table></div>
+</section>
+
+<!-- ================= FAMILIAS ================= -->
+<section id="familias">
+  <span class="num">02 · Mapa</span>
+  <h2>Las 4 familias de alternativas</h2>
+  <div class="legend">
+    <span><i style="background:var(--accent)"></i>Open source</span>
+    <span><i style="background:var(--amber)"></i>Comercial</span>
+    <span><i style="background:var(--violet)"></i>Dentro de la plataforma de código</span>
+    <span><i style="background:var(--red)"></i>Infraestructura</span>
+  </div>
+  <div class="tblwrap"><table>
+    <tr><th>Familia</th><th>Ejemplos</th><th>En qué se diferencia de DefectDojo</th></tr>
+    <tr><td>1 · Gestores open source</td><td>Faraday <span class="tag t-doc">TRABAJO</span>, Dependency-Track <span class="tag t-doc">TRABAJO</span>, SecObserve, ArcherySec</td><td>Misma idea, pero más enfocados (pentesting, librerías) o con menos integraciones.</td></tr>
+    <tr><td>2 · Comerciales</td><td>DefectDojo Pro <span class="tag t-doc">TRABAJO</span>, Snyk, Cisco Vulnerability Management, ThreadFix</td><td>Se pagan. Traen priorización por riesgo, paneles avanzados y soporte.</td></tr>
+    <tr><td>3 · Plataforma de código</td><td>GitHub Advanced Security, GitLab (panel de vulnerabilidades)</td><td>Ya vienen donde está el código, pero solo ven bien sus propias herramientas.</td></tr>
+    <tr><td>4 · Infraestructura</td><td>Tenable Nessus, Qualys, Rapid7 InsightVM, Greenbone/OpenVAS</td><td>Escanean <b>y</b> gestionan, pero de servidores y redes, no del código de una aplicación.</td></tr>
+    <tr><td>0 · Lo casero</td><td>Excel, una hoja compartida, tickets de Jira a mano</td><td>Gratis y simple, pero sin deduplicación, sin importación automática y con errores humanos.</td></tr>
+  </table></div>
+  <div class="box truco"><span class="t">Truco para recordarlo</span>
+    <p><b>"Gratis, Pagado, Pegado, Pesado"</b>: gestores <b>gratis</b>, plataformas <b>pagadas</b>, lo que viene <b>pegado</b> a GitHub/GitLab y lo <b>pesado</b> de infraestructura.</p>
+  </div>
+</section>
+
+<!-- ================= FICHAS ================= -->
+<section id="fichas">
+  <span class="num">03 · Una por una</span>
+  <h2>Cada alternativa explicada</h2>
+  <p>Toca cada familia para abrirla. Cada ficha dice qué es, su punto fuerte, su punto débil y <b>cuándo conviene más que DefectDojo</b>.</p>
+
+  <details open>
+    <summary>Familia 1 · Gestores open source (los más parecidos)</summary>
+
+    <div class="alt os">
+      <span class="meta">Infobyte / Faraday Security · licencia GPL-3.0 · no es de OWASP</span>
+      <h3>Faraday <span class="tag t-doc">TRABAJO</span></h3>
+      <dl>
+        <dt>Qué es</dt><dd>Gestor de vulnerabilidades <b>multiusuario</b> que junta y normaliza los resultados de muchas herramientas (más de 90).</dd>
+        <dt>Fuerte</dt><dd>Pensado para <b>equipos de pentesting</b> que trabajan a la vez: se puede usar desde la terminal mientras se hacen las pruebas.</dd>
+        <dt>Débil</dt><dd>Menos integraciones que DefectDojo (90+ contra 500+). La licencia GPL obliga a publicar el código si lo modificas y distribuyes.</dd>
+        <dt>Mejor que DefectDojo si…</dt><dd>El equipo hace sobre todo <b>pruebas de penetración</b> en grupo.</dd>
+      </dl>
+    </div>
+
+    <div class="alt os">
+      <span class="meta">OWASP · proyecto insignia · licencia Apache 2.0</span>
+      <h3>OWASP Dependency-Track <span class="tag t-doc">TRABAJO</span></h3>
+      <dl>
+        <dt>Qué es</dt><dd>Plataforma de <b>análisis de componentes</b>: revisa las librerías de cada aplicación a partir de su <b>SBOM</b> en formato CycloneDX.</dd>
+        <dt>Fuerte</dt><dd>Vigila <b>de forma continua</b>: si mañana sale una falla nueva en una librería que usas, te avisa sin volver a escanear. Riesgos de la <b>cadena de suministro</b>.</dd>
+        <dt>Débil</dt><dd>Solo cubre dependencias. No ve fallas de tu código (SAST) ni de la app funcionando (DAST).</dd>
+        <dt>Mejor que DefectDojo si…</dt><dd>Lo único que te preocupa son las <b>librerías de terceros</b>.</dd>
+      </dl>
+    </div>
+
+    <div class="alt os">
+      <span class="meta">Licencia BSD 3 cláusulas (como DefectDojo) <span class="tag t-new">EXTRA</span></span>
+      <h3>SecObserve</h3>
+      <dl>
+        <dt>Qué es</dt><dd>Sistema open source de <b>gestión de vulnerabilidades y de licencias</b> para equipos de desarrollo y entornos en la nube.</dd>
+        <dt>Fuerte</dt><dd>Trae <b>plantillas listas para GitLab CI y GitHub Actions</b> que corren los escáneres y suben los resultados solos. Además revisa las <b>licencias</b> de las librerías.</dd>
+        <dt>Débil</dt><dd>Comunidad mucho más pequeña y menos herramientas soportadas que DefectDojo.</dd>
+        <dt>Mejor que DefectDojo si…</dt><dd>Un equipo pequeño quiere algo más simple, enfocado en escáneres open source dentro del pipeline.</dd>
+      </dl>
+    </div>
+
+    <div class="alt os">
+      <span class="meta">Licencia GPL-3.0 · hecho en Django, como DefectDojo <span class="tag t-new">EXTRA</span></span>
+      <h3>ArcherySec (Archery)</h3>
+      <dl>
+        <dt>Qué es</dt><dd>Herramienta open source de <b>orquestación de escaneos y gestión de vulnerabilidades</b>.</dd>
+        <dt>Fuerte</dt><dd>A diferencia de DefectDojo, <b>puede lanzar escaneos por sí misma</b> (ZAP, Burp, OpenVAS, Nikto, Nmap). Tiene API REST y conexión con Jira.</dd>
+        <dt>Débil</dt><dd>Menos madura y con menos actividad que DefectDojo.</dd>
+        <dt>Mejor que DefectDojo si…</dt><dd>Quieres <b>lanzar y gestionar</b> los escaneos desde la misma herramienta.</dd>
+      </dl>
+    </div>
+  </details>
+
+  <details>
+    <summary>Familia 2 · Plataformas comerciales</summary>
+
+    <div class="alt com">
+      <span class="meta">DefectDojo, Inc. · de pago</span>
+      <h3>DefectDojo Pro <span class="tag t-doc">TRABAJO</span></h3>
+      <dl>
+        <dt>Qué es</dt><dd>La versión comercial del mismo DefectDojo.</dd>
+        <dt>Qué agrega</dt><dd>Paneles personalizables, conectores empresariales, puntuación de riesgo, soporte para Kubernetes y soporte oficial.</dd>
+        <dt>Cuándo</dt><dd>Una empresa que ya usa la versión gratis y necesita soporte o reportes ejecutivos.</dd>
+      </dl>
+    </div>
+
+    <div class="alt com">
+      <span class="meta">Comercial, con un plan gratis limitado <span class="tag t-new">EXTRA</span></span>
+      <h3>Snyk</h3>
+      <dl>
+        <dt>Qué es</dt><dd>Plataforma de seguridad para desarrolladores que <b>escanea y gestiona</b>: librerías (SCA), código (SAST), contenedores e infraestructura como código.</dd>
+        <dt>Fuerte</dt><dd>Muy integrada al día a día del programador (IDE, repositorio, pull requests) y propone correcciones.</dd>
+        <dt>Débil</dt><dd>Se paga por uso y funciona mejor con <b>sus propios</b> escáneres que con los de otros.</dd>
+        <dt>Diferencia clave</dt><dd>Snyk <b>sí escanea</b>; DefectDojo no. De hecho, DefectDojo puede <b>importar</b> los reportes de Snyk.</dd>
+      </dl>
+    </div>
+
+    <div class="alt com">
+      <span class="meta">Cisco · antes Kenna Security <span class="tag t-new">EXTRA</span></span>
+      <h3>Cisco Vulnerability Management</h3>
+      <dl>
+        <dt>Qué es</dt><dd>Plataforma de <b>gestión de vulnerabilidades basada en riesgo</b>.</dd>
+        <dt>Fuerte</dt><dd>Prioriza con <b>inteligencia de amenazas</b>: además de la severidad, considera qué fallas se están explotando de verdad.</dd>
+        <dt>Débil</dt><dd>Cara y pensada para empresas grandes.</dd>
+      </dl>
+    </div>
+
+    <div class="alt com">
+      <span class="meta">Comercial · originalmente de Denim Group <span class="tag t-new">EXTRA</span></span>
+      <h3>ThreadFix</h3>
+      <dl>
+        <dt>Qué es</dt><dd>Plataforma comercial que, igual que DefectDojo, <b>junta y deduplica</b> resultados de muchas herramientas de seguridad de aplicaciones.</dd>
+        <dt>Diferencia</dt><dd>Es el "primo comercial" de DefectDojo: misma idea, pero de pago y con soporte.</dd>
+      </dl>
+    </div>
+  </details>
+
+  <details>
+    <summary>Familia 3 · Lo que ya viene en GitHub o GitLab</summary>
+
+    <div class="alt plat">
+      <span class="meta">GitHub · gratis en repos públicos, de pago en privados <span class="tag t-new">EXTRA</span></span>
+      <h3>GitHub Advanced Security</h3>
+      <dl>
+        <dt>Qué es</dt><dd>La pestaña <b>Security</b> del repositorio. Junta el análisis de código (<b>CodeQL</b>), las alertas de librerías (<b>Dependabot</b>) y la detección de <b>secretos</b> (contraseñas o tokens subidos por error).</dd>
+        <dt>Fuerte</dt><dd>No hay nada que instalar: está donde ya vive el código. También acepta reportes en formato <b>SARIF</b> de otras herramientas.</dd>
+        <dt>Débil</dt><dd>Ve <b>un repositorio a la vez</b> y no junta bien escaneos de servidores, pentesting o herramientas externas. Para repos privados se paga.</dd>
+        <dt>Mejor que DefectDojo si…</dt><dd>Todo el equipo está en GitHub y solo usa sus herramientas.</dd>
+      </dl>
+    </div>
+
+    <div class="alt plat">
+      <span class="meta">GitLab · en el plan Ultimate <span class="tag t-new">EXTRA</span></span>
+      <h3>GitLab (Vulnerability Report y Security Dashboard)</h3>
+      <dl>
+        <dt>Qué es</dt><dd>Un panel con las vulnerabilidades que encuentran los escáneres integrados en los pipelines de GitLab.</dd>
+        <dt>Fuerte</dt><dd>Muy unido al CI/CD: los resultados aparecen en cada merge request.</dd>
+        <dt>Débil</dt><dd>Requiere el plan más caro y está atado a GitLab.</dd>
+      </dl>
+    </div>
+  </details>
+
+  <details>
+    <summary>Familia 4 · Gestores de infraestructura (servidores y redes)</summary>
+
+    <div class="alt infra">
+      <span class="meta">Comerciales <span class="tag t-new">EXTRA</span></span>
+      <h3>Tenable (Nessus), Qualys VMDR, Rapid7 InsightVM</h3>
+      <dl>
+        <dt>Qué son</dt><dd>Herramientas que <b>escanean</b> servidores, equipos y redes en busca de fallas conocidas (parches faltantes, puertos abiertos, configuraciones débiles) y además <b>gestionan</b> los resultados.</dd>
+        <dt>Diferencia</dt><dd>Se enfocan en la <b>infraestructura</b>, no en el código de una aplicación. DefectDojo se enfoca en <b>aplicaciones</b> y puede importar sus reportes (por ejemplo, los de Nessus y Qualys).</dd>
+      </dl>
+    </div>
+
+    <div class="alt infra">
+      <span class="meta">Open source (Greenbone Community Edition) <span class="tag t-new">EXTRA</span></span>
+      <h3>Greenbone / OpenVAS</h3>
+      <dl>
+        <dt>Qué es</dt><dd>La alternativa <b>gratuita</b> a Nessus: un motor que ejecuta miles de pruebas de vulnerabilidades sobre la red, con un feed que se actualiza.</dd>
+        <dt>Relación</dt><dd>Es un <b>escáner de infraestructura</b>; DefectDojo puede importar sus reportes.</dd>
+      </dl>
+    </div>
+  </details>
+
+  <details>
+    <summary>Familia 0 · Hacerlo a mano (Excel o Jira)</summary>
+    <div class="alt">
+      <h3>Hoja de cálculo o tickets manuales</h3>
+      <dl>
+        <dt>Fuerte</dt><dd>Gratis, sin instalar nada y todos saben usarlo.</dd>
+        <dt>Débil</dt><dd>Hay que copiar cada hallazgo a mano, <b>no detecta duplicados</b>, no sabe si algo se corrigió al volver a escanear y no escala. Es justo el problema que resuelve DefectDojo: informes dispersos, duplicados y poca trazabilidad.</dd>
+      </dl>
+    </div>
+  </details>
+</section>
+
+<!-- ================= COMPARACIÓN ================= -->
+<section id="comparar">
+  <span class="num">04 · Lado a lado</span>
+  <h2>Comparación general</h2>
+  <p>Desliza la tabla hacia los lados en el celular. <span class="yes">Sí</span> · <span class="mid">Parcial</span> · <span class="no">No</span></p>
+  <div class="tblwrap"><table>
+    <tr><th>Herramienta</th><th>¿Escanea sola?</th><th>Gratis</th><th>Enfoque</th><th>Junta muchas herramientas</th><th>Ideal para</th></tr>
+    <tr><td>DefectDojo</td><td><span class="no">No</span></td><td><span class="yes">Sí</span> (BSD 3)</td><td>Todo tipo de análisis de apps</td><td><span class="yes">Sí</span> (500+)</td><td>Equipos con muchas herramientas</td></tr>
+    <tr><td>Faraday</td><td><span class="mid">Parcial</span><sup>1</sup></td><td><span class="yes">Sí</span> (GPL-3.0)</td><td>Pentesting colaborativo</td><td><span class="yes">Sí</span> (90+)</td><td>Equipos de pentesters</td></tr>
+    <tr><td>Dependency-Track</td><td><span class="mid">Parcial</span><sup>2</sup></td><td><span class="yes">Sí</span> (Apache 2.0)</td><td>Librerías (SBOM)</td><td><span class="no">No</span></td><td>Cadena de suministro</td></tr>
+    <tr><td>SecObserve</td><td><span class="mid">Parcial</span><sup>3</sup></td><td><span class="yes">Sí</span> (BSD 3)</td><td>Vulnerabilidades y licencias</td><td><span class="mid">Parcial</span></td><td>Equipos pequeños con CI/CD</td></tr>
+    <tr><td>ArcherySec</td><td><span class="yes">Sí</span></td><td><span class="yes">Sí</span> (GPL-3.0)</td><td>Orquestar escaneos</td><td><span class="mid">Parcial</span></td><td>Lanzar y gestionar en un lugar</td></tr>
+    <tr><td>Snyk</td><td><span class="yes">Sí</span></td><td><span class="mid">Limitado</span></td><td>Seguridad para desarrolladores</td><td><span class="mid">Sobre todo la suya</span></td><td>Desarrollo en el día a día</td></tr>
+    <tr><td>GitHub Adv. Security</td><td><span class="yes">Sí</span></td><td><span class="mid">Solo repos públicos</span></td><td>Código en GitHub</td><td><span class="mid">Vía SARIF</span></td><td>Equipos 100 % en GitHub</td></tr>
+    <tr><td>Nessus / Qualys / Rapid7</td><td><span class="yes">Sí</span></td><td><span class="no">No</span></td><td>Servidores y redes</td><td><span class="no">No</span></td><td>Infraestructura de TI</td></tr>
+    <tr><td>Excel / Jira a mano</td><td><span class="no">No</span></td><td><span class="yes">Sí</span></td><td>Lo que sea</td><td><span class="no">No</span></td><td>Proyectos muy pequeños</td></tr>
+  </table></div>
+  <p style="font-size:.8rem"><sup>1</sup> Faraday se usa junto a las herramientas del pentester y recoge su salida. <sup>2</sup> Analiza el SBOM contra bases de vulnerabilidades, pero no revisa código ni la app funcionando. <sup>3</sup> Sus plantillas de CI/CD corren escáneres open source y suben los resultados.</p>
+  <div class="box decir"><span class="t">Qué decir si preguntan "¿y por qué no otra?"</span>
+    <p>"Elegimos DefectDojo porque es gratuito, es proyecto insignia de OWASP y es el que más herramientas integra. Las otras son muy buenas, pero más específicas: Faraday para pentesting, Dependency-Track para librerías, y las comerciales se pagan."</p>
+  </div>
+</section>
+
+<!-- ================= ELEGIR ================= -->
+<section id="elegir">
+  <span class="num">05 · Decisión</span>
+  <h2>¿Cuál conviene según el caso?</h2>
+  <div class="tblwrap"><table>
+    <tr><th>Si el equipo…</th><th>Conviene</th><th>Por qué</th></tr>
+    <tr><td>Usa muchas herramientas distintas y no quiere pagar</td><td><b>DefectDojo</b></td><td>Las junta todas, quita duplicados y es gratis.</td></tr>
+    <tr><td>Hace sobre todo pentesting en grupo</td><td><b>Faraday</b></td><td>Está pensado para trabajo colaborativo de pentesters.</td></tr>
+    <tr><td>Solo quiere vigilar sus librerías</td><td><b>Dependency-Track</b></td><td>Analiza el SBOM de forma continua.</td></tr>
+    <tr><td>Vive en GitHub y solo usa sus herramientas</td><td><b>GitHub Advanced Security</b></td><td>No hay que instalar nada.</td></tr>
+    <tr><td>Es una empresa grande con presupuesto</td><td><b>DefectDojo Pro, Cisco VM o ThreadFix</b></td><td>Priorización por riesgo, reportes ejecutivos y soporte.</td></tr>
+    <tr><td>Necesita revisar servidores y redes</td><td><b>Nessus, Qualys u OpenVAS</b></td><td>Son escáneres de infraestructura.</td></tr>
+    <tr><td>Es un proyecto de clase muy pequeño</td><td><b>Una hoja de cálculo</b> puede bastar</td><td>Aunque se pierde la automatización.</td></tr>
+  </table></div>
+  <div class="box clave"><span class="t">Conclusión del equipo</span>
+    <p>No existe una herramienta perfecta, sino la más adecuada a cada equipo. DefectDojo destaca por <b>cubrir todo tipo de análisis en una sola plataforma</b> y sin costo de licencias. <span class="tag t-doc">TRABAJO</span></p>
+  </div>
+</section>
+
+<!-- ================= JUNTOS ================= -->
+<section id="juntos">
+  <span class="num">06 · Idea avanzada</span>
+  <h2>Muchas "alternativas" se pueden usar junto con DefectDojo</h2>
+  <p>DefectDojo tiene un <b>lector (parser)</b> para cientos de formatos. Por eso varias herramientas que parecen competencia en realidad le <b>mandan sus resultados</b>. Verificamos en el repositorio oficial que existen lectores para: <span class="tag t-new">EXTRA</span></p>
+  <div class="grid2">
+    <div class="mini"><h4>Dependency-Track</h4><p>Dependency-Track vigila las librerías y DefectDojo junta eso con el resto.</p></div>
+    <div class="mini"><h4>GitHub</h4><p>Alertas de vulnerabilidades de GitHub y cualquier reporte en formato SARIF.</p></div>
+    <div class="mini"><h4>GitLab</h4><p>Reportes del SAST de GitLab, entre otros.</p></div>
+    <div class="mini"><h4>Snyk</h4><p>Reportes de Snyk.</p></div>
+    <div class="mini"><h4>Tenable (Nessus) y Qualys</h4><p>Escaneos de infraestructura.</p></div>
+    <div class="mini"><h4>OpenVAS</h4><p>El escáner gratuito de red.</p></div>
+  </div>
+  <div class="box analogia"><span class="t">Analogía</span>
+    <p>DefectDojo es como un <b>traductor</b> en una reunión donde cada herramienta habla su propio idioma. No compite con ellas: hace que todas se entiendan en un mismo lugar.</p>
+  </div>
+  <h3>Ejemplo de una empresa que combina varias</h3>
+  <div class="flow">
+    <div class="f"><b>Código</b><span>SonarQube o Semgrep (SAST)</span></div>
+    <div class="arr">+</div>
+    <div class="f"><b>Librerías</b><span>Dependency-Track o Trivy (SCA)</span></div>
+    <div class="arr">+</div>
+    <div class="f"><b>App en vivo</b><span>OWASP ZAP (DAST)</span></div>
+    <div class="arr">→</div>
+    <div class="f"><b>DefectDojo</b><span>Lo junta todo, deduplica y crea tickets en Jira.</span></div>
+  </div>
+</section>
+
+<!-- ================= ESCÁNERES ================= -->
+<section id="escaneres">
+  <span class="num">07 · Las fuentes</span>
+  <h2>Escáneres que pueden alimentar a DefectDojo, por tipo</h2>
+  <p>Todos estos tienen lector en DefectDojo; lo verificamos en el repositorio oficial. Sirve si el profesor pregunta "¿y de dónde salen los reportes?". <span class="tag t-new">EXTRA</span></p>
+  <div class="tblwrap"><table>
+    <tr><th>Tipo</th><th>Qué revisa</th><th>Herramientas</th></tr>
+    <tr><td>SAST</td><td>El código fuente sin ejecutarlo</td><td>SonarQube, Semgrep, Bandit (para Python), CodeQL vía SARIF</td></tr>
+    <tr><td>DAST</td><td>La app funcionando</td><td><b>OWASP ZAP</b> (el de la demo), Burp Suite, Acunetix, Nikto</td></tr>
+    <tr><td>SCA</td><td>Librerías de terceros</td><td>OWASP Dependency-Check, Dependency-Track, Trivy, Grype, Snyk</td></tr>
+    <tr><td>Secretos</td><td>Contraseñas o tokens subidos por error</td><td>Gitleaks, TruffleHog</td></tr>
+    <tr><td>Infraestructura como código</td><td>Archivos de configuración de la nube (Terraform, etc.)</td><td>Checkov</td></tr>
+    <tr><td>Contenedores</td><td>Imágenes de Docker</td><td>Trivy, Grype</td></tr>
+    <tr><td>Red e infraestructura</td><td>Servidores, puertos y servicios</td><td>Nmap, OpenVAS, Tenable (Nessus), Qualys</td></tr>
+  </table></div>
+  <div class="box truco"><span class="t">Truco para recordarlo</span>
+    <p><b>SAST = el plano</b> de la casa, <b>DAST = la casa ya construida</b>, <b>SCA = los materiales</b> que compraste.</p>
+  </div>
+</section>
+
+<!-- ================= MOTOR ================= -->
+<section id="motor">
+  <span class="num">08 · Más a fondo</span>
+  <h2>DefectDojo por dentro: lo que casi nadie explica</h2>
+
+  <h3>1. Cómo detecta duplicados <span class="tag t-new">EXTRA</span></h3>
+  <p>En la configuración oficial existen <b>4 algoritmos</b>, y cada lector usa el que le conviene:</p>
+  <div class="tblwrap"><table>
+    <tr><th>Algoritmo</th><th>Cómo decide que dos hallazgos son el mismo</th></tr>
+    <tr><td>hash_code</td><td>Calcula una "huella" con campos clave del hallazgo (título, CWE, endpoint, etc.). Si la huella coincide, es duplicado.</td></tr>
+    <tr><td>unique_id_from_tool</td><td>Usa el identificador único que trae la propia herramienta.</td></tr>
+    <tr><td>unique_id_from_tool_or_hash_code</td><td>Usa el identificador de la herramienta y, si no lo hay, la huella.</td></tr>
+    <tr><td>legacy</td><td>El método antiguo, que compara varios campos directamente.</td></tr>
+  </table></div>
+  <div class="box analogia"><span class="t">Analogía</span>
+    <p>Es como reconocer a una persona por su <b>cédula</b> (el ID de la herramienta) o, si no la trae, por su <b>nombre, fecha de nacimiento y dirección</b> juntos (la huella).</p>
+  </div>
+
+  <h3>2. Importar vs. reimportar</h3>
+  <p><b>Importar</b> crea un test nuevo. <b>Reimportar</b> actualiza el test: cierra lo que ya no aparece (se corrigió), agrega lo nuevo y deja lo que sigue. Así se <b>mide el avance</b> entre un escaneo y otro.</p>
+
+  <h3>3. SLA y aceptación de riesgo</h3>
+  <p>Cada severidad tiene un <b>plazo máximo</b> para corregirse (SLA), configurable por producto, y DefectDojo puede avisar cuando se vence. Un riesgo aceptado queda documentado con su <b>justificación</b> y una <b>fecha de vencimiento</b>, para revisarlo después.</p>
+
+  <h3>4. Roles y permisos <span class="tag t-new">EXTRA</span></h3>
+  <div class="tblwrap"><table>
+    <tr><th>Rol</th><th>Qué puede hacer (simplificado)</th></tr>
+    <tr><td>Reader</td><td>Solo ver.</td></tr>
+    <tr><td>Writer</td><td>Ver y editar hallazgos.</td></tr>
+    <tr><td>Maintainer</td><td>Además, administrar el producto y sus pruebas.</td></tr>
+    <tr><td>Owner</td><td>Control total del producto, incluso borrarlo y asignar permisos.</td></tr>
+  </table></div>
+  <p>Así, un desarrollador puede ver y comentar sus hallazgos sin poder borrar el producto.</p>
+
+  <h3>5. Integraciones</h3>
+  <ul>
+    <li><b>API REST (v2):</b> todo lo que se hace en pantalla se puede automatizar. <span class="tag t-doc">TRABAJO</span></li>
+    <li><b>Jira:</b> crea un ticket por hallazgo y los mantiene sincronizados. <span class="tag t-doc">TRABAJO</span></li>
+    <li><b>CI/CD:</b> el pipeline sube los reportes solo, después de cada escaneo. <span class="tag t-doc">TRABAJO</span></li>
+    <li><b>Notificaciones:</b> avisos, por ejemplo cuando hay hallazgos nuevos o cuando un SLA está por vencerse. <span class="tag t-new">EXTRA</span></li>
+  </ul>
+
+  <h3>6. Con qué está hecho</h3>
+  <p><b>Python con Django</b> (la aplicación), <b>PostgreSQL</b> (la base de datos), <b>Celery con Valkey</b> (las tareas en segundo plano) y <b>nginx con uWSGI</b> (el servidor web). Todo empaquetado en contenedores de <b>Docker</b>, que es la forma oficial de instalar la edición gratuita.</p>
+</section>
+
+<!-- ================= CALIDAD ================= -->
+<section id="calidad">
+  <span class="num">09 · Teoría</span>
+  <h2>Cómo se conecta con Calidad de Software</h2>
+
+  <h3>La seguridad es un atributo de calidad <span class="tag t-new">EXTRA</span></h3>
+  <p>El modelo de calidad <b>ISO/IEC 25010</b> pone la <b>seguridad</b> como una de las características de calidad del producto. Sus subcaracterísticas (versión 2011) son:</p>
+  <div class="tblwrap"><table>
+    <tr><th>Subcaracterística</th><th>Qué pide</th><th>Ejemplo de nuestra demo</th></tr>
+    <tr><td>Confidencialidad</td><td>Que solo vea los datos quien debe.</td><td>Cookie sin <code>Secure</code>: la sesión podría leerse en una red pública.</td></tr>
+    <tr><td>Integridad</td><td>Que nadie altere datos sin permiso.</td><td>CSP con <code>*</code>: facilita XSS, que puede cambiar lo que ve el usuario.</td></tr>
+    <tr><td>No repudio</td><td>Poder probar que alguien hizo una acción.</td><td>—</td></tr>
+    <tr><td>Responsabilidad</td><td>Poder rastrear las acciones hasta quien las hizo.</td><td>DefectDojo registra quién cambia cada hallazgo.</td></tr>
+    <tr><td>Autenticidad</td><td>Poder comprobar la identidad de alguien.</td><td>Cookie sin <code>SameSite</code>: facilita CSRF, una acción hecha "en tu nombre".</td></tr>
+  </table></div>
+
+  <h3>El ciclo de vida del defecto <span class="tag t-doc">TRABAJO</span></h3>
+  <div class="flow">
+    <div class="f"><b>Detectar</b><span>El escáner</span></div><div class="arr">→</div>
+    <div class="f"><b>Registrar</b><span>Importar a DefectDojo</span></div><div class="arr">→</div>
+    <div class="f"><b>Clasificar</b><span>Severidad y estado</span></div><div class="arr">→</div>
+    <div class="f"><b>Corregir</b><span>Dev o Jira</span></div><div class="arr">→</div>
+    <div class="f"><b>Verificar y cerrar</b><span>Reimportar</span></div>
+  </div>
+
+  <h3>Shift-left: seguridad desde el inicio <span class="tag t-new">EXTRA</span></h3>
+  <p>"Mover a la izquierda" significa revisar la seguridad <b>desde las primeras etapas</b> del ciclo de vida y no solo al final. Mientras más tarde se encuentra un defecto, <b>más caro</b> es corregirlo. Es lo mismo que recomienda el <b>NIST SSDF</b> citado en nuestra introducción. <span class="tag t-doc">TRABAJO</span></p>
+
+  <h3>OWASP Top 10 y nuestros hallazgos <span class="tag t-new">EXTRA</span></h3>
+  <p>El <b>OWASP Top 10</b> es la lista de los riesgos más comunes en aplicaciones web. Los 4 hallazgos de la demo (CSP abierta, cookies mal configuradas y una fecha expuesta) son del tipo <b>configuración de seguridad incorrecta</b> (<i>Security Misconfiguration</i>), que está dentro de esa lista.</p>
+</section>
+
+<!-- ================= PREGUNTAS ================= -->
+<section id="preguntas">
+  <span class="num">10 · Defensa</span>
+  <h2>Preguntas difíciles sobre alternativas y a fondo</h2>
+  <dl class="qa">
+    <dt>¿Qué otras herramientas hacen lo mismo que DefectDojo?</dt>
+    <dd>En open source, Faraday, SecObserve y ArcherySec; Dependency-Track pero solo para librerías. En comerciales, DefectDojo Pro, Cisco Vulnerability Management o ThreadFix. Y GitHub y GitLab traen paneles de seguridad propios.</dd>
+
+    <dt>¿Por qué eligieron DefectDojo y no Faraday?</dt>
+    <dd>Porque Faraday está más orientado a pentesting colaborativo y soporta unas 90 herramientas. DefectDojo cubre todo tipo de análisis, integra más de 500 herramientas y es proyecto insignia de OWASP.</dd>
+
+    <dt>¿Dependency-Track compite con DefectDojo?</dt>
+    <dd>No del todo: se complementan. Dependency-Track vigila de forma continua las librerías a partir del SBOM, y DefectDojo puede importar sus resultados para verlos junto con los de SAST y DAST.</dd>
+
+    <dt>Si GitHub ya tiene una pestaña de seguridad, ¿para qué DefectDojo?</dt>
+    <dd>GitHub ve bien sus propias herramientas y un repositorio a la vez. DefectDojo junta resultados de cualquier herramienta y de muchos proyectos, incluidos pentesting e infraestructura, y es gratis también para proyectos privados.</dd>
+
+    <dt>¿Snyk no es mejor, si escanea y gestiona a la vez?</dt>
+    <dd>Snyk es muy bueno para el día a día del programador, pero se paga y se centra en sus propios escáneres. DefectDojo es gratis y neutral: junta los resultados de cualquier herramienta, incluso los de Snyk.</dd>
+
+    <dt>¿Nessus es una alternativa?</dt>
+    <dd>Es otro tipo de herramienta: un escáner de infraestructura (servidores y redes) que además gestiona sus resultados. DefectDojo se enfoca en aplicaciones y puede importar los reportes de Nessus.</dd>
+
+    <dt>¿Hay alguna alternativa que sí escanee por sí misma y sea gratis?</dt>
+    <dd>ArcherySec puede lanzar escaneos con ZAP, OpenVAS, Nikto o Nmap y luego gestionar los resultados. Pero es menos madura que DefectDojo.</dd>
+
+    <dt>¿Cómo sabe DefectDojo que dos hallazgos son el mismo?</dt>
+    <dd>Usa algoritmos de deduplicación: compara el identificador único que trae la herramienta o una "huella" calculada con campos como el título, el CWE y el endpoint. Hay cuatro algoritmos y cada lector usa el más adecuado.</dd>
+
+    <dt>¿Qué es ASPM?</dt>
+    <dd>Application Security Posture Management: tener una vista completa del estado de seguridad de todas las aplicaciones juntando lo de muchas herramientas. DefectDojo se describe a sí mismo como una herramienta de ese tipo.</dd>
+
+    <dt>¿Qué norma de calidad relaciona esto con la materia?</dt>
+    <dd>ISO/IEC 25010, que pone la seguridad como característica de calidad, con confidencialidad, integridad, no repudio, responsabilidad y autenticidad. DefectDojo ayuda a gestionar los defectos que afectan esas características.</dd>
+
+    <dt>¿Qué pasa si una empresa no usa ninguna de estas herramientas?</dt>
+    <dd>Tendría reportes sueltos en archivos o en Excel, sin deduplicación ni seguimiento automático. Es justo el problema que resuelve DefectDojo: informes dispersos, duplicados y poca trazabilidad.</dd>
+
+    <dt>¿Qué limitación tendría DefectDojo frente a una herramienta comercial?</dt>
+    <dd>La versión gratis no trae puntuación de riesgo ni paneles avanzados, y no tiene soporte oficial. Además exige conocimientos técnicos para instalarlo y mantenerlo.</dd>
+
+    <dt>¿Qué es un SBOM y por qué importa hoy?</dt>
+    <dd>Es la lista de todos los componentes y librerías de un software. Importa porque gran parte del software moderno usa librerías de terceros; si una tiene una falla, todas las apps que la usan quedan expuestas.</dd>
+
+    <dt>¿Se puede usar DefectDojo con GitLab o GitHub?</dt>
+    <dd>Sí. El pipeline corre los escáneres y sube los reportes por la API REST. Además DefectDojo tiene lectores para las alertas de GitHub, para el formato SARIF y para el SAST de GitLab.</dd>
+  </dl>
+  <div class="box ojo"><span class="t">Si te preguntan algo que no sabes</span>
+    <p>"Eso no lo cubrimos a fondo, pero lo que sí comparamos es…" y vuelve a la tabla de comparación. Lo importante es dejar claro que <b>DefectDojo gestiona, no escanea</b>, y que se eligió por ser <b>gratis, de OWASP y el más integrable</b>.</p>
+  </div>
+</section>
+
+<!-- ================= MITOS ================= -->
+<section id="mitos">
+  <span class="num">11 · No te confundas</span>
+  <h2>Errores comunes al hablar de alternativas</h2>
+  <div class="tblwrap"><table>
+    <tr><th>Error</th><th>Lo correcto</th></tr>
+    <tr><td>"ZAP es una alternativa a DefectDojo"</td><td>ZAP es un <b>escáner</b>; alimenta a DefectDojo. No hacen lo mismo.</td></tr>
+    <tr><td>"SonarQube reemplaza a DefectDojo"</td><td>SonarQube revisa <b>código</b> (SAST). DefectDojo junta lo de SonarQube con lo demás.</td></tr>
+    <tr><td>"Dependency-Track es lo mismo"</td><td>Solo cubre <b>librerías</b> (SBOM). DefectDojo cubre todo tipo de análisis.</td></tr>
+    <tr><td>"Si es gratis, es peor"</td><td>DefectDojo es <b>proyecto insignia de OWASP</b>, la categoría más alta. Lo de pago agrega funciones y soporte, no seguridad básica.</td></tr>
+    <tr><td>"DefectDojo arregla las vulnerabilidades"</td><td>Solo las <b>organiza y les da seguimiento</b>. Las corrige el equipo de desarrollo.</td></tr>
+    <tr><td>"Con más herramientas, más seguro"</td><td>Más herramientas dan <b>más ruido</b> si no se gestionan. Por eso existe DefectDojo.</td></tr>
+  </table></div>
+</section>
+
+</main>
+
+<footer>Calidad de Software · 1LS241 · Proyecto Final DefectDojo · Lo marcado TRABAJO sale del documento y de la sustentación; lo marcado EXTRA es investigación adicional verificada en los repositorios oficiales de cada herramienta (DefectDojo, Faraday, Dependency-Track, SecObserve, ArcherySec, Greenbone) y en descripciones públicas de los productos comerciales.</footer>
+
+<script>
+(function(){
+  var nav=document.querySelector('nav.chips');
+  var links=[].slice.call(nav.querySelectorAll('a'));
+  var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'));});
+  var ticking=false;
+  function onScroll(){
+    ticking=false;
+    var y=window.scrollY+140, cur=0;
+    secs.forEach(function(s,i){ if(s && s.getBoundingClientRect().top+window.scrollY<=y) cur=i; });
+    links.forEach(function(a,i){
+      var on=i===cur;
+      if(on!==a.classList.contains('on')){
+        a.classList.toggle('on',on);
+        if(on){
+          /* mover SOLO la barra de botones en horizontal, nunca la página */
+          var left=a.offsetLeft-(nav.clientWidth-a.offsetWidth)/2;
+          nav.scrollTo({left:Math.max(0,left),behavior:'smooth'});
+        }
+      }
+    });
+  }
+  window.addEventListener('scroll',function(){
+    if(!ticking){ ticking=true; requestAnimationFrame(onScroll); }
+  },{passive:true});
+  onScroll();
+})();
+</script>
+</body>
+</html>
