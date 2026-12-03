@@ -27,7 +27,7 @@ header.top{position:sticky;top:0;z-index:50;background:rgba(10,20,16,.95);backdr
 .hd h1{font-size:clamp(1rem,.95rem + .5vw,1.3rem);flex:1;min-width:0;}
 .hd h1 em{font-style:normal;color:var(--accent);}
 .back{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;border:1px solid var(--line);border-radius:22px;color:var(--text);text-decoration:none;background:var(--surface);font-weight:700;padding:0 12px;flex-shrink:0;}
-nav.chips{max-width:1000px;margin:8px auto 0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;}
+nav.chips{position:relative;max-width:1000px;margin:8px auto 0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;}
 nav.chips::-webkit-scrollbar{display:none;}
 nav.chips a{flex-shrink:0;text-decoration:none;color:var(--text-dim);border:1px solid var(--line);background:var(--surface);border-radius:20px;padding:6px 12px;font-size:.78rem;font-weight:700;min-height:36px;display:inline-flex;align-items:center;}
 nav.chips a.on{background:var(--accent-dim);color:var(--text);border-color:var(--accent);}
@@ -822,20 +822,29 @@ docker compose down -v    <span class="c"># apaga y borra todo, para empezar de 
 
 <script>
 (function(){
-  var links=[].slice.call(document.querySelectorAll('nav.chips a'));
+  var nav=document.querySelector('nav.chips');
+  var links=[].slice.call(nav.querySelectorAll('a'));
   var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'));});
+  var ticking=false;
   function onScroll(){
+    ticking=false;
     var y=window.scrollY+140, cur=0;
-    secs.forEach(function(s,i){ if(s && s.offsetTop<=y) cur=i; });
+    secs.forEach(function(s,i){ if(s && s.getBoundingClientRect().top+window.scrollY<=y) cur=i; });
     links.forEach(function(a,i){
       var on=i===cur;
       if(on!==a.classList.contains('on')){
         a.classList.toggle('on',on);
-        if(on) a.scrollIntoView({block:'nearest',inline:'center'});
+        if(on){
+          /* mover SOLO la barra de botones en horizontal, nunca la página */
+          var left=a.offsetLeft-(nav.clientWidth-a.offsetWidth)/2;
+          nav.scrollTo({left:Math.max(0,left),behavior:'smooth'});
+        }
       }
     });
   }
-  window.addEventListener('scroll',onScroll,{passive:true});
+  window.addEventListener('scroll',function(){
+    if(!ticking){ ticking=true; requestAnimationFrame(onScroll); }
+  },{passive:true});
   onScroll();
 })();
 </script>
