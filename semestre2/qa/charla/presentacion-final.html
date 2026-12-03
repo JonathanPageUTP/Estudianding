@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+<title>Presentación final · DefectDojo de principio a fin</title>
+<style>
+:root{
+  --bg:#0a1410; --bg-grid:#0d1a15; --surface:#101f19; --surface-2:#152720; --line:#1f3a2e; --line-soft:#16281f;
+  --text:#e9f3ec; --text-dim:#a9c2b6; --text-faint:#6f8c7e;
+  --accent:#4ade80; --accent-dim:#1f5233; --cyan:#5ecbe8; --cyan-dim:#173842; --amber:#f5b942; --amber-dim:#4a3510;
+  --red:#f38080; --red-dim:#4a1f1f; --violet:#c9a6f0; --violet-dim:#2e2144; --blue:#7aa7ff; --blue-dim:#1b2a4a;
+  --mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",Menlo,monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html{scroll-behavior:smooth;scroll-padding-top:120px;}
+body{margin:0;font-family:var(--sans);color:var(--text);background-color:var(--bg);
+  background-image:linear-gradient(var(--bg-grid) 1px,transparent 1px),linear-gradient(90deg,var(--bg-grid) 1px,transparent 1px);
+  background-size:28px 28px;font-size:clamp(15px,1rem + 0.2vw,18px);line-height:1.6;overflow-wrap:anywhere;
+  padding-bottom:calc(60px + env(safe-area-inset-bottom,0px));}
+h1,h2,h3,h4,p{margin:0;}
+a{color:var(--cyan);}
+header.top{position:sticky;top:0;z-index:50;background:rgba(10,20,16,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);
+  padding:calc(8px + env(safe-area-inset-top,0px)) 16px 8px;}
+.hd{max-width:1000px;margin:0 auto;display:flex;align-items:center;gap:10px;}
+.hd h1{font-size:clamp(1rem,.95rem + .5vw,1.3rem);flex:1;min-width:0;}
+.hd h1 em{font-style:normal;color:var(--accent);}
+.back{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;border:1px solid var(--line);border-radius:22px;color:var(--text);text-decoration:none;background:var(--surface);font-weight:700;padding:0 12px;flex-shrink:0;}
+nav.chips{max-width:1000px;margin:8px auto 0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;}
+nav.chips::-webkit-scrollbar{display:none;}
+nav.chips a{flex-shrink:0;text-decoration:none;color:var(--text-dim);border:1px solid var(--line);background:var(--surface);border-radius:20px;padding:6px 12px;font-size:.78rem;font-weight:700;min-height:36px;display:inline-flex;align-items:center;}
+nav.chips a.on{background:var(--accent-dim);color:var(--text);border-color:var(--accent);}
+main{max-width:860px;margin:0 auto;padding:0 16px;}
+section{margin-top:34px;}
+.num{font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;color:var(--accent);text-transform:uppercase;}
+h2{font-size:clamp(1.25rem,1.1rem + .8vw,1.7rem);line-height:1.25;margin:4px 0 12px;}
+h3{font-size:1.05rem;margin:18px 0 8px;color:var(--text);}
+h4{font-size:.95rem;margin:12px 0 4px;color:var(--accent);}
+p{color:var(--text-dim);margin:8px 0;}
+p b,li b,td b{color:var(--text);}
+ul,ol{color:var(--text-dim);padding-left:22px;margin:8px 0;}
+li{margin:4px 0;}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0;}
+.hero{background:linear-gradient(135deg,#123022,#0f1f2a);border:1px solid var(--accent-dim);border-radius:16px;padding:20px 18px;margin-top:20px;}
+.hero h2{margin-top:0;}
+.big{font-size:clamp(1.05rem,1rem + .4vw,1.25rem);color:var(--text);line-height:1.5;}
+.box{border-radius:12px;padding:12px 14px;margin:12px 0;border:1px solid;}
+.box .t{font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;display:block;margin-bottom:4px;}
+.box p{margin:4px 0;}
+.analogia{background:var(--violet-dim);border-color:#4a3570;} .analogia .t{color:var(--violet);}
+.truco{background:var(--amber-dim);border-color:#6b4e17;} .truco .t{color:var(--amber);}
+.decir{background:var(--cyan-dim);border-color:#1f4d5c;} .decir .t{color:var(--cyan);}
+.decir p{color:var(--text);font-style:italic;}
+.ojo{background:var(--red-dim);border-color:#6b2c2c;} .ojo .t{color:var(--red);}
+.clave{background:var(--accent-dim);border-color:#2f7a4c;} .clave .t{color:var(--accent);}
+.clave p{color:var(--text);}
+.tblwrap{overflow-x:auto;margin:10px 0;border:1px solid var(--line);border-radius:10px;background:var(--surface);}
+table{border-collapse:collapse;width:100%;font-size:.86rem;}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line-soft);text-align:left;vertical-align:top;}
+th{font-family:var(--mono);font-size:.7rem;color:var(--text-faint);background:var(--surface-2);white-space:nowrap;}
+td{color:var(--text-dim);}
+td:first-child{color:var(--text);font-weight:700;}
+tr:last-child td{border-bottom:none;}
+code{font-family:var(--mono);font-size:.86em;background:var(--surface-2);border:1px solid var(--line);border-radius:5px;padding:1px 5px;color:var(--accent);}
+pre{font-family:var(--mono);font-size:.82rem;background:#06100c;border:1px solid var(--line);border-radius:10px;padding:12px 14px;overflow-x:auto;color:#cdeedd;margin:8px 0;line-height:1.5;white-space:pre;}
+pre .c{color:var(--text-faint);}
+.pill{display:inline-block;font-family:var(--mono);font-size:.7rem;font-weight:700;border-radius:6px;padding:1px 7px;border:1px solid;white-space:nowrap;}
+.p-crit{color:#ff9a9a;border-color:#8a2c2c;background:#3a1414;}
+.p-high{color:#ffb27a;border-color:#8a4a1c;background:#3a2210;}
+.p-med{color:var(--amber);border-color:#8a6a1c;background:var(--amber-dim);}
+.p-low{color:var(--blue);border-color:#2f4a80;background:var(--blue-dim);}
+.p-info{color:var(--text-dim);border-color:var(--line);background:var(--surface-2);}
+details{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin:10px 0;padding:0 14px;}
+details>summary{cursor:pointer;min-height:48px;display:flex;align-items:center;gap:8px;font-weight:700;color:var(--text);list-style:none;}
+details>summary::-webkit-details-marker{display:none;}
+details>summary::before{content:"▸";color:var(--accent);font-size:.85em;transition:transform .2s;flex-shrink:0;}
+details[open]>summary::before{transform:rotate(90deg);}
+details[open]{padding-bottom:12px;}
+.steps{counter-reset:s;list-style:none;padding:0;}
+.steps>li{counter-increment:s;position:relative;padding:12px 14px 12px 54px;background:var(--surface);border:1px solid var(--line);border-radius:12px;margin:10px 0;}
+.steps>li::before{content:counter(s);position:absolute;left:12px;top:12px;width:30px;height:30px;border-radius:50%;background:var(--accent-dim);color:var(--accent);font-weight:800;display:flex;align-items:center;justify-content:center;font-family:var(--mono);}
+.steps>li h4{margin-top:2px;}
+.flow{display:flex;align-items:stretch;gap:8px;flex-wrap:wrap;margin:12px 0;}
+.flow .f{flex:1;min-width:130px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;}
+.flow .f b{display:block;color:var(--accent);font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;}
+.flow .f span{color:var(--text-dim);font-size:.88rem;}
+.flow .arr{align-self:center;color:var(--accent);font-weight:800;}
+@media (max-width:600px){.flow{flex-direction:column}.flow .arr{transform:rotate(90deg);align-self:center}}
+.tree{font-family:var(--mono);font-size:.84rem;background:#06100c;border:1px solid var(--line);border-radius:10px;padding:12px 14px;overflow-x:auto;white-space:pre;color:#cdeedd;line-height:1.7;}
+.tree .k{color:var(--amber);} .tree .v{color:var(--cyan);}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;}
+.mini{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;}
+.mini h4{margin-top:0;}
+.mini p{font-size:.9rem;margin:4px 0;}
+.finding{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:12px;padding:14px 16px;margin:14px 0;}
+.finding.med{border-left-color:var(--amber);}
+.finding h3{margin:6px 0 6px;}
+.finding .meta{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:.8rem;color:var(--text-faint);}
+.qa dt{font-weight:700;color:var(--text);margin-top:14px;}
+.qa dd{margin:4px 0 0 0;color:var(--text-dim);padding-left:12px;border-left:2px solid var(--accent-dim);}
+.check li{list-style:none;margin-left:-22px;padding-left:28px;position:relative;}
+.check li::before{content:"☐";position:absolute;left:4px;color:var(--accent);}
+.toc{columns:2;column-gap:20px;}
+@media (max-width:560px){.toc{columns:1}}
+.toc a{color:var(--text-dim);text-decoration:none;}
+.toc a:hover{color:var(--accent);}
+footer{max-width:860px;margin:40px auto 0;padding:0 16px;font-size:.76rem;color:var(--text-faint);text-align:center;}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+@media (hover:hover){ .back:hover,nav.chips a:hover{filter:brightness(1.2);} }
+@media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto;} *{transition:none!important;} }
+@media print{
+  header.top{position:static;} nav.chips{display:none;}
+  body{background:#fff;color:#000;} details{break-inside:avoid;} details:not([open])>*:not(summary){display:block;}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="hd">
+    <a class="back" href="index.html" aria-label="Volver al menú de la charla">←</a>
+    <h1>Presentación final · <em>DefectDojo</em> de principio a fin</h1>
+  </div>
+  <nav class="chips" aria-label="Secciones">
+    <a href="#minuto">1 minuto</a>
+    <a href="#orden">Orden</a>
+    <a href="#siglas">Siglas</a>
+    <a href="#que-es">Qué es</a>
+    <a href="#estructura">Estructura</a>
+    <a href="#arquitectura">Contenedores</a>
+    <a href="#demo">Demo paso a paso</a>
+    <a href="#pantalla">Leer la pantalla</a>
+    <a href="#hallazgos">Los 4 hallazgos</a>
+    <a href="#ciclo">Estados y severidad</a>
+    <a href="#teoria">Repaso teoría</a>
+    <a href="#extra">Extra</a>
+    <a href="#preguntas">Preguntas</a>
+    <a href="#guion">Guion hablado</a>
+    <a href="#planb">Plan B y checklist</a>
+  </nav>
+</header>
+
+<main>
+
+<!-- ================= 1 MINUTO ================= -->
+<section id="minuto" class="hero">
+  <span class="num">00 · Si solo lees esto</span>
+  <h2>Todo el proyecto en 1 minuto</h2>
+  <p class="big">DefectDojo es una <b>plataforma gratuita de OWASP</b> que <b>junta en un solo lugar</b> los resultados de muchas herramientas de seguridad y los convierte en <b>hallazgos ordenados</b>, con severidad, estado y responsable, para poder darles seguimiento hasta que se corrijan.</p>
+  <p class="big"><b>No busca vulnerabilidades por sí sola.</b> Otras herramientas (como OWASP ZAP) las encuentran, y DefectDojo las <b>organiza, quita duplicados, prioriza y les da seguimiento</b>.</p>
+  <p class="big">En la demo lo instalamos con <b>Docker</b>, creamos un producto, importamos un reporte de <b>OWASP ZAP</b> y obtuvimos <b>4 hallazgos: 1 de severidad media y 3 de severidad baja</b>, todos de <b>configuración web</b> (cookies, CSP y fechas expuestas).</p>
+  <div class="box clave"><span class="t">La frase que lo resume</span><p>"Los escáneres encuentran los problemas. DefectDojo hace que no se pierdan y que se arreglen."</p></div>
+  <div class="box analogia"><span class="t">Analogía</span><p>Los escáneres son los <b>doctores que hacen exámenes</b> (sangre, rayos X, presión). DefectDojo es el <b>expediente médico</b>: junta todos los resultados, marca lo urgente, evita repetir el mismo diagnóstico y anota si el paciente ya se curó.</p></div>
+</section>
+
+<!-- ================= ORDEN ================= -->
+<section id="orden">
+  <span class="num">01 · Mapa</span>
+  <h2>Orden sugerido de la presentación</h2>
+  <p>Sigue el orden de las 5 láminas de la sustentación y luego la demo. Al lado de cada parte está la idea que el público se debe llevar.</p>
+  <div class="tblwrap"><table>
+    <thead><tr><th>#</th><th>Parte</th><th>Idea que deben recordar</th><th>Tiempo aprox.</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Identidad y propósito</td><td>Qué es, qué problema resuelve y en qué fases se usa.</td><td>1–2 min</td></tr>
+      <tr><td>2</td><td>Funcionamiento general</td><td>Entrada (reportes) → Proceso (organizar y depurar) → Salida (hallazgos gestionables).</td><td>1–2 min</td></tr>
+      <tr><td>3</td><td>Capacidades</td><td>Importa de 500+ herramientas, quita duplicados, maneja estados y métricas, se integra con CI/CD.</td><td>1–2 min</td></tr>
+      <tr><td>4</td><td>Beneficios y limitaciones</td><td>Centraliza y es gratis, pero depende de otros escáneres y pide conocimientos técnicos.</td><td>1–2 min</td></tr>
+      <tr><td>5</td><td>Comparación y conclusión</td><td>Frente a Faraday y Dependency-Track, es el más completo para gestionar de todo.</td><td>1–2 min</td></tr>
+      <tr><td>6</td><td><b>Demostración práctica</b></td><td>Docker → login → producto → compromiso → importar ZAP.</td><td>3–5 min</td></tr>
+      <tr><td>7</td><td><b>Resultados</b></td><td>4 hallazgos (1 de severidad media y 3 de severidad baja): qué significan y cómo se arreglan.</td><td>2–3 min</td></tr>
+      <tr><td>8</td><td>Relevancia y cierre</td><td>Sirve en clase y en el trabajo (DevSecOps). Frase final.</td><td>1 min</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- ================= SIGLAS ================= -->
+<section id="siglas">
+  <span class="num">02 · Diccionario</span>
+  <h2>Siglas y palabras técnicas explicadas simple</h2>
+  <p>Toca cada grupo para abrirlo. Si en la presentación sale una palabra rara, búscala aquí.</p>
+
+  <details open>
+    <summary>Procesos y forma de trabajar</summary>
+    <div class="tblwrap"><table>
+      <thead><tr><th>Sigla</th><th>Significa</th><th>En palabras simples</th></tr></thead>
+      <tbody>
+        <tr><td>QA</td><td>Quality Assurance (aseguramiento de la calidad)</td><td>Todo lo que se hace para que el software salga bien: pruebas, revisiones y control de errores.</td></tr>
+        <tr><td>SDLC</td><td>Software Development Life Cycle (ciclo de vida del software)</td><td>Las etapas de un programa: requisitos → diseño → desarrollo → pruebas → despliegue → mantenimiento.</td></tr>
+        <tr><td>DevOps</td><td>Development + Operations</td><td>Los que programan y los que ponen el sistema en producción trabajan juntos y automatizan.</td></tr>
+        <tr><td>DevSecOps</td><td>Development + Security + Operations</td><td>Lo mismo que DevOps, pero metiendo la <b>seguridad en todas las etapas</b>, no solo al final. <b>DefectDojo es una herramienta DevSecOps.</b></td></tr>
+        <tr><td>CI/CD</td><td>Continuous Integration / Continuous Delivery</td><td>Una "línea de ensamblaje" automática: cada vez que alguien sube código, se compila, se prueba y se despliega solo. DefectDojo puede recibir resultados desde ahí.</td></tr>
+        <tr><td>Pipeline</td><td>Tubería</td><td>La lista de pasos automáticos del CI/CD (compilar → probar → escanear → desplegar).</td></tr>
+        <tr><td>SLA</td><td>Service Level Agreement (acuerdo de nivel de servicio)</td><td>El <b>plazo máximo para arreglar</b> algo. Ejemplo: "un hallazgo crítico se corrige en 7 días".</td></tr>
+        <tr><td>Triage</td><td>Clasificación</td><td>Revisar cada hallazgo y decidir: ¿es real?, ¿qué tan grave es?, ¿quién lo arregla?</td></tr>
+        <tr><td>Trazabilidad</td><td>—</td><td>Poder seguir la historia de un problema: cuándo apareció, quién lo vio, cuándo se arregló.</td></tr>
+      </tbody>
+    </table></div>
+  </details>
+
+  <details>
+    <summary>Tipos de análisis de seguridad (de dónde vienen los reportes)</summary>
+    <div class="tblwrap"><table>
+      <thead><tr><th>Sigla</th><th>Significa</th><th>En palabras simples</th></tr></thead>
+      <tbody>
+        <tr><td>SAST</td><td>Static Application Security Testing</td><td>Revisa el <b>código fuente sin ejecutarlo</b>, como corregir la ortografía de un texto. Ej.: SonarQube, Semgrep.</td></tr>
+        <tr><td>DAST</td><td>Dynamic Application Security Testing</td><td>Ataca la aplicación <b>mientras está funcionando</b>, como probar las puertas de una casa ya construida. Ej.: <b>OWASP ZAP</b> (el que usamos).</td></tr>
+        <tr><td>SCA</td><td>Software Composition Analysis</td><td>Revisa las <b>librerías de terceros</b> que usa tu programa, por si alguna tiene fallas conocidas. Ej.: Dependency-Check, Trivy.</td></tr>
+        <tr><td>SBOM</td><td>Software Bill of Materials</td><td>La "lista de ingredientes" de un software: todas sus librerías y versiones.</td></tr>
+        <tr><td>Pentesting</td><td>Penetration testing (prueba de penetración)</td><td>Un experto intenta "hackear" el sistema con permiso para encontrar fallas.</td></tr>
+        <tr><td>Escáner</td><td>—</td><td>Programa que busca vulnerabilidades automáticamente y genera un reporte (XML, JSON, etc.).</td></tr>
+        <tr><td>Falso positivo</td><td>—</td><td>El escáner dice "hay un problema" pero en realidad no lo hay. Como una alarma que suena por el viento.</td></tr>
+      </tbody>
+    </table></div>
+  </details>
+
+  <details>
+    <summary>Organizaciones y catálogos (OWASP, CWE, CVE…)</summary>
+    <div class="tblwrap"><table>
+      <thead><tr><th>Sigla</th><th>Significa</th><th>En palabras simples</th></tr></thead>
+      <tbody>
+        <tr><td>OWASP</td><td>Open Worldwide Application Security Project</td><td>Fundación sin fines de lucro que crea herramientas y guías gratuitas de seguridad web. DefectDojo y ZAP son proyectos de OWASP.</td></tr>
+        <tr><td>Flagship Project</td><td>Proyecto insignia</td><td>La categoría más alta de OWASP. Quiere decir que el proyecto está maduro y es confiable.</td></tr>
+        <tr><td>ZAP</td><td>Zed Attack Proxy</td><td>Escáner DAST gratuito. Se pone "en medio" entre tu navegador y la web, mira el tráfico y prueba ataques.</td></tr>
+        <tr><td>CWE</td><td>Common Weakness Enumeration</td><td>Catálogo de <b>tipos de debilidades</b>, cada una con un número. Ej.: CWE-614 = cookie sin "Secure". Es como el código de una enfermedad.</td></tr>
+        <tr><td>CVE</td><td>Common Vulnerabilities and Exposures</td><td>Catálogo de <b>fallas concretas</b> en productos concretos. Ej.: "CVE-2021-44228" (Log4Shell). CWE es el <i>tipo</i> y CVE es el <i>caso específico</i>.</td></tr>
+        <tr><td>CVSS</td><td>Common Vulnerability Scoring System</td><td>Puntaje de 0 a 10 que dice qué tan grave es una vulnerabilidad.</td></tr>
+        <tr><td>MITRE</td><td>—</td><td>Organización de EE. UU. que mantiene los catálogos CWE y CVE.</td></tr>
+        <tr><td>NIST / SSDF</td><td>National Institute of Standards and Technology / Secure Software Development Framework</td><td>Instituto de EE. UU. y su guía de desarrollo seguro (SP 800-218), que citamos en la introducción.</td></tr>
+      </tbody>
+    </table></div>
+  </details>
+
+  <details>
+    <summary>Herramientas técnicas de la demo (Docker, WSL, puertos…)</summary>
+    <div class="tblwrap"><table>
+      <thead><tr><th>Palabra</th><th>Qué es</th><th>En palabras simples</th></tr></thead>
+      <tbody>
+        <tr><td>Docker</td><td>Plataforma de contenedores</td><td>Permite correr programas dentro de "cajas" que ya traen todo lo que necesitan. Así no hay que instalar Python, bases de datos, etc. a mano.</td></tr>
+        <tr><td>Contenedor</td><td>—</td><td>Una de esas cajas funcionando. Es como una mini computadora aislada que corre un solo programa.</td></tr>
+        <tr><td>Imagen</td><td>—</td><td>La "receta" o molde del contenedor. Se descarga una vez y se usa para crear contenedores.</td></tr>
+        <tr><td>Docker Compose</td><td>—</td><td>Archivo (<code>docker-compose.yml</code>) y comando que levanta <b>varios contenedores juntos</b> con una sola orden: <code>docker compose up -d</code>.</td></tr>
+        <tr><td>Docker Desktop</td><td>—</td><td>El programa de Docker para Windows y Mac, con interfaz gráfica.</td></tr>
+        <tr><td>WSL 2</td><td>Windows Subsystem for Linux</td><td>Permite tener <b>Linux (Ubuntu) dentro de Windows</b> sin máquina virtual pesada. Ahí corrimos los comandos.</td></tr>
+        <tr><td>Git / GitHub</td><td>—</td><td>Git guarda versiones del código. GitHub es la web donde está publicado. <code>git clone</code> = descargar el proyecto.</td></tr>
+        <tr><td>Repositorio</td><td>—</td><td>La carpeta del proyecto con todo su código e historial.</td></tr>
+        <tr><td>localhost:8080</td><td>—</td><td><b>localhost</b> = "mi propia computadora". <b>8080</b> = el <b>puerto</b>, como el número de puerta por donde entra el navegador.</td></tr>
+        <tr><td>XML / JSON</td><td>Formatos de datos</td><td>Archivos de texto ordenados que las máquinas leen fácil. El reporte de ZAP venía en XML (<code>0_zap_sample.xml</code>).</td></tr>
+        <tr><td>API REST</td><td>Application Programming Interface</td><td>Una "ventanilla" para que <b>otros programas</b> hablen con DefectDojo sin usar la pantalla. Ej.: un pipeline sube reportes automáticamente.</td></tr>
+        <tr><td>Jira</td><td>—</td><td>Herramienta para manejar tareas de equipos. DefectDojo puede crear un ticket en Jira por cada hallazgo.</td></tr>
+        <tr><td>Django</td><td>Framework web de Python</td><td>Con lo que está hecho DefectDojo (por eso el repo se llama <code>django-DefectDojo</code>).</td></tr>
+      </tbody>
+    </table></div>
+  </details>
+
+  <details>
+    <summary>Palabras de los resultados (cookies, CSP, XSS, CSRF…)</summary>
+    <div class="tblwrap"><table>
+      <thead><tr><th>Palabra</th><th>Qué es</th><th>En palabras simples</th></tr></thead>
+      <tbody>
+        <tr><td>Vulnerabilidad</td><td>—</td><td>Un punto débil que alguien podría aprovechar para hacer daño.</td></tr>
+        <tr><td>Hallazgo (Finding)</td><td>—</td><td>Cada problema registrado en DefectDojo.</td></tr>
+        <tr><td>Endpoint</td><td>—</td><td>La dirección exacta afectada, ej.: <code>https://mainsite.com/dashboard</code>.</td></tr>
+        <tr><td>HTTP / HTTPS</td><td>—</td><td>Cómo viajan las páginas web. <b>HTTPS</b> va cifrado (candado 🔒) y <b>HTTP</b> va en texto plano.</td></tr>
+        <tr><td>Cookie</td><td>—</td><td>Un dato pequeño que la web guarda en tu navegador, por ejemplo tu "pase" de sesión iniciada.</td></tr>
+        <tr><td>Flag / atributo</td><td>—</td><td>Una "etiqueta" que se le pone a la cookie para protegerla (<code>Secure</code>, <code>HttpOnly</code>, <code>SameSite</code>).</td></tr>
+        <tr><td>CSP</td><td>Content Security Policy</td><td>Reglas que el sitio le da al navegador: "solo carga scripts de estos sitios". Es una lista de invitados.</td></tr>
+        <tr><td>Wildcard (<code>*</code>)</td><td>Comodín</td><td>Significa "cualquiera". En una CSP equivale a no tener lista de invitados.</td></tr>
+        <tr><td>XSS</td><td>Cross-Site Scripting</td><td>Un atacante logra meter su propio JavaScript en tu página y lo ejecuta en el navegador de otros usuarios.</td></tr>
+        <tr><td>CSRF</td><td>Cross-Site Request Forgery</td><td>Otra página te hace enviar una petición a tu banco, por ejemplo, <b>usando tu sesión abierta</b> sin que te des cuenta.</td></tr>
+        <tr><td>Timestamp Unix</td><td>—</td><td>Una fecha escrita como número de segundos desde 1970. Ej.: <code>1764000000</code>.</td></tr>
+        <tr><td>Mitigación</td><td>—</td><td>La acción para corregir o reducir el riesgo.</td></tr>
+      </tbody>
+    </table></div>
+  </details>
+
+  <details>
+    <summary>Licencias (BSD, GPL, Apache)</summary>
+    <div class="tblwrap"><table>
+      <thead><tr><th>Licencia</th><th>Quién la usa</th><th>En palabras simples</th></tr></thead>
+      <tbody>
+        <tr><td>BSD 3 cláusulas</td><td>DefectDojo</td><td>Muy permisiva: lo puedes usar, cambiar y hasta vender. Solo debes mantener el aviso de autoría.</td></tr>
+        <tr><td>GPL-3.0</td><td>Faraday</td><td>Si lo modificas y lo distribuyes, también debes publicar tu código ("copyleft").</td></tr>
+        <tr><td>Apache 2.0</td><td>Dependency-Track</td><td>Permisiva como BSD, pero además protege con patentes.</td></tr>
+        <tr><td>Open source</td><td>—</td><td>Código abierto: cualquiera puede ver el código fuente.</td></tr>
+      </tbody>
+    </table></div>
+  </details>
+</section>
+
+<!-- ================= QUÉ ES ================= -->
+<section id="que-es">
+  <span class="num">03 · Concepto</span>
+  <h2>Qué es y cómo funciona (la idea central)</h2>
+  <div class="flow">
+    <div class="f"><b>Entrada</b><span>Reportes de escáneres SAST, DAST y SCA (ZAP, SonarQube, Trivy…). Se suben a mano o por API.</span></div>
+    <div class="arr">→</div>
+    <div class="f"><b>Proceso</b><span>Los importa, los traduce a un formato común, <b>quita duplicados</b> y les asigna severidad y estado.</span></div>
+    <div class="arr">→</div>
+    <div class="f"><b>Salida</b><span>Hallazgos gestionables: quién los arregla, para cuándo (SLA), métricas e informes.</span></div>
+  </div>
+  <div class="box clave"><span class="t">Clave</span><p>DefectDojo no escanea por sí solo: <b>transforma los resultados externos en hallazgos rastreables</b>.</p></div>
+  <div class="box analogia"><span class="t">Analogía</span><p>Es un <b>embudo</b>: entran reportes desordenados de muchas herramientas y sale una sola lista limpia de tareas.</p></div>
+
+  <h3>El problema que resuelve</h3>
+  <ul>
+    <li><b>Reportes dispersos</b>: cada herramienta da su propio archivo, en su formato.</li>
+    <li><b>Duplicados</b>: dos escáneres reportan el mismo problema y parecen dos.</li>
+    <li><b>Poca trazabilidad</b>: no se sabe si algo ya se arregló, quién lo tiene o desde cuándo está abierto.</li>
+  </ul>
+
+  <h3>En qué fases del ciclo de vida se usa</h3>
+  <div class="grid2">
+    <div class="mini"><h4>Desarrollo</h4><p>Recibe resultados de SAST y SCA sobre el código y las librerías.</p></div>
+    <div class="mini"><h4>Pruebas</h4><p>Recibe resultados de DAST y pentesting de la app funcionando.</p></div>
+    <div class="mini"><h4>Mantenimiento</h4><p>Sigue los pendientes y verifica que las correcciones funcionaron.</p></div>
+    <div class="mini"><h4>CI/CD</h4><p>Se conecta al pipeline para que los resultados lleguen solos.</p></div>
+  </div>
+</section>
+
+<!-- ================= ESTRUCTURA ================= -->
+<section id="estructura">
+  <span class="num">04 · Cómo se organiza</span>
+  <h2>La jerarquía de DefectDojo (muy importante para la demo)</h2>
+  <p>DefectDojo ordena todo como carpetas dentro de carpetas. Entender esto explica por qué en la demo primero creamos el <b>producto</b>, luego el <b>compromiso</b> y luego importamos el <b>test</b>.</p>
+<div class="tree"><span class="k">Tipo de producto</span>  (Product Type)    → <span class="v">Research and Development</span>
+ └─ <span class="k">Producto / Activo</span> (Product)     → <span class="v">Proyecto de demostración de seguridad</span>
+     └─ <span class="k">Compromiso</span>   (Engagement)      → <span class="v">Análisis de seguridad de prueba</span>
+         └─ <span class="k">Test</span>      (un reporte importado) → <span class="v">Prueba ZAP (ZAP Scan)</span>
+             └─ <span class="k">Hallazgos</span> (Findings)     → <span class="v">Zap1, Zap2, Zap3, Zap5</span>
+                 └─ <span class="k">Endpoints</span>              → <span class="v">https://mainsite.com  y  /dashboard</span></div>
+  <div class="tblwrap"><table>
+    <thead><tr><th>Nivel</th><th>Qué representa</th><th>Ejemplo de la vida real</th></tr></thead>
+    <tbody>
+      <tr><td>Tipo de producto</td><td>Grupo o área de la empresa</td><td>"Banca en línea", "Investigación"</td></tr>
+      <tr><td>Producto (Activo)</td><td>Un sistema o aplicación</td><td>"App móvil del banco"</td></tr>
+      <tr><td>Compromiso</td><td>Un periodo o esfuerzo de pruebas, con fechas</td><td>"Revisión de seguridad de diciembre"</td></tr>
+      <tr><td>Test</td><td>Un reporte de una herramienta</td><td>"Escaneo ZAP del 3 de diciembre"</td></tr>
+      <tr><td>Hallazgo</td><td>Un problema concreto</td><td>"Cookie sin flag Secure"</td></tr>
+      <tr><td>Endpoint</td><td>Dónde ocurre</td><td>"https://mainsite.com/dashboard"</td></tr>
+    </tbody>
+  </table></div>
+  <div class="box analogia"><span class="t">Analogía</span><p><b>Universidad → Materia → Parcial → Examen → Errores → Pregunta donde fallaste.</b><br>Producto = la materia, compromiso = el parcial, test = un examen, hallazgos = los errores y endpoint = la pregunta.</p></div>
+  <div class="box truco"><span class="t">Truco para recordarlo</span><p><b>"P-C-T-H"</b>: <b>P</b>roducto, <b>C</b>ompromiso, <b>T</b>est, <b>H</b>allazgo. "Para Cada Test, Hallazgos".</p></div>
+  <div class="box ojo"><span class="t">Ojo con el idioma</span><p>La interfaz mezcla español e inglés: <b>Activos</b> = Products, <b>Compromisos</b> = Engagements y <b>Hallazgos</b> = Findings. Si ves una palabra en inglés en pantalla, es lo mismo.</p></div>
+</section>
+
+<!-- ================= ARQUITECTURA ================= -->
+<section id="arquitectura">
+  <span class="num">05 · Por dentro</span>
+  <h2>Los 6 contenedores que vimos con <code>docker compose ps</code></h2>
+  <p>DefectDojo no es un solo programa: son <b>6 piezas</b> que trabajan juntas, cada una en su contenedor. Docker Compose las levanta todas con un solo comando.</p>
+  <div class="tblwrap"><table>
+    <thead><tr><th>Contenedor</th><th>Qué hace</th><th>En el restaurante 🍽️</th></tr></thead>
+    <tbody>
+      <tr><td>nginx</td><td>Servidor web. Recibe al navegador por el <b>puerto 8080</b> y pasa las peticiones.</td><td>El <b>mesero</b> que recibe a los clientes en la puerta.</td></tr>
+      <tr><td>uwsgi</td><td>Corre la aplicación Django, o sea la lógica de DefectDojo.</td><td>El <b>cocinero</b> que prepara los pedidos.</td></tr>
+      <tr><td>postgres</td><td>Base de datos PostgreSQL. Guarda productos, hallazgos y usuarios.</td><td>La <b>despensa/bodega</b> donde se guarda todo.</td></tr>
+      <tr><td>valkey</td><td>Memoria rápida y cola de mensajes (similar a Redis).</td><td>La <b>pizarra de comandas</b> donde se anotan los pedidos pendientes.</td></tr>
+      <tr><td>celeryworker</td><td>Hace tareas pesadas en segundo plano, como deduplicar o procesar importaciones.</td><td>El <b>ayudante de cocina</b> que trabaja detrás sin que lo veas.</td></tr>
+      <tr><td>celerybeat</td><td>Programa tareas periódicas, como revisar SLA o enviar notificaciones.</td><td>El <b>reloj/agenda</b> que avisa "a las 6 limpiamos".</td></tr>
+    </tbody>
+  </table></div>
+  <p>Hay un séptimo, el <b>initializer</b>, que corre <b>solo una vez</b> al inicio. Crea la base de datos y el usuario <code>admin</code>, imprime la contraseña y se apaga. Por eso no aparece en <code>docker compose ps</code>.</p>
+  <div class="box truco"><span class="t">Truco para recordarlo</span><p><b>"Nadie Usa Postres Verdes Con Cuchara"</b>: <b>N</b>ginx, <b>U</b>wsgi, <b>P</b>ostgres, <b>V</b>alkey, <b>C</b>eleryworker, <b>C</b>elerybeat.</p></div>
+</section>
+
+<!-- ================= DEMO ================= -->
+<section id="demo">
+  <span class="num">06 · Demostración práctica</span>
+  <h2>La demo paso a paso, con lo que haces y lo que dices</h2>
+  <p>Entorno: <b>Windows + WSL 2 (Ubuntu 22.04) + Git + Docker Desktop</b>, igual que en el documento.</p>
+
+  <ol class="steps">
+    <li>
+      <h4>Descargar DefectDojo</h4>
+<pre>git clone https://github.com/DefectDojo/django-DefectDojo.git
+cd django-DefectDojo</pre>
+      <p><b>Qué pasa:</b> se baja el proyecto oficial de GitHub, que incluye el <code>docker-compose.yml</code> y reportes de ejemplo.</p>
+      <div class="box decir"><span class="t">Qué decir</span><p>"Primero descargamos el repositorio oficial de DefectDojo desde GitHub."</p></div>
+    </li>
+    <li>
+      <h4>Levantar los contenedores</h4>
+<pre>docker compose up -d
+docker compose logs -f initializer   <span class="c"># ver cuándo termina de preparar todo (Ctrl+C para salir)</span></pre>
+      <p><b>Qué pasa:</b> Docker descarga las imágenes y arranca las 6 piezas. <code>-d</code> = "detached", o sea que corre en segundo plano y te devuelve la terminal.</p>
+      <div class="box decir"><span class="t">Qué decir</span><p>"Con Docker Compose levantamos todos los servicios de la plataforma con un solo comando, sin instalar nada a mano."</p></div>
+    </li>
+    <li>
+      <h4>Verificar que todo esté arriba</h4>
+<pre>docker compose ps</pre>
+      <p>Deben aparecer los 6 contenedores con estado <b>Up</b>. Si alguno dice <i>Exited</i> o <i>Restarting</i>, algo falló.</p>
+      <div class="box decir"><span class="t">Qué decir</span><p>"Comprobamos que los seis contenedores están activos: servidor web, aplicación, base de datos, cola y los procesos en segundo plano."</p></div>
+    </li>
+    <li>
+      <h4>Obtener la contraseña y entrar</h4>
+<pre>docker compose logs initializer | grep "Admin password:"</pre>
+      <p>Abre <b>http://localhost:8080</b> e inicia sesión con usuario <code>admin</code> y la contraseña que salió. Vas a ver el <b>Panel</b> con todo en 0.</p>
+      <div class="box decir"><span class="t">Qué decir</span><p>"Entramos desde el navegador. El panel está en cero porque todavía no hemos cargado ningún análisis."</p></div>
+    </li>
+    <li>
+      <h4>Crear el producto</h4>
+      <p><b>Activos → Agregar producto.</b> Nombre: <i>Proyecto de demostración de seguridad</i>. Tipo: <i>Research and Development</i>. Criticidad Low, plataforma Web y ciclo de vida Construction.</p>
+      <div class="box decir"><span class="t">Qué decir</span><p>"Creamos un producto, que representa la aplicación que queremos proteger. Todo lo que importemos va a quedar agrupado aquí."</p></div>
+    </li>
+    <li>
+      <h4>Crear el compromiso (engagement)</h4>
+      <p>Dentro del producto: <b>Compromisos → Agregar nuevo compromiso interactivo</b>. Nombre: <i>Análisis de seguridad de prueba</i>. Entorno: Development.</p>
+      <div class="box decir"><span class="t">Qué decir</span><p>"El compromiso es la jornada de pruebas, con sus fechas. Dentro de él se guardan los reportes."</p></div>
+    </li>
+    <li>
+      <h4>Importar el reporte de ZAP</h4>
+      <p>En el compromiso: <b>☰ → Import Scan Results</b>. <b>Scan type: ZAP Scan</b>. Archivo: <code>unittests/scans/zap/0_zap_sample.xml</code>. Desde Windows se llega por <code>\\wsl$\Ubuntu-22.04\home\TU_USUARIO\django-DefectDojo\unittests\scans\zap</code>.</p>
+      <div class="box ojo"><span class="t">Ojo</span><p>El tipo de escaneo por defecto es "2ms Scan". <b>Hay que cambiarlo a ZAP Scan</b>, si no, falla o lee mal el archivo.</p></div>
+      <div class="box decir"><span class="t">Qué decir</span><p>"Usamos un reporte de OWASP ZAP, que es un escáner dinámico. DefectDojo lo lee y convierte cada alerta en un hallazgo."</p></div>
+    </li>
+    <li>
+      <h4>Ver los resultados</h4>
+      <p>Aparece el test <b>Prueba ZAP (ZAP Scan)</b> con <b>4 hallazgos</b>. Abre <b>Zap1: Cookie Without Secure Flag</b> para mostrar el detalle.</p>
+      <div class="box decir"><span class="t">Qué decir</span><p>"Obtuvimos cuatro hallazgos: uno de severidad media y tres de severidad baja. Ninguno es crítico ni alto. Veamos qué significa cada uno."</p></div>
+    </li>
+  </ol>
+
+  <details>
+    <summary>¿Por qué el archivo de ejemplo y no un escaneo real?</summary>
+    <p>Porque escanear un sitio real necesita <b>permiso del dueño</b>; escanear sin permiso puede ser ilegal. Además, un escaneo real tarda. El repositorio de DefectDojo trae reportes de ejemplo (en <code>unittests/scans/</code>) que se usan para probar los "parsers", es decir, los lectores de cada formato. Así la demo sale igual cada vez y es segura.</p>
+  </details>
+</section>
+
+<!-- ================= PANTALLA ================= -->
+<section id="pantalla">
+  <span class="num">07 · Leer los resultados</span>
+  <h2>Cómo leer la pantalla del Test (lo que salió en tu prueba)</h2>
+  <div class="tblwrap"><table>
+    <thead><tr><th>Lo que ves</th><th>Qué significa</th></tr></thead>
+    <tbody>
+      <tr><td>Proyecto de demostración de seguridad</td><td>El <b>producto</b>. Las etiquetas <i>development</i> y <i>research</i> son tags.</td></tr>
+      <tr><td>Engagements › Análisis de seguridad de prueba › Prueba ZAP</td><td>La ruta: producto → compromiso → test. Es la jerarquía P-C-T-H.</td></tr>
+      <tr><td>Compromisos 1 · Hallazgos 4</td><td>El producto tiene 1 compromiso y 4 hallazgos en total.</td></tr>
+      <tr><td>Hosts / Endpoints 1 / 2</td><td><b>1 sitio</b> (mainsite.com) con <b>2 direcciones</b> afectadas (la raíz y /dashboard).</td></tr>
+      <tr><td>Entorno: Development</td><td>El escaneo fue sobre el ambiente de desarrollo, no producción.</td></tr>
+      <tr><td>Progreso 100%</td><td>La importación terminó completa.</td></tr>
+      <tr><td>Importar historial (1)</td><td>Se ha importado 1 reporte en este test. Si reimportas, sube el número.</td></tr>
+      <tr><td>Grupos (0)</td><td>No se agruparon hallazgos (se pueden agrupar, por ejemplo, por componente).</td></tr>
+      <tr><td><b>Critical 0 · High 0 · Medium 1 · Low 3 · Info 0 → Total 4</b></td><td><b>El resumen más importante</b>: nada grave, 1 problema medio y 3 bajos.</td></tr>
+      <tr><td>Columna CWE (16, 614, 16, 200)</td><td>El "código de enfermedad" de cada problema. Al hacer clic se abre la ficha en MITRE.</td></tr>
+      <tr><td>Botones Copy / Excel / CSV / PDF / Print</td><td>Exportar la tabla para un informe.</td></tr>
+      <tr><td>Notes</td><td>Comentarios del equipo, ej.: "Juan lo corrige el lunes".</td></tr>
+      <tr><td>Versión 3.5.400</td><td>La versión de DefectDojo que instalaste.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="box clave"><span class="t">Conclusión de la lectura</span><p>"El sitio no tiene fallas críticas, pero sí <b>malas configuraciones</b> que conviene corregir: una política CSP demasiado abierta, dos cookies mal protegidas y fechas internas expuestas."</p></div>
+</section>
+
+<!-- ================= HALLAZGOS ================= -->
+<section id="hallazgos">
+  <span class="num">08 · Resultados</span>
+  <h2>Los 4 hallazgos explicados uno por uno</h2>
+  <p>El número "Zap1, Zap2…" solo es el orden en el archivo de ejemplo. Falta Zap4 porque el archivo de ejemplo no lo trae.</p>
+
+  <div class="finding med">
+    <div class="meta"><span class="pill p-med">MEDIUM</span><span>CWE-16 · Configuración</span></div>
+    <h3>Zap3: CSP Scanner: Wildcard Directive</h3>
+    <p><b>Qué es:</b> la cabecera <b>Content-Security-Policy</b> del sitio usa <code>*</code> (comodín) en alguna regla. Eso le dice al navegador: "acepta scripts o recursos <b>de cualquier sitio</b>".</p>
+    <p><b>Por qué importa:</b> la CSP es una defensa contra <b>XSS</b>. Con <code>*</code> esa defensa casi no sirve: si un atacante logra inyectar un script, el navegador lo ejecuta igual.</p>
+    <p><b>Por qué es el más alto (Medium):</b> es el único que debilita una protección contra un ataque que puede robar sesiones o datos.</p>
+<pre><span class="c"># Mal: cualquiera puede cargar scripts</span>
+Content-Security-Policy: script-src *
+
+<span class="c"># Bien: solo mi sitio y un CDN de confianza</span>
+Content-Security-Policy: default-src 'self'; script-src 'self' https://cdn.confiable.com</pre>
+    <div class="box analogia"><span class="t">Analogía</span><p>Es una fiesta con lista de invitados donde la lista dice "<b>todos</b>". Es como no tener lista.</p></div>
+  </div>
+
+  <div class="finding">
+    <div class="meta"><span class="pill p-low">LOW</span><span>CWE-614 · Cookie sensible sin atributo Secure</span></div>
+    <h3>Zap1: Cookie Without Secure Flag</h3>
+    <p><b>Qué es:</b> una cookie se envía <b>sin la etiqueta <code>Secure</code></b>, así que el navegador también la manda por <b>HTTP sin cifrar</b>.</p>
+    <p><b>Por qué importa:</b> en una red pública (Wi-Fi de un café), alguien que escuche el tráfico podría <b>leer la cookie</b> y usarla para hacerse pasar por ti.</p>
+    <p><b>Detalle en DefectDojo</b> (el que mostramos en el documento): severidad Low, confianza del escáner <i>Tentative</i> (el escáner no está 100% seguro), estado Active, ID de ZAP 10011, endpoints <code>https://mainsite.com</code> y <code>/dashboard</code>.</p>
+<pre><span class="c"># Mal</span>
+Set-Cookie: sesion=abc123
+
+<span class="c"># Bien</span>
+Set-Cookie: sesion=abc123; Secure; HttpOnly; SameSite=Lax</pre>
+    <div class="box analogia"><span class="t">Analogía</span><p>Mandar la llave de tu casa en un <b>sobre transparente</b> por correo.</p></div>
+  </div>
+
+  <div class="finding">
+    <div class="meta"><span class="pill p-low">LOW</span><span>CWE-16 · Configuración</span></div>
+    <h3>Zap2: Cookie Without SameSite Attribute</h3>
+    <p><b>Qué es:</b> la cookie no tiene la etiqueta <code>SameSite</code>, así que el navegador la envía aunque la petición venga <b>desde otro sitio web</b>.</p>
+    <p><b>Por qué importa:</b> facilita ataques <b>CSRF</b>. Una página maliciosa podría hacer que tu navegador envíe una acción (cambiar contraseña, transferir) usando tu sesión abierta.</p>
+    <p><b>Arreglo:</b> agregar <code>SameSite=Lax</code> (lo normal) o <code>SameSite=Strict</code> (más estricto). Se arregla en la misma línea que el anterior.</p>
+    <div class="box analogia"><span class="t">Analogía</span><p>Tu pase de entrada sirve aunque lo presente <b>otra persona</b> en nombre tuyo. <code>SameSite</code> dice "solo vale si lo traes tú mismo desde mi sitio".</p></div>
+  </div>
+
+  <div class="finding">
+    <div class="meta"><span class="pill p-low">LOW</span><span>CWE-200 · Exposición de información</span></div>
+    <h3>Zap5: Timestamp Disclosure – Unix</h3>
+    <p><b>Qué es:</b> la respuesta del servidor muestra un número que parece una <b>fecha Unix</b> (segundos desde 1970).</p>
+    <p><b>Por qué importa:</b> casi siempre es inofensivo, pero <b>da información interna</b> (horas del servidor, cuándo se creó algo) que un atacante puede usar para adivinar patrones. Muchas veces es un <b>falso positivo</b>: puede ser solo un número que se parece a una fecha.</p>
+    <p><b>Arreglo:</b> revisar si ese dato es necesario. Si no, quitarlo de la respuesta. Si es inofensivo, marcarlo como <b>falso positivo</b> o <b>riesgo aceptado</b> en DefectDojo.</p>
+    <div class="box analogia"><span class="t">Analogía</span><p>Dejar pegado en la puerta el horario en que la casa queda sola.</p></div>
+  </div>
+
+  <div class="box truco"><span class="t">Truco para recordarlo</span><p><b>"1 puerta abierta, 2 llaves flojas, 1 dato de más."</b><br>Puerta abierta = CSP con <code>*</code> (Medium). Llaves flojas = las 2 cookies (Low). Dato de más = el timestamp (Low).</p></div>
+
+  <h3>Prioridad: ¿qué se arregla primero?</h3>
+  <ol>
+    <li><b>Zap3 (CSP)</b>: es el de mayor severidad y protege contra XSS.</li>
+    <li><b>Zap1 y Zap2 (cookies)</b>: se arreglan <b>juntos en una línea</b> (<code>Secure; HttpOnly; SameSite=Lax</code>). Son baratos y rápidos.</li>
+    <li><b>Zap5 (timestamp)</b>: hay que verificarlo; probablemente se marque como falso positivo o riesgo aceptado.</li>
+  </ol>
+</section>
+
+<!-- ================= CICLO ================= -->
+<section id="ciclo">
+  <span class="num">09 · Gestión</span>
+  <h2>Severidades, estados y ciclo de vida de un hallazgo</h2>
+
+  <h3>Las 5 severidades</h3>
+  <div class="tblwrap"><table>
+    <thead><tr><th>Severidad</th><th>CVSS aprox.</th><th>Qué quiere decir</th><th>SLA por defecto*</th></tr></thead>
+    <tbody>
+      <tr><td><span class="pill p-crit">Critical</span></td><td>9.0 – 10</td><td>Se puede explotar fácil y el daño es enorme. Arreglar ya.</td><td>7 días</td></tr>
+      <tr><td><span class="pill p-high">High</span></td><td>7.0 – 8.9</td><td>Grave, alta prioridad.</td><td>30 días</td></tr>
+      <tr><td><span class="pill p-med">Medium</span></td><td>4.0 – 6.9</td><td>Riesgo real pero con condiciones. <b>Nuestro Zap3.</b></td><td>90 días</td></tr>
+      <tr><td><span class="pill p-low">Low</span></td><td>0.1 – 3.9</td><td>Poco impacto, son mejoras de configuración. <b>Zap1, 2 y 5.</b></td><td>120 días</td></tr>
+      <tr><td><span class="pill p-info">Info</span></td><td>0</td><td>Solo informativo, no es un riesgo.</td><td>—</td></tr>
+    </tbody>
+  </table></div>
+  <p style="font-size:.8rem">*Los plazos de SLA se configuran en DefectDojo por producto. Los de la tabla son los valores típicos por defecto.</p>
+
+  <h3>Los estados de un hallazgo</h3>
+  <div class="flow">
+    <div class="f"><b>Active</b><span>Recién importado, está abierto.</span></div>
+    <div class="arr">→</div>
+    <div class="f"><b>Verified</b><span>Alguien confirmó que es real.</span></div>
+    <div class="arr">→</div>
+    <div class="f"><b>Mitigated</b><span>Se corrigió y se cerró.</span></div>
+  </div>
+  <p>Y si al revisarlo resulta otra cosa, se puede marcar como:</p>
+  <div class="grid2">
+    <div class="mini"><h4>False Positive</h4><p>No era un problema real. Se cierra.</p></div>
+    <div class="mini"><h4>Risk Accepted</h4><p>Es real, pero la empresa decide <b>vivir con él</b> (con justificación y fecha de vencimiento).</p></div>
+    <div class="mini"><h4>Duplicate</h4><p>Ya existía el mismo hallazgo. DefectDojo lo detecta solo (<b>deduplicación</b>).</p></div>
+    <div class="mini"><h4>Out of Scope</h4><p>No le corresponde a este proyecto.</p></div>
+  </div>
+  <div class="box clave"><span class="t">Por qué esto es Calidad de Software</span><p>Es el mismo <b>ciclo de vida de un defecto</b> que vemos en clase: se detecta → se clasifica → se asigna → se corrige → se verifica → se cierra. DefectDojo lo aplica a la seguridad.</p></div>
+
+  <h3>Importar vs. reimportar</h3>
+  <ul>
+    <li><b>Import</b>: crea un test <b>nuevo</b> con todos los hallazgos.</li>
+    <li><b>Re-import</b>: actualiza un test existente. <b>Cierra</b> los hallazgos que ya no aparecen (se corrigieron), <b>agrega</b> los nuevos y deja igual los que siguen. Así se ve el avance entre un escaneo y el siguiente.</li>
+  </ul>
+</section>
+
+<!-- ================= TEORÍA ================= -->
+<section id="teoria">
+  <span class="num">10 · Repaso del documento</span>
+  <h2>Toda la teoría del trabajo, resumida</h2>
+
+  <details open>
+    <summary>Historia y evolución</summary>
+    <ul>
+      <li>Nació en <b>2013 en Rackspace</b>, creado por <b>Greg Anderson</b> con <b>Matt Tesauro</b>, como herramienta interna.</li>
+      <li>Se liberó como código abierto y pasó a <b>OWASP</b>, donde hoy es <b>Flagship Project</b> (proyecto insignia).</li>
+      <li>Pasó de ser un registro a una plataforma DevSecOps con <b>500+ integraciones</b>, deduplicación, SLA, Jira y CI/CD.</li>
+      <li>Hoy lo mantiene <b>DefectDojo, Inc.</b>, que también vende la versión <b>DefectDojo Pro</b>.</li>
+    </ul>
+  </details>
+
+  <details>
+    <summary>Objetivo principal</summary>
+    <p>Centralizar la gestión de vulnerabilidades en una sola plataforma: orquestar pruebas, dar seguimiento, eliminar duplicados, gestionar correcciones y generar informes. <b>No reemplaza a los escáneres: organiza sus resultados y los convierte en acciones.</b></p>
+  </details>
+
+  <details>
+    <summary>Ventajas (6)</summary>
+    <ol>
+      <li><b>Gratis y open source</b> (licencia BSD 3 cláusulas).</li>
+      <li><b>Compatible con 500+ herramientas</b> (SAST, DAST, SCA).</li>
+      <li><b>Reduce el ruido</b>: quita duplicados y gestiona falsos positivos.</li>
+      <li><b>Se integra</b> con API REST, Jira y CI/CD.</li>
+      <li><b>Seguimiento con SLA y métricas.</b></li>
+      <li><b>Instalación sencilla</b> con Docker Compose, como comprobamos en la demo.</li>
+    </ol>
+    <p>Además tiene el respaldo de la comunidad OWASP.</p>
+  </details>
+
+  <details>
+    <summary>Desventajas o limitaciones (5)</summary>
+    <ol>
+      <li><b>No detecta nada por sí mismo</b>: depende de la calidad de los escáneres.</li>
+      <li><b>La versión gratis es más básica</b>: dashboards personalizados, conectores empresariales y puntuación de riesgo son de la versión Pro.</li>
+      <li><b>La interfaz es poco intuitiva</b> para algunos usuarios (opiniones en G2).</li>
+      <li><b>No hay soporte oficial</b> en la versión gratis, solo la comunidad y GitHub.</li>
+      <li><b>Requiere conocimientos técnicos</b>: Docker, bases de datos y seguridad.</li>
+    </ol>
+    <div class="box ojo"><span class="t">Para interpretar los resultados</span><p>Los hallazgos importados <b>pueden ser falsos positivos</b>. Siempre hay que verificarlos, como vimos con el Timestamp Disclosure.</p></div>
+  </details>
+
+  <details>
+    <summary>Comparación con Faraday y Dependency-Track</summary>
+    <div class="tblwrap"><table>
+      <thead><tr><th>Criterio</th><th>DefectDojo</th><th>Faraday</th><th>Dependency-Track</th></tr></thead>
+      <tbody>
+        <tr><td>Enfoque</td><td>Gestión centralizada de todo (DevSecOps)</td><td>Pentesting colaborativo</td><td>Dependencias (SCA) a partir de SBOM</td></tr>
+        <tr><td>Herramientas</td><td>500+</td><td>90+</td><td>SBOM CycloneDX</td></tr>
+        <tr><td>Licencia</td><td>BSD 3</td><td>GPL-3.0</td><td>Apache 2.0</td></tr>
+        <tr><td>OWASP</td><td>Insignia</td><td>No pertenece</td><td>Insignia</td></tr>
+        <tr><td>CI/CD</td><td>Sí</td><td>Sí</td><td>Sí</td></tr>
+        <tr><td>Versión de pago</td><td>DefectDojo Pro</td><td>Profesional y corporativa</td><td>No</td></tr>
+      </tbody>
+    </table></div>
+    <div class="box truco"><span class="t">Truco para recordarlo</span><p><b>DefectDojo = de todo</b>. <b>Faraday = hackers en equipo</b>. <b>Dependency-Track = ingredientes (librerías)</b>.</p></div>
+  </details>
+
+  <details>
+    <summary>Relevancia educativa y profesional</summary>
+    <p><b>En clase:</b> permite practicar el ciclo de vida de un defecto, la severidad y la verificación de correcciones. Es gratis y se instala fácil.</p>
+    <p><b>En el trabajo:</b> las empresas usan DevSecOps. Saber DefectDojo sirve para roles de desarrollador, analista QA o ingeniero DevSecOps: interpretar escáneres, priorizar riesgos y meter seguridad en los pipelines.</p>
+  </details>
+
+  <details>
+    <summary>Pregunta de investigación y conclusión del equipo</summary>
+    <p><b>Pregunta:</b> ¿Cómo mejora DefectDojo el seguimiento de vulnerabilidades sin reemplazar los escáneres?</p>
+    <p><b>Respuesta:</b> Centraliza los resultados, facilita la priorización y hace trazable la corrección de los riesgos.</p>
+    <p><b>Tu conclusión (Jonathan):</b> "La calidad del software no termina al detectar un error, sino cuando ese hallazgo se prioriza, se corrige y se verifica."</p>
+  </details>
+</section>
+
+<!-- ================= EXTRA ================= -->
+<section id="extra">
+  <span class="num">11 · Para lucirte</span>
+  <h2>Cosas extra (si sobra tiempo o preguntan)</h2>
+
+  <details>
+    <summary>Cómo se usa en una empresa real (flujo completo)</summary>
+    <div class="flow">
+      <div class="f"><b>1. Código</b><span>El dev sube cambios a GitHub.</span></div>
+      <div class="arr">→</div>
+      <div class="f"><b>2. Pipeline</b><span>CI/CD corre SAST, SCA y ZAP automáticamente.</span></div>
+      <div class="arr">→</div>
+      <div class="f"><b>3. DefectDojo</b><span>Recibe los reportes por API y deduplica.</span></div>
+      <div class="arr">→</div>
+      <div class="f"><b>4. Jira</b><span>Crea tickets para los hallazgos importantes.</span></div>
+      <div class="arr">→</div>
+      <div class="f"><b>5. Reescaneo</b><span>Re-import: lo corregido se cierra solo.</span></div>
+    </div>
+  </details>
+
+  <details>
+    <summary>Subir un reporte por API (sin usar la pantalla)</summary>
+    <p>Se usa un <b>token</b> (una contraseña para programas), que se obtiene en el menú de usuario → <i>API v2 Key</i>. Ejemplo:</p>
+<pre>curl -X POST "http://localhost:8080/api/v2/import-scan/" \
+  -H "Authorization: Token TU_TOKEN" \
+  -F "scan_type=ZAP Scan" \
+  -F "engagement=1" \
+  -F "file=@unittests/scans/zap/0_zap_sample.xml"</pre>
+    <p>Es lo mismo que hicimos a mano, pero un pipeline lo puede hacer solo cada vez que se sube código.</p>
+  </details>
+
+  <details>
+    <summary>Demostrar la deduplicación o la reimportación (opcional, en vivo)</summary>
+    <ul>
+      <li><b>Deduplicación:</b> importa <b>otra vez</b> el mismo <code>0_zap_sample.xml</code> en el mismo producto. Los nuevos hallazgos salen marcados como <b>Duplicate</b>. Funciona si la deduplicación está activa en <i>Configuración → System Settings</i>.</li>
+      <li><b>Reimportación:</b> en el test, usa <b>Re-Upload Scan</b> con <code>1_zap_sample_0_and_new_absent.xml</code>. DefectDojo cierra lo que ya no aparece y agrega lo nuevo.</li>
+    </ul>
+    <div class="box ojo"><span class="t">Consejo</span><p>Solo haz esto en vivo si lo probaste antes. Si no, menciónalo de palabra.</p></div>
+  </details>
+
+  <details>
+    <summary>Qué otros reportes trae el repositorio para probar</summary>
+    <p>La carpeta <code>unittests/scans/</code> tiene ejemplos de cientos de herramientas (ZAP, Trivy, Semgrep, Bandit, Nessus…). En <code>zap/</code> hay, por ejemplo, <code>dvwa_baseline_dojo.xml</code> (un escaneo de DVWA, una app vulnerable a propósito), que da muchos más hallazgos.</p>
+<pre>find unittests/scans -iname '*zap*'</pre>
+  </details>
+
+  <details>
+    <summary>Qué otros datos tiene cada hallazgo</summary>
+    <ul>
+      <li><b>Descripción</b>: qué es el problema.</li>
+      <li><b>Mitigación</b>: cómo arreglarlo.</li>
+      <li><b>Impacto</b>: qué pasa si se explota.</li>
+      <li><b>Referencias</b>: enlaces a OWASP o CWE.</li>
+      <li><b>Endpoints</b>: dónde ocurre.</li>
+      <li><b>Scanner Confidence</b>: qué tan seguro está el escáner (<i>Tentative</i> = no muy seguro, <i>Firm</i> = bastante seguro, <i>Certain</i> = seguro).</li>
+      <li><b>Similar Findings</b>: otros hallazgos parecidos.</li>
+    </ul>
+  </details>
+</section>
+
+<!-- ================= PREGUNTAS ================= -->
+<section id="preguntas">
+  <span class="num">12 · Defensa</span>
+  <h2>Preguntas que te pueden hacer (y cómo responder)</h2>
+  <dl class="qa">
+    <dt>¿DefectDojo encuentra vulnerabilidades?</dt>
+    <dd>No. Las encuentran escáneres como ZAP. DefectDojo las <b>gestiona</b>: las centraliza, quita duplicados, prioriza y sigue su corrección.</dd>
+
+    <dt>Entonces, ¿para qué sirve si no escanea?</dt>
+    <dd>Porque una empresa usa muchas herramientas, cada una con su reporte. Sin DefectDojo hay que revisar archivos sueltos, con duplicados y sin saber qué se corrigió. Con él hay <b>una sola lista con dueño, plazo y estado</b>.</dd>
+
+    <dt>¿Qué relación tiene con Calidad de Software?</dt>
+    <dd>La seguridad es un atributo de calidad. DefectDojo aplica el <b>ciclo de vida del defecto</b> (detectar, clasificar, corregir, verificar, cerrar) a las vulnerabilidades y da <b>trazabilidad</b>.</dd>
+
+    <dt>¿Por qué usaron Docker?</dt>
+    <dd>Porque DefectDojo necesita 6 servicios (web, aplicación, base de datos, cola, workers). Docker Compose los levanta todos con un comando y sin instalar cada cosa a mano.</dd>
+
+    <dt>¿Qué es ZAP y por qué lo eligieron?</dt>
+    <dd>Es un escáner <b>DAST</b> gratuito de OWASP que prueba una web funcionando. Lo elegimos porque es de la misma fundación, es muy usado y el repositorio trae un reporte de ejemplo listo.</dd>
+
+    <dt>¿Por qué salieron solo 4 hallazgos?</dt>
+    <dd>Porque el archivo de ejemplo <code>0_zap_sample.xml</code> es pequeño, hecho para pruebas. Un escaneo real de una app grande da decenas o cientos.</dd>
+
+    <dt>¿Cuál es el más grave y por qué?</dt>
+    <dd>El <b>CSP Wildcard Directive (Medium)</b>, porque la CSP con <code>*</code> deja sin efecto una defensa contra XSS, que puede robar sesiones.</dd>
+
+    <dt>¿Qué es CWE y en qué se diferencia de CVE?</dt>
+    <dd>CWE es el <b>tipo</b> de debilidad (ej.: cookie sin Secure). CVE es un <b>caso concreto</b> en un producto concreto. CWE es "gripe" y CVE es "el paciente Juan con gripe el martes".</dd>
+
+    <dt>¿Qué es un falso positivo y cómo lo maneja DefectDojo?</dt>
+    <dd>Es una alerta que no es un problema real. En DefectDojo se marca como <i>False Positive</i> y deja de contar. Si vuelve a aparecer en otro escaneo, recuerda que ya se descartó.</dd>
+
+    <dt>¿Qué es aceptar un riesgo?</dt>
+    <dd>Decidir conscientemente no corregir algo (por costo o bajo impacto), con una justificación y una fecha de revisión. Queda documentado.</dd>
+
+    <dt>¿Qué es la deduplicación?</dt>
+    <dd>Detectar que dos hallazgos son el mismo problema, aunque vengan de escaneos o herramientas distintas, y dejar solo uno activo. Así se reduce el ruido.</dd>
+
+    <dt>¿Cuál es la diferencia con Faraday y Dependency-Track?</dt>
+    <dd>Faraday está orientado a equipos de pentesting. Dependency-Track solo revisa librerías (SBOM). DefectDojo gestiona <b>todo tipo</b> de análisis y tiene más integraciones (500+).</dd>
+
+    <dt>¿Es gratis?</dt>
+    <dd>Sí, la edición OWASP es gratis (BSD 3). Existe DefectDojo Pro, de pago, con dashboards avanzados, conectores y soporte.</dd>
+
+    <dt>¿Cómo se conectaría a un proyecto real?</dt>
+    <dd>Por su <b>API REST</b>: el pipeline CI/CD corre los escáneres y sube los reportes a DefectDojo automáticamente. Luego puede crear tickets en Jira.</dd>
+
+    <dt>¿Qué se aprendió con la práctica?</dt>
+    <dd>Que instalarlo es sencillo con Docker, que la jerarquía producto → compromiso → test → hallazgo ordena muy bien la información, y que cada hallazgo trae su CWE, endpoints y mitigación, listo para que alguien lo corrija.</dd>
+  </dl>
+  <div class="box truco"><span class="t">Si no sabes una respuesta</span><p>"Buena pregunta. Por lo que investigamos, DefectDojo se enfoca en <b>gestionar</b> lo que otros detectan, así que eso dependería de la herramienta de análisis que se conecte." Luego vuelve a la idea central.</p></div>
+</section>
+
+<!-- ================= GUION ================= -->
+<section id="guion">
+  <span class="num">13 · Para decir en voz alta</span>
+  <h2>Guion hablado de la demo y los resultados</h2>
+  <p>Está escrito como se dice, no como se lee. No tienes que aprendértelo de memoria: quédate con las ideas.</p>
+
+  <div class="card">
+    <h4>Entrada a la demo</h4>
+    <p>"Bueno, ya vimos qué es DefectDojo en teoría. Ahora les vamos a mostrar cómo funciona de verdad. Para esto usamos Windows con Ubuntu por WSL y Docker Desktop."</p>
+    <h4>Instalación</h4>
+    <p>"Lo primero fue descargar el proyecto oficial desde GitHub. Después, con un solo comando, <code>docker compose up</code>, se levantan todas las piezas que necesita DefectDojo. Son seis: el servidor web, la aplicación, la base de datos, una cola de tareas y dos procesos que trabajan en segundo plano. Con <code>docker compose ps</code> comprobamos que las seis estaban arriba."</p>
+    <h4>Entrar y organizar</h4>
+    <p>"Entramos desde el navegador en localhost, puerto 8080. Al principio todo está en cero porque no hay nada cargado. DefectDojo organiza todo como carpetas: primero un <b>producto</b>, que es la aplicación que queremos proteger; dentro, un <b>compromiso</b>, que es la jornada de pruebas; y dentro, los <b>tests</b>, que son los reportes de cada herramienta."</p>
+    <h4>Importar</h4>
+    <p>"Como DefectDojo no escanea por sí solo, necesitamos un reporte de otra herramienta. Usamos uno de OWASP ZAP, que es un escáner que prueba páginas web funcionando. Elegimos el tipo 'ZAP Scan', subimos el archivo y DefectDojo convirtió cada alerta en un hallazgo."</p>
+    <h4>Resultados</h4>
+    <p>"El resultado fueron cuatro hallazgos: uno de severidad media y tres de severidad baja. Ninguno es crítico ni alto, o sea que son problemas de configuración.</p>
+    <p>El de severidad media es que la política de seguridad del sitio, la CSP, usa un asterisco, que significa 'acepta scripts de cualquier lugar'. Eso debilita la defensa contra ataques XSS.</p>
+    <p>Dos son de cookies: una no tiene la etiqueta 'Secure', así que puede viajar sin cifrar, y otra no tiene 'SameSite', lo que facilita ataques CSRF. Las dos se arreglan agregando esas etiquetas en una sola línea.</p>
+    <p>Y el último es que el servidor muestra una marca de tiempo interna. Es información de más, aunque muchas veces es un falso positivo y hay que verificarlo."</p>
+    <h4>Detalle</h4>
+    <p>"Si abrimos uno, por ejemplo la cookie sin flag Secure, DefectDojo nos muestra su código CWE, el 614, las dos direcciones afectadas, la descripción y cómo corregirlo. O sea, ya no es solo una alerta: es una tarea lista para que alguien la arregle y le dé seguimiento."</p>
+    <h4>Cierre</h4>
+    <p>"Con esto comprobamos lo que dijimos en la teoría: los escáneres encuentran los problemas, y DefectDojo hace que no se pierdan, que se prioricen y que se corrijan. Para nosotros, la calidad del software no termina cuando se detecta un error, sino cuando ese error se corrige y se verifica."</p>
+  </div>
+
+  <div class="box clave"><span class="t">Dila en 3 frases (si te cortan el tiempo)</span>
+    <p>1. "DefectDojo centraliza los resultados de herramientas de seguridad, no escanea por sí solo."</p>
+    <p>2. "Lo instalamos con Docker, importamos un reporte de OWASP ZAP y obtuvimos 4 hallazgos: 1 de severidad media y 3 de severidad baja, todos de configuración."</p>
+    <p>3. "Cada hallazgo queda con severidad, CWE, endpoints y cómo arreglarlo, listo para darle seguimiento hasta cerrarlo."</p>
+  </div>
+</section>
+
+<!-- ================= PLAN B ================= -->
+<section id="planb">
+  <span class="num">14 · Que nada falle</span>
+  <h2>Plan B y checklist antes de presentar</h2>
+
+  <h3>Checklist (hazlo antes de entrar)</h3>
+  <ul class="check">
+    <li>Abrir <b>Docker Desktop</b> y esperar a que diga "Engine running".</li>
+    <li>En Ubuntu: <code>cd ~/django-DefectDojo && docker compose up -d</code> <b>10 minutos antes</b>.</li>
+    <li><code>docker compose ps</code> → los 6 en <b>Up</b>.</li>
+    <li>Abrir <b>localhost:8080</b> y dejar la sesión iniciada como admin.</li>
+    <li>Tener anotada la contraseña de admin.</li>
+    <li>Dejar abiertas en pestañas: el Panel, el producto, el test con los 4 hallazgos y el detalle de Zap1.</li>
+    <li>Tener a mano el PDF <b>Test _ DefectDojo.pdf</b> y las capturas del documento (plan B).</li>
+    <li>Cerrar programas pesados (Docker consume mucha RAM).</li>
+    <li>Subir el zoom del navegador (Ctrl +) para que se lea en el proyector.</li>
+    <li>Desactivar notificaciones (WhatsApp, etc.) antes de compartir pantalla.</li>
+  </ul>
+
+  <h3>Si algo falla en vivo</h3>
+  <div class="tblwrap"><table>
+    <thead><tr><th>Problema</th><th>Qué hacer</th></tr></thead>
+    <tbody>
+      <tr><td>localhost:8080 no carga</td><td>Espera 1–2 minutos (puede que el initializer no haya terminado). Revisa <code>docker compose ps</code>. Si sigue igual, usa el plan B.</td></tr>
+      <tr><td>Olvidaste la contraseña</td><td><code>docker compose exec uwsgi python manage.py changepassword admin</code></td></tr>
+      <tr><td>La importación da error</td><td>Revisa que el Scan type sea <b>ZAP Scan</b> y que el archivo sea el <code>.xml</code> correcto.</td></tr>
+      <tr><td>Docker no arranca o la PC está lenta</td><td><b>Plan B:</b> muestra el PDF del test y las capturas del documento (págs. 11–16) y cuenta el proceso con el guion. El resultado es el mismo.</td></tr>
+      <tr><td>Se va el internet</td><td>No importa: DefectDojo corre en tu propia computadora (localhost). Solo hace falta internet para descargarlo la primera vez.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="box decir"><span class="t">Frase si toca usar el plan B</span><p>"Para no perder tiempo, les muestro las capturas de la ejecución que hicimos. Es exactamente el mismo proceso."</p></div>
+
+  <h3>Al terminar</h3>
+<pre>docker compose down       <span class="c"># apaga y guarda los datos</span>
+docker compose down -v    <span class="c"># apaga y borra todo, para empezar de cero</span></pre>
+</section>
+
+</main>
+
+<footer>
+  Calidad de Software · 1LS241 · Proyecto Final DefectDojo · Fuentes: documento del proyecto, sustentación conceptual, prueba propia en localhost (DefectDojo 3.5.400), docs.defectdojo.com y OWASP.
+</footer>
+
+<script>
+(function(){
+  var links=[].slice.call(document.querySelectorAll('nav.chips a'));
+  var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'));});
+  function onScroll(){
+    var y=window.scrollY+140, cur=0;
+    secs.forEach(function(s,i){ if(s && s.offsetTop<=y) cur=i; });
+    links.forEach(function(a,i){
+      var on=i===cur;
+      if(on!==a.classList.contains('on')){
+        a.classList.toggle('on',on);
+        if(on) a.scrollIntoView({block:'nearest',inline:'center'});
+      }
+    });
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});
+  onScroll();
+})();
+</script>
+</body>
+</html>
