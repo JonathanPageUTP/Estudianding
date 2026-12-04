@@ -1,6 +1,6 @@
 """Genera los MP3 del guion, el resumen por punto y el resumen general para escucharlos con la pantalla apagada.
 
-Uso:  python generar_paginas.py            (guion, puntos y resumen)
+Uso:  python generar_paginas.py            (todas las páginas de PAGES)
       python generar_paginas.py guion      (solo una página)
 Requiere:  pip install edge-tts playwright   (usa el Edge o Chrome instalado)
 
@@ -17,7 +17,7 @@ from playwright.async_api import async_playwright
 
 VOICE = "es-PA-MargaritaNeural"
 HERE = Path(__file__).resolve().parent
-PAGES = ["guion", "puntos", "resumen", "tema"]
+PAGES = ["guion", "puntos", "resumen", "tema", "a-fondo"]
 BYTES_PER_SEC = 48000 / 8  # edge-tts entrega MP3 mono a 48 kbps
 PARALLEL = 6
 

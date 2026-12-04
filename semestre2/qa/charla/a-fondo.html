@@ -114,6 +114,17 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var
   body{background:#fff;color:#000;} details{break-inside:avoid;} details:not([open])>*:not(summary){display:block;}
 }
 .cmd{font-family:ui-monospace,Consolas,monospace;font-size:.88em;background:rgba(127,127,127,.15);padding:.05em .35em;border-radius:4px;overflow-wrap:anywhere;word-break:break-word;}
+/* voz */
+.kit-tts{background:var(--cyan-dim);border:1px solid var(--cyan);color:var(--cyan);border-radius:20px;font:700 .72rem var(--sans);padding:6px 10px;cursor:pointer;white-space:nowrap;min-height:36px;margin-left:10px;vertical-align:middle;}
+.tts-on{outline:2px solid var(--cyan);outline-offset:3px;border-radius:6px;background:rgba(94,203,232,.08);}
+#vozPlayer{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:170;display:none;gap:6px;align-items:center;background:var(--surface);border:1px solid var(--cyan);border-radius:30px;padding:6px 8px;box-shadow:0 8px 24px -6px rgba(0,0,0,.6);max-width:calc(100% - 32px);}
+#vozPlayer.show{display:flex;}
+#vozPlayer button,#vozPlayer select{background:var(--surface-2);border:1px solid var(--line);color:var(--text);border-radius:20px;font:700 .8rem var(--sans);padding:7px 11px;cursor:pointer;min-height:40px;}
+#vozPlayer .now{flex:1;min-width:0;font-size:.72rem;color:var(--cyan);max-width:160px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+@media (max-width:430px){#vozPlayer .now{display:none;}}
+body.voz-playing{padding-bottom:80px;}
+.voz-all{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px;}
+.voz-all .kit-tts{margin-left:0;font-size:.85rem;padding:9px 16px;min-height:42px;}
 </style>
 <style>
 .tag{display:inline-block;font-family:var(--mono);font-size:.66rem;font-weight:800;border-radius:6px;padding:1px 7px;margin-left:4px;vertical-align:middle;white-space:nowrap;}
@@ -162,6 +173,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var
 <section id="minuto" class="hero">
   <span class="num">00 · Si solo lees esto</span>
   <h2>Las alternativas en 1 minuto</h2>
+  <div class="voz-all" id="vozAll"></div>
   <p class="big">DefectDojo es un <b>gestor de vulnerabilidades</b>: no busca fallas, <b>organiza las que encuentran otros</b>. Sus alternativas se dividen en <b>4 familias</b>:</p>
   <ol>
     <li><b>Gestores gratuitos parecidos:</b> Faraday, SecObserve, ArcherySec y, para librerías, Dependency-Track.</li>
@@ -886,6 +898,29 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var
     if(!ticking){ ticking=true; requestAnimationFrame(onScroll); }
   },{passive:true});
   onScroll();
+})();
+</script>
+<script src="audio/a-fondo.js"></script>
+<script src="audio/voz.js"></script>
+<script>
+(function(){
+  if(!window.Voz) return;
+  function h2txt(s){ var h=s.querySelector("h2"); return h ? (h.firstChild && h.firstChild.nodeType===3 ? h.firstChild.textContent : h.textContent).trim() : ""; }
+  Voz.init({
+    sections: Array.prototype.slice.call(document.querySelectorAll("main section[id]")),
+    key: function(s){ return s.id; }, title: h2txt,
+    blocks: "h3, p, li, dt, dd, summary, tr",
+    skip: ".num, .voz-all, .legend, tr:has(th)",
+    textOf: function(el){
+      if(el.tagName==="TR") return null;
+      var c=el.cloneNode(true); c.querySelectorAll(".tag,.kit-tts").forEach(function(x){ x.remove(); });
+      return c.textContent.replace(/\s+/g," ").replace(" · ",": ").trim();
+    },
+    onOpen: function(s){ s.querySelectorAll("details").forEach(function(d){ d.open=true; }); },
+    target: function(s){ return s.querySelector("h2"); },
+    playerId: "vozPlayer", btnClass: "kit-tts", allClass: "kit-tts", allTarget: document.getElementById("vozAll"),
+    rateKey: "qa_charla1_afondo_tts_rate_v1", artist: "A fondo · Alternativas a DefectDojo"
+  });
 })();
 </script>
 </body>
