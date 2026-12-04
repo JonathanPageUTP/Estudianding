@@ -113,6 +113,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var
   header.top{position:static;} nav.chips{display:none;}
   body{background:#fff;color:#000;} details{break-inside:avoid;} details:not([open])>*:not(summary){display:block;}
 }
+.cmd{font-family:ui-monospace,Consolas,monospace;font-size:.88em;background:rgba(127,127,127,.15);padding:.05em .35em;border-radius:4px;overflow-wrap:anywhere;word-break:break-word;}
 </style>
 <style>
 .tag{display:inline-block;font-family:var(--mono);font-size:.66rem;font-weight:800;border-radius:6px;padding:1px 7px;margin-left:4px;vertical-align:middle;white-space:nowrap;}
@@ -147,6 +148,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var
     <a href="#elegir">Cuál elegir</a>
     <a href="#juntos">Se combinan</a>
     <a href="#escaneres">Escáneres</a>
+    <a href="#otros">Otros análisis</a>
     <a href="#motor">DefectDojo por dentro</a>
     <a href="#calidad">Calidad y normas</a>
     <a href="#preguntas">Preguntas difíciles</a>
@@ -469,9 +471,240 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var
   </div>
 </section>
 
+<!-- ================= OTROS ANÁLISIS ================= -->
+<section id="otros">
+  <span class="num">08 · Más allá de ZAP</span>
+  <h2>Los otros tipos de análisis que puedes importar</h2>
+  <p>En la pantalla <b>Import Scan Results</b>, el menú <b>Scan type</b> tiene cientos de opciones: DefectDojo trae unos <b>370 lectores (parsers)</b>, uno por cada formato de reporte. En la demo usamos ZAP, pero el proceso es <b>siempre el mismo</b>: correr la herramienta, guardar el reporte en un archivo y subirlo eligiendo el tipo correcto. <span class="tag t-new">EXTRA</span></p>
+  <p>El repositorio oficial también trae <b>archivos de ejemplo</b> para cada herramienta, en la carpeta <code class="cmd">unittests/scans/&lt;herramienta&gt;/</code>. Si te quedó la instalación, puedes importar cualquiera para mostrar otro tipo de análisis sin tener que instalar el escáner.</p>
+
+  <div class="box clave"><span class="t">La idea que tienes que dejar clara</span>
+    <p>Cada herramienta encuentra <b>un tipo distinto de problema</b>. Ninguna lo ve todo. DefectDojo existe justamente para <b>juntarlas</b> en un solo lugar, con la misma escala de severidad y el mismo flujo de trabajo.</p>
+  </div>
+
+  <h3>Resumen rápido</h3>
+  <div class="tblwrap"><table>
+    <tr><th>Herramienta</th><th>Tipo</th><th>"Scan type" exacto en DefectDojo</th><th>Archivo</th></tr>
+    <tr><td><b>OWASP ZAP</b> (la demo)</td><td>DAST</td><td>ZAP Scan</td><td>XML</td></tr>
+    <tr><td>Bandit</td><td>SAST (Python)</td><td>Bandit Scan</td><td>JSON</td></tr>
+    <tr><td>Semgrep</td><td>SAST (muchos lenguajes)</td><td>Semgrep JSON Report</td><td>JSON</td></tr>
+    <tr><td>SonarQube</td><td>SAST + calidad de código</td><td>SonarQube Scan</td><td>JSON o HTML</td></tr>
+    <tr><td>OWASP Dependency-Check</td><td>SCA (librerías)</td><td>Dependency Check Scan</td><td>XML</td></tr>
+    <tr><td>npm audit</td><td>SCA (JavaScript)</td><td>NPM Audit Scan</td><td>JSON</td></tr>
+    <tr><td>Trivy</td><td>Contenedores + SCA</td><td>Trivy Scan</td><td>JSON</td></tr>
+    <tr><td>Grype (Anchore)</td><td>Contenedores + SCA</td><td>Anchore Grype</td><td>JSON</td></tr>
+    <tr><td>Gitleaks</td><td>Secretos</td><td>Gitleaks Scan</td><td>JSON</td></tr>
+    <tr><td>TruffleHog</td><td>Secretos</td><td>Trufflehog Scan</td><td>JSON</td></tr>
+    <tr><td>Checkov</td><td>Infraestructura como código</td><td>Checkov Scan</td><td>JSON</td></tr>
+    <tr><td>Nmap</td><td>Red (puertos)</td><td>Nmap Scan</td><td>XML</td></tr>
+    <tr><td>Nikto</td><td>Servidor web</td><td>Nikto Scan</td><td>XML o JSON</td></tr>
+    <tr><td>Greenbone OpenVAS</td><td>Red (vulnerabilidades)</td><td>OpenVAS Parser</td><td>XML o CSV</td></tr>
+    <tr><td>Burp Suite</td><td>DAST (manual)</td><td>Burp Scan</td><td>XML</td></tr>
+    <tr><td>Cualquiera con SARIF</td><td>Formato estándar</td><td>SARIF</td><td>.sarif</td></tr>
+    <tr><td>Tu propio formato</td><td>Comodín</td><td>Generic Findings Import</td><td>CSV o JSON</td></tr>
+  </table></div>
+  <p class="legend">Los nombres de "Scan type" los copiamos tal cual del código de cada lector en el repositorio oficial, para que los busques igual en el menú.</p>
+
+  <h3>Cada tipo explicado</h3>
+  <p>Toca cada grupo para ver qué revisa, cómo se saca el reporte y qué hallazgo verías. Los ejemplos de hallazgos salen de los archivos de prueba oficiales.</p>
+
+  <details open>
+    <summary>SAST · revisar el código sin ejecutarlo</summary>
+    <div class="alt os">
+      <span class="meta">Para Python · de la PyCQA · gratis</span>
+      <h3>Bandit</h3>
+      <dl>
+        <dt>Qué revisa</dt><dd>Lee el código Python y busca <b>malas prácticas de seguridad</b>: contraseñas escritas en el código, uso de <code class="cmd">eval</code>, SQL armado con texto, errores que se ignoran sin avisar.</dd>
+        <dt>Cómo se saca</dt><dd><code class="cmd">bandit -r . -f json -o bandit.json</code></dd>
+        <dt>Hallazgo típico</dt><dd><b>B110 · "Try, Except, Pass detected"</b>, severidad Low: un error se atrapa y se ignora, así que una falla podría pasar sin que nadie se entere. Trae el archivo y la línea exacta.</dd>
+        <dt>Ejemplo oficial</dt><dd><code class="cmd">unittests/scans/bandit/many_vulns.json</code></dd>
+      </dl>
+    </div>
+    <div class="alt os">
+      <span class="meta">Más de 30 lenguajes · reglas fáciles de escribir</span>
+      <h3>Semgrep</h3>
+      <dl>
+        <dt>Qué revisa</dt><dd>Busca <b>patrones peligrosos</b> en el código con reglas parecidas al propio código. Sirve para Python, Java, JavaScript, Go y muchos más.</dd>
+        <dt>Cómo se saca</dt><dd><code class="cmd">semgrep scan --config auto --json -o semgrep.json</code></dd>
+        <dt>Hallazgo típico</dt><dd><b>"string-formatted-query"</b>: una consulta SQL armada pegando texto, lo que abre la puerta a <b>inyección SQL</b>. Otro: un comando del sistema que se ejecuta con datos que vienen de afuera.</dd>
+        <dt>Ejemplo oficial</dt><dd><code class="cmd">unittests/scans/semgrep/</code></dd>
+      </dl>
+    </div>
+    <div class="alt os">
+      <span class="meta">De Sonar · tiene versión gratis (Community)</span>
+      <h3>SonarQube</h3>
+      <dl>
+        <dt>Qué revisa</dt><dd>Además de seguridad, mide <b>calidad del código</b>: código duplicado, complejidad y "code smells" (código que funciona pero está mal hecho). Es el que más se relaciona con <b>Calidad de Software</b>.</dd>
+        <dt>Cómo se saca</dt><dd>Se analiza el proyecto con su escáner y el reporte se exporta en JSON (por su API) o HTML.</dd>
+        <dt>Hallazgo típico</dt><dd>Vulnerabilidades y <b>"security hotspots"</b>: partes del código que una persona tiene que revisar para decidir si son peligrosas.</dd>
+        <dt>Dato</dt><dd>DefectDojo también puede conectarse <b>directo a SonarQube por la API</b>, sin subir archivos.</dd>
+      </dl>
+    </div>
+  </details>
+
+  <details>
+    <summary>SCA y contenedores · las librerías y las imágenes</summary>
+    <div class="alt os">
+      <span class="meta">OWASP · gratis · Java, .NET, JavaScript y más</span>
+      <h3>OWASP Dependency-Check</h3>
+      <dl>
+        <dt>Qué revisa</dt><dd>Hace una lista de las <b>librerías que usa tu proyecto</b> y la cruza con la base pública de vulnerabilidades conocidas (los <b>CVE</b>).</dd>
+        <dt>Cómo se saca</dt><dd><code class="cmd">dependency-check --project miapp --scan . --format XML</code></dd>
+        <dt>Hallazgo típico</dt><dd>"La librería X versión 1.2 tiene el <b>CVE-…</b>, severidad alta. Actualiza a la 1.3". La solución casi siempre es <b>actualizar la versión</b>, no tocar tu código.</dd>
+        <dt>Ejemplo oficial</dt><dd><code class="cmd">unittests/scans/dependency_check/single_vuln.xml</code></dd>
+      </dl>
+    </div>
+    <div class="alt os">
+      <span class="meta">Viene con Node.js · no hay que instalar nada</span>
+      <h3>npm audit</h3>
+      <dl>
+        <dt>Qué revisa</dt><dd>Los paquetes de un proyecto JavaScript (<code class="cmd">package.json</code>).</dd>
+        <dt>Cómo se saca</dt><dd><code class="cmd">npm audit --json &gt; npm.json</code></dd>
+        <dt>Ojo</dt><dd>La descripción del lector dice que acepta el formato JSON <b>hasta npm 6</b>. Con versiones nuevas de npm conviene usar Trivy o Dependency-Check.</dd>
+      </dl>
+    </div>
+    <div class="alt os">
+      <span class="meta">De Aqua Security · gratis · muy usado</span>
+      <h3>Trivy</h3>
+      <dl>
+        <dt>Qué revisa</dt><dd>Una <b>imagen de Docker</b> completa: los paquetes del sistema operativo de la imagen y las librerías de la app. También encuentra <b>configuraciones malas</b> y <b>secretos</b>, y DefectDojo lee las tres cosas.</dd>
+        <dt>Cómo se saca</dt><dd><code class="cmd">trivy image --format json -o trivy.json nginx:latest</code> (o <code class="cmd">trivy fs .</code> para una carpeta)</dd>
+        <dt>Hallazgo típico</dt><dd>En el ejemplo oficial, una imagen basada en Debian 10 trae <b>CVE-2019-18276</b> en el paquete <b>bash 5.0-4</b>, severidad Low. Cada hallazgo dice el paquete, la versión instalada y, si existe, la versión que lo arregla.</dd>
+        <dt>Dato curioso</dt><dd>DefectDojo corre en contenedores, así que podrías <b>escanear sus propias imágenes</b> con Trivy e importar el resultado en él mismo.</dd>
+      </dl>
+    </div>
+    <div class="alt os">
+      <span class="meta">De Anchore · gratis</span>
+      <h3>Grype</h3>
+      <dl>
+        <dt>Qué revisa</dt><dd>Lo mismo que Trivy: imágenes, carpetas o un SBOM.</dd>
+        <dt>Cómo se saca</dt><dd><code class="cmd">grype nginx:latest -o json &gt; grype.json</code></dd>
+        <dt>Por qué tener dos</dt><dd>Cada uno usa bases de datos algo distintas. Algunos equipos corren ambos y DefectDojo <b>elimina los repetidos</b>.</dd>
+      </dl>
+    </div>
+  </details>
+
+  <details>
+    <summary>Secretos · contraseñas y llaves subidas por error</summary>
+    <div class="alt os">
+      <span class="meta">Gratis · revisa todo el historial de Git</span>
+      <h3>Gitleaks</h3>
+      <dl>
+        <dt>Qué revisa</dt><dd>Busca <b>llaves, tokens y contraseñas</b> dentro del repositorio, incluso en commits viejos que ya "se borraron".</dd>
+        <dt>Cómo se saca</dt><dd><code class="cmd">gitleaks detect --report-format json --report-path gitleaks.json</code></dd>
+        <dt>Hallazgo típico</dt><dd>En el ejemplo oficial: una <b>llave de acceso de AWS</b> dentro de <code class="cmd">conf/aws.tf</code> y una <b>llave privada RSA</b> en <code class="cmd">conf/rsa.pk</code>.</dd>
+        <dt>Por qué es grave</dt><dd>Con esa llave, cualquiera que vea el código puede <b>entrar a la nube de la empresa</b> y gastar dinero o robar datos. Lo correcto es <b>cambiar la llave</b> (no basta con borrarla del código, porque queda en el historial).</dd>
+      </dl>
+    </div>
+    <div class="alt os">
+      <span class="meta">De Truffle Security · gratis</span>
+      <h3>TruffleHog</h3>
+      <dl>
+        <dt>Qué revisa</dt><dd>Lo mismo que Gitleaks, pero además puede <b>comprobar si la llave encontrada todavía funciona</b>. Así separa una llave vieja de un peligro real.</dd>
+        <dt>Cómo se saca</dt><dd><code class="cmd">trufflehog git file://. --json &gt; trufflehog.json</code></dd>
+        <dt>Dato</dt><dd>DefectDojo acepta tanto la versión 2 como la 3 de TruffleHog.</dd>
+      </dl>
+    </div>
+  </details>
+
+  <details>
+    <summary>Infraestructura como código · la configuración de la nube</summary>
+    <div class="alt infra">
+      <span class="meta">De Prisma Cloud (Palo Alto) · gratis</span>
+      <h3>Checkov</h3>
+      <dl>
+        <dt>Qué revisa</dt><dd>Los archivos que <b>crean servidores y servicios en la nube</b> (Terraform, Kubernetes, CloudFormation, Dockerfile) <b>antes de crearlos</b>.</dd>
+        <dt>Cómo se saca</dt><dd><code class="cmd">checkov -d . -o json &gt; checkov.json</code></dd>
+        <dt>Hallazgo típico</dt><dd>En el ejemplo oficial (Terraform en Azure): <b>CKV_AZURE_42 · "Ensure the key vault is recoverable"</b>, es decir, la bóveda de llaves se podría borrar sin manera de recuperarla. Otros típicos: un bucket de almacenamiento público o un disco sin cifrar.</dd>
+        <dt>Relación con la demo</dt><dd>Es el mismo tipo de problema que <b>"Security Misconfiguration"</b> del OWASP Top 10, pero encontrado <b>antes</b> de que exista el servidor.</dd>
+      </dl>
+    </div>
+  </details>
+
+  <details>
+    <summary>Red e infraestructura · servidores, puertos y servicios</summary>
+    <div class="alt infra">
+      <span class="meta">Gratis · el clásico</span>
+      <h3>Nmap</h3>
+      <dl>
+        <dt>Qué revisa</dt><dd>Qué <b>puertos</b> están abiertos en un servidor y qué servicio corre en cada uno.</dd>
+        <dt>Cómo se saca</dt><dd><code class="cmd">nmap -sV -oX nmap.xml 192.168.1.10</code> (el <code class="cmd">-oX</code> es lo que pide DefectDojo)</dd>
+        <dt>Hallazgo típico</dt><dd>En el ejemplo oficial aparecen abiertos el <b>21 (FTP)</b>, el <b>25 (correo)</b>, el <b>53 (DNS)</b> y el <b>80 (web)</b>. Un puerto abierto no es una falla en sí: es <b>superficie de ataque</b> que alguien debe justificar.</dd>
+        <dt>Ojo</dt><dd>Solo se escanean equipos <b>propios o con permiso</b>. Escanear redes ajenas puede ser ilegal.</dd>
+      </dl>
+    </div>
+    <div class="alt infra">
+      <span class="meta">Gratis · para servidores web</span>
+      <h3>Nikto</h3>
+      <dl>
+        <dt>Qué revisa</dt><dd>Un <b>servidor web</b>: archivos peligrosos que quedaron expuestos, versiones viejas y cabeceras mal configuradas.</dd>
+        <dt>Cómo se saca</dt><dd><code class="cmd">nikto -h http://localhost:3000 -o nikto.xml -Format xml</code></dd>
+        <dt>Hallazgo típico</dt><dd>En el ejemplo oficial, escaneando <b>OWASP Juice Shop</b>: la cabecera <code class="cmd">access-control-allow-origin: *</code>, que deja que <b>cualquier sitio</b> lea respuestas del servidor. Es muy parecido a lo que encontró ZAP en la demo.</dd>
+      </dl>
+    </div>
+    <div class="alt infra">
+      <span class="meta">Greenbone · gratis</span>
+      <h3>OpenVAS</h3>
+      <dl>
+        <dt>Qué revisa</dt><dd>Va más allá que Nmap: ve los servicios y además <b>prueba miles de vulnerabilidades conocidas</b> contra ellos.</dd>
+        <dt>Cómo se saca</dt><dd>Desde su interfaz web se exporta el reporte en XML o CSV.</dd>
+        <dt>Hallazgo típico</dt><dd>En el ejemplo oficial: <b>"SSH Weak Encryption Algorithms Supported"</b> en el puerto 22, CVSS 4.3 (Medium). El servidor SSH acepta cifrados viejos y débiles.</dd>
+      </dl>
+    </div>
+  </details>
+
+  <details>
+    <summary>Otros DAST, el formato estándar y el comodín</summary>
+    <div class="alt com">
+      <span class="meta">PortSwigger · versión Pro pagada</span>
+      <h3>Burp Suite</h3>
+      <dl>
+        <dt>Qué es</dt><dd>El otro gran DAST junto a ZAP. Lo usan mucho los <b>pentesters</b> porque permite interceptar y modificar cada petición a mano.</dd>
+        <dt>Detalle</dt><dd>DefectDojo recomienda exportar el XML con la petición y la respuesta en <b>Base64</b>, para poder verlas dentro del hallazgo como <b>evidencia</b>.</dd>
+        <dt>ZAP contra Burp</dt><dd>ZAP es <b>gratis y open source</b>, por eso lo usamos. Burp Pro es más pulido para pruebas manuales, pero cuesta.</dd>
+      </dl>
+    </div>
+    <div class="alt plat">
+      <span class="meta">Estándar OASIS</span>
+      <h3>SARIF</h3>
+      <dl>
+        <dt>Qué es</dt><dd>Un <b>formato estándar</b> de reportes de análisis estático. Lo exportan CodeQL (el de GitHub), Semgrep y muchas más.</dd>
+        <dt>Por qué importa</dt><dd>Si una herramienta no tiene lector propio en DefectDojo pero exporta SARIF, <b>igual se puede importar</b>.</dd>
+      </dl>
+    </div>
+    <div class="alt plat">
+      <span class="meta">Incluido en DefectDojo</span>
+      <h3>Generic Findings Import</h3>
+      <dl>
+        <dt>Qué es</dt><dd>Un formato propio de DefectDojo en <b>CSV o JSON</b>.</dd>
+        <dt>Para qué sirve</dt><dd>Para subir hallazgos de una herramienta casera, o de una <b>prueba manual</b> anotada en una hoja de cálculo.</dd>
+      </dl>
+    </div>
+  </details>
+
+  <h3>Mismo flujo para cualquier herramienta</h3>
+  <ol class="steps">
+    <li>Correr la herramienta contra el código, la imagen, el servidor o la app.</li>
+    <li>Guardar el reporte en el formato que pide el lector (JSON, XML, CSV o SARIF).</li>
+    <li>En DefectDojo: el Product, luego el Engagement, luego <b>Import Scan Results</b>, y elegir el <b>Scan type</b> correcto.</li>
+    <li>DefectDojo crea un <b>Test</b> con sus hallazgos, los pasa a su escala de severidad y <b>elimina los repetidos</b>.</li>
+    <li>Desde ahí todos se manejan igual: triage, asignar, Jira, SLA y reportes.</li>
+  </ol>
+
+  <div class="box decir"><span class="t">Si te preguntan "¿y solo funciona con ZAP?"</span>
+    <p>"No. ZAP fue el ejemplo de la demo porque es un DAST gratis de OWASP. DefectDojo tiene unos 370 lectores: por ejemplo Bandit o Semgrep para el código, Trivy para las imágenes de Docker, Gitleaks para contraseñas subidas por error, Checkov para la configuración de la nube y Nmap u OpenVAS para la red. Se importan todos igual, solo cambia el <i>Scan type</i>."</p>
+  </div>
+  <div class="box truco"><span class="t">Truco para recordar los grupos</span>
+    <p><b>"Código, Cajas, Claves, Nube, Red"</b>: código (SAST), cajas o contenedores (Trivy), claves o secretos (Gitleaks), nube o IaC (Checkov) y red (Nmap/OpenVAS). Y ZAP para la app ya funcionando.</p>
+  </div>
+  <div class="box ojo"><span class="t">Si lo quieres mostrar en vivo</span>
+    <p>Descarga del repositorio oficial un ejemplo, por ejemplo <code class="cmd">unittests/scans/gitleaks/gitleaks8_many.json</code>, e impórtalo con Scan type <b>Gitleaks Scan</b> en el mismo engagement de la demo. En segundos tienes un tipo de análisis distinto al de ZAP en la misma pantalla.</p>
+  </div>
+</section>
+
 <!-- ================= MOTOR ================= -->
 <section id="motor">
-  <span class="num">08 · Más a fondo</span>
+  <span class="num">09 · Más a fondo</span>
   <h2>DefectDojo por dentro: lo que casi nadie explica</h2>
 
   <h3>1. Cómo detecta duplicados <span class="tag t-new">EXTRA</span></h3>
@@ -517,7 +750,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var
 
 <!-- ================= CALIDAD ================= -->
 <section id="calidad">
-  <span class="num">09 · Teoría</span>
+  <span class="num">10 · Teoría</span>
   <h2>Cómo se conecta con Calidad de Software</h2>
 
   <h3>La seguridad es un atributo de calidad <span class="tag t-new">EXTRA</span></h3>
@@ -549,9 +782,18 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var
 
 <!-- ================= PREGUNTAS ================= -->
 <section id="preguntas">
-  <span class="num">10 · Defensa</span>
+  <span class="num">11 · Defensa</span>
   <h2>Preguntas difíciles sobre alternativas y a fondo</h2>
   <dl class="qa">
+    <dt>¿DefectDojo solo sirve con ZAP?</dt>
+    <dd>No. Trae unos 370 lectores. ZAP fue el ejemplo de la demo; también se importan Bandit o Semgrep (código), Dependency-Check o Trivy (librerías e imágenes), Gitleaks (secretos), Checkov (nube), Nmap u OpenVAS (red) y cualquier reporte SARIF.</dd>
+
+    <dt>¿Qué pasa si dos herramientas encuentran la misma falla?</dt>
+    <dd>DefectDojo la deduplica: compara datos como el título, la CWE, el archivo o el identificador del hallazgo, y la marca como duplicada en vez de contarla dos veces.</dd>
+
+    <dt>¿Qué hago si mi herramienta no aparece en la lista?</dt>
+    <dd>Si exporta SARIF, se importa como SARIF. Si no, se convierte a CSV o JSON con el formato "Generic Findings Import".</dd>
+
     <dt>¿Qué otras herramientas hacen lo mismo que DefectDojo?</dt>
     <dd>En open source, Faraday, SecObserve y ArcherySec; Dependency-Track pero solo para librerías. En comerciales, DefectDojo Pro, Cisco Vulnerability Management o ThreadFix. Y GitHub y GitLab traen paneles de seguridad propios.</dd>
 
@@ -601,7 +843,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var
 
 <!-- ================= MITOS ================= -->
 <section id="mitos">
-  <span class="num">11 · No te confundas</span>
+  <span class="num">12 · No te confundas</span>
   <h2>Errores comunes al hablar de alternativas</h2>
   <div class="tblwrap"><table>
     <tr><th>Error</th><th>Lo correcto</th></tr>
