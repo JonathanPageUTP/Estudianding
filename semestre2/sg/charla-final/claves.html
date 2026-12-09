@@ -91,6 +91,19 @@ body.practica .s.rev .tt,body.practica .s.rev .x,body.practica .s.rev .m{filter:
 .s{cursor:default}
 body.practica .s{cursor:pointer}
 .secuencia{background:var(--surface);border:1px solid var(--accent);border-radius:12px;padding:14px;margin-top:6px}
+
+#vozPlayer{position:fixed;left:0;right:0;bottom:0;z-index:85;background:rgba(18,13,10,.97);backdrop-filter:blur(8px);
+  border-top:1px solid var(--line);display:none;align-items:center;gap:8px;
+  padding:8px calc(10px + env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) calc(10px + env(safe-area-inset-left,0px))}
+#vozPlayer.show{display:flex}
+#vozPlayer .now{flex:1;min-width:0;font-size:.8rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text-dim)}
+#vozPlayer button{min-width:38px;min-height:38px;border-radius:50%;border:1px solid var(--line);background:var(--surface-2);color:var(--text);font-size:1rem;flex-shrink:0;cursor:pointer}
+#vozPlayer select{background:var(--surface-2);color:var(--text);border:1px solid var(--line);border-radius:10px;font-size:.74rem;padding:4px;flex-shrink:0}
+body.voz-playing{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
+.tts-on{outline:2px solid var(--accent)!important;outline-offset:2px;border-radius:6px}
+.kit-tts{font-size:.72rem;padding:5px 10px;min-height:30px;border-radius:14px;border:1px solid var(--line);
+  background:var(--surface-2);color:var(--text-dim);cursor:pointer;font-weight:700}
+@media (max-width:430px){ #vozPlayer .now{display:none} }
 </style>
 <script>
 (function(){var t=null;try{t=localStorage.getItem("theme")}catch(e){}
@@ -104,14 +117,16 @@ if(!t)t="dark";document.documentElement.setAttribute("data-theme",t);})();
 <a class="icon-btn" href="../../../index.html" aria-label="Inicio" title="Inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5M5 9.5V21h14V9.5M10 21v-6h4v6"/></svg></a>
 </div><nav class="chips"><a href="#g-cuerpo-esfinge">1</a><a href="#g-patas">2</a><a href="#g-cabeza-tocado">3</a><a href="#g-explorador">4</a><a href="#g-entorno">5</a><a href="#g-threejs">6</a><a href="#g-cierre">FIN</a></nav></header>
 <main>
-<button class="btn accent" id="btnPractica" onclick="togglePractica()" style="margin-bottom:14px">🙈 Modo práctica</button>
-<div class="sgroup" id="g-cuerpo-esfinge"><h2><span class="n">1</span> Cuerpo de la esfinge</h2><div class="s"><span class="k">●</span><div class="b">
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px" id="vozControles">
+<button class="btn accent" id="btnPractica" onclick="togglePractica()">🙈 Modo práctica</button>
+</div>
+<div class="sgroup" id="g-cuerpo-esfinge"><h2><span class="ttl"><span class="n">1</span> Cuerpo de la esfinge</span><span class="secbtn"></span></h2><div class="s"><span class="k">●</span><div class="b">
 <div class="tt">Subdivision Surface</div><div class="x">Punto: Cuerpo de la esfinge</div>
 </div></div><div class="s"><span class="k">●</span><div class="b">
 <div class="tt">Shade Smooth</div><div class="x">Punto: Cuerpo de la esfinge</div>
 </div></div><div class="s"><span class="k">●</span><div class="b">
 <div class="tt">Cubo escalado</div><div class="x">Punto: Cuerpo de la esfinge</div>
-</div></div></div><div class="sgroup" id="g-patas"><h2><span class="n">2</span> Patas: rodilla y dedos</h2><div class="s"><span class="k">●</span><div class="b">
+</div></div></div><div class="sgroup" id="g-patas"><h2><span class="ttl"><span class="n">2</span> Patas: rodilla y dedos</span><span class="secbtn"></span></h2><div class="s"><span class="k">●</span><div class="b">
 <div class="tt">Cono (radio1/radio2)</div><div class="x">Punto: Patas: rodilla y dedos</div>
 </div></div><div class="s"><span class="k">●</span><div class="b">
 <div class="tt">Toro</div><div class="x">Punto: Patas: rodilla y dedos</div>
@@ -119,19 +134,19 @@ if(!t)t="dark";document.documentElement.setAttribute("data-theme",t);})();
 <div class="tt">Metallic</div><div class="x">Punto: Patas: rodilla y dedos</div>
 </div></div><div class="s"><span class="k">●</span><div class="b">
 <div class="tt">Roughness</div><div class="x">Punto: Patas: rodilla y dedos</div>
-</div></div></div><div class="sgroup" id="g-cabeza-tocado"><h2><span class="n">3</span> Cabeza y tocado con nodos</h2><div class="s"><span class="k">●</span><div class="b">
+</div></div></div><div class="sgroup" id="g-cabeza-tocado"><h2><span class="ttl"><span class="n">3</span> Cabeza y tocado con nodos</span><span class="secbtn"></span></h2><div class="s"><span class="k">●</span><div class="b">
 <div class="tt">Wave Texture</div><div class="x">Punto: Cabeza y tocado con nodos</div>
 </div></div><div class="s"><span class="k">●</span><div class="b">
 <div class="tt">Color Ramp (modo Constant)</div><div class="x">Punto: Cabeza y tocado con nodos</div>
 </div></div><div class="s"><span class="k">●</span><div class="b">
 <div class="tt">Nodos de materiales</div><div class="x">Punto: Cabeza y tocado con nodos</div>
-</div></div></div><div class="sgroup" id="g-explorador"><h2><span class="n">4</span> El explorador</h2><div class="s"><span class="k">●</span><div class="b">
+</div></div></div><div class="sgroup" id="g-explorador"><h2><span class="ttl"><span class="n">4</span> El explorador</span><span class="secbtn"></span></h2><div class="s"><span class="k">●</span><div class="b">
 <div class="tt">Torso en dos esferas</div><div class="x">Punto: El explorador</div>
 </div></div><div class="s"><span class="k">●</span><div class="b">
 <div class="tt">Codo / rodilla (joint)</div><div class="x">Punto: El explorador</div>
 </div></div><div class="s"><span class="k">●</span><div class="b">
 <div class="tt">Diseño original</div><div class="x">Punto: El explorador</div>
-</div></div></div><div class="sgroup" id="g-entorno"><h2><span class="n">5</span> Arena, iluminación y cámara</h2><div class="s"><span class="k">●</span><div class="b">
+</div></div></div><div class="sgroup" id="g-entorno"><h2><span class="ttl"><span class="n">5</span> Arena, iluminación y cámara</span><span class="secbtn"></span></h2><div class="s"><span class="k">●</span><div class="b">
 <div class="tt">Noise Texture</div><div class="x">Punto: Arena, iluminación y cámara</div>
 </div></div><div class="s"><span class="k">●</span><div class="b">
 <div class="tt">Bump</div><div class="x">Punto: Arena, iluminación y cámara</div>
@@ -139,7 +154,7 @@ if(!t)t="dark";document.documentElement.setAttribute("data-theme",t);})();
 <div class="tt">Sun Light</div><div class="x">Punto: Arena, iluminación y cámara</div>
 </div></div><div class="s"><span class="k">●</span><div class="b">
 <div class="tt">Track To</div><div class="x">Punto: Arena, iluminación y cámara</div>
-</div></div></div><div class="sgroup" id="g-threejs"><h2><span class="n">6</span> Exportación a Three.js</h2><div class="s"><span class="k">●</span><div class="b">
+</div></div></div><div class="sgroup" id="g-threejs"><h2><span class="ttl"><span class="n">6</span> Exportación a Three.js</span><span class="secbtn"></span></h2><div class="s"><span class="k">●</span><div class="b">
 <div class="tt">glTF / .glb</div><div class="x">Punto: Exportación a Three.js</div>
 </div></div><div class="s"><span class="k">●</span><div class="b">
 <div class="tt">GLTFLoader</div><div class="x">Punto: Exportación a Three.js</div>
@@ -178,6 +193,23 @@ document.querySelectorAll(".s").forEach(function(s){
     if(document.body.classList.contains("practica")) s.classList.toggle("rev");
   });
 });
+</script>
+
+<script src="audio/voz.js"></script>
+<script>
+(function(){
+  if(!window.Voz) return;
+  Voz.init({
+    sections: Array.prototype.slice.call(document.querySelectorAll(".sgroup")),
+    target: function(sec){ return sec.querySelector(".secbtn"); },
+    key: function(sec){ return sec.id; },
+    title: function(sec){ var t=sec.querySelector(".ttl"); return t?t.textContent:""; },
+    allTarget: document.getElementById("vozControles"),
+    rateKey: "sg_charlafinal_tts_rate",
+    artist: "El explorador y la Esfinge"
+    ,blocks: ".tt, .x"
+  });
+})();
 </script>
 
 </body>
