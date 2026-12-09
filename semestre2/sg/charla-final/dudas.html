@@ -80,6 +80,21 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 .qa{scroll-margin-top:170px}
 .qa .para{margin-bottom:8px}
 .qa .mnemo{margin-top:6px}
+
+#vozPlayer{position:fixed;left:0;right:0;bottom:0;z-index:85;background:rgba(18,13,10,.97);backdrop-filter:blur(8px);
+  border-top:1px solid var(--line);display:none;align-items:center;gap:8px;
+  padding:8px calc(10px + env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) calc(10px + env(safe-area-inset-left,0px))}
+#vozPlayer.show{display:flex}
+#vozPlayer .now{flex:1;min-width:0;font-size:.8rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text-dim)}
+#vozPlayer button{min-width:38px;min-height:38px;border-radius:50%;border:1px solid var(--line);background:var(--surface-2);color:var(--text);font-size:1rem;flex-shrink:0;cursor:pointer}
+#vozPlayer select{background:var(--surface-2);color:var(--text);border:1px solid var(--line);border-radius:10px;font-size:.74rem;padding:4px;flex-shrink:0}
+body.voz-playing{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
+.tts-on{outline:2px solid var(--accent)!important;outline-offset:2px;border-radius:6px}
+.kit-tts{font-size:.72rem;padding:5px 10px;min-height:30px;border-radius:14px;border:1px solid var(--line);
+  background:var(--surface-2);color:var(--text-dim);cursor:pointer;font-weight:700}
+@media (max-width:430px){ #vozPlayer .now{display:none} }
+.card .sh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 8px}
+.card .sh h3{margin:0}
 </style>
 <script>
 (function(){var t=null;try{t=localStorage.getItem("theme")}catch(e){}
@@ -94,6 +109,7 @@ if(!t)t="dark";document.documentElement.setAttribute("data-theme",t);})();
 </div></header>
 <main>
 <p style="color:var(--text-dim);font-size:.9rem;margin-top:0">Preguntas que surgieron preparando la charla · El explorador y la Esfinge</p>
+<div id="vozControles" style="display:flex;justify-content:flex-end;margin-bottom:10px"></div>
 <input class="search" id="buscar" placeholder="🔍 Buscar en mis dudas…" style="display:none">
 <div id="lista">
 <div class="empty">
@@ -102,10 +118,12 @@ if(!t)t="dark";document.documentElement.setAttribute("data-theme",t);})();
 </div>
 </div>
 <!--
-Plantilla para cada duda nueva (copiar y llenar, dentro de #lista, antes del <div class="empty">):
+Plantilla para cada duda nueva (copiar y llenar, dentro de #lista, antes del <div class="empty">).
+El span.ttl es importante: el boton de audio se agrega dentro del <summary>,
+y sin ese span el nombre "🔊 Escuchar" se mezclaria con el titulo leido.
 
 <details class="qa" id="duda01">
-<summary>#01 · <título corto de la duda></summary>
+<summary><span class="ttl">#01 · <título corto de la duda></span></summary>
 <div class="body">
 <p class="para"><b>Tema:</b> <punto de la charla al que pertenece></p>
 <p class="para"><idea en una frase></p>
@@ -119,6 +137,23 @@ Plantilla para cada duda nueva (copiar y llenar, dentro de #lista, antes del <di
 -->
 </div>
 </main>
+
+<script src="audio/voz.js"></script>
+<script>
+(function(){
+  if(!window.Voz) return;
+  Voz.init({
+    sections: Array.prototype.slice.call(document.querySelectorAll("#lista details.qa")),
+    target: function(sec){ return sec.querySelector("summary"); },
+    key: function(sec){ return sec.id; },
+    title: function(sec){ var t=sec.querySelector(".ttl"); return t?t.textContent:""; },
+    allTarget: document.getElementById("vozControles"),
+    rateKey: "sg_charlafinal_tts_rate",
+    artist: "El explorador y la Esfinge"
+    ,blocks: ".para, li, .mnemo"
+  });
+})();
+</script>
 
 </body>
 </html>
