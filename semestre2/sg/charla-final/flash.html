@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+<title>FlashCards | El explorador y la Esfinge</title>
+<style>
+:root{
+  --bg:#120d0a; --bg-grid:#170f0a; --surface:#1c140f; --surface-2:#241a12;
+  --line:#3a2a1c; --line-soft:#2a1f15;
+  --text:#f5ece0; --text-dim:#c9b9a5; --text-faint:#8a7762;
+  --accent:#f0a94e; --accent-dim:#4a3312; --cyan:#6fd1c9; --cyan-dim:#163a35;
+  --amber:#f5b942; --amber-dim:#4a3510; --red:#f3866f; --red-dim:#4a2318;
+  --mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",Menlo,monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:116px}
+body{margin:0;font-family:var(--sans);color:var(--text);background:var(--bg);
+  background-image:linear-gradient(var(--bg-grid) 1px,transparent 1px),linear-gradient(90deg,var(--bg-grid) 1px,transparent 1px);
+  background-size:28px 28px;font-size:clamp(15px,1rem + .2vw,18px);line-height:1.55;overflow-wrap:anywhere;overflow-x:clip;
+  padding-bottom:calc(32px + env(safe-area-inset-bottom,0px))}
+a{color:var(--cyan)}
+button,input{font-family:inherit}
+header.top{position:sticky;top:0;z-index:50;background:rgba(18,13,10,.95);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px}
+.hd{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:10px}
+.hd h1{margin:0;font-size:clamp(1rem,.95rem + .6vw,1.3rem);flex:1;overflow-wrap:anywhere}
+.hd h1 small{display:block;font-family:var(--mono);font-size:.68rem;color:var(--text-faint);font-weight:400;letter-spacing:.04em}
+.icon-btn{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;
+  border:1px solid var(--line);border-radius:22px;color:var(--text);text-decoration:none;background:var(--surface);
+  flex-shrink:0;cursor:pointer;padding:0}
+.icon-btn svg{width:20px;height:20px}
+@media (hover:hover){ .icon-btn:hover{border-color:var(--accent)} }
+nav.chips{max-width:1100px;margin:8px auto 0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+nav.chips::-webkit-scrollbar{display:none}
+nav.chips a,nav.chips button{flex-shrink:0;font-size:.74rem;font-weight:700;text-decoration:none;color:var(--text-dim);
+  background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:7px 11px;cursor:pointer}
+nav.chips a.on,nav.chips button.on{border-color:var(--accent);color:var(--text);background:var(--accent-dim)}
+main{max-width:1100px;margin:0 auto;padding:16px}
+.seg{display:flex;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:4px;margin:10px auto;max-width:1100px}
+.seg button{flex:1;min-height:40px;background:transparent;border:0;color:var(--text-dim);border-radius:10px;font:700 .82rem var(--sans);cursor:pointer}
+.seg button.on{background:var(--accent-dim);color:var(--text)}
+.banner{max-width:1100px;margin:0 auto 10px;background:var(--amber-dim);border:1px solid #5c4515;border-radius:12px;
+  padding:9px 12px;font-size:.82rem;color:var(--text)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:14px}
+.card h2,.card h3{margin:0 0 8px}
+.pill{display:inline-block;font-family:var(--mono);font-size:.7rem;font-weight:800;color:#1a1208;background:var(--accent);
+  border-radius:8px;padding:2px 9px}
+.k-chip{display:inline-block;background:var(--cyan-dim);color:var(--cyan);border:1px solid #1f5c54;border-radius:20px;
+  padding:4px 10px;font-size:.78rem;font-weight:700;margin:2px 4px 2px 0}
+.mnemo{margin-top:8px;background:var(--amber-dim);border:1px solid #5c4515;border-radius:10px;padding:8px 10px;font-size:.86rem}
+.mnemo b{color:var(--amber)}
+.tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.86rem}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line-soft);text-align:left;vertical-align:top}
+th{font-family:var(--mono);font-size:.7rem;color:var(--accent);letter-spacing:.05em;background:var(--surface-2)}
+td{color:var(--text-dim)}
+td b{color:var(--text)}
+.btn{min-height:44px;background:var(--surface-2);border:1px solid var(--line);color:var(--text);border-radius:20px;
+  font:700 .85rem var(--sans);padding:0 16px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+.btn.accent{background:var(--accent-dim);border-color:var(--accent);color:var(--text)}
+@media (hover:hover){ .btn:hover{border-color:var(--accent)} }
+details{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:0;margin-bottom:10px;overflow:hidden}
+details summary{cursor:pointer;padding:12px 14px;font-weight:700;list-style:none;display:flex;align-items:center;gap:8px}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"▸";color:var(--accent);transition:transform .2s}
+details[open] summary::before{transform:rotate(90deg)}
+details .body{padding:0 14px 14px}
+blockquote.q{margin:8px 0;padding:8px 12px;border-left:3px solid var(--accent);background:var(--surface-2);
+  border-radius:0 10px 10px 0;font-size:.9rem;color:var(--text-dim)}
+footer.ft{max-width:1100px;margin:20px auto 0;padding:0 16px;font-size:.78rem;color:var(--text-faint);text-align:center}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} *,*::before,*::after{transition:none!important;animation:none!important} }
+@media (min-width:1024px){ body.has-sidebar main{display:grid;grid-template-columns:220px 1fr;gap:20px;align-items:start;max-width:1200px} .sidebar{position:sticky;top:110px} }
+.sidebar{display:none}
+@media (min-width:1024px){ .sidebar{display:block;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px} .sidebar a{display:block;padding:8px 10px;border-radius:8px;color:var(--text-dim);text-decoration:none;font-size:.84rem} .sidebar a:hover,.sidebar a.on{background:var(--accent-dim);color:var(--text)} }
+
+body.flashpage{height:100svh;height:100vh;overflow:hidden;display:flex;flex-direction:column}
+.ftabs{display:flex;gap:6px;overflow-x:auto;padding:8px 14px;background:var(--surface);border-bottom:1px solid var(--line)}
+.ftabs button{flex-shrink:0;font-size:.76rem;font-weight:700;color:var(--text-dim);background:var(--bg);
+  border:1px solid var(--line);border-radius:20px;padding:6px 10px}
+.ftabs button.on{border-color:var(--accent);color:var(--text);background:var(--accent-dim)}
+.fwrap{flex:1;display:flex;flex-direction:column;padding:10px 14px;overflow:hidden;min-height:0}
+.counter{text-align:center;font-family:var(--mono);color:var(--text-faint);font-size:.8rem;margin-bottom:8px}
+.cardz{flex:1;min-height:150px;perspective:1000px;margin-bottom:10px}
+.cardz-in{position:relative;width:100%;height:100%;transition:transform .35s;transform-style:preserve-3d;cursor:pointer}
+.cardz.flip .cardz-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;background:var(--surface);border:1px solid var(--line);
+  border-radius:16px;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;overflow-y:auto}
+.face.back{transform:rotateY(180deg);background:var(--surface-2)}
+.face .cat{position:absolute;top:10px;left:14px;font-family:var(--mono);font-size:.68rem;color:var(--accent)}
+.face p{margin:0;font-size:1.05rem}
+.fbtns{display:flex;gap:8px;margin-bottom:8px}
+.fbtns button{flex:1;min-height:46px;border-radius:14px;border:1px solid var(--line);font:700 .9rem var(--sans);cursor:pointer}
+.fbtns .dificil{background:var(--red-dim);color:var(--red);border-color:#5c2a2a}
+.fbtns .aprendida{background:var(--accent-dim);color:var(--accent);border-color:var(--accent)}
+.frow{display:flex;justify-content:space-between;align-items:center;font-size:.76rem;color:var(--text-faint)}
+.gear{min-width:40px;min-height:40px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--text)}
+#panel{display:none;background:var(--surface);border-top:1px solid var(--line);padding:12px 14px}
+#panel.on{display:block}
+#panel label{display:flex;justify-content:space-between;align-items:center;font-size:.84rem;margin-bottom:8px}
+#panel input[type=date]{background:var(--surface-2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:4px 8px}
+</style>
+<script>
+(function(){var t=null;try{t=localStorage.getItem("theme")}catch(e){}
+if(!t)t="dark";document.documentElement.setAttribute("data-theme",t);})();
+</script>
+</head>
+<body>
+<header class="top"><div class="hd">
+<a class="icon-btn" href="../index.html" aria-label="Volver" title="Volver"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></a>
+<h1>El explorador y la Esfinge<small>FlashCards</small></h1>
+<a class="icon-btn" href="../../../index.html" aria-label="Inicio" title="Inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5M5 9.5V21h14V9.5M10 21v-6h4v6"/></svg></a>
+</div></header>
+<div class="ftabs" id="tabs">
+<button data-f="hoy" class="on">📅 Hoy · <span id="cntHoy">0</span></button>
+<button data-f="todas">Todas</button>
+<button data-f="repasar">Por repasar</button>
+<button data-f="aprendidas">Aprendidas</button>
+</div>
+<div class="fwrap">
+<div class="counter" id="counter">0 de 0</div>
+<div class="cardz" id="cardz"><div class="cardz-in" id="cardzIn">
+<div class="face front"><span class="cat" id="catF"></span><p id="qText"></p></div>
+<div class="face back"><span class="cat" id="catB"></span><p id="aText"></p></div>
+</div></div>
+<div class="fbtns">
+<button class="dificil" onclick="marcar('dificil')">✗ Difícil</button>
+<button class="aprendida" onclick="marcar('aprendida')">✓ Aprendida</button>
+</div>
+<div class="frow">
+<span id="vacio" style="display:none">Sin tarjetas en esta pestaña 🎉</span>
+<button class="gear" onclick="togglePanel()" aria-label="Opciones">⚙️</button>
+<button class="btn" style="font-size:.74rem;padding:0 10px;min-height:36px" onclick="exportar()">⬇️ Exportar a Anki</button>
+</div>
+</div>
+<div id="panel">
+<label>Fecha de la charla <input type="date" id="fechaCharla"></label>
+<p style="font-size:.78rem;color:var(--text-faint);margin:0">Atajos en PC: ← → navegar, espacio girar, 1 difícil, 2 aprendida.</p>
+</div>
+
+<script>
+document.body.classList.add("flashpage");
+var CARDS = [{"cat": "0 · Intro", "q": "¿Qué es el proyecto en una frase?", "a": "Un explorador de diseño propio montado sobre una esfinge de piedra, corriendo por el desierto, modelado en Blender con box modeling."}, {"cat": "0 · Intro", "q": "¿Qué motor de render se usó?", "a": "Eevee."}, {"cat": "1 · Cuerpo", "q": "¿Con qué figura empieza el cuerpo de la esfinge?", "a": "Una caja (cubo) estirada."}, {"cat": "1 · Cuerpo", "q": "¿Qué dos esferas le dan forma de torso de león?", "a": "Una esfera más ancha adelante (pecho) y otra atrás (cadera)."}, {"cat": "1 · Cuerpo", "q": "¿Qué modificador redondea las caras planas?", "a": "Subdivision Surface, junto con Shade Smooth."}, {"cat": "1 · Cuerpo", "q": "¿Qué punto va después de Cuerpo?", "a": "Patas: rodilla y dedos."}, {"cat": "1 · Cuerpo", "q": "¿Con qué frase paso de Cuerpo a Patas?", "a": "\"Con el cuerpo listo, sigamos con las patas.\""}, {"cat": "2 · Patas", "q": "¿Qué figura se usa para cada pata?", "a": "Un cono con dos radios distintos (grueso arriba, delgado abajo)."}, {"cat": "2 · Patas", "q": "¿Qué rompe la línea recta de la pata a la mitad?", "a": "Una esfera chiquita que hace de rodilla."}, {"cat": "2 · Patas", "q": "¿Cómo están hechos los dedos?", "a": "Tres bolitas pequeñas en la punta de la pata."}, {"cat": "2 · Patas", "q": "¿Qué material tiene el brazalete del tobillo?", "a": "Un toro (anillo) con Metallic al 100%."}, {"cat": "2 · Patas", "q": "¿Con qué frase paso de Patas a Cabeza?", "a": "\"Ahora subimos a la cabeza y el tocado.\""}, {"cat": "3 · Cabeza", "q": "¿Cómo se generan las rayas del tocado?", "a": "Con un nodo Wave Texture, sin pintar nada a mano."}, {"cat": "3 · Cabeza", "q": "¿Qué nodo asigna los dos colores exactos a las rayas?", "a": "Un Color Ramp en modo Constant."}, {"cat": "3 · Cabeza", "q": "¿Qué material comparten collar, barba y brazaletes?", "a": "Dorado metálico (Metallic 1.0)."}, {"cat": "3 · Cabeza", "q": "¿Con qué frase paso de Cabeza a Explorador?", "a": "\"Pasemos al jinete: el explorador.\""}, {"cat": "4 · Explorador", "q": "¿Cómo está hecho el torso del explorador?", "a": "Dos esferas encimadas: cintura angosta y pecho ancho."}, {"cat": "4 · Explorador", "q": "¿Qué recurso comparten brazos, piernas y patas?", "a": "Un cono que se adelgaza con una esfera de codo o rodilla en el medio."}, {"cat": "4 · Explorador", "q": "¿Por qué el explorador es un personaje original?", "a": "Para poder usar el render en portafolio sin problemas de derechos de autor."}, {"cat": "4 · Explorador", "q": "¿Con qué frase paso de Explorador a Entorno?", "a": "\"Ya con los dos personajes armados, falta el entorno: arena, luz y cámara.\""}, {"cat": "5 · Entorno", "q": "¿Qué textura da el granulado de la arena?", "a": "Noise Texture, sin pintar nada a mano."}, {"cat": "5 · Entorno", "q": "¿Cómo están hechas las dunas de fondo?", "a": "Esferas gigantes aplastadas y enterradas a medias en el suelo."}, {"cat": "5 · Entorno", "q": "¿Qué figura se usa para las pirámides?", "a": "Conos de 4 lados (en vez de conos redondos)."}, {"cat": "5 · Entorno", "q": "¿Qué luz simula el sol del desierto?", "a": "Un único objeto Sun (Sol) inclinado."}, {"cat": "5 · Entorno", "q": "¿Qué hace el constraint Track To en la cámara?", "a": "La hace apuntar siempre a un punto fijo, aunque se mueva la cámara."}, {"cat": "5 · Entorno", "q": "¿Con qué frase paso de Entorno a Three.js?", "a": "\"Por último, llevemos esto a la web con Three.js.\""}, {"cat": "6 · Three.js", "q": "¿En qué formato se exporta el modelo?", "a": ".glb (glTF binario)."}, {"cat": "6 · Three.js", "q": "¿Qué clase de Three.js carga el .glb?", "a": "GLTFLoader."}, {"cat": "6 · Three.js", "q": "¿Qué permite girar el modelo con el mouse?", "a": "OrbitControls."}, {"cat": "6 · Three.js", "q": "¿Qué se pierde al exportar a la web?", "a": "Las texturas hechas con nodos (rayas, arena): se ven de color sólido."}, {"cat": "FIN · Cierre", "q": "¿Con qué se generó toda la escena?", "a": "Un script de Python que arma cada figura por código."}, {"cat": "FIN · Cierre", "q": "¿Qué fue lo que más se aprendió?", "a": "A armar anatomía creíble solo con figuras básicas: conos que se adelgazan, esferas de articulación y nodos de materiales."}];
+var K_PROG = "sg_charlafinal_flash_prog", K_FECHA = "sg_charlafinal_fecha";
+function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function hoyISO(){ var d=new Date(); return d.toISOString().slice(0,10); }
+function sumarDias(iso,n){ var d=new Date(iso+"T00:00:00"); d.setDate(d.getDate()+n); return d.toISOString().slice(0,10); }
+
+var prog = {};
+try{ prog = JSON.parse(lsGet(K_PROG) || "{}"); }catch(e){ prog = {}; }
+CARDS.forEach(function(c,i){
+  c.id = i;
+  if(!prog[i]) prog[i] = {estado:"nueva", proximo: hoyISO()};
+});
+function guardarProg(){ lsSet(K_PROG, JSON.stringify(prog)); }
+
+var catFilter = null;
+(function(){
+  var h = location.hash.replace("#cat-","");
+  if(h) catFilter = h;
+})();
+
+var filtro = "hoy";
+var idx = 0, flipped = false;
+var deck = [];
+
+function calcDeck(){
+  var hoy = hoyISO();
+  deck = CARDS.filter(function(c){
+    if(catFilter && c.cat.toLowerCase().indexOf(catFilter) === -1) return false;
+    var p = prog[c.id];
+    if(filtro === "hoy") return p.proximo <= hoy && p.estado !== "aprendida-final";
+    if(filtro === "todas") return true;
+    if(filtro === "repasar") return p.estado === "dificil";
+    if(filtro === "aprendidas") return p.estado && p.estado.indexOf("aprendida") === 0;
+    return true;
+  });
+  idx = 0;
+}
+function cntHoy(){
+  var hoy = hoyISO();
+  return CARDS.filter(function(c){ return prog[c.id].proximo <= hoy; }).length;
+}
+
+function render(){
+  document.getElementById("cntHoy").textContent = cntHoy();
+  var vacio = deck.length === 0;
+  document.getElementById("vacio").style.display = vacio ? "inline" : "none";
+  document.getElementById("cardz").style.display = vacio ? "none" : "block";
+  document.querySelector(".fbtns").style.display = vacio ? "none" : "flex";
+  if(vacio){ document.getElementById("counter").textContent = "0 de 0"; return; }
+  if(idx >= deck.length) idx = 0;
+  var c = deck[idx];
+  document.getElementById("counter").textContent = (idx+1) + " de " + deck.length;
+  document.getElementById("catF").textContent = c.cat;
+  document.getElementById("catB").textContent = c.cat;
+  document.getElementById("qText").textContent = c.q;
+  document.getElementById("aText").textContent = c.a;
+  flipped = false;
+  document.getElementById("cardz").classList.remove("flip");
+}
+function girar(){ flipped = !flipped; document.getElementById("cardz").classList.toggle("flip", flipped); }
+function siguiente(){ if(deck.length===0) return; idx = (idx+1) % deck.length; render(); }
+function marcar(tipo){
+  if(deck.length===0) return;
+  var c = deck[idx];
+  var p = prog[c.id];
+  if(tipo === "dificil"){
+    p.estado = "dificil"; p.proximo = hoyISO();
+  } else {
+    var pasos = {nueva:1, dificil:1, "aprendida-1":3, "aprendida-3":7, "aprendida-7":14, "aprendida-14":14};
+    var dias = pasos[p.estado] || 1;
+    var nuevoEstado = p.estado==="aprendida-1"?"aprendida-3":p.estado==="aprendida-3"?"aprendida-7":p.estado==="aprendida-7"?"aprendida-14":"aprendida-1";
+    p.estado = nuevoEstado; p.proximo = sumarDias(hoyISO(), dias);
+  }
+  guardarProg();
+  calcDeck();
+  render();
+}
+document.getElementById("cardzIn").addEventListener("click", girar);
+document.querySelectorAll(".ftabs button").forEach(function(b){
+  b.addEventListener("click", function(){
+    document.querySelectorAll(".ftabs button").forEach(function(x){x.classList.remove("on")});
+    b.classList.add("on");
+    filtro = b.getAttribute("data-f");
+    calcDeck(); render();
+  });
+});
+function togglePanel(){ document.getElementById("panel").classList.toggle("on"); }
+var fechaInput = document.getElementById("fechaCharla");
+fechaInput.value = lsGet(K_FECHA) || "";
+fechaInput.addEventListener("change", function(){ lsSet(K_FECHA, fechaInput.value); });
+function exportar(){
+  var tsv = CARDS.map(function(c){ return c.q.replace(/\t/g," ") + "\t" + c.a.replace(/\t/g," "); }).join("\n");
+  var blob = new Blob([tsv], {type:"text/tab-separated-values"});
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "flashcards_sg_charla_final.tsv";
+  document.body.appendChild(a); a.click(); a.remove();
+}
+document.addEventListener("keydown", function(ev){
+  if(ev.target.tagName === "INPUT") return;
+  if(ev.key === "ArrowRight") siguiente();
+  else if(ev.key === "ArrowLeft"){ idx = (idx-1+deck.length)%deck.length; render(); }
+  else if(ev.key === " "){ ev.preventDefault(); girar(); }
+  else if(ev.key === "1") marcar("dificil");
+  else if(ev.key === "2") marcar("aprendida");
+});
+calcDeck(); render();
+</script>
+
+</body>
+</html>

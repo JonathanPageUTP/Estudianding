@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+<title>Guion | El explorador y la Esfinge</title>
+<style>
+:root{
+  --bg:#120d0a; --bg-grid:#170f0a; --surface:#1c140f; --surface-2:#241a12;
+  --line:#3a2a1c; --line-soft:#2a1f15;
+  --text:#f5ece0; --text-dim:#c9b9a5; --text-faint:#8a7762;
+  --accent:#f0a94e; --accent-dim:#4a3312; --cyan:#6fd1c9; --cyan-dim:#163a35;
+  --amber:#f5b942; --amber-dim:#4a3510; --red:#f3866f; --red-dim:#4a2318;
+  --mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",Menlo,monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:116px}
+body{margin:0;font-family:var(--sans);color:var(--text);background:var(--bg);
+  background-image:linear-gradient(var(--bg-grid) 1px,transparent 1px),linear-gradient(90deg,var(--bg-grid) 1px,transparent 1px);
+  background-size:28px 28px;font-size:clamp(15px,1rem + .2vw,18px);line-height:1.55;overflow-wrap:anywhere;overflow-x:clip;
+  padding-bottom:calc(32px + env(safe-area-inset-bottom,0px))}
+a{color:var(--cyan)}
+button,input{font-family:inherit}
+header.top{position:sticky;top:0;z-index:50;background:rgba(18,13,10,.95);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px}
+.hd{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:10px}
+.hd h1{margin:0;font-size:clamp(1rem,.95rem + .6vw,1.3rem);flex:1;overflow-wrap:anywhere}
+.hd h1 small{display:block;font-family:var(--mono);font-size:.68rem;color:var(--text-faint);font-weight:400;letter-spacing:.04em}
+.icon-btn{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;
+  border:1px solid var(--line);border-radius:22px;color:var(--text);text-decoration:none;background:var(--surface);
+  flex-shrink:0;cursor:pointer;padding:0}
+.icon-btn svg{width:20px;height:20px}
+@media (hover:hover){ .icon-btn:hover{border-color:var(--accent)} }
+nav.chips{max-width:1100px;margin:8px auto 0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+nav.chips::-webkit-scrollbar{display:none}
+nav.chips a,nav.chips button{flex-shrink:0;font-size:.74rem;font-weight:700;text-decoration:none;color:var(--text-dim);
+  background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:7px 11px;cursor:pointer}
+nav.chips a.on,nav.chips button.on{border-color:var(--accent);color:var(--text);background:var(--accent-dim)}
+main{max-width:1100px;margin:0 auto;padding:16px}
+.seg{display:flex;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:4px;margin:10px auto;max-width:1100px}
+.seg button{flex:1;min-height:40px;background:transparent;border:0;color:var(--text-dim);border-radius:10px;font:700 .82rem var(--sans);cursor:pointer}
+.seg button.on{background:var(--accent-dim);color:var(--text)}
+.banner{max-width:1100px;margin:0 auto 10px;background:var(--amber-dim);border:1px solid #5c4515;border-radius:12px;
+  padding:9px 12px;font-size:.82rem;color:var(--text)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:14px}
+.card h2,.card h3{margin:0 0 8px}
+.pill{display:inline-block;font-family:var(--mono);font-size:.7rem;font-weight:800;color:#1a1208;background:var(--accent);
+  border-radius:8px;padding:2px 9px}
+.k-chip{display:inline-block;background:var(--cyan-dim);color:var(--cyan);border:1px solid #1f5c54;border-radius:20px;
+  padding:4px 10px;font-size:.78rem;font-weight:700;margin:2px 4px 2px 0}
+.mnemo{margin-top:8px;background:var(--amber-dim);border:1px solid #5c4515;border-radius:10px;padding:8px 10px;font-size:.86rem}
+.mnemo b{color:var(--amber)}
+.tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.86rem}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line-soft);text-align:left;vertical-align:top}
+th{font-family:var(--mono);font-size:.7rem;color:var(--accent);letter-spacing:.05em;background:var(--surface-2)}
+td{color:var(--text-dim)}
+td b{color:var(--text)}
+.btn{min-height:44px;background:var(--surface-2);border:1px solid var(--line);color:var(--text);border-radius:20px;
+  font:700 .85rem var(--sans);padding:0 16px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+.btn.accent{background:var(--accent-dim);border-color:var(--accent);color:var(--text)}
+@media (hover:hover){ .btn:hover{border-color:var(--accent)} }
+details{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:0;margin-bottom:10px;overflow:hidden}
+details summary{cursor:pointer;padding:12px 14px;font-weight:700;list-style:none;display:flex;align-items:center;gap:8px}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"▸";color:var(--accent);transition:transform .2s}
+details[open] summary::before{transform:rotate(90deg)}
+details .body{padding:0 14px 14px}
+blockquote.q{margin:8px 0;padding:8px 12px;border-left:3px solid var(--accent);background:var(--surface-2);
+  border-radius:0 10px 10px 0;font-size:.9rem;color:var(--text-dim)}
+footer.ft{max-width:1100px;margin:20px auto 0;padding:0 16px;font-size:.78rem;color:var(--text-faint);text-align:center}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} *,*::before,*::after{transition:none!important;animation:none!important} }
+@media (min-width:1024px){ body.has-sidebar main{display:grid;grid-template-columns:220px 1fr;gap:20px;align-items:start;max-width:1200px} .sidebar{position:sticky;top:110px} }
+.sidebar{display:none}
+@media (min-width:1024px){ .sidebar{display:block;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px} .sidebar a{display:block;padding:8px 10px;border-radius:8px;color:var(--text-dim);text-decoration:none;font-size:.84rem} .sidebar a:hover,.sidebar a.on{background:var(--accent-dim);color:var(--text)} }
+
+.block{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:14px;scroll-margin-top:170px}
+.block.cierre{border-color:var(--accent)}
+.block .bh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.block .bh .num{font-family:var(--mono);font-weight:800;background:var(--accent);color:#1a1208;border-radius:8px;padding:2px 9px;font-size:.78rem}
+.block .bh .tt{font-weight:700;flex:1}
+.block .bh .tm{font-family:var(--mono);font-size:.74rem;color:var(--text-faint);white-space:nowrap}
+.block .obj{color:var(--text-dim);font-size:.86rem;margin:0 0 10px;font-style:italic}
+.block ul.decir{margin:0 0 10px;padding-left:20px}
+.block ul.decir li{margin:5px 0;color:var(--text)}
+.block .claves-row{margin-bottom:8px}
+.block .dato{background:var(--surface-2);border:1px solid var(--line-soft);border-radius:10px;padding:8px 10px;font-size:.85rem;color:var(--text-dim);margin-bottom:8px}
+.block .dato b{color:var(--text)}
+.block .trans{font-size:.86rem;color:var(--cyan);margin:8px 0 0;padding-top:8px;border-top:1px dashed var(--line-soft)}
+.block .pausa{display:none;font-size:.8rem;color:var(--amber);margin-top:8px;padding:6px 8px;background:var(--amber-dim);border-radius:8px}
+body[data-modo="transporte"] .block .pausa{display:block}
+body[data-modo="transporte"] .block .decir,
+body[data-modo="transporte"] .block .dato{display:none}
+body[data-modo="transporte"] .block[data-open="1"] .decir,
+body[data-modo="transporte"] .block[data-open="1"] .dato{display:block}
+body[data-modo="transporte"] .block .bh{cursor:pointer}
+.recuerda{margin-top:10px;border-top:1px dashed var(--line-soft);padding-top:10px}
+.recuerda p{font-size:.84rem;color:var(--amber);margin:0 0 6px;font-weight:700}
+.recuerda details{background:var(--surface-2);margin-bottom:6px}
+.recuerda summary{font-size:.84rem;padding:8px 10px}
+.recuerda .body{font-size:.84rem;color:var(--text-dim)}
+#escenario{position:fixed;inset:0;z-index:200;background:var(--bg);display:none;flex-direction:column;padding:calc(16px + env(safe-area-inset-top,0px)) 20px calc(20px + env(safe-area-inset-bottom,0px))}
+#escenario.on{display:flex}
+#escenario .top2{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+#escenario .num{font-family:var(--mono);font-size:1.4rem;background:var(--accent);color:#1a1208;border-radius:10px;padding:4px 14px}
+#escenario .tiempo{font-family:var(--mono);font-size:1.1rem;color:var(--amber)}
+#escenario .cuerpo{flex:1;display:flex;flex-direction:column;justify-content:center;gap:20px;overflow-y:auto}
+#escenario .cuerpo ul{font-size:clamp(1.3rem,4vw,2rem);line-height:1.5;padding-left:1.1em;margin:0}
+#escenario .claves-grande{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+#escenario .claves-grande span{font-size:1.1rem}
+#escenario .zonas{position:fixed;inset:0;display:flex;z-index:-1}
+#escenario .zonas div{flex:1}
+.banner-esc{font-size:.8rem;color:var(--text-faint);text-align:center;margin-top:10px}
+#barraProg{position:fixed;top:0;left:0;height:3px;background:var(--accent);z-index:60;transition:width .2s}
+.mix-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px}
+.mix-card .q{font-weight:700;margin-bottom:8px}
+.final-tools{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+</style>
+<script>
+(function(){var t=null;try{t=localStorage.getItem("theme")}catch(e){}
+if(!t)t="dark";document.documentElement.setAttribute("data-theme",t);})();
+</script>
+</head>
+<body>
+<header class="top"><div class="hd">
+<a class="icon-btn" href="../index.html" aria-label="Volver" title="Volver"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></a>
+<h1>El explorador y la Esfinge<small>Guion · 5 min</small></h1>
+<a class="icon-btn" href="../../../index.html" aria-label="Inicio" title="Inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5M5 9.5V21h14V9.5M10 21v-6h4v6"/></svg></a>
+</div><nav class="chips"><a href="#intro">0</a><a href="#cuerpo-esfinge">1</a><a href="#patas">2</a><a href="#cabeza-tocado">3</a><a href="#explorador">4</a><a href="#entorno">5</a><a href="#threejs">6</a><a href="#cierre">FIN</a></nav></header>
+<div id="barraProg"></div>
+<main>
+<div class="banner" id="bannerModo"></div>
+<div class="seg" role="group" aria-label="Modo de estudio">
+<button type="button" id="btnOficina" onclick="setModo('oficina')">🏢 Oficina</button>
+<button type="button" id="btnTransporte" onclick="setModo('transporte')">🚌 Transporte</button>
+</div>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px">
+<button class="btn accent" id="btnContinuar" onclick="continuarDonde()" style="display:none">▶ Continuar donde quedé</button>
+<button class="btn" onclick="abrirEscenario()">🎤 Modo escenario</button>
+</div>
+<div class="block" id="intro" data-open="0">
+<div class="bh" onclick="toggleBlock(this)">
+<span class="num">0</span><span class="tt">Intro: presentación del proyecto</span><span class="tm">⏱ 0:30 · acum. 0:30</span>
+</div>
+<p class="obj"><b>Objetivo:</b> Que el profesor entienda qué es el proyecto y con qué técnica se hizo.</p>
+
+<ul class="decir"><li>Mi proyecto es un explorador de diseño propio montado sobre una esfinge de piedra, corriendo por el desierto.</li><li>Es un personaje y una escena originales, no una copia de nada existente.</li><li>Está modelado en Blender con box modeling: armar todo con figuras básicas (esferas, cubos, cilindros, conos).</li><li>El render final usa el motor Eevee.</li></ul>
+<div class="claves-row"><span class="k-chip">Box modeling</span><span class="k-chip">Eevee</span></div>
+<div class="dato"><b>Dato:</b> El render final en 1920×1080 es la imagen que abre la presentación.</div>
+<div class="pausa">🚏 Pausa segura: si llegas a tu parada, retoma aquí.</div>
+<div class="trans">➜ Empecemos por el cuerpo de la esfinge.</div>
+
+</div><div class="block" id="cuerpo-esfinge" data-open="0">
+<div class="bh" onclick="toggleBlock(this)">
+<span class="num">1</span><span class="tt">Cuerpo de la esfinge</span><span class="tm">⏱ 0:40 · acum. 1:10</span>
+</div>
+<p class="obj"><b>Objetivo:</b> Mostrar cómo una caja y dos esferas dan forma de torso de león.</p>
+<details style="margin-bottom:10px;background:var(--surface-2)"><summary>🎯 Antes de leer: ¿Qué figura básica es el punto de partida de este bloque?</summary><div class="body">El cuerpo es una caja estirada (un cubo escalado), no una esfera ni un cilindro. <i>(intenta responder aunque no sepas)</i></div></details>
+<ul class="decir"><li>El cuerpo es una caja estirada (un cubo escalado), no una esfera ni un cilindro.</li><li>Le agregué una esfera más ancha adelante, para el pecho, y otra atrás, para la cadera.</li><li>Eso rompe la silueta de caja y la vuelve un torso con volumen, como de león.</li><li>A todo le apliqué el modificador Subdivision Surface y Shade Smooth, para que las caras planas se vean redondeadas, estilo caricatura.</li></ul>
+<div class="claves-row"><span class="k-chip">Subdivision Surface</span><span class="k-chip">Shade Smooth</span><span class="k-chip">Cubo escalado</span></div>
+<div class="dato"><b>Dato:</b> Subdivision Surface no agrega geometría a mano: suaviza automáticamente cualquier figura con pocos clics.</div>
+<div class="pausa">🚏 Pausa segura: si llegas a tu parada, retoma aquí.</div>
+<div class="trans">➜ Con el cuerpo listo, sigamos con las patas.</div>
+<div class="recuerda"><p>🧠 Recuerda sin mirar</p><details><summary>¿Cuáles son las palabras clave de este punto?</summary><div class="body">Subdivision Surface, Shade Smooth, Cubo escalado</div></details><details><summary>¿Con qué frase cierro este punto?</summary><div class="body">Con el cuerpo listo, sigamos con las patas.</div></details></div>
+</div><div class="block" id="patas" data-open="0">
+<div class="bh" onclick="toggleBlock(this)">
+<span class="num">2</span><span class="tt">Patas: rodilla y dedos</span><span class="tm">⏱ 0:40 · acum. 1:50</span>
+</div>
+<p class="obj"><b>Objetivo:</b> Explicar por qué las patas no se ven como tubos rectos.</p>
+<details style="margin-bottom:10px;background:var(--surface-2)"><summary>🎯 Antes de leer: ¿Qué figura básica es el punto de partida de este bloque?</summary><div class="body">Cada pata es un cono que empieza grueso arriba (el muslo) y termina delgado abajo, como un muslo real. <i>(intenta responder aunque no sepas)</i></div></details>
+<ul class="decir"><li>Cada pata es un cono que empieza grueso arriba (el muslo) y termina delgado abajo, como un muslo real.</li><li>A la mitad le puse una esfera chiquita como rodilla, para romper la línea recta.</li><li>En la punta hay una palma aplastada y tres bolitas pequeñas como dedos.</li><li>Un anillo (toro) con material 100% metálico simula el brazalete dorado del tobillo.</li></ul>
+<div class="claves-row"><span class="k-chip">Cono (radio1/radio2)</span><span class="k-chip">Toro</span><span class="k-chip">Metallic</span><span class="k-chip">Roughness</span></div>
+<div class="dato"><b>Dato:</b> Un cono con radio1 grande y radio2 chico en Blender da la forma de un miembro que se adelgaza, sin esculpir nada a mano.</div>
+<div class="pausa">🚏 Pausa segura: si llegas a tu parada, retoma aquí.</div>
+<div class="trans">➜ Ahora subimos a la cabeza y el tocado.</div>
+<div class="recuerda"><p>🧠 Recuerda sin mirar</p><details><summary>¿Cuáles son las palabras clave de este punto?</summary><div class="body">Cono (radio1/radio2), Toro, Metallic, Roughness</div></details><details><summary>¿Con qué frase cierro este punto?</summary><div class="body">Ahora subimos a la cabeza y el tocado.</div></details></div>
+</div><div class="block" id="cabeza-tocado" data-open="0">
+<div class="bh" onclick="toggleBlock(this)">
+<span class="num">3</span><span class="tt">Cabeza y tocado con nodos</span><span class="tm">⏱ 0:35 · acum. 2:25</span>
+</div>
+<p class="obj"><b>Objetivo:</b> Mostrar que las rayas del tocado se generaron por código, no se pintaron.</p>
+<details style="margin-bottom:10px;background:var(--surface-2)"><summary>🎯 Antes de leer: ¿Qué figura básica es el punto de partida de este bloque?</summary><div class="body">La cabeza es una esfera, con otra esfera más grande detrás que hace de tocado (nemes egipcio). <i>(intenta responder aunque no sepas)</i></div></details>
+<ul class="decir"><li>La cabeza es una esfera, con otra esfera más grande detrás que hace de tocado (nemes egipcio).</li><li>Las rayas azules y doradas no se dibujaron a mano: un nodo Wave Texture genera las franjas automáticamente.</li><li>Un Color Ramp en modo Constant le asigna solo dos colores exactos a esas franjas.</li><li>El collar, la barba y los brazaletes son anillos (toros) con el mismo material dorado metálico.</li></ul>
+<div class="claves-row"><span class="k-chip">Wave Texture</span><span class="k-chip">Color Ramp (modo Constant)</span><span class="k-chip">Nodos de materiales</span></div>
+<div class="dato"><b>Dato:</b> El Wave Texture tiene una dirección de bandas (Z en este caso), que es la que define que las rayas corran horizontales en el tocado.</div>
+<div class="pausa">🚏 Pausa segura: si llegas a tu parada, retoma aquí.</div>
+<div class="trans">➜ Pasemos al jinete: el explorador.</div>
+<div class="recuerda"><p>🧠 Recuerda sin mirar</p><details><summary>¿Cuáles son las palabras clave de este punto?</summary><div class="body">Wave Texture, Color Ramp (modo Constant), Nodos de materiales</div></details><details><summary>¿Con qué frase cierro este punto?</summary><div class="body">Pasemos al jinete: el explorador.</div></details></div>
+</div><div class="block" id="explorador" data-open="0">
+<div class="bh" onclick="toggleBlock(this)">
+<span class="num">4</span><span class="tt">El explorador</span><span class="tm">⏱ 0:40 · acum. 3:05</span>
+</div>
+<p class="obj"><b>Objetivo:</b> Explicar el torso, brazos y piernas del personaje original.</p>
+<details style="margin-bottom:10px;background:var(--surface-2)"><summary>🎯 Antes de leer: ¿Qué figura básica es el punto de partida de este bloque?</summary><div class="body">El torso son dos esferas encimadas: una más angosta en la cintura y otra más ancha en el pecho. <i>(intenta responder aunque no sepas)</i></div></details>
+<ul class="decir"><li>El torso son dos esferas encimadas: una más angosta en la cintura y otra más ancha en el pecho.</li><li>Brazos y piernas usan el mismo truco de las patas: un cono que se adelgaza, con una esfera de codo o rodilla en el medio.</li><li>El casco de safari es media esfera con un cilindro aplanado como ala; la bufanda y la mochila son combinaciones simples de esferas, cilindros y toros.</li><li>Es un personaje 100% de mi diseño, pensado para que la escena se pueda usar en portafolio sin problema de derechos.</li></ul>
+<div class="claves-row"><span class="k-chip">Torso en dos esferas</span><span class="k-chip">Codo / rodilla (joint)</span><span class="k-chip">Diseño original</span></div>
+<div class="dato"><b>Dato:</b> El mismo recurso del cono que se adelgaza se repite en la esfinge y en el explorador: es la pieza clave de toda la anatomía.</div>
+<div class="pausa">🚏 Pausa segura: si llegas a tu parada, retoma aquí.</div>
+<div class="trans">➜ Ya con los dos personajes armados, falta el entorno: arena, luz y cámara.</div>
+<div class="recuerda"><p>🧠 Recuerda sin mirar</p><details><summary>¿Cuáles son las palabras clave de este punto?</summary><div class="body">Torso en dos esferas, Codo / rodilla (joint), Diseño original</div></details><details><summary>¿Con qué frase cierro este punto?</summary><div class="body">Ya con los dos personajes armados, falta el entorno: arena, luz y cámara.</div></details></div>
+</div><div class="block" id="entorno" data-open="0">
+<div class="bh" onclick="toggleBlock(this)">
+<span class="num">5</span><span class="tt">Arena, iluminación y cámara</span><span class="tm">⏱ 0:40 · acum. 3:45</span>
+</div>
+<p class="obj"><b>Objetivo:</b> Mostrar cómo se construyó el desierto y la iluminación sin texturas pintadas.</p>
+<details style="margin-bottom:10px;background:var(--surface-2)"><summary>🎯 Antes de leer: ¿Qué figura básica es el punto de partida de este bloque?</summary><div class="body">El suelo es un plano grande con una textura de ruido (Noise Texture) que da el granulado de la arena, sin pintar nada a mano. <i>(intenta responder aunque no sepas)</i></div></details>
+<ul class="decir"><li>El suelo es un plano grande con una textura de ruido (Noise Texture) que da el granulado de la arena, sin pintar nada a mano.</li><li>Las dunas de fondo son esferas gigantes aplastadas y enterradas a medias en el suelo; las pirámides son conos de 4 lados en vez de los conos redondos normales.</li><li>La luz principal es un único objeto 'Sol' inclinado, simulando el sol del desierto, con un cielo azul de fondo.</li><li>La cámara está abajo, apuntando hacia arriba (ángulo bajo), usando un constraint Track To para seguir siempre a la escena.</li></ul>
+<div class="claves-row"><span class="k-chip">Noise Texture</span><span class="k-chip">Bump</span><span class="k-chip">Sun Light</span><span class="k-chip">Track To</span></div>
+<div class="dato"><b>Dato:</b> El constraint Track To hace que la cámara siga apuntando a un punto fijo aunque yo la mueva, así nunca pierdo el encuadre.</div>
+<div class="pausa">🚏 Pausa segura: si llegas a tu parada, retoma aquí.</div>
+<div class="trans">➜ Por último, llevemos esto a la web con Three.js.</div>
+<div class="recuerda"><p>🧠 Recuerda sin mirar</p><details><summary>¿Cuáles son las palabras clave de este punto?</summary><div class="body">Noise Texture, Bump, Sun Light, Track To</div></details><details><summary>¿Con qué frase cierro este punto?</summary><div class="body">Por último, llevemos esto a la web con Three.js.</div></details></div>
+</div><div class="block" id="threejs" data-open="0">
+<div class="bh" onclick="toggleBlock(this)">
+<span class="num">6</span><span class="tt">Exportación a Three.js</span><span class="tm">⏱ 0:40 · acum. 4:25</span>
+</div>
+<p class="obj"><b>Objetivo:</b> Explicar brevemente el paso de Blender a la web.</p>
+<details style="margin-bottom:10px;background:var(--surface-2)"><summary>🎯 Antes de leer: ¿Qué figura básica es el punto de partida de este bloque?</summary><div class="body">El modelo se exportó como un archivo .glb, el formato binario de glTF, el estándar para modelos 3D en la web. <i>(intenta responder aunque no sepas)</i></div></details>
+<ul class="decir"><li>El modelo se exportó como un archivo .glb, el formato binario de glTF, el estándar para modelos 3D en la web.</li><li>En una página con la librería Three.js se carga ese .glb con un GLTFLoader y se puede girar con el mouse usando OrbitControls.</li><li>Las texturas hechas con nodos, como las rayas y la arena, no se transfieren: en la web se ven de color sólido.</li><li>Aun así, se conserva la geometría completa: cuerpo, patas, cabeza, tocado y el explorador encima.</li></ul>
+<div class="claves-row"><span class="k-chip">glTF / .glb</span><span class="k-chip">GLTFLoader</span><span class="k-chip">OrbitControls</span></div>
+<div class="dato"><b>Dato:</b> Export &gt; glTF 2.0 (.glb/.gltf) con 'Apply Modifiers' marcado es lo que hace que la Subdivision Surface se incluya en el archivo exportado.</div>
+<div class="pausa">🚏 Pausa segura: si llegas a tu parada, retoma aquí.</div>
+<div class="trans">➜ Para cerrar.</div>
+<div class="recuerda"><p>🧠 Recuerda sin mirar</p><details><summary>¿Cuáles son las palabras clave de este punto?</summary><div class="body">glTF / .glb, GLTFLoader, OrbitControls</div></details><details><summary>¿Con qué frase cierro este punto?</summary><div class="body">Para cerrar.</div></details></div>
+</div><div class="block cierre" id="cierre" data-open="0">
+<div class="bh" onclick="toggleBlock(this)">
+<span class="num">FIN</span><span class="tt">Cierre</span><span class="tm">⏱ 0:35 · acum. 5:00</span>
+</div>
+<p class="obj"><b>Objetivo:</b> Cerrar con lo aprendido y abrir a preguntas.</p>
+
+<ul class="decir"><li>Todo el modelo se generó con un script de Python, lo que me permitió ajustar colores, proporciones y poses, y volver a generar la escena muchas veces rápido.</li><li>Lo que más aprendí fue a armar anatomía creíble solo con figuras básicas: conos que se adelgazan, esferas de articulación y nodos para los materiales.</li><li>Gracias por su atención, quedo atento a sus preguntas.</li></ul>
+
+
+
+
+
+</div>
+<div class="card">
+<h3>🔀 Repaso mezclado</h3>
+<p style="color:var(--text-dim);font-size:.88rem">Sin seguir el orden: intenta responder antes de abrir.</p>
+<div id="mezcla"></div>
+</div>
+<div class="card">
+<h3>✍️ Dilo en 3 frases</h3>
+<p style="color:var(--text-dim);font-size:.88rem">Resume la charla completa en solo 3 frases, en voz alta, sin mirar el guion.</p>
+</div>
+<div class="card">
+<h3>Frase de arranque</h3>
+<textarea id="frase" rows="2" style="width:100%;background:var(--surface-2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit" placeholder="Cuando me siente en el bus / llegue a la oficina, abro ▶ Continuar y digo la transición del último punto."></textarea>
+</div>
+</main>
+
+<div id="escenario">
+<div class="top2">
+<span class="num" id="escNum">0</span>
+<span class="tiempo" id="escTiempo">0:00 / 5 min</span>
+<button class="icon-btn" onclick="cerrarEscenario()" aria-label="Cerrar">✕</button>
+</div>
+<div class="cuerpo" id="escCuerpo"></div>
+<div style="display:flex;justify-content:space-between">
+<button class="btn" id="escAnt" onclick="escPrev()">◀ Anterior</button>
+<button class="btn accent" id="escSig" onclick="escNext()">Siguiente ▶</button>
+</div>
+<p class="banner-esc">Toca la mitad izquierda o derecha de la pantalla para avanzar / retroceder.</p>
+</div>
+
+<script>
+var PUNTOS = [{"n": 0, "id": "intro", "titulo": "Intro: presentación del proyecto", "tiempo": 30, "acumulado": 30, "objetivo": "Que el profesor entienda qué es el proyecto y con qué técnica se hizo.", "decir": ["Mi proyecto es un explorador de diseño propio montado sobre una esfinge de piedra, corriendo por el desierto.", "Es un personaje y una escena originales, no una copia de nada existente.", "Está modelado en Blender con box modeling: armar todo con figuras básicas (esferas, cubos, cilindros, conos).", "El render final usa el motor Eevee."], "claves": ["Box modeling", "Eevee"], "dato": "El render final en 1920×1080 es la imagen que abre la presentación.", "transicion": "Empecemos por el cuerpo de la esfinge.", "lamina": null}, {"n": 1, "id": "cuerpo-esfinge", "titulo": "Cuerpo de la esfinge", "tiempo": 40, "acumulado": 70, "objetivo": "Mostrar cómo una caja y dos esferas dan forma de torso de león.", "decir": ["El cuerpo es una caja estirada (un cubo escalado), no una esfera ni un cilindro.", "Le agregué una esfera más ancha adelante, para el pecho, y otra atrás, para la cadera.", "Eso rompe la silueta de caja y la vuelve un torso con volumen, como de león.", "A todo le apliqué el modificador Subdivision Surface y Shade Smooth, para que las caras planas se vean redondeadas, estilo caricatura."], "claves": ["Subdivision Surface", "Shade Smooth", "Cubo escalado"], "dato": "Subdivision Surface no agrega geometría a mano: suaviza automáticamente cualquier figura con pocos clics.", "transicion": "Con el cuerpo listo, sigamos con las patas.", "lamina": null}, {"n": 2, "id": "patas", "titulo": "Patas: rodilla y dedos", "tiempo": 40, "acumulado": 110, "objetivo": "Explicar por qué las patas no se ven como tubos rectos.", "decir": ["Cada pata es un cono que empieza grueso arriba (el muslo) y termina delgado abajo, como un muslo real.", "A la mitad le puse una esfera chiquita como rodilla, para romper la línea recta.", "En la punta hay una palma aplastada y tres bolitas pequeñas como dedos.", "Un anillo (toro) con material 100% metálico simula el brazalete dorado del tobillo."], "claves": ["Cono (radio1/radio2)", "Toro", "Metallic", "Roughness"], "dato": "Un cono con radio1 grande y radio2 chico en Blender da la forma de un miembro que se adelgaza, sin esculpir nada a mano.", "transicion": "Ahora subimos a la cabeza y el tocado.", "lamina": null}, {"n": 3, "id": "cabeza-tocado", "titulo": "Cabeza y tocado con nodos", "tiempo": 35, "acumulado": 145, "objetivo": "Mostrar que las rayas del tocado se generaron por código, no se pintaron.", "decir": ["La cabeza es una esfera, con otra esfera más grande detrás que hace de tocado (nemes egipcio).", "Las rayas azules y doradas no se dibujaron a mano: un nodo Wave Texture genera las franjas automáticamente.", "Un Color Ramp en modo Constant le asigna solo dos colores exactos a esas franjas.", "El collar, la barba y los brazaletes son anillos (toros) con el mismo material dorado metálico."], "claves": ["Wave Texture", "Color Ramp (modo Constant)", "Nodos de materiales"], "dato": "El Wave Texture tiene una dirección de bandas (Z en este caso), que es la que define que las rayas corran horizontales en el tocado.", "transicion": "Pasemos al jinete: el explorador.", "lamina": null}, {"n": 4, "id": "explorador", "titulo": "El explorador", "tiempo": 40, "acumulado": 185, "objetivo": "Explicar el torso, brazos y piernas del personaje original.", "decir": ["El torso son dos esferas encimadas: una más angosta en la cintura y otra más ancha en el pecho.", "Brazos y piernas usan el mismo truco de las patas: un cono que se adelgaza, con una esfera de codo o rodilla en el medio.", "El casco de safari es media esfera con un cilindro aplanado como ala; la bufanda y la mochila son combinaciones simples de esferas, cilindros y toros.", "Es un personaje 100% de mi diseño, pensado para que la escena se pueda usar en portafolio sin problema de derechos."], "claves": ["Torso en dos esferas", "Codo / rodilla (joint)", "Diseño original"], "dato": "El mismo recurso del cono que se adelgaza se repite en la esfinge y en el explorador: es la pieza clave de toda la anatomía.", "transicion": "Ya con los dos personajes armados, falta el entorno: arena, luz y cámara.", "lamina": null}, {"n": 5, "id": "entorno", "titulo": "Arena, iluminación y cámara", "tiempo": 40, "acumulado": 225, "objetivo": "Mostrar cómo se construyó el desierto y la iluminación sin texturas pintadas.", "decir": ["El suelo es un plano grande con una textura de ruido (Noise Texture) que da el granulado de la arena, sin pintar nada a mano.", "Las dunas de fondo son esferas gigantes aplastadas y enterradas a medias en el suelo; las pirámides son conos de 4 lados en vez de los conos redondos normales.", "La luz principal es un único objeto 'Sol' inclinado, simulando el sol del desierto, con un cielo azul de fondo.", "La cámara está abajo, apuntando hacia arriba (ángulo bajo), usando un constraint Track To para seguir siempre a la escena."], "claves": ["Noise Texture", "Bump", "Sun Light", "Track To"], "dato": "El constraint Track To hace que la cámara siga apuntando a un punto fijo aunque yo la mueva, así nunca pierdo el encuadre.", "transicion": "Por último, llevemos esto a la web con Three.js.", "lamina": null}, {"n": 6, "id": "threejs", "titulo": "Exportación a Three.js", "tiempo": 40, "acumulado": 265, "objetivo": "Explicar brevemente el paso de Blender a la web.", "decir": ["El modelo se exportó como un archivo .glb, el formato binario de glTF, el estándar para modelos 3D en la web.", "En una página con la librería Three.js se carga ese .glb con un GLTFLoader y se puede girar con el mouse usando OrbitControls.", "Las texturas hechas con nodos, como las rayas y la arena, no se transfieren: en la web se ven de color sólido.", "Aun así, se conserva la geometría completa: cuerpo, patas, cabeza, tocado y el explorador encima."], "claves": ["glTF / .glb", "GLTFLoader", "OrbitControls"], "dato": "Export > glTF 2.0 (.glb/.gltf) con 'Apply Modifiers' marcado es lo que hace que la Subdivision Surface se incluya en el archivo exportado.", "transicion": "Para cerrar.", "lamina": null}, {"n": 7, "id": "cierre", "titulo": "Cierre", "es_cierre": true, "tiempo": 35, "acumulado": 300, "objetivo": "Cerrar con lo aprendido y abrir a preguntas.", "decir": ["Todo el modelo se generó con un script de Python, lo que me permitió ajustar colores, proporciones y poses, y volver a generar la escena muchas veces rápido.", "Lo que más aprendí fue a armar anatomía creíble solo con figuras básicas: conos que se adelgazan, esferas de articulación y nodos para los materiales.", "Gracias por su atención, quedo atento a sus preguntas."], "claves": [], "dato": null, "transicion": null, "lamina": null}];
+var K_MODO="sg_charlafinal_modo", K_POS="sg_charlafinal_pos";
+function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+
+function setModo(m){
+  document.body.setAttribute("data-modo", m);
+  lsSet(K_MODO, m);
+  document.getElementById("btnOficina").className = m==="oficina" ? "on" : "";
+  document.getElementById("btnTransporte").className = m==="transporte" ? "on" : "";
+  var b = document.getElementById("bannerModo");
+  if(m==="transporte"){
+    b.textContent = "🚌 Activa No Molestar · repasa en silencio o susurrando. Toca cada punto para abrirlo.";
+    b.style.display = "block";
+  } else {
+    b.textContent = "🏢 Teléfono fuera de la vista · ensaya de pie y en voz alta.";
+    b.style.display = "block";
+  }
+}
+function toggleBlock(h){
+  if(document.body.getAttribute("data-modo") !== "transporte") return;
+  var block = h.parentElement;
+  block.setAttribute("data-open", block.getAttribute("data-open")==="1" ? "0" : "1");
+}
+function initModo(){
+  var m = lsGet(K_MODO);
+  if(!m) m = (window.innerWidth<=560) ? "transporte" : "oficina";
+  setModo(m);
+}
+
+function continuarDonde(){
+  var id = lsGet(K_POS);
+  if(id){ var el=document.getElementById(id); if(el) el.scrollIntoView({behavior:"smooth",block:"start"}); }
+}
+(function(){ if(lsGet(K_POS)) document.getElementById("btnContinuar").style.display="inline-flex"; })();
+
+var obs = null;
+function initObserver(){
+  if(!("IntersectionObserver" in window)) return;
+  obs = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){ if(en.isIntersecting) lsSet(K_POS, en.target.id); });
+  }, {threshold:0});
+  document.querySelectorAll(".block").forEach(function(b){ obs.observe(b); });
+}
+
+window.addEventListener("scroll", function(){
+  var h = document.documentElement;
+  var pct = (h.scrollTop) / (h.scrollHeight - h.clientHeight || 1) * 100;
+  document.getElementById("barraProg").style.width = pct + "%";
+}, {passive:true});
+
+// --- Modo escenario ---
+var escIdx = 0;
+function abrirEscenario(){
+  escIdx = 0;
+  document.getElementById("escenario").classList.add("on");
+  try{ if(navigator.wakeLock) navigator.wakeLock.request("screen").catch(function(){}); }catch(e){}
+  renderEsc();
+}
+function cerrarEscenario(){ document.getElementById("escenario").classList.remove("on"); }
+function renderEsc(){
+  var p = PUNTOS[escIdx];
+  var num = p.es_cierre ? "FIN" : p.n;
+  document.getElementById("escNum").textContent = num;
+  document.getElementById("escTiempo").textContent = fmtT(p.acumulado) + " / 5 min";
+  var ul = "<ul>" + p.decir.map(function(d){return "<li>"+d+"</li>"}).join("") + "</ul>";
+  var ck = "<div class='claves-grande'>" + (p.claves||[]).map(function(c){return "<span class='k-chip'>"+c+"</span>"}).join("") + "</div>";
+  document.getElementById("escCuerpo").innerHTML = "<h2 style='text-align:center'>"+p.titulo+"</h2>" + ul + ck;
+  document.getElementById("escAnt").disabled = escIdx===0;
+  document.getElementById("escSig").textContent = escIdx===PUNTOS.length-1 ? "Terminar ✓" : "Siguiente ▶";
+}
+function escNext(){ if(escIdx<PUNTOS.length-1){escIdx++;renderEsc();} else cerrarEscenario(); }
+function escPrev(){ if(escIdx>0){escIdx--;renderEsc();} }
+function fmtT(s){ return Math.floor(s/60)+":"+String(s%60).padStart(2,"0"); }
+(function(){
+  var esc = document.getElementById("escenario");
+  esc.addEventListener("click", function(ev){
+    if(ev.target.closest("button")) return;
+    var r = esc.getBoundingClientRect();
+    if(ev.clientX - r.left > r.width/2) escNext(); else escPrev();
+  });
+})();
+
+// --- Repaso mezclado ---
+(function(){
+  var preguntas = [];
+  PUNTOS.forEach(function(p){
+    if(p.n===0 || p.es_cierre) return;
+    (p.claves||[]).forEach(function(c){ preguntas.push({q:"¿De qué punto es la palabra clave " + JSON.stringify(c) + "?", a:p.titulo}); });
+    if(p.transicion) preguntas.push({q:"¿Qué punto sigue después de " + JSON.stringify(p.titulo) + "?", a:"(ver guion: " + p.transicion + ")"});
+  });
+  preguntas.sort(function(){return Math.random()-0.5});
+  preguntas = preguntas.slice(0,8);
+  var html = preguntas.map(function(p,i){
+    return "<details class='mix-card'><summary>"+(i+1)+". "+p.q+"</summary><div class='body'>"+p.a+"</div></details>";
+  }).join("");
+  document.getElementById("mezcla").innerHTML = html || "<p style='color:var(--text-faint)'>Agrega más palabras clave para generar preguntas.</p>";
+})();
+
+initModo();
+initObserver();
+</script>
+
+</body>
+</html>

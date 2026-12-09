@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+<title>Cómo Estudiar | El explorador y la Esfinge</title>
+<style>
+:root{
+  --bg:#120d0a; --bg-grid:#170f0a; --surface:#1c140f; --surface-2:#241a12;
+  --line:#3a2a1c; --line-soft:#2a1f15;
+  --text:#f5ece0; --text-dim:#c9b9a5; --text-faint:#8a7762;
+  --accent:#f0a94e; --accent-dim:#4a3312; --cyan:#6fd1c9; --cyan-dim:#163a35;
+  --amber:#f5b942; --amber-dim:#4a3510; --red:#f3866f; --red-dim:#4a2318;
+  --mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",Menlo,monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:116px}
+body{margin:0;font-family:var(--sans);color:var(--text);background:var(--bg);
+  background-image:linear-gradient(var(--bg-grid) 1px,transparent 1px),linear-gradient(90deg,var(--bg-grid) 1px,transparent 1px);
+  background-size:28px 28px;font-size:clamp(15px,1rem + .2vw,18px);line-height:1.55;overflow-wrap:anywhere;overflow-x:clip;
+  padding-bottom:calc(32px + env(safe-area-inset-bottom,0px))}
+a{color:var(--cyan)}
+button,input{font-family:inherit}
+header.top{position:sticky;top:0;z-index:50;background:rgba(18,13,10,.95);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px}
+.hd{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:10px}
+.hd h1{margin:0;font-size:clamp(1rem,.95rem + .6vw,1.3rem);flex:1;overflow-wrap:anywhere}
+.hd h1 small{display:block;font-family:var(--mono);font-size:.68rem;color:var(--text-faint);font-weight:400;letter-spacing:.04em}
+.icon-btn{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;
+  border:1px solid var(--line);border-radius:22px;color:var(--text);text-decoration:none;background:var(--surface);
+  flex-shrink:0;cursor:pointer;padding:0}
+.icon-btn svg{width:20px;height:20px}
+@media (hover:hover){ .icon-btn:hover{border-color:var(--accent)} }
+nav.chips{max-width:1100px;margin:8px auto 0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+nav.chips::-webkit-scrollbar{display:none}
+nav.chips a,nav.chips button{flex-shrink:0;font-size:.74rem;font-weight:700;text-decoration:none;color:var(--text-dim);
+  background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:7px 11px;cursor:pointer}
+nav.chips a.on,nav.chips button.on{border-color:var(--accent);color:var(--text);background:var(--accent-dim)}
+main{max-width:1100px;margin:0 auto;padding:16px}
+.seg{display:flex;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:4px;margin:10px auto;max-width:1100px}
+.seg button{flex:1;min-height:40px;background:transparent;border:0;color:var(--text-dim);border-radius:10px;font:700 .82rem var(--sans);cursor:pointer}
+.seg button.on{background:var(--accent-dim);color:var(--text)}
+.banner{max-width:1100px;margin:0 auto 10px;background:var(--amber-dim);border:1px solid #5c4515;border-radius:12px;
+  padding:9px 12px;font-size:.82rem;color:var(--text)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:14px}
+.card h2,.card h3{margin:0 0 8px}
+.pill{display:inline-block;font-family:var(--mono);font-size:.7rem;font-weight:800;color:#1a1208;background:var(--accent);
+  border-radius:8px;padding:2px 9px}
+.k-chip{display:inline-block;background:var(--cyan-dim);color:var(--cyan);border:1px solid #1f5c54;border-radius:20px;
+  padding:4px 10px;font-size:.78rem;font-weight:700;margin:2px 4px 2px 0}
+.mnemo{margin-top:8px;background:var(--amber-dim);border:1px solid #5c4515;border-radius:10px;padding:8px 10px;font-size:.86rem}
+.mnemo b{color:var(--amber)}
+.tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.86rem}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line-soft);text-align:left;vertical-align:top}
+th{font-family:var(--mono);font-size:.7rem;color:var(--accent);letter-spacing:.05em;background:var(--surface-2)}
+td{color:var(--text-dim)}
+td b{color:var(--text)}
+.btn{min-height:44px;background:var(--surface-2);border:1px solid var(--line);color:var(--text);border-radius:20px;
+  font:700 .85rem var(--sans);padding:0 16px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+.btn.accent{background:var(--accent-dim);border-color:var(--accent);color:var(--text)}
+@media (hover:hover){ .btn:hover{border-color:var(--accent)} }
+details{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:0;margin-bottom:10px;overflow:hidden}
+details summary{cursor:pointer;padding:12px 14px;font-weight:700;list-style:none;display:flex;align-items:center;gap:8px}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"▸";color:var(--accent);transition:transform .2s}
+details[open] summary::before{transform:rotate(90deg)}
+details .body{padding:0 14px 14px}
+blockquote.q{margin:8px 0;padding:8px 12px;border-left:3px solid var(--accent);background:var(--surface-2);
+  border-radius:0 10px 10px 0;font-size:.9rem;color:var(--text-dim)}
+footer.ft{max-width:1100px;margin:20px auto 0;padding:0 16px;font-size:.78rem;color:var(--text-faint);text-align:center}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} *,*::before,*::after{transition:none!important;animation:none!important} }
+@media (min-width:1024px){ body.has-sidebar main{display:grid;grid-template-columns:220px 1fr;gap:20px;align-items:start;max-width:1200px} .sidebar{position:sticky;top:110px} }
+.sidebar{display:none}
+@media (min-width:1024px){ .sidebar{display:block;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px} .sidebar a{display:block;padding:8px 10px;border-radius:8px;color:var(--text-dim);text-decoration:none;font-size:.84rem} .sidebar a:hover,.sidebar a.on{background:var(--accent-dim);color:var(--text)} }
+
+.picker{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:16px}
+.seg2{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
+.seg2 button{flex:1 1 90px;min-height:44px;background:var(--bg);border:1px solid var(--line);color:var(--text-dim);
+  border-radius:12px;font:700 .85rem var(--sans);cursor:pointer;padding:8px 10px}
+.seg2 button small{display:block;font-weight:400;font-size:.68rem;color:var(--text-faint)}
+.seg2 button.on{border-color:var(--accent);background:var(--accent-dim);color:var(--text)}
+#plan{border-top:1px dashed var(--line);padding-top:12px}
+.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+.steps li{counter-increment:s;display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--line-soft);font-size:.92rem;color:var(--text-dim)}
+.steps li:last-child{border-bottom:none}
+.steps li::before{content:counter(s);flex-shrink:0;width:26px;height:26px;border-radius:50%;background:var(--cyan-dim);
+  color:var(--cyan);font:800 .78rem var(--mono);display:flex;align-items:center;justify-content:center}
+.ej{margin-top:8px;background:var(--cyan-dim);border:1px solid #1f5c54;border-radius:10px;padding:8px 10px;font-size:.86rem}
+.ej b{color:var(--cyan)}
+.check{list-style:none;padding:0;margin:0}
+.check label{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line-soft);
+  cursor:pointer;font-size:.92rem;color:var(--text-dim);min-height:44px}
+.check input{width:22px;height:22px;accent-color:var(--accent);flex-shrink:0;margin-top:1px}
+.check input:checked + span{color:var(--text);text-decoration:line-through;text-decoration-color:var(--accent)}
+.bar{height:8px;background:var(--surface-2);border-radius:8px;overflow:hidden;margin:8px 0 4px}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+.no{background:var(--red-dim);border-color:#5c2a2a}
+.no h3{color:var(--red)}
+.si{background:var(--accent-dim);border-color:#265c3a}
+</style>
+<script>
+(function(){var t=null;try{t=localStorage.getItem("theme")}catch(e){}
+if(!t)t="dark";document.documentElement.setAttribute("data-theme",t);})();
+</script>
+</head>
+<body>
+<header class="top"><div class="hd">
+<a class="icon-btn" href="../index.html" aria-label="Volver" title="Volver"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></a>
+<h1>El explorador y la Esfinge<small>Cómo Estudiar</small></h1>
+<a class="icon-btn" href="../../../index.html" aria-label="Inicio" title="Inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5M5 9.5V21h14V9.5M10 21v-6h4v6"/></svg></a>
+</div></header>
+<main>
+<div class="card">
+<h2 style="margin-top:0">⏱️ Elige tu sesión</h2>
+<p style="color:var(--text-dim);font-size:.9rem;margin:0 0 8px">Lugar</p>
+<div class="seg2" id="segLugar">
+<button data-v="transporte" class="on">🚌 Transporte</button>
+<button data-v="oficina">🏢 Oficina</button>
+</div>
+<p style="color:var(--text-dim);font-size:.9rem;margin:0 0 8px">Tiempo disponible</p>
+<div class="seg2" id="segTiempo">
+<button data-v="5" class="on">5 min</button>
+<button data-v="15">15 min</button>
+<button data-v="30">30 min</button>
+<button data-v="60">60–90 min</button>
+</div>
+<div id="plan"></div>
+</div>
+
+<div class="card">
+<h3>Reglas</h3>
+<ol style="color:var(--text-dim);padding-left:20px">
+<li>Di el punto antes de leerlo: intenta recordar primero, revisa después.</li>
+<li>Ensaya de pie y en voz alta cuando puedas (modo Oficina).</li>
+<li>Aprende primero el orden y las transiciones entre puntos, no los detalles.</li>
+<li>No memorices palabra por palabra: aprende las palabras clave de cada punto.</li>
+<li>Grábate una vez con el celular y escúchate: notarás las muletillas.</li>
+<li>Ensaya con el tiempo real (5 minutos), no "a tu ritmo".</li>
+<li>Usa el repaso espaciado de las FlashCards en vez de repasar todo cada día.</li>
+<li>Anticipa las preguntas del público: están en 'Resumen por Punto'.</li>
+</ol>
+<div class="ej"><b>Ejemplo:</b> antes de decir "las patas se adelgazan con un cono", intenta recordarlo solo viendo la palabra clave "Cono (radio1/radio2)".</div>
+</div>
+
+<div class="card">
+<h3>🏢 Oficina vs. 🚌 Transporte — para qué sirve cada página</h3>
+<div class="tblwrap"><table>
+<tr><th>Página</th><th>Oficina</th><th>Transporte</th></tr>
+<tr><td>Guion</td><td>Ensayar en voz alta, de pie</td><td>Escuchar en modo podcast, bloques plegados</td></tr>
+<tr><td>Resumen por Punto</td><td>Repasar un punto específico a fondo</td><td>Repasar rápido entre paradas</td></tr>
+<tr><td>Ensayo</td><td>Cronómetro completo, en voz alta</td><td>Ensayo mental (sin cronómetro por bloque)</td></tr>
+<tr><td>FlashCards</td><td>Ronda larga, teclado</td><td>Ronda corta "Hoy", con el pulgar</td></tr>
+</table></div>
+</div>
+
+<div class="card">
+<h3>Técnicas</h3>
+<ul style="color:var(--text-dim);padding-left:20px">
+<li><b>Palacio de la memoria:</b> ubica cada uno de los 6 puntos en un lugar real de tu casa o la oficina, en orden.</li>
+<li><b>Explícaselo a alguien:</b> cuéntale el proyecto a alguien que no sepa nada de Blender.</li>
+<li><b>Hoja en blanco:</b> dibuja de memoria el mapa de los 6 puntos sin ver el guion.</li>
+<li><b>Anticipar preguntas:</b> repasa las preguntas del público en 'Resumen por Punto' antes de la charla.</li>
+</ul>
+</div>
+
+<div class="card">
+<h3>Plan hasta la charla</h3>
+<p style="color:var(--text-dim);font-size:.9rem">Si pones la fecha en 'Resumen General', ahí aparece el plan de repaso día por día.</p>
+</div>
+
+<div class="card no">
+<h3>Lo que debes evitar</h3>
+<ul style="padding-left:20px">
+<li>Memorizar el guion palabra por palabra: suena robótico frente al profesor.</li>
+<li>Dejar todo el ensayo para el día anterior.</li>
+<li>Leer el guion en la pantalla mientras hablas: usa el modo escenario, no el texto completo.</li>
+</ul>
+</div>
+
+<div class="card si">
+<h3>✅ Checklist de hoy</h3>
+<ul class="check" id="checklist"></ul>
+<div class="bar"><i id="checkBar"></i></div>
+<p id="checkLabel" style="font-size:.8rem;color:var(--text-faint);margin:0"></p>
+</div>
+</main>
+
+<script>
+var SESIONES = {"transporte-5": ["🚌 5 min", ["🎧 Escucha un bloque del guion (modo Transporte) y repite mentalmente su transición.", "Ejemplo: escucha el punto 'Patas: rodilla y dedos' y di en tu mente cómo pasas al siguiente punto."]], "transporte-15": ["🚌 15 min", ["Escucha 2–3 bloques seguidos como si fuera un podcast.", "Al final de cada uno, intenta decir sus 2 palabras clave sin mirar.", "Ejemplo: escucha 'Cuerpo' y 'Patas', y di de memoria sus palabras clave antes de seguir."]], "transporte-30": ["🚌 30 min", ["Escucha la charla completa en modo podcast, de principio a fin.", "Haz una ronda de FlashCards 'Hoy' al terminar."]], "oficina-5": ["🏢 5 min", ["De pie, di en voz alta el punto que más se te olvida, sin mirar el guion.", "Revisa si dijiste sus palabras clave."]], "oficina-15": ["🏢 15 min", ["Ensayo rápido (⚡) de los puntos débiles del último ensayo.", "Revisa 10 FlashCards del día."]], "oficina-30": ["🏢 30 min", ["Ensayo cronometrado completo (los 6 puntos + intro y cierre).", "Al final, repasa los 2 puntos más débiles con 'Resumen por Punto'."]], "oficina-60": ["🏢 60–90 min", ["Ensayo completo en voz alta, de pie, con el modo escenario activado.", "Repasa 'Resumen Completo del Tema' para poder responder preguntas.", "Termina con una ronda completa de FlashCards (todas)."]]};
+var K_SEL = "sg_charlafinal_metodo_sel", K_CHECK = "sg_charlafinal_metodo_check";
+function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+var lugar = "transporte", tiempo = "5";
+function renderPlan(){
+  var key = lugar + "-" + tiempo;
+  var data = SESIONES[key] || SESIONES["transporte-5"];
+  var html = "<h3 style='margin:0 0 4px'>" + data[0] + "</h3><ul class='steps'>" +
+    data[1].map(function(s){ return "<li>"+s+"</li>"; }).join("") + "</ul>";
+  document.getElementById("plan").innerHTML = html;
+  lsSet(K_SEL, key);
+}
+document.querySelectorAll("#segLugar button").forEach(function(b){
+  b.addEventListener("click", function(){
+    document.querySelectorAll("#segLugar button").forEach(function(x){x.classList.remove("on")});
+    b.classList.add("on"); lugar = b.getAttribute("data-v"); renderPlan();
+  });
+});
+document.querySelectorAll("#segTiempo button").forEach(function(b){
+  b.addEventListener("click", function(){
+    document.querySelectorAll("#segTiempo button").forEach(function(x){x.classList.remove("on")});
+    b.classList.add("on"); tiempo = b.getAttribute("data-v"); renderPlan();
+  });
+});
+renderPlan();
+
+var ITEMS = ["Escuché o leí el guion completo al menos una vez",
+  "Ensayé en voz alta al menos un punto", "Revisé mis FlashCards de hoy",
+  "Repasé las posibles preguntas del público", "Dije la charla completa sin mirar (aunque sea en voz baja)"];
+function hoyISO(){ return new Date().toISOString().slice(0,10); }
+var data = {};
+try{ data = JSON.parse(lsGet(K_CHECK) || "{}"); }catch(e){ data = {}; }
+if(data.fecha !== hoyISO()){ data = {fecha: hoyISO(), marcas: []}; }
+function renderCheck(){
+  var html = ITEMS.map(function(it,i){
+    var on = data.marcas.indexOf(i) !== -1;
+    return "<label><input type='checkbox' data-i='"+i+"' "+(on?"checked":"")+"><span>"+it+"</span></label>";
+  }).join("");
+  document.getElementById("checklist").innerHTML = html;
+  var pct = Math.round(data.marcas.length / ITEMS.length * 100);
+  document.getElementById("checkBar").style.width = pct + "%";
+  document.getElementById("checkLabel").textContent = data.marcas.length + " de " + ITEMS.length + " · se reinicia mañana";
+  document.querySelectorAll("#checklist input").forEach(function(cb){
+    cb.addEventListener("change", function(){
+      var i = parseInt(cb.getAttribute("data-i"));
+      var pos = data.marcas.indexOf(i);
+      if(cb.checked && pos===-1) data.marcas.push(i);
+      if(!cb.checked && pos!==-1) data.marcas.splice(pos,1);
+      lsSet(K_CHECK, JSON.stringify(data));
+      renderCheck();
+    });
+  });
+}
+renderCheck();
+</script>
+
+</body>
+</html>
