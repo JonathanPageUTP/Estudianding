@@ -86,6 +86,22 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 .mapa .tm{font-family:var(--mono);font-size:.72rem;color:var(--text-faint);margin-left:auto;white-space:nowrap}
 .idea{font-size:clamp(1.1rem,1rem + 1vw,1.4rem);font-weight:700;text-align:center;padding:18px 10px;
   background:var(--accent-dim);border:1px solid var(--accent);border-radius:14px;margin-bottom:16px}
+.idea .secbtn{display:block;margin-top:10px;text-align:center}
+.card .sh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 8px}
+.card .sh h3{margin:0}
+
+#vozPlayer{position:fixed;left:0;right:0;bottom:0;z-index:85;background:rgba(18,13,10,.97);backdrop-filter:blur(8px);
+  border-top:1px solid var(--line);display:none;align-items:center;gap:8px;
+  padding:8px calc(10px + env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) calc(10px + env(safe-area-inset-left,0px))}
+#vozPlayer.show{display:flex}
+#vozPlayer .now{flex:1;min-width:0;font-size:.8rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text-dim)}
+#vozPlayer button{min-width:38px;min-height:38px;border-radius:50%;border:1px solid var(--line);background:var(--surface-2);color:var(--text);font-size:1rem;flex-shrink:0;cursor:pointer}
+#vozPlayer select{background:var(--surface-2);color:var(--text);border:1px solid var(--line);border-radius:10px;font-size:.74rem;padding:4px;flex-shrink:0}
+body.voz-playing{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
+.tts-on{outline:2px solid var(--accent)!important;outline-offset:2px;border-radius:6px}
+.kit-tts{font-size:.72rem;padding:5px 10px;min-height:30px;border-radius:14px;border:1px solid var(--line);
+  background:var(--surface-2);color:var(--text-dim);cursor:pointer;font-weight:700}
+@media (max-width:430px){ #vozPlayer .now{display:none} }
 </style>
 <script>
 (function(){var t=null;try{t=localStorage.getItem("theme")}catch(e){}
@@ -99,13 +115,14 @@ if(!t)t="dark";document.documentElement.setAttribute("data-theme",t);})();
 <a class="icon-btn" href="../../../index.html" aria-label="Inicio" title="Inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5M5 9.5V21h14V9.5M10 21v-6h4v6"/></svg></a>
 </div></header>
 <main>
-<div class="idea">Una anatomía creíble se puede lograr solo con figuras básicas: conos que se adelgazan y esferas como articulaciones.</div>
-<div class="card">
-<h3>🗺 Mapa de la charla</h3>
+<div id="vozControles" style="display:flex;justify-content:flex-end;margin-bottom:10px"></div>
+<div class="idea" id="r-idea"><span class="txt">Una anatomía creíble se puede lograr solo con figuras básicas: conos que se adelgazan y esferas como articulaciones.</span><span class="secbtn"></span></div>
+<div class="card" id="r-mapa">
+<div class="sh"><h3>🗺 Mapa de la charla</h3><span class="secbtn"></span></div>
 <ul class="mapa"><li class=""><div><div class="tt">0 · Intro: presentación del proyecto</div><div style="color:var(--text-dim);font-size:.86rem">Mi proyecto es un explorador de diseño propio montado sobre una esfinge de piedra, corriendo por el desierto.</div></div><span class="tm">⏱ 0:30</span></li><li class=""><div><div class="tt">1 · Cuerpo de la esfinge</div><div style="color:var(--text-dim);font-size:.86rem">El cuerpo es una caja estirada (un cubo escalado), no una esfera ni un cilindro.</div></div><span class="tm">⏱ 0:40</span></li><li class=""><div><div class="tt">2 · Patas: rodilla y dedos</div><div style="color:var(--text-dim);font-size:.86rem">Cada pata es un cono que empieza grueso arriba (el muslo) y termina delgado abajo, como un muslo real.</div></div><span class="tm">⏱ 0:40</span></li><li class=""><div><div class="tt">3 · Cabeza y tocado con nodos</div><div style="color:var(--text-dim);font-size:.86rem">La cabeza es una esfera, con otra esfera más grande detrás que hace de tocado (nemes egipcio).</div></div><span class="tm">⏱ 0:35</span></li><li class=""><div><div class="tt">4 · El explorador</div><div style="color:var(--text-dim);font-size:.86rem">El torso son dos esferas encimadas: una más angosta en la cintura y otra más ancha en el pecho.</div></div><span class="tm">⏱ 0:40</span></li><li class=""><div><div class="tt">5 · Arena, iluminación y cámara</div><div style="color:var(--text-dim);font-size:.86rem">El suelo es un plano grande con una textura de ruido (Noise Texture) que da el granulado de la arena, sin pintar nada a mano.</div></div><span class="tm">⏱ 0:40</span></li><li class=""><div><div class="tt">6 · Exportación a Three.js</div><div style="color:var(--text-dim);font-size:.86rem">El modelo se exportó como un archivo .glb, el formato binario de glTF, el estándar para modelos 3D en la web.</div></div><span class="tm">⏱ 0:40</span></li><li class="cierre"><div><div class="tt">FIN · Cierre</div><div style="color:var(--text-dim);font-size:.86rem">Todo el modelo se generó con un script de Python, lo que me permitió ajustar colores, proporciones y poses, y volver a generar la escena muchas veces rápido.</div></div><span class="tm">⏱ 0:35</span></li></ul>
 </div>
-<div class="card">
-<h3>Resumen del contenido general</h3>
+<div class="card" id="r-contenido">
+<div class="sh"><h3>Resumen del contenido general</h3><span class="secbtn"></span></div>
 <ul style="color:var(--text-dim);padding-left:20px;margin:0">
 <li>Explorador y esfinge son personajes de diseño propio, pensados para portafolio.</li>
 <li>Todo se construyó con box modeling: esferas, cubos, cilindros y conos.</li>
@@ -115,11 +132,28 @@ if(!t)t="dark";document.documentElement.setAttribute("data-theme",t);})();
 <li>Se exportó a .glb y se visualiza en la web con Three.js.</li>
 </ul>
 </div>
-<div class="card">
-<h3>🏁 Mensaje de cierre</h3>
+<div class="card" id="r-cierre">
+<div class="sh"><h3>🏁 Mensaje de cierre</h3><span class="secbtn"></span></div>
 <p style="color:var(--text-dim)">Con pocas figuras y nodos bien usados se puede contar una escena completa; lo difícil no es el detalle, es la anatomía y la luz.</p>
 </div>
 </main>
+
+<script src="audio/voz.js"></script>
+<script>
+(function(){
+  if(!window.Voz) return;
+  Voz.init({
+    sections: Array.prototype.slice.call(document.querySelectorAll("#r-idea, #r-mapa, #r-contenido, #r-cierre")),
+    target: function(sec){ return sec.querySelector(".secbtn"); },
+    key: function(sec){ return sec.id; },
+    title: function(sec){ var h=sec.querySelector("h3"); if(h) return h.textContent; var t=sec.querySelector(".txt"); return t?t.textContent:"Idea central"; },
+    allTarget: document.getElementById("vozControles"),
+    rateKey: "sg_charlafinal_tts_rate",
+    artist: "El explorador y la Esfinge"
+    ,blocks: ".txt, li"
+  });
+})();
+</script>
 
 </body>
 </html>
