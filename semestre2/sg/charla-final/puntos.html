@@ -81,6 +81,19 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 .noresult{display:none;color:var(--text-faint);text-align:center;padding:20px}
 .pquestion{background:var(--surface-2);border:1px solid var(--line-soft);border-radius:10px;padding:8px 10px;margin-top:8px;font-size:.86rem}
 .pquestion b{color:var(--amber)}
+
+#vozPlayer{position:fixed;left:0;right:0;bottom:0;z-index:85;background:rgba(18,13,10,.97);backdrop-filter:blur(8px);
+  border-top:1px solid var(--line);display:none;align-items:center;gap:8px;
+  padding:8px calc(10px + env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) calc(10px + env(safe-area-inset-left,0px))}
+#vozPlayer.show{display:flex}
+#vozPlayer .now{flex:1;min-width:0;font-size:.8rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text-dim)}
+#vozPlayer button{min-width:38px;min-height:38px;border-radius:50%;border:1px solid var(--line);background:var(--surface-2);color:var(--text);font-size:1rem;flex-shrink:0;cursor:pointer}
+#vozPlayer select{background:var(--surface-2);color:var(--text);border:1px solid var(--line);border-radius:10px;font-size:.74rem;padding:4px;flex-shrink:0}
+body.voz-playing{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
+.tts-on{outline:2px solid var(--accent)!important;outline-offset:2px;border-radius:6px}
+.kit-tts{font-size:.72rem;padding:5px 10px;min-height:30px;border-radius:14px;border:1px solid var(--line);
+  background:var(--surface-2);color:var(--text-dim);cursor:pointer;font-weight:700}
+@media (max-width:430px){ #vozPlayer .now{display:none} }
 </style>
 <script>
 (function(){var t=null;try{t=localStorage.getItem("theme")}catch(e){}
@@ -95,44 +108,46 @@ if(!t)t="dark";document.documentElement.setAttribute("data-theme",t);})();
 </div><nav class="chips"><a href="#p-cuerpo-esfinge">1</a><a href="#p-patas">2</a><a href="#p-cabeza-tocado">3</a><a href="#p-explorador">4</a><a href="#p-entorno">5</a><a href="#p-threejs">6</a></nav></header>
 <main>
 <input class="search" id="buscar" placeholder="🔍 Buscar en los puntos…">
-<button class="btn" style="margin-bottom:12px" onclick="plegarTodo()">Plegar / desplegar todo</button>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px" id="vozControles">
+<button class="btn" onclick="plegarTodo()">Plegar / desplegar todo</button>
+</div>
 <div id="lista"><details id="p-cuerpo-esfinge" data-txt="cuerpo de la esfinge el cuerpo es una caja estirada (un cubo escalado), no una esfera ni un cilindro. le agregué una esfera más ancha adelante, para el pecho, y otra atrás, para la cadera. eso rompe la silueta de caja y la vuelve un torso con volumen, como de león. a todo le apliqué el modificador subdivision surface y shade smooth, para que las caras planas se vean redondeadas, estilo caricatura.">
-<summary>1 · Cuerpo de la esfinge</summary>
+<summary><span class="ptitle">1 · Cuerpo de la esfinge</span></summary>
 <div class="body">
 <ul style="padding-left:20px;margin:0 0 8px"><li>El cuerpo es una caja estirada (un cubo escalado), no una esfera ni un cilindro.</li><li>Le agregué una esfera más ancha adelante, para el pecho, y otra atrás, para la cadera.</li><li>Eso rompe la silueta de caja y la vuelve un torso con volumen, como de león.</li><li>A todo le apliqué el modificador Subdivision Surface y Shade Smooth, para que las caras planas se vean redondeadas, estilo caricatura.</li></ul>
 <blockquote class="q">Subdivision Surface no agrega geometría a mano: suaviza automáticamente cualquier figura con pocos clics.</blockquote>
 <div class="pquestion"><b>🙋 Posible pregunta:</b> ¿Por qué no modelaste todo como una sola malla continua?<br>Para este nivel (2–3 meses de práctica) es más simple y controlable armar el cuerpo con varias figuras separadas que unir todo en una sola malla con booleans o escultura.</div>
 </div>
 </details><details id="p-patas" data-txt="patas: rodilla y dedos cada pata es un cono que empieza grueso arriba (el muslo) y termina delgado abajo, como un muslo real. a la mitad le puse una esfera chiquita como rodilla, para romper la línea recta. en la punta hay una palma aplastada y tres bolitas pequeñas como dedos. un anillo (toro) con material 100% metálico simula el brazalete dorado del tobillo.">
-<summary>2 · Patas: rodilla y dedos</summary>
+<summary><span class="ptitle">2 · Patas: rodilla y dedos</span></summary>
 <div class="body">
 <ul style="padding-left:20px;margin:0 0 8px"><li>Cada pata es un cono que empieza grueso arriba (el muslo) y termina delgado abajo, como un muslo real.</li><li>A la mitad le puse una esfera chiquita como rodilla, para romper la línea recta.</li><li>En la punta hay una palma aplastada y tres bolitas pequeñas como dedos.</li><li>Un anillo (toro) con material 100% metálico simula el brazalete dorado del tobillo.</li></ul>
 <blockquote class="q">Un cono con radio1 grande y radio2 chico en Blender da la forma de un miembro que se adelgaza, sin esculpir nada a mano.</blockquote>
 <div class="pquestion"><b>🙋 Posible pregunta:</b> ¿Por qué el cono y no un cilindro para las patas?<br>El cono permite dar dos radios distintos (ancho arriba, angosto abajo) en una sola figura, lo que imita el adelgazamiento natural de un muslo real.</div>
 </div>
 </details><details id="p-cabeza-tocado" data-txt="cabeza y tocado con nodos la cabeza es una esfera, con otra esfera más grande detrás que hace de tocado (nemes egipcio). las rayas azules y doradas no se dibujaron a mano: un nodo wave texture genera las franjas automáticamente. un color ramp en modo constant le asigna solo dos colores exactos a esas franjas. el collar, la barba y los brazaletes son anillos (toros) con el mismo material dorado metálico.">
-<summary>3 · Cabeza y tocado con nodos</summary>
+<summary><span class="ptitle">3 · Cabeza y tocado con nodos</span></summary>
 <div class="body">
 <ul style="padding-left:20px;margin:0 0 8px"><li>La cabeza es una esfera, con otra esfera más grande detrás que hace de tocado (nemes egipcio).</li><li>Las rayas azules y doradas no se dibujaron a mano: un nodo Wave Texture genera las franjas automáticamente.</li><li>Un Color Ramp en modo Constant le asigna solo dos colores exactos a esas franjas.</li><li>El collar, la barba y los brazaletes son anillos (toros) con el mismo material dorado metálico.</li></ul>
 <blockquote class="q">El Wave Texture tiene una dirección de bandas (Z en este caso), que es la que define que las rayas corran horizontales en el tocado.</blockquote>
 <div class="pquestion"><b>🙋 Posible pregunta:</b> ¿Por qué usar nodos en vez de pintar una textura de imagen (UV)?<br>El estilo de la charla es de caricatura con colores sólidos; con Wave Texture y Color Ramp consigo el patrón de rayas sin tener que desenvolver UVs ni pintar nada.</div>
 </div>
 </details><details id="p-explorador" data-txt="el explorador el torso son dos esferas encimadas: una más angosta en la cintura y otra más ancha en el pecho. brazos y piernas usan el mismo truco de las patas: un cono que se adelgaza, con una esfera de codo o rodilla en el medio. el casco de safari es media esfera con un cilindro aplanado como ala; la bufanda y la mochila son combinaciones simples de esferas, cilindros y toros. es un personaje 100% de mi diseño, pensado para que la escena se pueda usar en portafolio sin problema de derechos.">
-<summary>4 · El explorador</summary>
+<summary><span class="ptitle">4 · El explorador</span></summary>
 <div class="body">
 <ul style="padding-left:20px;margin:0 0 8px"><li>El torso son dos esferas encimadas: una más angosta en la cintura y otra más ancha en el pecho.</li><li>Brazos y piernas usan el mismo truco de las patas: un cono que se adelgaza, con una esfera de codo o rodilla en el medio.</li><li>El casco de safari es media esfera con un cilindro aplanado como ala; la bufanda y la mochila son combinaciones simples de esferas, cilindros y toros.</li><li>Es un personaje 100% de mi diseño, pensado para que la escena se pueda usar en portafolio sin problema de derechos.</li></ul>
 <blockquote class="q">El mismo recurso del cono que se adelgaza se repite en la esfinge y en el explorador: es la pieza clave de toda la anatomía.</blockquote>
 <div class="pquestion"><b>🙋 Posible pregunta:</b> ¿El explorador es un personaje con derechos de autor?<br>No, es un personaje inventado por mí para este proyecto, precisamente para poder usar el render en portafolio sin restricciones.</div>
 </div>
 </details><details id="p-entorno" data-txt="arena, iluminación y cámara el suelo es un plano grande con una textura de ruido (noise texture) que da el granulado de la arena, sin pintar nada a mano. las dunas de fondo son esferas gigantes aplastadas y enterradas a medias en el suelo; las pirámides son conos de 4 lados en vez de los conos redondos normales. la luz principal es un único objeto 'sol' inclinado, simulando el sol del desierto, con un cielo azul de fondo. la cámara está abajo, apuntando hacia arriba (ángulo bajo), usando un constraint track to para seguir siempre a la escena.">
-<summary>5 · Arena, iluminación y cámara</summary>
+<summary><span class="ptitle">5 · Arena, iluminación y cámara</span></summary>
 <div class="body">
 <ul style="padding-left:20px;margin:0 0 8px"><li>El suelo es un plano grande con una textura de ruido (Noise Texture) que da el granulado de la arena, sin pintar nada a mano.</li><li>Las dunas de fondo son esferas gigantes aplastadas y enterradas a medias en el suelo; las pirámides son conos de 4 lados en vez de los conos redondos normales.</li><li>La luz principal es un único objeto 'Sol' inclinado, simulando el sol del desierto, con un cielo azul de fondo.</li><li>La cámara está abajo, apuntando hacia arriba (ángulo bajo), usando un constraint Track To para seguir siempre a la escena.</li></ul>
 <blockquote class="q">El constraint Track To hace que la cámara siga apuntando a un punto fijo aunque yo la mueva, así nunca pierdo el encuadre.</blockquote>
 <div class="pquestion"><b>🙋 Posible pregunta:</b> ¿Por qué Eevee y no Cycles?<br>Eevee renderiza en tiempo real y es más amigable para empezar; para este estilo de colores planos y sombras suaves no necesito el realismo de Cycles.</div>
 </div>
 </details><details id="p-threejs" data-txt="exportación a three.js el modelo se exportó como un archivo .glb, el formato binario de gltf, el estándar para modelos 3d en la web. en una página con la librería three.js se carga ese .glb con un gltfloader y se puede girar con el mouse usando orbitcontrols. las texturas hechas con nodos, como las rayas y la arena, no se transfieren: en la web se ven de color sólido. aun así, se conserva la geometría completa: cuerpo, patas, cabeza, tocado y el explorador encima.">
-<summary>6 · Exportación a Three.js</summary>
+<summary><span class="ptitle">6 · Exportación a Three.js</span></summary>
 <div class="body">
 <ul style="padding-left:20px;margin:0 0 8px"><li>El modelo se exportó como un archivo .glb, el formato binario de glTF, el estándar para modelos 3D en la web.</li><li>En una página con la librería Three.js se carga ese .glb con un GLTFLoader y se puede girar con el mouse usando OrbitControls.</li><li>Las texturas hechas con nodos, como las rayas y la arena, no se transfieren: en la web se ven de color sólido.</li><li>Aun así, se conserva la geometría completa: cuerpo, patas, cabeza, tocado y el explorador encima.</li></ul>
 <blockquote class="q">Export &gt; glTF 2.0 (.glb/.gltf) con 'Apply Modifiers' marcado es lo que hace que la Subdivision Surface se incluya en el archivo exportado.</blockquote>
@@ -160,6 +175,23 @@ function plegarTodo(){
   abiertos = !abiertos;
   items.forEach(function(it){ it.open = abiertos; });
 }
+</script>
+
+<script src="audio/voz.js"></script>
+<script>
+(function(){
+  if(!window.Voz) return;
+  Voz.init({
+    sections: Array.prototype.slice.call(document.querySelectorAll("#lista details")),
+    target: function(sec){ return sec.querySelector("summary"); },
+    key: function(sec){ return sec.id; },
+    title: function(sec){ var t=sec.querySelector(".ptitle"); return t?t.textContent:""; },
+    allTarget: document.getElementById("vozControles"),
+    rateKey: "sg_charlafinal_tts_rate",
+    artist: "El explorador y la Esfinge"
+    ,blocks: "li, blockquote.q"
+  });
+})();
 </script>
 
 </body>
