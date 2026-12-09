@@ -117,6 +117,19 @@ body[data-modo="transporte"] .block .bh{cursor:pointer}
 .mix-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px}
 .mix-card .q{font-weight:700;margin-bottom:8px}
 .final-tools{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+
+#vozPlayer{position:fixed;left:0;right:0;bottom:0;z-index:85;background:rgba(18,13,10,.97);backdrop-filter:blur(8px);
+  border-top:1px solid var(--line);display:none;align-items:center;gap:8px;
+  padding:8px calc(10px + env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) calc(10px + env(safe-area-inset-left,0px))}
+#vozPlayer.show{display:flex}
+#vozPlayer .now{flex:1;min-width:0;font-size:.8rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text-dim)}
+#vozPlayer button{min-width:38px;min-height:38px;border-radius:50%;border:1px solid var(--line);background:var(--surface-2);color:var(--text);font-size:1rem;flex-shrink:0;cursor:pointer}
+#vozPlayer select{background:var(--surface-2);color:var(--text);border:1px solid var(--line);border-radius:10px;font-size:.74rem;padding:4px;flex-shrink:0}
+body.voz-playing{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
+.tts-on{outline:2px solid var(--accent)!important;outline-offset:2px;border-radius:6px}
+.kit-tts{font-size:.72rem;padding:5px 10px;min-height:30px;border-radius:14px;border:1px solid var(--line);
+  background:var(--surface-2);color:var(--text-dim);cursor:pointer;font-weight:700}
+@media (max-width:430px){ #vozPlayer .now{display:none} }
 </style>
 <script>
 (function(){var t=null;try{t=localStorage.getItem("theme")}catch(e){}
@@ -136,7 +149,7 @@ if(!t)t="dark";document.documentElement.setAttribute("data-theme",t);})();
 <button type="button" id="btnOficina" onclick="setModo('oficina')">🏢 Oficina</button>
 <button type="button" id="btnTransporte" onclick="setModo('transporte')">🚌 Transporte</button>
 </div>
-<div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px">
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px" id="vozControles">
 <button class="btn accent" id="btnContinuar" onclick="continuarDonde()" style="display:none">▶ Continuar donde quedé</button>
 <button class="btn" onclick="abrirEscenario()">🎤 Modo escenario</button>
 </div>
@@ -368,6 +381,23 @@ function fmtT(s){ return Math.floor(s/60)+":"+String(s%60).padStart(2,"0"); }
 
 initModo();
 initObserver();
+</script>
+
+<script src="audio/voz.js"></script>
+<script>
+(function(){
+  if(!window.Voz) return;
+  Voz.init({
+    sections: Array.prototype.slice.call(document.querySelectorAll(".block")),
+    target: function(sec){ return sec.querySelector(".bh"); },
+    key: function(sec){ return sec.id; },
+    title: function(sec){ var t=sec.querySelector(".tt"); return t?t.textContent:""; },
+    allTarget: document.getElementById("vozControles"),
+    rateKey: "sg_charlafinal_tts_rate",
+    artist: "El explorador y la Esfinge"
+    ,blocks: ".decir li, .trans"
+  });
+})();
 </script>
 
 </body>
