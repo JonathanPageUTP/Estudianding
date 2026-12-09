@@ -100,6 +100,21 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 .no{background:var(--red-dim);border-color:#5c2a2a}
 .no h3{color:var(--red)}
 .si{background:var(--accent-dim);border-color:#265c3a}
+
+#vozPlayer{position:fixed;left:0;right:0;bottom:0;z-index:85;background:rgba(18,13,10,.97);backdrop-filter:blur(8px);
+  border-top:1px solid var(--line);display:none;align-items:center;gap:8px;
+  padding:8px calc(10px + env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) calc(10px + env(safe-area-inset-left,0px))}
+#vozPlayer.show{display:flex}
+#vozPlayer .now{flex:1;min-width:0;font-size:.8rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text-dim)}
+#vozPlayer button{min-width:38px;min-height:38px;border-radius:50%;border:1px solid var(--line);background:var(--surface-2);color:var(--text);font-size:1rem;flex-shrink:0;cursor:pointer}
+#vozPlayer select{background:var(--surface-2);color:var(--text);border:1px solid var(--line);border-radius:10px;font-size:.74rem;padding:4px;flex-shrink:0}
+body.voz-playing{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
+.tts-on{outline:2px solid var(--accent)!important;outline-offset:2px;border-radius:6px}
+.kit-tts{font-size:.72rem;padding:5px 10px;min-height:30px;border-radius:14px;border:1px solid var(--line);
+  background:var(--surface-2);color:var(--text-dim);cursor:pointer;font-weight:700}
+@media (max-width:430px){ #vozPlayer .now{display:none} }
+.card .sh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 8px}
+.card .sh h3{margin:0}
 </style>
 <script>
 (function(){var t=null;try{t=localStorage.getItem("theme")}catch(e){}
@@ -113,6 +128,7 @@ if(!t)t="dark";document.documentElement.setAttribute("data-theme",t);})();
 <a class="icon-btn" href="../../../index.html" aria-label="Inicio" title="Inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5M5 9.5V21h14V9.5M10 21v-6h4v6"/></svg></a>
 </div></header>
 <main>
+<div id="vozControles" style="display:flex;justify-content:flex-end;margin-bottom:10px"></div>
 <div class="card">
 <h2 style="margin-top:0">⏱️ Elige tu sesión</h2>
 <p style="color:var(--text-dim);font-size:.9rem;margin:0 0 8px">Lugar</p>
@@ -130,8 +146,8 @@ if(!t)t="dark";document.documentElement.setAttribute("data-theme",t);})();
 <div id="plan"></div>
 </div>
 
-<div class="card">
-<h3>Reglas</h3>
+<div class="card" id="ce-reglas">
+<div class="sh"><h3>Reglas</h3><span class="secbtn"></span></div>
 <ol style="color:var(--text-dim);padding-left:20px">
 <li>Di el punto antes de leerlo: intenta recordar primero, revisa después.</li>
 <li>Ensaya de pie y en voz alta cuando puedas (modo Oficina).</li>
@@ -156,8 +172,8 @@ if(!t)t="dark";document.documentElement.setAttribute("data-theme",t);})();
 </table></div>
 </div>
 
-<div class="card">
-<h3>Técnicas</h3>
+<div class="card" id="ce-tecnicas">
+<div class="sh"><h3>Técnicas</h3><span class="secbtn"></span></div>
 <ul style="color:var(--text-dim);padding-left:20px">
 <li><b>Palacio de la memoria:</b> ubica cada uno de los 6 puntos en un lugar real de tu casa o la oficina, en orden.</li>
 <li><b>Explícaselo a alguien:</b> cuéntale el proyecto a alguien que no sepa nada de Blender.</li>
@@ -171,8 +187,8 @@ if(!t)t="dark";document.documentElement.setAttribute("data-theme",t);})();
 <p style="color:var(--text-dim);font-size:.9rem">Si pones la fecha en 'Resumen General', ahí aparece el plan de repaso día por día.</p>
 </div>
 
-<div class="card no">
-<h3>Lo que debes evitar</h3>
+<div class="card no" id="ce-evitar">
+<div class="sh"><h3>Lo que debes evitar</h3><span class="secbtn"></span></div>
 <ul style="padding-left:20px">
 <li>Memorizar el guion palabra por palabra: suena robótico frente al profesor.</li>
 <li>Dejar todo el ensayo para el día anterior.</li>
@@ -244,6 +260,23 @@ function renderCheck(){
   });
 }
 renderCheck();
+</script>
+
+<script src="audio/voz.js"></script>
+<script>
+(function(){
+  if(!window.Voz) return;
+  Voz.init({
+    sections: Array.prototype.slice.call(document.querySelectorAll("#ce-reglas, #ce-tecnicas, #ce-evitar")),
+    target: function(sec){ return sec.querySelector(".secbtn"); },
+    key: function(sec){ return sec.id; },
+    title: function(sec){ var h=sec.querySelector("h3"); return h?h.textContent:""; },
+    allTarget: document.getElementById("vozControles"),
+    rateKey: "sg_charlafinal_tts_rate",
+    artist: "El explorador y la Esfinge"
+    ,blocks: "li, .ej"
+  });
+})();
 </script>
 
 </body>
