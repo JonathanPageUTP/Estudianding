@@ -81,6 +81,19 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 .noresult{display:none;color:var(--text-faint);text-align:center;padding:20px}
 .pquestion{background:var(--surface-2);border:1px solid var(--line-soft);border-radius:10px;padding:8px 10px;margin-top:8px;font-size:.86rem}
 .pquestion b{color:var(--amber)}
+
+#vozPlayer{position:fixed;left:0;right:0;bottom:0;z-index:85;background:rgba(18,13,10,.97);backdrop-filter:blur(8px);
+  border-top:1px solid var(--line);display:none;align-items:center;gap:8px;
+  padding:8px calc(10px + env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) calc(10px + env(safe-area-inset-left,0px))}
+#vozPlayer.show{display:flex}
+#vozPlayer .now{flex:1;min-width:0;font-size:.8rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text-dim)}
+#vozPlayer button{min-width:38px;min-height:38px;border-radius:50%;border:1px solid var(--line);background:var(--surface-2);color:var(--text);font-size:1rem;flex-shrink:0;cursor:pointer}
+#vozPlayer select{background:var(--surface-2);color:var(--text);border:1px solid var(--line);border-radius:10px;font-size:.74rem;padding:4px;flex-shrink:0}
+body.voz-playing{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
+.tts-on{outline:2px solid var(--accent)!important;outline-offset:2px;border-radius:6px}
+.kit-tts{font-size:.72rem;padding:5px 10px;min-height:30px;border-radius:14px;border:1px solid var(--line);
+  background:var(--surface-2);color:var(--text-dim);cursor:pointer;font-weight:700}
+@media (max-width:430px){ #vozPlayer .now{display:none} }
 </style>
 <script>
 (function(){var t=null;try{t=localStorage.getItem("theme")}catch(e){}
@@ -94,8 +107,9 @@ if(!t)t="dark";document.documentElement.setAttribute("data-theme",t);})();
 <a class="icon-btn" href="../../../index.html" aria-label="Inicio" title="Inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5M5 9.5V21h14V9.5M10 21v-6h4v6"/></svg></a>
 </div><nav class="chips"><a href="#t-intro">0</a><a href="#t-cuerpo-esfinge">1</a><a href="#t-patas">2</a><a href="#t-cabeza-tocado">3</a><a href="#t-explorador">4</a><a href="#t-entorno">5</a><a href="#t-threejs">6</a><a href="#t-cierre">FIN</a></nav></header>
 <main>
-<div class="card" style="border-color:var(--accent)">
-<h3>★ Todo el tema en 1 minuto</h3>
+<div id="vozControles" style="display:flex;justify-content:flex-end;margin-bottom:10px"></div>
+<div class="card" id="t-minuto" style="border-color:var(--accent)">
+<div class="sh"><h3>★ Todo el tema en 1 minuto</h3><span class="secbtn"></span></div>
 <ul style="padding-left:20px;margin:0">
 <li>El proyecto es una escena 3D original: un explorador montado en una esfinge de piedra, corriendo por el desierto.</li>
 <li>Se construyó enteramente con box modeling (figuras básicas: esfera, cubo, cilindro, cono) en Blender.</li>
@@ -113,41 +127,58 @@ if(!t)t="dark";document.documentElement.setAttribute("data-theme",t);})();
 </table></div>
 </div>
 <section id="t-cuerpo-esfinge" style="scroll-margin-top:170px;margin-bottom:22px">
-<h3>1 · Cuerpo de la esfinge <span style="font-weight:400;font-size:.76rem;color:var(--text-faint)">🎤 Jonathan · 📄 ficha técnica del blueprint</span></h3>
+<h3><span class="tt3">1 · Cuerpo de la esfinge</span> <span style="font-weight:400;font-size:.76rem;color:var(--text-faint)">🎤 Jonathan · 📄 ficha técnica del blueprint</span><span class="secbtn"></span></h3>
 <ul style="padding-left:20px"><li>El cuerpo es una caja estirada (un cubo escalado), no una esfera ni un cilindro.</li><li>Le agregué una esfera más ancha adelante, para el pecho, y otra atrás, para la cadera.</li><li>Eso rompe la silueta de caja y la vuelve un torso con volumen, como de león.</li><li>A todo le apliqué el modificador Subdivision Surface y Shade Smooth, para que las caras planas se vean redondeadas, estilo caricatura.</li></ul>
 <blockquote class="q">Subdivision Surface no agrega geometría a mano: suaviza automáticamente cualquier figura con pocos clics.</blockquote>
 <div><span class="k-chip">Subdivision Surface</span><span class="k-chip">Shade Smooth</span><span class="k-chip">Cubo escalado</span></div>
 </section><section id="t-patas" style="scroll-margin-top:170px;margin-bottom:22px">
-<h3>2 · Patas: rodilla y dedos <span style="font-weight:400;font-size:.76rem;color:var(--text-faint)">🎤 Jonathan · 📄 ficha técnica del blueprint</span></h3>
+<h3><span class="tt3">2 · Patas: rodilla y dedos</span> <span style="font-weight:400;font-size:.76rem;color:var(--text-faint)">🎤 Jonathan · 📄 ficha técnica del blueprint</span><span class="secbtn"></span></h3>
 <ul style="padding-left:20px"><li>Cada pata es un cono que empieza grueso arriba (el muslo) y termina delgado abajo, como un muslo real.</li><li>A la mitad le puse una esfera chiquita como rodilla, para romper la línea recta.</li><li>En la punta hay una palma aplastada y tres bolitas pequeñas como dedos.</li><li>Un anillo (toro) con material 100% metálico simula el brazalete dorado del tobillo.</li></ul>
 <blockquote class="q">Un cono con radio1 grande y radio2 chico en Blender da la forma de un miembro que se adelgaza, sin esculpir nada a mano.</blockquote>
 <div><span class="k-chip">Cono (radio1/radio2)</span><span class="k-chip">Toro</span><span class="k-chip">Metallic</span><span class="k-chip">Roughness</span></div>
 </section><section id="t-cabeza-tocado" style="scroll-margin-top:170px;margin-bottom:22px">
-<h3>3 · Cabeza y tocado con nodos <span style="font-weight:400;font-size:.76rem;color:var(--text-faint)">🎤 Jonathan · 📄 ficha técnica del blueprint</span></h3>
+<h3><span class="tt3">3 · Cabeza y tocado con nodos</span> <span style="font-weight:400;font-size:.76rem;color:var(--text-faint)">🎤 Jonathan · 📄 ficha técnica del blueprint</span><span class="secbtn"></span></h3>
 <ul style="padding-left:20px"><li>La cabeza es una esfera, con otra esfera más grande detrás que hace de tocado (nemes egipcio).</li><li>Las rayas azules y doradas no se dibujaron a mano: un nodo Wave Texture genera las franjas automáticamente.</li><li>Un Color Ramp en modo Constant le asigna solo dos colores exactos a esas franjas.</li><li>El collar, la barba y los brazaletes son anillos (toros) con el mismo material dorado metálico.</li></ul>
 <blockquote class="q">El Wave Texture tiene una dirección de bandas (Z en este caso), que es la que define que las rayas corran horizontales en el tocado.</blockquote>
 <div><span class="k-chip">Wave Texture</span><span class="k-chip">Color Ramp (modo Constant)</span><span class="k-chip">Nodos de materiales</span></div>
 </section><section id="t-explorador" style="scroll-margin-top:170px;margin-bottom:22px">
-<h3>4 · El explorador <span style="font-weight:400;font-size:.76rem;color:var(--text-faint)">🎤 Jonathan · 📄 ficha técnica del blueprint</span></h3>
+<h3><span class="tt3">4 · El explorador</span> <span style="font-weight:400;font-size:.76rem;color:var(--text-faint)">🎤 Jonathan · 📄 ficha técnica del blueprint</span><span class="secbtn"></span></h3>
 <ul style="padding-left:20px"><li>El torso son dos esferas encimadas: una más angosta en la cintura y otra más ancha en el pecho.</li><li>Brazos y piernas usan el mismo truco de las patas: un cono que se adelgaza, con una esfera de codo o rodilla en el medio.</li><li>El casco de safari es media esfera con un cilindro aplanado como ala; la bufanda y la mochila son combinaciones simples de esferas, cilindros y toros.</li><li>Es un personaje 100% de mi diseño, pensado para que la escena se pueda usar en portafolio sin problema de derechos.</li></ul>
 <blockquote class="q">El mismo recurso del cono que se adelgaza se repite en la esfinge y en el explorador: es la pieza clave de toda la anatomía.</blockquote>
 <div><span class="k-chip">Torso en dos esferas</span><span class="k-chip">Codo / rodilla (joint)</span><span class="k-chip">Diseño original</span></div>
 </section><section id="t-entorno" style="scroll-margin-top:170px;margin-bottom:22px">
-<h3>5 · Arena, iluminación y cámara <span style="font-weight:400;font-size:.76rem;color:var(--text-faint)">🎤 Jonathan · 📄 ficha técnica del blueprint</span></h3>
+<h3><span class="tt3">5 · Arena, iluminación y cámara</span> <span style="font-weight:400;font-size:.76rem;color:var(--text-faint)">🎤 Jonathan · 📄 ficha técnica del blueprint</span><span class="secbtn"></span></h3>
 <ul style="padding-left:20px"><li>El suelo es un plano grande con una textura de ruido (Noise Texture) que da el granulado de la arena, sin pintar nada a mano.</li><li>Las dunas de fondo son esferas gigantes aplastadas y enterradas a medias en el suelo; las pirámides son conos de 4 lados en vez de los conos redondos normales.</li><li>La luz principal es un único objeto 'Sol' inclinado, simulando el sol del desierto, con un cielo azul de fondo.</li><li>La cámara está abajo, apuntando hacia arriba (ángulo bajo), usando un constraint Track To para seguir siempre a la escena.</li></ul>
 <blockquote class="q">El constraint Track To hace que la cámara siga apuntando a un punto fijo aunque yo la mueva, así nunca pierdo el encuadre.</blockquote>
 <div><span class="k-chip">Noise Texture</span><span class="k-chip">Bump</span><span class="k-chip">Sun Light</span><span class="k-chip">Track To</span></div>
 </section><section id="t-threejs" style="scroll-margin-top:170px;margin-bottom:22px">
-<h3>6 · Exportación a Three.js <span style="font-weight:400;font-size:.76rem;color:var(--text-faint)">🎤 Jonathan · 📄 ficha técnica del blueprint</span></h3>
+<h3><span class="tt3">6 · Exportación a Three.js</span> <span style="font-weight:400;font-size:.76rem;color:var(--text-faint)">🎤 Jonathan · 📄 ficha técnica del blueprint</span><span class="secbtn"></span></h3>
 <ul style="padding-left:20px"><li>El modelo se exportó como un archivo .glb, el formato binario de glTF, el estándar para modelos 3D en la web.</li><li>En una página con la librería Three.js se carga ese .glb con un GLTFLoader y se puede girar con el mouse usando OrbitControls.</li><li>Las texturas hechas con nodos, como las rayas y la arena, no se transfieren: en la web se ven de color sólido.</li><li>Aun así, se conserva la geometría completa: cuerpo, patas, cabeza, tocado y el explorador encima.</li></ul>
 <blockquote class="q">Export &gt; glTF 2.0 (.glb/.gltf) con 'Apply Modifiers' marcado es lo que hace que la Subdivision Surface se incluya en el archivo exportado.</blockquote>
 <div><span class="k-chip">glTF / .glb</span><span class="k-chip">GLTFLoader</span><span class="k-chip">OrbitControls</span></div>
 </section>
-<div class="card">
-<h3>Conclusiones y recomendaciones</h3>
+<div class="card" id="t-cierre">
+<div class="sh"><h3>Conclusiones y recomendaciones</h3><span class="secbtn"></span></div>
 <ul style="padding-left:20px;margin:0"><li>Todo el modelo se generó con un script de Python, lo que me permitió ajustar colores, proporciones y poses, y volver a generar la escena muchas veces rápido.</li><li>Lo que más aprendí fue a armar anatomía creíble solo con figuras básicas: conos que se adelgazan, esferas de articulación y nodos para los materiales.</li><li>Gracias por su atención, quedo atento a sus preguntas.</li></ul>
 </div>
 </main>
+
+<script src="audio/voz.js"></script>
+<script>
+(function(){
+  if(!window.Voz) return;
+  Voz.init({
+    sections: Array.prototype.slice.call(document.querySelectorAll("#t-minuto, section[id^='t-'], #t-cierre")),
+    target: function(sec){ return sec.querySelector(".secbtn"); },
+    key: function(sec){ return sec.id; },
+    title: function(sec){ var t=sec.querySelector(".tt3"); if(t) return t.textContent; var h=sec.querySelector("h3"); return h?h.textContent:""; },
+    allTarget: document.getElementById("vozControles"),
+    rateKey: "sg_charlafinal_tts_rate",
+    artist: "El explorador y la Esfinge"
+    ,blocks: "li, blockquote.q"
+  });
+})();
+</script>
 
 </body>
 </html>
