@@ -24,3 +24,5 @@ Nota: correr los generadores con `PYTHONIOENCODING=utf-8` (si no, la consola de 
 ## Notas
 - Fuente: `charla/seguimiento-defectdojo.md` (NO se sube: contiene la contraseña de admin) y el repo `C:\Users\jonat\django-DefectDojo`.
 - Si se edita el texto de guion/puntos/resumen/tema, volver a correr `audio/generar_paginas.py` y commitear los MP3.
+
+- Si se cambia `visual.html`, regenerar `Demo_en_Imagenes.pdf` (Playwright, A4, con fondo) y subir el `?v=` del enlace en index y en `_generador/gen_demo.py`.

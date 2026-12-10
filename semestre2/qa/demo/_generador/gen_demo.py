@@ -449,6 +449,7 @@ def index():
             <a href="como-estudiar.html" class="btn">Cómo Estudiar</a>
             <a href="guion.html" class="btn">Guion</a>
             <a href="visual.html" class="btn">Demo en Imágenes</a>
+            <a href="Demo_en_Imagenes.pdf?v=20261210" class="btn">Demo en Imágenes (PDF)</a>
             <a href="claves.html" class="btn">Palabras Clave</a>
             <a href="tema.html" class="btn">Resumen Completo del Tema</a>
             <a href="resumen.html" class="btn">Resumen General</a>
