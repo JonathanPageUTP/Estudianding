@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+<title>Guion · Demo DefectDojo</title>
+<style>
+:root{
+  --bg:#0a1410; --bg-grid:#0d1a15; --surface:#101f19; --surface-2:#152720; --line:#1f3a2e; --line-soft:#16281f;
+  --text:#e9f3ec; --text-dim:#a9c2b6; --text-faint:#6f8c7e;
+  --accent:#4ade80; --accent-dim:#1f5233; --cyan:#5ecbe8; --cyan-dim:#173842; --amber:#f5b942; --amber-dim:#4a3510;
+  --red:#f38080; --red-dim:#4a1f1f; --violet:#c9a6f0; --violet-dim:#2e2144;
+  --mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",Menlo,monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html{scroll-behavior:smooth;}
+body{margin:0;font-family:var(--sans);color:var(--text);background-color:var(--bg);
+  background-image:linear-gradient(var(--bg-grid) 1px,transparent 1px),linear-gradient(90deg,var(--bg-grid) 1px,transparent 1px);
+  background-size:28px 28px;font-size:clamp(15px,1rem + 0.2vw,18px);line-height:1.5;overflow-wrap:anywhere;
+  padding-bottom:calc(90px + env(safe-area-inset-bottom,0px));}
+h1,h2,h3,p{margin:0;}
+a{color:var(--cyan);}
+header.top{position:sticky;top:0;z-index:50;background:rgba(10,20,16,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);
+  padding:calc(8px + env(safe-area-inset-top,0px)) 16px 8px;}
+.hd{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.hd h1{font-size:clamp(1rem,.95rem + .5vw,1.3rem);flex:1;min-width:150px;}
+.hd h1 em{font-style:normal;color:var(--accent);}
+.back{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;border:1px solid var(--line);border-radius:22px;color:var(--text);text-decoration:none;background:var(--surface);font-weight:700;padding:0 12px;}
+.tot{font-family:var(--mono);font-size:.78rem;color:var(--amber);white-space:nowrap;}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:30px;padding:8px 14px;min-height:44px;font:700 .82rem var(--sans);cursor:pointer;text-decoration:none;}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:#06140c;}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:var(--surface);}
+.seg button{border:none;background:transparent;color:var(--text-dim);font:700 .78rem var(--sans);padding:0 12px;min-height:40px;cursor:pointer;}
+.seg button.on{background:var(--accent-dim);color:var(--text);}
+.lbl{font-family:var(--mono);font-size:.66rem;letter-spacing:.07em;color:var(--text-faint);margin:12px 0 5px;}
+.tblwrap{overflow-x:auto;margin-top:6px;border:1px solid var(--line);border-radius:10px;}
+table{border-collapse:collapse;width:100%;font-size:.82rem;}
+caption{caption-side:top;text-align:left;font-family:var(--mono);font-size:.68rem;color:var(--accent);padding:8px 10px 4px;letter-spacing:.04em;}
+th,td{padding:7px 10px;border-bottom:1px solid var(--line-soft);text-align:left;vertical-align:top;}
+th{font-family:var(--mono);font-size:.68rem;color:var(--text-faint);background:var(--surface-2);}
+td{color:var(--text-dim);}
+td:first-child{color:var(--text);font-weight:600;}
+details>summary{cursor:pointer;min-height:36px;display:flex;align-items:center;gap:6px;}
+details>summary::-webkit-details-marker{display:none;}
+details>summary::before{content:"▸";color:var(--accent);font-size:.8em;transition:transform .2s;}
+details[open]>summary::before{transform:rotate(90deg);}
+footer{max-width:1180px;margin:28px auto 0;padding:0 16px;font-size:.74rem;color:var(--text-faint);text-align:center;}
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible,textarea:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+input,textarea,select{font-size:16px;}
+/* voz */
+.kit-tts{background:var(--cyan-dim);border:1px solid #1f4d5c;color:var(--cyan);border-radius:20px;font:700 .72rem var(--sans);padding:6px 10px;cursor:pointer;white-space:nowrap;flex-shrink:0;min-height:36px;}
+.tts-on{outline:2px solid var(--cyan);outline-offset:3px;border-radius:6px;background:rgba(94,203,232,.08);}
+#vozPlayer{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:170;display:none;gap:6px;align-items:center;background:rgba(16,31,25,.97);border:1px solid #1f4d5c;border-radius:30px;padding:6px 8px;box-shadow:0 8px 24px -6px rgba(0,0,0,.6);max-width:calc(100% - 32px);}
+#vozPlayer.show{display:flex;}
+#vozPlayer button,#vozPlayer select{background:var(--surface-2);border:1px solid var(--line);color:var(--text);border-radius:20px;font:700 .8rem var(--sans);padding:7px 11px;cursor:pointer;min-height:40px;}
+#vozPlayer .now{flex:1;min-width:0;font-size:.72rem;color:var(--cyan);max-width:160px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+@media (max-width:430px){#vozPlayer .now{display:none;}}
+@media (hover:hover){ .btn:hover,.back:hover,.seg button:hover,.kit-tts:hover{filter:brightness(1.15);} }
+@media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto;} *{transition:none!important;animation:none!important;} }
+
+#prog{position:fixed;top:0;left:0;height:3px;background:var(--accent);width:0;z-index:60;}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px;display:block;}
+main{max-width:720px;margin:0 auto;}
+aside.side{display:none;}
+.hint{font-size:.8rem;color:var(--text-faint);margin:14px 0 0;}
+.notice{font-size:.8rem;margin-top:8px;padding:8px 12px;border-radius:10px;background:var(--amber-dim);border:1px solid #5c4515;}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;}
+.unit{font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;color:var(--violet);margin:26px 0 0;border-bottom:1px solid var(--violet-dim);padding-bottom:4px;}
+.pausa{display:none;font-size:.8rem;color:var(--amber);text-align:center;margin-top:16px;border:1px dashed #5c4515;border-radius:10px;padding:8px;}
+body.transit .pausa{display:block;}
+.blk{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:14px;scroll-margin-top:110px;}
+.bh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;cursor:pointer;}
+.num{font-family:var(--mono);font-size:.72rem;font-weight:800;color:#06140c;background:var(--accent);border-radius:6px;padding:3px 7px;}
+.bh h2{font-size:1.05rem;flex:1;min-width:140px;}
+.time{font-family:var(--mono);font-size:.74rem;color:var(--amber);white-space:nowrap;}
+.time i{font-style:normal;color:var(--text-faint);}
+.car{color:var(--text-faint);transition:transform .2s;}
+.blk.closed .car{transform:rotate(-90deg);}
+.blk.closed .body{display:none;}
+.slide{font-size:.76rem;color:var(--cyan);margin-top:10px;}
+.obj{font-size:.86rem;color:var(--text-dim);margin-top:8px;border-left:3px solid var(--violet);padding-left:8px;}
+ul.say{margin:0;padding-left:20px;}
+ul.say li{margin:6px 0;max-width:70ch;}
+ul.say b{color:var(--accent);}
+.chips{display:flex;flex-wrap:wrap;gap:6px;}
+.chips span{font-family:var(--mono);font-size:.74rem;font-weight:700;color:var(--amber);background:var(--amber-dim);border-radius:7px;padding:3px 8px;}
+.dato{font-size:.84rem;background:var(--cyan-dim);border-radius:10px;padding:8px 10px;}
+.dato small{color:var(--text-faint);}
+.trans{font-size:.9rem;font-style:italic;background:var(--surface-2);border:1px dashed var(--accent-dim);border-radius:10px;padding:8px 10px;}
+.trans::before{content:"➜ ";color:var(--accent);font-style:normal;}
+.pre,.mem{margin-top:6px;}
+.mem{border-top:1px solid var(--line);margin-top:14px;padding-top:4px;}
+details.qa{background:var(--surface-2);border:1px solid var(--line-soft);border-radius:10px;padding:2px 10px;margin-top:6px;}
+details.qa summary{font-size:.88rem;font-weight:600;}
+details.qa .ans{font-size:.86rem;color:var(--text-dim);padding:2px 0 8px 14px;}
+details.qa .ans b{color:var(--accent);}
+details.more{margin-top:12px;border-top:1px solid var(--line);padding-top:4px;}
+details.more summary{font-size:.82rem;color:var(--text-dim);}
+details.more .tblwrap{margin-top:8px;}
+.cierre{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:14px;}
+.cierre h2{font-size:1rem;margin-bottom:4px;}
+.cierre p{font-size:.86rem;color:var(--text-dim);}
+textarea{width:100%;min-height:90px;margin-top:8px;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px;font-family:var(--sans);}
+body.transit .office-only{display:none;}
+body:not(.transit) .transit-only{display:none;}
+input.arr{width:100%;margin-top:8px;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px;min-height:44px;}
+.blk .kit-tts{margin-left:auto;}
+.who{display:block;margin-top:6px;color:var(--violet);}
+.blk.mine{border-left:4px solid var(--violet);}
+/* escenario */
+#stage{position:fixed;inset:0;background:#000;color:#fff;z-index:200;display:none;flex-direction:column;padding:calc(14px + env(safe-area-inset-top,0px)) 20px calc(14px + env(safe-area-inset-bottom,0px));}
+#stage.on{display:flex;}
+#stage .sh{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:.85rem;color:#9aa;position:relative;z-index:2;}
+#stage .sh button{background:#222;color:#fff;border:none;border-radius:22px;padding:10px 16px;min-height:44px;font-size:.9rem;}
+#stage .st{font-size:clamp(1.5rem,1.2rem + 1.5vw,2.4rem);font-weight:800;color:var(--accent);margin-top:12px;}
+#stage .stime{font-family:var(--mono);color:var(--amber);font-size:1.05rem;margin-top:2px;}
+#stage ul{font-size:clamp(1.25rem,1.1rem + .9vw,1.9rem);line-height:1.35;padding-left:24px;margin:14px 0 0;flex:1;overflow:auto;max-width:60ch;}
+#stage ul li{margin:10px 0;}
+#stage ul b{color:#fff;}
+#stage .sk{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;}
+#stage .sk span{font-family:var(--mono);font-size:1rem;color:var(--amber);border:1px solid var(--amber-dim);border-radius:8px;padding:4px 8px;}
+#stage .stran{font-size:1.1rem;font-style:italic;color:#bbb;margin-top:10px;}
+#stage .tap{position:absolute;top:80px;bottom:0;width:50%;z-index:1;}
+#stage .tap.l{left:0;} #stage .tap.r{right:0;}
+#stage .sfoot{font-size:.72rem;color:#666;text-align:center;margin-top:8px;}
+#toast{position:fixed;left:50%;transform:translateX(-50%);top:calc(70px + env(safe-area-inset-top,0px));background:var(--amber);color:#2a1c08;font-weight:800;padding:10px 16px;border-radius:20px;z-index:80;display:none;}
+@media (min-width:1024px){
+  .wrap{display:grid;grid-template-columns:250px 1fr;gap:28px;}
+  main{max-width:780px;margin:0;}
+  aside.side{display:block;position:sticky;top:90px;align-self:start;max-height:calc(100vh - 110px);overflow:auto;padding-top:14px;}
+  aside.side a{display:block;text-decoration:none;color:var(--text-dim);font-size:.84rem;padding:7px 10px;border-radius:10px;border-left:3px solid transparent;}
+  aside.side a b{font-family:var(--mono);color:var(--accent);margin-right:4px;}
+  aside.side a i{font-style:normal;font-family:var(--mono);font-size:.7rem;color:var(--text-faint);float:right;}
+  aside.side a.cur{background:var(--surface);border-left-color:var(--accent);color:var(--text);}
+}
+@media (hover:hover){ aside.side a:hover{background:var(--surface);} }
+
+
+code{font-family:var(--mono);font-size:.84em;background:var(--surface-2);border:1px solid var(--line);border-radius:5px;padding:0 4px;color:var(--amber);overflow-wrap:anywhere;}
+ol.do{margin:0;padding-left:22px;font-size:.86rem;color:var(--text-dim);}ol.do li{margin:5px 0;}ol.do b{color:var(--cyan);}
+#stage .sdo{font-size:.95rem;color:#8fd3e8;margin-top:8px;max-height:22vh;overflow:auto;}#stage .sdo code{color:#f5b942;background:#111;border-color:#333;}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+<header class="top"><div class="hd">
+  <a class="back" href="index.html" aria-label="Volver al menú de la demo">←</a>
+  <h1>Guion · <em>Demo DefectDojo</em></h1>
+  <span class="tot">⏱ 10:00</span>
+  <div class="seg" role="group" aria-label="Modo de estudio"><button type="button" data-m="office">🏢 Oficina</button><button type="button" data-m="transit">🚌 Transporte</button></div>
+</div></header>
+<div class="wrap">
+<aside class="side" aria-label="Bloques de la demo"><div class="lbl" style="margin:0 0 6px 10px">BLOQUES · 10:00</div><a href="#b-intro" data-id="b-intro"><b>0</b> Intro: qué vamos a ver <i>0:45</i></a><a href="#b-jerarquia" data-id="b-jerarquia"><b>1</b> Armar la jerarquía <i>2:00</i></a><a href="#b-zap" data-id="b-zap"><b>2</b> Importar el reporte de ZAP <i>1:15</i></a><a href="#b-centraliza" data-id="b-centraliza"><b>3</b> Centralizar otras herramientas <i>1:15</i></a><a href="#b-hallazgos" data-id="b-hallazgos"><b>4</b> Leer los hallazgos <i>1:15</i></a><a href="#b-ciclo" data-id="b-ciclo"><b>5</b> Gestionar el ciclo de vida <i>1:30</i></a><a href="#b-reimport" data-id="b-reimport"><b>6</b> Reimportar para verificar <i>1:00</i></a><a href="#b-informe" data-id="b-informe"><b>7</b> Generar el informe <i>0:30</i></a><a href="#b-cierre" data-id="b-cierre"><b>FIN</b> Cierre <i>0:30</i></a></aside>
+<main>
+<p class="hint">Guion de la <b>demo en vivo</b> de DefectDojo con el caso <b>Banco Horizonte</b>, sacado de <b>seguimiento-defectdojo.md</b> (guía de la demo) y el repo <b>django-DefectDojo</b> instalado. Cada bloque trae <b>qué hacer en pantalla</b> (los clics, con los nombres tal cual aparecen: varios botones salen en inglés) y <b>qué decir</b> mientras lo haces.</p>
+<div class="notice" id="notice"></div>
+<div class="actions" id="actions">
+  <button class="btn pri" type="button" id="goStage">🎤 Modo escenario</button>
+  <button class="btn transit-only" type="button" id="btnCont">▶ Continuar donde quedé</button>
+  <button class="btn office-only" type="button" id="btnPomo">⏱ Pausa en 25 min</button>
+</div>
+<div class="unit">APERTURA</div>
+<section class="blk mine" id="b-intro" data-i="0">
+<div class="bh" role="button" tabindex="0" aria-expanded="true"><span class="num">0</span><h2>Intro: qué vamos a ver</h2><span class="time">⏱ 0:45 <i>→ 0:45</i></span><span class="car" aria-hidden="true">▾</span></div>
+<div class="body">
+<div class="pre"><div class="lbl">🎯 ANTES DE LEER · intenta responder aunque no sepas</div><details class="qa"><summary>¿Qué hace DefectDojo con los reportes de las herramientas?</summary><div class="ans"><b>No escanea</b>: recibe los reportes de otras herramientas y los <b>gestiona</b>: centraliza, deduplica y da seguimiento.</div></details></div>
+<div class="slide">🖥️ Antes de empezar: Docker Desktop abierto y DefectDojo en http://localhost:6767 (pantalla de login)</div>
+<div class="obj">Que sepan qué se va a mostrar: un caso (Banco Horizonte) recorrido por los 5 niveles de DefectDojo.</div>
+<div class="lbl">🖱️ QUÉ HACER EN PANTALLA</div><ol class="do"><li>Docker Desktop abierto y DefectDojo levantado: <code>docker compose up -d</code> en <code>C:\Users\jonat\django-DefectDojo</code>.</li><li>Navegador en <b>http://localhost:6767</b>, en la pantalla de login (el 8080 está ocupado; el puerto lo fija el <code>.env</code> con <code>DD_PORT=6767</code>).</li></ol>
+<div class="lbl">QUÉ DECIR</div><ul class="say"><li>En la parte teórica vimos qué es DefectDojo; ahora lo vamos a ver <b>funcionando</b>.</li><li>La idea clave: <b>DefectDojo no escanea</b>. Recibe los reportes de otras herramientas y los <b>gestiona</b>: los centraliza, quita los duplicados y les da seguimiento.</li><li>Vamos a usar un caso: el <b>Banco Horizonte</b> y su aplicación <b>Banca en Línea Horizonte</b>.</li><li>Todo se organiza en <b>cinco niveles</b>: organización, activo, compromiso, test y hallazgo.</li><li>Lo recorremos en orden: armar la jerarquía, importar reportes, leer los hallazgos, gestionarlos, reimportar y sacar el informe.</li></ul>
+<div class="lbl">PALABRAS CLAVE</div><div class="chips"><span>no escanea: gestiona</span><span>centraliza · deduplica · seguimiento</span><span>Banco Horizonte</span><span>5 niveles</span></div>
+<div class="lbl">DATO QUE LO RESPALDA</div><div class="dato">En el trabajo escrito (sección H) el grupo instaló con <b>WSL2 + Git + Docker Desktop</b>, creó el producto «Proyecto de demostración de seguridad» e importó <b>0_zap_sample.xml</b> (ZAP Scan): <b>4 hallazgos</b>, 1 media y 3 bajas. Esta demo repite eso y lo amplía.<br><small>Seguimiento · «Qué hizo el grupo en el PDF»</small></div>
+<div class="lbl">TRANSICIÓN</div><div class="trans">Empecemos entrando y armando la jerarquía, de arriba hacia abajo.</div>
+<details class="more"><summary>📋 Ver el detalle (por si preguntan)</summary><div class="tblwrap"><table><caption>La jerarquía de DefectDojo</caption><thead><tr><th>Nivel</th><th>Nombre</th><th>En la demo</th><th>Antes en inglés</th></tr></thead><tbody><tr><td>1</td><td>Organización</td><td>Banco Horizonte</td><td>Product Type</td></tr><tr><td>2</td><td>Activo</td><td>Banca en Línea Horizonte</td><td>Product</td></tr><tr><td>3</td><td>Compromiso</td><td>Auditoría de seguridad - Diciembre 2026</td><td>Engagement</td></tr><tr><td>4</td><td>Test</td><td>Prueba ZAP, Bandit, Trivy, Gitleaks</td><td>Test</td></tr><tr><td>5</td><td>Hallazgo</td><td>Cada problema encontrado</td><td>Finding</td></tr></tbody></table></div></details>
+<div class="mem"><div class="lbl">🧠 RECUERDA SIN MIRAR</div><details class="qa"><summary>¿Cuáles son los 5 niveles, en orden?</summary><div class="ans"><b>O</b>rganización → <b>A</b>ctivo → <b>C</b>ompromiso → <b>T</b>est → <b>H</b>allazgo («Oye Ana, Cada Test Halla»).</div></details><details class="qa"><summary>¿Cuál es el caso de la demo?</summary><div class="ans">Organización <b>Banco Horizonte</b>, activo <b>Banca en Línea Horizonte</b>.</div></details></div>
+</div></section>
+<div class="unit">LA DEMO · PASOS 1 A 10 DE LA GUÍA</div>
+<section class="blk mine" id="b-jerarquia" data-i="1">
+<div class="bh" role="button" tabindex="0" aria-expanded="true"><span class="num">1</span><h2>Armar la jerarquía</h2><span class="time">⏱ 2:00 <i>→ 2:45</i></span><span class="car" aria-hidden="true">▾</span></div>
+<div class="body">
+<div class="pre"><div class="lbl">🎯 ANTES DE LEER · intenta responder aunque no sepas</div><details class="qa"><summary>¿Por qué el nivel 2 se llama «Activo»?</summary><div class="ans">Porque es algo <b>de valor</b> que hay que proteger: una aplicación, sistema o API (antes <i>Product</i>).</div></details><details class="qa"><summary>¿Qué es un compromiso?</summary><div class="ans">Una <b>jornada o periodo de pruebas</b> con fecha de inicio y fin (traduce <i>Engagement</i>).</div></details></div>
+<div class="slide">🖱️ Pasos 1–4 · Login → Panel → Activos → Añadir organización / Añadir activo → Compromisos → Añadir nuevo compromiso interactivo</div>
+<div class="obj">Que vean cómo se arma la estructura antes de importar nada: organización, activo y compromiso.</div>
+<div class="lbl">🖱️ QUÉ HACER EN PANTALLA</div><ol class="do"><li>Usuario <b>admin</b> → se abre el <b>Panel</b>.</li><li><b>Activos → Añadir organización</b>: Name <code>Banco Horizonte</code> · Description <code>Entidad bancaria dueña de los sistemas que vamos a evaluar</code> → <b>Enviar</b>.</li><li><b>Activos → Añadir activo</b>: Name <code>Banca en Línea Horizonte</code> · Description · Organización <code>Banco Horizonte</code> · Configuración de SLA <code>Default</code> · Business criticality <code>High</code> · Platform <code>Web</code> · Lifecycle <code>Production</code> → <b>Submit</b>.</li><li>Dentro del activo: <b>Compromisos → Añadir nuevo compromiso interactivo</b>: Name <code>Auditoría de seguridad - Diciembre 2026</code> · Target start <code>10/12/2026</code> · Target end <code>17/12/2026</code> · Responsable <code>admin</code> · Status <code>In Progress</code> → <b>Done</b>.</li></ol>
+<div class="lbl">QUÉ DECIR</div><ul class="say"><li>Entro con el usuario <b>admin</b> y llego al <b>Panel</b>: la pantalla de inicio con el resumen de todo. No es parte de la jerarquía.</li><li>Primero creo la <b>organización</b>, el nivel uno: <b>Banco Horizonte</b>, la entidad dueña de los sistemas. Sirve para agrupar varios activos.</li><li>Dentro va el <b>activo</b>, nivel dos: <b>Banca en Línea Horizonte</b>, la aplicación web donde los clientes consultan saldos, hacen transferencias y pagan servicios. Se llama activo porque es algo <b>de valor que hay que proteger</b>.</li><li>Al activo le asigno la configuración de <b>SLA</b> por defecto: los plazos para corregir según la severidad.</li><li>Luego el <b>compromiso</b>, nivel tres: <b>Auditoría de seguridad, Diciembre 2026</b>, del 10 al 17 de diciembre. Es <b>una jornada de pruebas con inicio y fin</b>.</li><li>Es <b>interactivo</b> porque lo hace una persona; si lo hiciera un pipeline automático sería de <b>CI/CD</b>.</li></ul>
+<div class="lbl">PALABRAS CLAVE</div><div class="chips"><span>Panel</span><span>organización = dueña</span><span>activo = algo de valor</span><span>SLA Default</span><span>compromiso = jornada con inicio y fin</span><span>interactivo vs. CI/CD</span></div>
+<div class="lbl">DATO QUE LO RESPALDA</div><div class="dato">Datos del caso: Organización <b>Banco Horizonte</b> · Activo <b>Banca en Línea Horizonte</b> (criticidad High, plataforma Web, ciclo Production) · Compromiso <b>Auditoría de seguridad - Diciembre 2026</b>, del 10/12/2026 al 17/12/2026, estado In Progress.<br><small>Seguimiento · pasos 1, 2, 3 y 4</small></div>
+<div class="lbl">TRANSICIÓN</div><div class="trans">Ya tenemos dónde guardar los resultados; ahora traigamos el primer reporte.</div>
+<details class="more"><summary>📋 Ver el detalle (por si preguntan)</summary><div class="tblwrap"><table><caption>Campos de cada formulario</caption><thead><tr><th>Formulario</th><th>Campos obligatorios (*)</th><th>Botón</th></tr></thead><tbody><tr><td>Añadir organización</td><td>Name*: Banco Horizonte · Description</td><td>Enviar</td></tr><tr><td>Añadir activo</td><td>Name*, Description*, Organización*, Configuración de SLA* (Default) · opcionales: Business criticality, Platform, Lifecycle</td><td>Submit</td></tr><tr><td>Añadir nuevo compromiso interactivo</td><td>Name · Description · Target start*, Target end*, Responsable de las pruebas*, Status*</td><td>Done</td></tr></tbody></table></div></details>
+<div class="mem"><div class="lbl">🧠 RECUERDA SIN MIRAR</div><details class="qa"><summary>¿Qué botón cierra cada formulario?</summary><div class="ans">Organización → <b>Enviar</b> · Activo → <b>Submit</b> · Compromiso → <b>Done</b>.</div></details><details class="qa"><summary>¿Cómo se llamaban antes Organización y Activo?</summary><div class="ans"><i>Product Type</i> y <i>Product</i>.</div></details><details class="qa"><summary>¿Diferencia entre compromiso interactivo y de CI/CD?</summary><div class="ans">Interactivo: lo hace una <b>persona</b>. CI/CD: lo hace un <b>pipeline automático</b>.</div></details></div>
+</div></section>
+<div class="pausa">🚏 Pausa segura: si llegas a tu parada, retoma aquí</div>
+<section class="blk mine" id="b-zap" data-i="2">
+<div class="bh" role="button" tabindex="0" aria-expanded="true"><span class="num">2</span><h2>Importar el reporte de ZAP</h2><span class="time">⏱ 1:15 <i>→ 4:00</i></span><span class="car" aria-hidden="true">▾</span></div>
+<div class="body">
+<div class="pre"><div class="lbl">🎯 ANTES DE LEER · intenta responder aunque no sepas</div><details class="qa"><summary>¿Qué crea cada archivo que importas?</summary><div class="ans">Un <b>test</b> (nivel 4): <b>una ejecución de una herramienta</b>.</div></details></div>
+<div class="slide">🖱️ Paso 5 · Dentro del compromiso → Import Scan Results</div>
+<div class="obj">Que vean que un reporte importado se convierte en un test con hallazgos, igual que en el trabajo escrito.</div>
+<div class="lbl">🖱️ QUÉ HACER EN PANTALLA</div><ol class="do"><li>Dentro del compromiso → <b>Import Scan Results</b>.</li><li>Título del test <code>Prueba ZAP - sitio web de la banca</code> · Scan type <code>ZAP Scan</code> · Minimum severity <code>Info</code> · Active y Verified por defecto · Environment <code>Development</code>.</li><li>Elija el archivo de informe: <code>zap\0_zap_sample.xml</code> → <b>Import</b>.</li></ol>
+<div class="lbl">QUÉ DECIR</div><ul class="say"><li>Dentro del compromiso uso <b>Import Scan Results</b>.</li><li>Le pongo título al test, <b>Prueba ZAP, sitio web de la banca</b>, y elijo el tipo: <b>ZAP Scan</b>.</li><li>La severidad mínima la dejo en <b>Info</b> para que entre todo, y el entorno en <b>Development</b>.</li><li>Subo el archivo <b>0_zap_sample.xml</b>, el mismo del trabajo escrito, y le doy <b>Import</b>.</li><li>Resultado: <b>4 hallazgos, 1 de severidad media y 3 bajas</b>.</li><li>Cada archivo importado crea <b>un test</b>, el nivel cuatro: una ejecución de una herramienta, «la prueba con ZAP».</li></ul>
+<div class="lbl">PALABRAS CLAVE</div><div class="chips"><span>Import Scan Results</span><span>ZAP Scan</span><span>Minimum severity: Info</span><span>0_zap_sample.xml</span><span>4 hallazgos: 1 media + 3 bajas</span><span>test = una ejecución</span></div>
+<div class="lbl">DATO QUE LO RESPALDA</div><div class="dato">Los 4 hallazgos: <b>Zap1</b> Cookie Without Secure Flag (Medium), <b>Zap2</b> Cookie Without SameSite Attribute, <b>Zap3</b> CSP Scanner: Wildcard Directive y <b>Zap5</b> Timestamp Disclosure - Unix.<br><small>Seguimiento · pasos 5, 7 y 8 · archivo unittests/scans/zap/0_zap_sample.xml del repo</small></div>
+<div class="lbl">TRANSICIÓN</div><div class="trans">ZAP es solo una herramienta; veamos qué pasa cuando juntamos varias.</div>
+<details class="more"><summary>📋 Ver el detalle (por si preguntan)</summary><div class="tblwrap"><table><caption>Formulario Import Scan Results</caption><thead><tr><th>Campo</th><th>Valor</th></tr></thead><tbody><tr><td>Título del test</td><td>Prueba ZAP - sitio web de la banca</td></tr><tr><td>Scan type*</td><td>ZAP Scan</td></tr><tr><td>Minimum severity*</td><td>Info (para que entre todo)</td></tr><tr><td>Active* y Verified*</td><td>Valor por defecto</td></tr><tr><td>Environment*</td><td>Development</td></tr><tr><td>Elija el archivo de informe</td><td>zap\0_zap_sample.xml</td></tr></tbody></table></div></details>
+<div class="mem"><div class="lbl">🧠 RECUERDA SIN MIRAR</div><details class="qa"><summary>¿Qué Scan type y qué archivo usas?</summary><div class="ans"><b>ZAP Scan</b> · <b>zap\0_zap_sample.xml</b>.</div></details><details class="qa"><summary>¿Por qué Minimum severity en Info?</summary><div class="ans">Para que <b>entre todo</b>, hasta lo informativo.</div></details><details class="qa"><summary>¿Cuántos hallazgos salen y de qué severidad?</summary><div class="ans"><b>4</b>: 1 media y 3 bajas.</div></details></div>
+</div></section>
+<section class="blk mine" id="b-centraliza" data-i="3">
+<div class="bh" role="button" tabindex="0" aria-expanded="true"><span class="num">3</span><h2>Centralizar otras herramientas</h2><span class="time">⏱ 1:15 <i>→ 5:15</i></span><span class="car" aria-hidden="true">▾</span></div>
+<div class="body">
+<div class="pre"><div class="lbl">🎯 ANTES DE LEER · intenta responder aunque no sepas</div><details class="qa"><summary>¿Qué revisa cada una: Bandit, Trivy y Gitleaks?</summary><div class="ans">Bandit: <b>código Python</b> (SAST) · Trivy: <b>contenedores y dependencias</b> · Gitleaks: <b>secretos</b> en el código.</div></details></div>
+<div class="slide">🖱️ Paso 6 · Volver al compromiso → Import Scan Results, una vez por herramienta</div>
+<div class="obj">Que vean la centralización: un mismo compromiso con 4 tests de 4 herramientas distintas.</div>
+<div class="lbl">🖱️ QUÉ HACER EN PANTALLA</div><ol class="do"><li>Volver al compromiso → <b>Import Scan Results</b> otra vez.</li><li><code>Prueba Bandit - backend Python</code> · <code>Bandit Scan</code> · <code>bandit\many_vulns.json</code>.</li><li><code>Prueba Trivy - contenedor de la app</code> · <code>Trivy Scan</code> · <code>trivy\scheme_2_many_vulns.json</code>.</li><li><code>Prueba Gitleaks - claves en el repositorio</code> · <code>Gitleaks Scan</code> · <code>gitleaks\gitleaks8_many.json</code>.</li></ol>
+<div class="lbl">QUÉ DECIR</div><ul class="say"><li>ZAP prueba la aplicación desde fuera, pero un banco usa <b>varias herramientas</b>.</li><li>Importo <b>Bandit</b>, que revisa el <b>código Python sin ejecutarlo</b>: es SAST.</li><li>Luego <b>Trivy</b>, que revisa el <b>contenedor y las dependencias</b> de la aplicación.</li><li>Y <b>Gitleaks</b>, que busca <b>contraseñas y tokens</b> olvidados en el repositorio.</li><li>Ahora el mismo compromiso tiene <b>cuatro tests de cuatro herramientas</b>: eso es la <b>centralización</b>.</li><li>Un detalle: el <b>Scan type tiene que coincidir</b> con el archivo; si no, la importación falla o sale vacía.</li></ul>
+<div class="lbl">PALABRAS CLAVE</div><div class="chips"><span>Bandit: SAST Python</span><span>Trivy: contenedor y dependencias</span><span>Gitleaks: secretos</span><span>4 tests, 4 herramientas</span><span>centralización</span><span>Scan type = archivo</span></div>
+<div class="lbl">DATO QUE LO RESPALDA</div><div class="dato">Según las pruebas unitarias del repo, esos archivos traen <b>214</b> resultados (Bandit), <b>5</b> (Trivy) y <b>3</b> (Gitleaks). En pantalla manda el contador real: la deduplicación puede cambiar el total.<br><small>Repo django-DefectDojo · unittests/tools/test_bandit_parser.py, test_trivy_parser.py y test_gitleaks_parser.py</small></div>
+<div class="lbl">TRANSICIÓN</div><div class="trans">Con todo en un solo lugar, vamos a leer lo que encontraron.</div>
+<details class="more"><summary>📋 Ver el detalle (por si preguntan)</summary><div class="tblwrap"><table><caption>Otras herramientas con archivos de ejemplo (unittests\scans\)</caption><thead><tr><th>Tipo de prueba</th><th>Scan Type</th><th>Archivo</th></tr></thead><tbody><tr><td>SAST Python</td><td>Bandit Scan</td><td>bandit\many_vulns.json</td></tr><tr><td>SAST multilenguaje</td><td>Semgrep JSON Report</td><td>semgrep\high-medium-low-severities.json</td></tr><tr><td>Contenedores / dependencias</td><td>Trivy Scan</td><td>trivy\scheme_2_many_vulns.json</td></tr><tr><td>Secretos en código</td><td>Gitleaks Scan</td><td>gitleaks\gitleaks8_many.json</td></tr><tr><td>Dependencias Node</td><td>NPM Audit v7+ Scan</td><td>npm_audit_7_plus\many_vulns.json</td></tr><tr><td>Librerías con CVEs</td><td>Dependency Check Scan</td><td>dependency_check\multiple_vulnerabilities_has_multiple_findings.xml</td></tr><tr><td>Red / puertos</td><td>Nmap Scan</td><td>nmap\nmap_multiple_port.xml</td></tr><tr><td>Web por plantillas</td><td>Nuclei Scan</td><td>nuclei\many_findings.json</td></tr></tbody></table></div></details>
+<div class="mem"><div class="lbl">🧠 RECUERDA SIN MIRAR</div><details class="qa"><summary>¿Qué pasa si el Scan type no coincide con el archivo?</summary><div class="ans">La importación <b>falla o sale vacía</b>.</div></details><details class="qa"><summary>¿Qué demuestra tener 4 tests en un compromiso?</summary><div class="ans">La <b>centralización</b>: herramientas distintas, un solo lugar.</div></details><details class="qa"><summary>¿Qué busca Gitleaks?</summary><div class="ans"><b>Secretos</b>: contraseñas y tokens en el código.</div></details></div>
+</div></section>
+<div class="pausa">🚏 Pausa segura: si llegas a tu parada, retoma aquí</div>
+<section class="blk mine" id="b-hallazgos" data-i="4">
+<div class="bh" role="button" tabindex="0" aria-expanded="true"><span class="num">4</span><h2>Leer los hallazgos</h2><span class="time">⏱ 1:15 <i>→ 6:30</i></span><span class="car" aria-hidden="true">▾</span></div>
+<div class="body">
+<div class="pre"><div class="lbl">🎯 ANTES DE LEER · intenta responder aunque no sepas</div><details class="qa"><summary>¿Por qué se dice «hallazgo» y no «vulnerabilidad»?</summary><div class="ans">Porque <b>todavía hay que confirmarlo</b>: puede ser real o un falso positivo.</div></details></div>
+<div class="slide">🖱️ Paso 7 · Página del activo → Hallazgos → Ver hallazgos activos → Zap1 · Métricas → Panel de métricas</div>
+<div class="obj">Que sepan leer un hallazgo: severidad, CWE, descripción, mitigación y endpoint.</div>
+<div class="lbl">🖱️ QUÉ HACER EN PANTALLA</div><ol class="do"><li>Página del <b>activo</b>: contadores <b>CRÍTICA / ALTA / MEDIA / BAJA / INFO / TOTAL</b>.</li><li>Menú <b>Hallazgos → Ver hallazgos activos</b>.</li><li>Clic en <code>Zap1: Cookie Without Secure Flag</code>: Severity, CWE, Description, Mitigation, References, Vulnerable Endpoints / Systems.</li><li>Lateral <b>Métricas → Panel de métricas</b>.</li></ol>
+<div class="lbl">QUÉ DECIR</div><ul class="say"><li>En la página del activo están los <b>contadores por severidad</b>: crítica, alta, media, baja, info y total.</li><li>En <b>Ver hallazgos activos</b> abro uno: <b>Cookie Without Secure Flag</b>.</li><li>Tiene severidad <b>Medium</b> y <b>CWE 614</b>: el tipo de debilidad, una cookie sin la marca Secure.</li><li>Trae la <b>descripción</b>, la <b>mitigación</b> para corregirlo, las referencias y el <b>endpoint</b> afectado: mainsite.com.</li><li>El hallazgo es el nivel cinco: <b>cada problema</b> que encontró la herramienta. Se llama hallazgo porque <b>todavía hay que confirmarlo</b>.</li><li>Y en el <b>Panel de métricas</b> lo vemos en gráficas.</li></ul>
+<div class="lbl">PALABRAS CLAVE</div><div class="chips"><span>contadores por severidad</span><span>Cookie Without Secure Flag</span><span>Medium · CWE-614</span><span>descripción · mitigación</span><span>endpoint</span><span>hallazgo = por confirmar</span></div>
+<div class="lbl">DATO QUE LO RESPALDA</div><div class="dato">Endpoint = la URL, servidor o dirección afectada (<b>https://mainsite.com</b>). No es un nivel de la jerarquía: se cuelga del activo.<br><small>Seguimiento · paso 7 y pregunta 12</small></div>
+<div class="lbl">TRANSICIÓN</div><div class="trans">Encontrar no basta: ahora decidimos qué hacer con cada hallazgo.</div>
+<details class="more"><summary>📋 Ver el detalle (por si preguntan)</summary><div class="tblwrap"><table><caption>Severidad, CWE, CVE y CVSS</caption><thead><tr><th>Término</th><th>Qué es</th><th>Analogía</th></tr></thead><tbody><tr><td>Severidad</td><td>Qué tan grave es: Critical, High, Medium, Low, Info</td><td>—</td></tr><tr><td>CWE</td><td>El tipo de debilidad. CWE-614 = cookie sin marca Secure</td><td>Tipo de enfermedad</td></tr><tr><td>CVE</td><td>ID de una vulnerabilidad concreta en un software publicado (ej. CVE-2021-44228, Log4Shell)</td><td>Caso concreto registrado</td></tr><tr><td>CVSS</td><td>Puntaje de 0 a 10 que calcula la gravedad</td><td>Qué tan grave es</td></tr></tbody></table></div></details>
+<div class="mem"><div class="lbl">🧠 RECUERDA SIN MIRAR</div><details class="qa"><summary>¿Qué es CWE-614?</summary><div class="ans">Una cookie <b>sin la marca Secure</b> (Cookie Without Secure Flag).</div></details><details class="qa"><summary>¿El endpoint es un nivel de la jerarquía?</summary><div class="ans">No: es la URL o servidor afectado; se cuelga del activo.</div></details><details class="qa"><summary>¿Dónde están las gráficas?</summary><div class="ans">Lateral <b>Métricas → Panel de métricas</b>.</div></details></div>
+</div></section>
+<section class="blk mine" id="b-ciclo" data-i="5">
+<div class="bh" role="button" tabindex="0" aria-expanded="true"><span class="num">5</span><h2>Gestionar el ciclo de vida</h2><span class="time">⏱ 1:30 <i>→ 8:00</i></span><span class="car" aria-hidden="true">▾</span></div>
+<div class="body">
+<div class="pre"><div class="lbl">🎯 ANTES DE LEER · intenta responder aunque no sepas</div><details class="qa"><summary>¿Diferencia entre falso positivo y riesgo aceptado?</summary><div class="ans">Falso positivo: el problema <b>no existe</b>. Riesgo aceptado: <b>sí existe</b>, pero se decide no corregirlo por ahora y se documenta.</div></details></div>
+<div class="slide">🖱️ Paso 8 · Dentro de cada hallazgo, menú de acciones (en inglés)</div>
+<div class="obj">Que vean que cada hallazgo tiene un ciclo de vida y que el equipo decide su estado.</div>
+<div class="lbl">🖱️ QUÉ HACER EN PANTALLA</div><ol class="do"><li><code>Zap1: Cookie Without Secure Flag</code> → <b>Verify Finding</b>.</li><li><code>Zap5: Timestamp Disclosure - Unix</code> → <b>Edit Finding</b> → marcar <b>False Positive</b>, desmarcar <b>Active</b> → <b>Finished</b>.</li><li><code>Zap2: Cookie Without SameSite Attribute</code> → <b>Add Risk Acceptance...</b></li><li><code>Zap3: CSP Scanner: Wildcard Directive</code> → <b>Close Finding</b>.</li><li>En cualquiera: campo <b>Notas</b> → <code>Revisado en la charla, pendiente de corregir</code> → <b>Add Note</b>.</li></ol>
+<div class="lbl">QUÉ DECIR</div><ul class="say"><li>Cada hallazgo tiene un <b>ciclo de vida</b>: nace <b>Active</b>, abierto.</li><li>La cookie sin Secure la <b>verifico</b>: confirmo que es real y queda <b>Verified</b>.</li><li>La marca de tiempo la paso a <b>False Positive</b>: no era real, y deja de estar activa.</li><li>A la cookie sin SameSite le hago <b>Add Risk Acceptance</b>: el riesgo <b>sí existe</b>, pero se acepta convivir con él por ahora.</li><li>La de CSP la <b>cierro</b>: se corrigió, queda <b>Mitigated</b>.</li><li>Y dejo una <b>nota</b> para el equipo: así queda la <b>trazabilidad</b> de quién decidió qué.</li></ul>
+<div class="lbl">PALABRAS CLAVE</div><div class="chips"><span>ciclo de vida</span><span>Active → Verified</span><span>False Positive</span><span>Risk Accepted</span><span>Close → Mitigated</span><span>nota = trazabilidad</span></div>
+<div class="lbl">DATO QUE LO RESPALDA</div><div class="dato">Estados: <b>Active</b> = abierto · <b>Verified</b> = confirmado · <b>False Positive</b> = no era real · <b>Risk Accepted</b> = se acepta convivir con él · <b>Mitigated/Closed</b> = corregido. También existen <b>Out of Scope</b> y <b>Duplicate</b>.<br><small>Seguimiento · paso 8 y pregunta 7</small></div>
+<div class="lbl">TRANSICIÓN</div><div class="trans">¿Y cómo sabemos si una corrección funcionó de verdad? Reimportando.</div>
+<details class="more"><summary>📋 Ver el detalle (por si preguntan)</summary><div class="tblwrap"><table><caption>Qué se hace con cada hallazgo</caption><thead><tr><th>Hallazgo</th><th>Acción (botón)</th><th>Estado que queda</th></tr></thead><tbody><tr><td>Zap1: Cookie Without Secure Flag</td><td>Verify Finding</td><td>Verified (confirmado)</td></tr><tr><td>Zap5: Timestamp Disclosure - Unix</td><td>Edit Finding → False Positive, sin Active → Finished</td><td>False Positive</td></tr><tr><td>Zap2: Cookie Without SameSite Attribute</td><td>Add Risk Acceptance...</td><td>Risk Accepted</td></tr><tr><td>Zap3: CSP Scanner: Wildcard Directive</td><td>Close Finding</td><td>Mitigated / Closed</td></tr><tr><td>Cualquiera</td><td>Notas → Add Note</td><td>Comentario para el equipo</td></tr></tbody></table></div></details>
+<div class="mem"><div class="lbl">🧠 RECUERDA SIN MIRAR</div><details class="qa"><summary>¿Qué le haces a Zap1, Zap5, Zap2 y Zap3?</summary><div class="ans">Zap1 <b>Verify</b> · Zap5 <b>False Positive</b> · Zap2 <b>Risk Acceptance</b> · Zap3 <b>Close</b> («VeFaRiCi»: Verifico, Falso, Riesgo, Cierro).</div></details><details class="qa"><summary>¿Para qué sirve la nota?</summary><div class="ans">Deja <b>trazabilidad</b>: quién revisó y qué decidió.</div></details></div>
+</div></section>
+<div class="pausa">🚏 Pausa segura: si llegas a tu parada, retoma aquí</div>
+<section class="blk mine" id="b-reimport" data-i="6">
+<div class="bh" role="button" tabindex="0" aria-expanded="true"><span class="num">6</span><h2>Reimportar para verificar</h2><span class="time">⏱ 1:00 <i>→ 9:00</i></span><span class="car" aria-hidden="true">▾</span></div>
+<div class="body">
+<div class="pre"><div class="lbl">🎯 ANTES DE LEER · intenta responder aunque no sepas</div><details class="qa"><summary>Importar o reimportar: ¿cuál crea un test nuevo?</summary><div class="ans"><b>Importar</b> crea un test nuevo cada vez; <b>reimportar</b> actualiza el <b>mismo</b> test.</div></details></div>
+<div class="slide">🖱️ Paso 9 · Import Scan Results (primer escaneo) → abrir el test → Volver a cargar escaneo → Importar historial</div>
+<div class="obj">Que entiendan que reimportar verifica correcciones: lo que ya no aparece se cierra solo.</div>
+<div class="lbl">🖱️ QUÉ HACER EN PANTALLA</div><ol class="do"><li>Compromiso → <b>Import Scan Results</b>: <code>Prueba ZAP - reescaneo</code> · <code>ZAP Scan</code> · <code>Development</code> · <code>zap\zap-results-first-scan.xml</code> → <b>Import</b>.</li><li>Abrir ese test → <b>Volver a cargar escaneo</b> (en la página del compromiso el botón dice <b>Re-Upload Scan Results</b>).</li><li>Página <b>Volver a cargar un ZAP Scan</b> → <code>zap\zap-results-second-scan.xml</code> → <b>Import</b>.</li><li>En el test → <b>Importar historial</b>.</li></ol>
+<div class="lbl">QUÉ DECIR</div><ul class="say"><li>Ahora simulo el escaneo <b>antes y después</b> de corregir.</li><li>Importo un primer escaneo de ZAP en un test nuevo: <b>Prueba ZAP, reescaneo</b>.</li><li>Luego, en ese mismo test, <b>Volver a cargar escaneo</b> con el segundo archivo.</li><li><b>Reimportar</b> actualiza el <b>mismo test</b>: lo nuevo se crea, lo que <b>ya no aparece se cierra solo</b> y lo que vuelve a aparecer se <b>reactiva</b>.</li><li>En <b>Importar historial</b> se ve cuántos se crearon, cerraron y reactivaron: así se <b>verifica la corrección</b>.</li></ul>
+<div class="lbl">PALABRAS CLAVE</div><div class="chips"><span>antes y después</span><span>Volver a cargar escaneo</span><span>mismo test</span><span>se cierra solo</span><span>se reactiva</span><span>Importar historial</span></div>
+<div class="lbl">DATO QUE LO RESPALDA</div><div class="dato">Comparando los dos archivos del repo: el primero trae <b>15</b> alertas y el segundo <b>18</b>. Desaparece <b>PII Disclosure</b> (debería cerrarse) y aparecen 4 nuevas: Cookie No HttpOnly Flag, Cookie without SameSite Attribute, NoSQL Injection - MongoDB y Timestamp Disclosure - Unix. Las cifras reales, en <b>Importar historial</b>.<br><small>Repo · unittests/scans/zap/zap-results-first-scan.xml y zap-results-second-scan.xml</small></div>
+<div class="lbl">TRANSICIÓN</div><div class="trans">Para terminar, todo esto se entrega en un informe.</div>
+<details class="more"><summary>📋 Ver el detalle (por si preguntan)</summary><div class="tblwrap"><table><caption>Importar vs. reimportar</caption><thead><tr><th></th><th>Importar</th><th>Reimportar (Volver a cargar escaneo)</th></tr></thead><tbody><tr><td>Test</td><td>Crea un test nuevo cada vez</td><td>Actualiza el mismo test</td></tr><tr><td>Lo nuevo</td><td>Todo entra como nuevo</td><td>Se crea</td></tr><tr><td>Lo que ya no aparece</td><td>—</td><td>Se cierra solo (corregido)</td></tr><tr><td>Lo que vuelve a aparecer</td><td>—</td><td>Se reactiva</td></tr><tr><td>API</td><td>/api/v2/import-scan/</td><td>/api/v2/reimport-scan/</td></tr></tbody></table></div></details>
+<div class="mem"><div class="lbl">🧠 RECUERDA SIN MIRAR</div><details class="qa"><summary>¿Qué pasa con un hallazgo que ya no aparece al reimportar?</summary><div class="ans">Se <b>cierra solo</b>: se considera corregido.</div></details><details class="qa"><summary>¿Cómo se llama el botón en el test y en el compromiso?</summary><div class="ans">Test: <b>Volver a cargar escaneo</b> · Compromiso: <b>Re-Upload Scan Results</b>.</div></details><details class="qa"><summary>¿Dónde ves lo que pasó en cada importación?</summary><div class="ans">En <b>Importar historial</b> del test.</div></details></div>
+</div></section>
+<section class="blk mine" id="b-informe" data-i="7">
+<div class="bh" role="button" tabindex="0" aria-expanded="true"><span class="num">7</span><h2>Generar el informe</h2><span class="time">⏱ 0:30 <i>→ 9:30</i></span><span class="car" aria-hidden="true">▾</span></div>
+<div class="body">
+<div class="pre"><div class="lbl">🎯 ANTES DE LEER · intenta responder aunque no sepas</div><details class="qa"><summary>¿Desde dónde se generan informes?</summary><div class="ans">Del <b>activo</b> (Informe del activo), del <b>compromiso</b> (Report → Generate Report) y del <b>Constructor de informes</b>.</div></details></div>
+<div class="slide">🖱️ Paso 10 · Menú del activo → Informe del activo · Compromiso → Report → Generate Report · Informes → Constructor de informes</div>
+<div class="obj">Que vean la salida final: un informe para comunicar el estado de seguridad.</div>
+<div class="lbl">🖱️ QUÉ HACER EN PANTALLA</div><ol class="do"><li>Menú del activo → <b>Informe del activo</b>.</li><li>En el compromiso: <b>Report</b> → <b>Generate Report</b>.</li><li>(Avanzado) lateral <b>Informes → Constructor de informes</b>.</li></ol>
+<div class="lbl">QUÉ DECIR</div><ul class="say"><li>La salida final es el <b>informe</b>.</li><li>Lo puedo sacar del <b>activo completo</b> o solo de este <b>compromiso</b>, con <b>Report</b> y <b>Generate Report</b>.</li><li>Y con el <b>Constructor de informes</b> armo uno a medida arrastrando bloques: portada, tabla de contenido, lista de hallazgos y texto libre.</li></ul>
+<div class="lbl">PALABRAS CLAVE</div><div class="chips"><span>Informe del activo</span><span>Report → Generate Report</span><span>Constructor de informes</span></div>
+<div class="lbl">DATO QUE LO RESPALDA</div><div class="dato">El Constructor de informes arma un informe a medida arrastrando bloques (portada, tabla de contenido, lista de hallazgos, texto libre) y lo exporta.<br><small>Seguimiento · paso 10 y menú Informes</small></div>
+<div class="lbl">TRANSICIÓN</div><div class="trans">Y con eso cerramos el recorrido.</div>
+<div class="mem"><div class="lbl">🧠 RECUERDA SIN MIRAR</div><details class="qa"><summary>¿Qué bloques tiene el Constructor de informes?</summary><div class="ans">Portada, tabla de contenido, lista de hallazgos y texto libre.</div></details></div>
+</div></section>
+<div class="unit">CIERRE</div>
+<section class="blk mine" id="b-cierre" data-i="8">
+<div class="bh" role="button" tabindex="0" aria-expanded="true"><span class="num">FIN</span><h2>Cierre</h2><span class="time">⏱ 0:30 <i>→ 10:00</i></span><span class="car" aria-hidden="true">▾</span></div>
+<div class="body">
+<div class="pre"><div class="lbl">🎯 ANTES DE LEER · intenta responder aunque no sepas</div><details class="qa"><summary>Resume la demo con un verbo por punto.</summary><div class="ans"><b>Armo</b> la jerarquía → <b>importo</b> ZAP → <b>junto</b> otras herramientas → <b>leo</b> los hallazgos → <b>decido</b> su estado → <b>reimporto</b> → <b>informo</b>.</div></details></div>
+<div class="slide">🖥️ Volver a la página del activo para mostrar los contadores finales</div>
+<div class="obj">Dejar la idea: DefectDojo convierte reportes sueltos en hallazgos gestionados de principio a fin.</div>
+<div class="lbl">🖱️ QUÉ HACER EN PANTALLA</div><ol class="do"><li>Volver a la página del <b>activo</b>: contadores finales.</li></ol>
+<div class="lbl">QUÉ DECIR</div><ul class="say"><li>En resumen: armamos la jerarquía, <b>importamos cuatro herramientas</b> en un solo lugar, leímos y <b>gestionamos</b> los hallazgos, <b>verificamos</b> correcciones reimportando y sacamos el <b>informe</b>.</li><li>DefectDojo <b>no escanea</b>: <b>centraliza, deduplica y da seguimiento</b>.</li><li>Es <b>gratuito y de código abierto</b>, y con su <b>API</b> se automatiza en un pipeline de CI/CD.</li><li>Quedamos atentos a sus preguntas.</li></ul>
+<div class="lbl">PALABRAS CLAVE</div><div class="chips"><span>armo · importo · junto · leo · decido · reimporto · informo</span><span>centraliza · deduplica · seguimiento</span><span>gratis · API · CI/CD</span><span>¿preguntas?</span></div>
+<div class="lbl">DATO QUE LO RESPALDA</div><div class="dato">Ventajas: centraliza todas las herramientas, deduplica, da trazabilidad, métricas e informes, API para automatizar, gratis. Desventajas: no escanea por sí mismo, curva de aprendizaje, la interfaz mezcla idiomas, requiere Docker y recursos, hay que configurar bien la deduplicación.<br><small>Seguimiento · pregunta 14</small></div>
+<div class="mem"><div class="lbl">🧠 RECUERDA SIN MIRAR</div><details class="qa"><summary>¿Cuáles son los 7 verbos de la demo?</summary><div class="ans">Armo · Importo · Junto · Leo · Decido · Reimporto · Informo.</div></details><details class="qa"><summary>¿Con qué frase cierras?</summary><div class="ans">«Quedamos atentos a sus preguntas.»</div></details></div>
+</div></section>
+<div class="unit">CIERRE ACTIVO</div>
+<div class="cierre" id="c-mezcla"><h2>🔀 Repaso mezclado</h2><p>Preguntas que cruzan puntos distintos. Respóndelas antes de abrirlas.</p><details class="qa"><summary>¿En qué paso se ve mejor la centralización y en cuál la deduplicación?</summary><div class="ans">Centralización: <b>paso 6</b> (4 tests de 4 herramientas en un compromiso). Deduplicación: al importar o reimportar el mismo problema, DefectDojo lo marca <b>Duplicate</b> en vez de contarlo dos veces.</div></details><details class="qa"><summary>¿Qué nivel de la jerarquía crea «Import Scan Results» y cuál «Volver a cargar escaneo» no crea?</summary><div class="ans">Import crea un <b>test</b> nuevo; reimportar <b>no crea test</b>: actualiza el mismo.</div></details><details class="qa"><summary>El SLA se elige en el activo. ¿Dónde se nota después?</summary><div class="ans">En la columna <b>SLA</b> del test (días restantes) y en los hallazgos fuera de plazo: Critical 7, High 30, Medium 90, Low 120 días.</div></details><details class="qa"><summary>¿Qué hallazgo del paso 8 vuelve a aparecer en el segundo escaneo del paso 9?</summary><div class="ans"><b>Timestamp Disclosure - Unix</b> (también lo trae zap-results-second-scan.xml); y aparece Cookie without SameSite Attribute.</div></details><details class="qa"><summary>¿Qué tipo de análisis es cada herramienta importada: ZAP, Bandit, Trivy, Gitleaks?</summary><div class="ans">ZAP <b>DAST</b> · Bandit <b>SAST</b> · Trivy <b>SCA</b> (contenedores y dependencias) · Gitleaks <b>secretos</b>.</div></details><details class="qa"><summary>¿Por qué el compromiso de la demo es interactivo y no de CI/CD?</summary><div class="ans">Porque lo hace una persona subiendo archivos a mano; uno de CI/CD lo alimenta un pipeline con la API.</div></details><details class="qa"><summary>Falso positivo y Close Finding dejan el hallazgo inactivo. ¿En qué se diferencian?</summary><div class="ans">Falso positivo: <b>nunca existió</b>. Close: <b>existía y se corrigió</b> (Mitigated).</div></details></div>
+<div class="cierre" id="c-3f"><h2>✍️ Dila en 3 frases</h2><p>Di o escribe la demo completa en tres frases. Luego compara.</p>
+  <textarea class="office-only" id="tres" placeholder="Mis 3 frases…" aria-label="Mis tres frases"></textarea>
+  <details class="qa"><summary>Ver una versión modelo</summary><div class="ans">En la demo armamos la jerarquía de DefectDojo para el Banco Horizonte: organización, activo Banca en Línea Horizonte y un compromiso de auditoría. Importamos el reporte de ZAP y los de Bandit, Trivy y Gitleaks en el mismo compromiso, leímos los hallazgos y les dimos estado: verificado, falso positivo, riesgo aceptado y cerrado. Reimportamos para verificar correcciones y sacamos el informe: DefectDojo no escanea, centraliza, deduplica y da seguimiento.</div></details></div>
+<div class="cierre" id="c-arr"><h2>🚀 Frase de arranque</h2><p>Edítala a tu gusto; se guarda en este dispositivo.</p>
+  <input class="arr" id="arr" type="text" aria-label="Frase de arranque"></div>
+<footer>Demo basada en seguimiento-defectdojo.md y en la instalación local del repo django-DefectDojo · UTP · Calidad de Software · 1LS241 · uso académico.</footer>
+</main>
+</div>
+<div id="toast" role="status"></div>
+<div id="stage" aria-modal="true" role="dialog" aria-label="Modo escenario">
+  <div class="sh"><span id="sPos"></span><button type="button" id="sClose">✕ Salir</button></div>
+  <div class="st" id="sT"></div><div class="stime" id="sTime"></div>
+  <ul id="sSay"></ul><div class="sk" id="sKeys"></div><div class="sdo" id="sDo"></div><div class="stran" id="sTran"></div>
+  <div class="sfoot">Toca la derecha → siguiente · izquierda → anterior</div>
+  <div class="tap l" id="tapL"></div><div class="tap r" id="tapR"></div>
+</div>
+<script src="audio/guion.js"></script>
+<script src="audio/voz.js"></script>
+<script>
+(function(){
+"use strict";
+function load(k){ try{ var v = localStorage.getItem(k); return v ? JSON.parse(v) : null; }catch(e){ return null; } }
+function save(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+function $(id){ return document.getElementById(id); }
+function fmt(s){ s = Math.max(0, Math.round(s)); var m = Math.floor(s/60), r = s%60; return m+":"+(r<10?"0":"")+r; }
+
+var STAGE = [{"n": "0", "t": "Intro: qué vamos a ver", "sec": 45, "say": ["En la parte teórica vimos qué es DefectDojo; ahora lo vamos a ver <b>funcionando</b>.", "La idea clave: <b>DefectDojo no escanea</b>. Recibe los reportes de otras herramientas y los <b>gestiona</b>: los centraliza, quita los duplicados y les da seguimiento.", "Vamos a usar un caso: el <b>Banco Horizonte</b> y su aplicación <b>Banca en Línea Horizonte</b>.", "Todo se organiza en <b>cinco niveles</b>: organización, activo, compromiso, test y hallazgo.", "Lo recorremos en orden: armar la jerarquía, importar reportes, leer los hallazgos, gestionarlos, reimportar y sacar el informe."], "keys": ["no escanea: gestiona", "centraliza · deduplica · seguimiento", "Banco Horizonte", "5 niveles"], "tran": "Empecemos entrando y armando la jerarquía, de arriba hacia abajo.", "d": "Antes de empezar: Docker Desktop abierto y DefectDojo en http://localhost:6767 (pantalla de login)", "do": ["Docker Desktop abierto y DefectDojo levantado: docker compose up -d en C:\\Users\\jonat\\django-DefectDojo.", "Navegador en http://localhost:6767, en la pantalla de login (el 8080 está ocupado; el puerto lo fija el .env con DD_PORT=6767)."]}, {"n": "1", "t": "Armar la jerarquía", "sec": 120, "say": ["Entro con el usuario <b>admin</b> y llego al <b>Panel</b>: la pantalla de inicio con el resumen de todo. No es parte de la jerarquía.", "Primero creo la <b>organización</b>, el nivel uno: <b>Banco Horizonte</b>, la entidad dueña de los sistemas. Sirve para agrupar varios activos.", "Dentro va el <b>activo</b>, nivel dos: <b>Banca en Línea Horizonte</b>, la aplicación web donde los clientes consultan saldos, hacen transferencias y pagan servicios. Se llama activo porque es algo <b>de valor que hay que proteger</b>.", "Al activo le asigno la configuración de <b>SLA</b> por defecto: los plazos para corregir según la severidad.", "Luego el <b>compromiso</b>, nivel tres: <b>Auditoría de seguridad, Diciembre 2026</b>, del 10 al 17 de diciembre. Es <b>una jornada de pruebas con inicio y fin</b>.", "Es <b>interactivo</b> porque lo hace una persona; si lo hiciera un pipeline automático sería de <b>CI/CD</b>."], "keys": ["Panel", "organización = dueña", "activo = algo de valor", "SLA Default", "compromiso = jornada con inicio y fin", "interactivo vs. CI/CD"], "tran": "Ya tenemos dónde guardar los resultados; ahora traigamos el primer reporte.", "d": "Pasos 1–4", "do": ["Usuario admin → se abre el Panel.", "Activos → Añadir organización: Name Banco Horizonte · Description Entidad bancaria dueña de los sistemas que vamos a evaluar → Enviar.", "Activos → Añadir activo: Name Banca en Línea Horizonte · Description · Organización Banco Horizonte · Configuración de SLA Default · Business criticality High · Platform Web · Lifecycle Production → Submit.", "Dentro del activo: Compromisos → Añadir nuevo compromiso interactivo: Name Auditoría de seguridad - Diciembre 2026 · Target start 10/12/2026 · Target end 17/12/2026 · Responsable admin · Status In Progress → Done."]}, {"n": "2", "t": "Importar el reporte de ZAP", "sec": 75, "say": ["Dentro del compromiso uso <b>Import Scan Results</b>.", "Le pongo título al test, <b>Prueba ZAP, sitio web de la banca</b>, y elijo el tipo: <b>ZAP Scan</b>.", "La severidad mínima la dejo en <b>Info</b> para que entre todo, y el entorno en <b>Development</b>.", "Subo el archivo <b>0_zap_sample.xml</b>, el mismo del trabajo escrito, y le doy <b>Import</b>.", "Resultado: <b>4 hallazgos, 1 de severidad media y 3 bajas</b>.", "Cada archivo importado crea <b>un test</b>, el nivel cuatro: una ejecución de una herramienta, «la prueba con ZAP»."], "keys": ["Import Scan Results", "ZAP Scan", "Minimum severity: Info", "0_zap_sample.xml", "4 hallazgos: 1 media + 3 bajas", "test = una ejecución"], "tran": "ZAP es solo una herramienta; veamos qué pasa cuando juntamos varias.", "d": "Paso 5", "do": ["Dentro del compromiso → Import Scan Results.", "Título del test Prueba ZAP - sitio web de la banca · Scan type ZAP Scan · Minimum severity Info · Active y Verified por defecto · Environment Development.", "Elija el archivo de informe: zap\\0_zap_sample.xml → Import."]}, {"n": "3", "t": "Centralizar otras herramientas", "sec": 75, "say": ["ZAP prueba la aplicación desde fuera, pero un banco usa <b>varias herramientas</b>.", "Importo <b>Bandit</b>, que revisa el <b>código Python sin ejecutarlo</b>: es SAST.", "Luego <b>Trivy</b>, que revisa el <b>contenedor y las dependencias</b> de la aplicación.", "Y <b>Gitleaks</b>, que busca <b>contraseñas y tokens</b> olvidados en el repositorio.", "Ahora el mismo compromiso tiene <b>cuatro tests de cuatro herramientas</b>: eso es la <b>centralización</b>.", "Un detalle: el <b>Scan type tiene que coincidir</b> con el archivo; si no, la importación falla o sale vacía."], "keys": ["Bandit: SAST Python", "Trivy: contenedor y dependencias", "Gitleaks: secretos", "4 tests, 4 herramientas", "centralización", "Scan type = archivo"], "tran": "Con todo en un solo lugar, vamos a leer lo que encontraron.", "d": "Paso 6", "do": ["Volver al compromiso → Import Scan Results otra vez.", "Prueba Bandit - backend Python · Bandit Scan · bandit\\many_vulns.json.", "Prueba Trivy - contenedor de la app · Trivy Scan · trivy\\scheme_2_many_vulns.json.", "Prueba Gitleaks - claves en el repositorio · Gitleaks Scan · gitleaks\\gitleaks8_many.json."]}, {"n": "4", "t": "Leer los hallazgos", "sec": 75, "say": ["En la página del activo están los <b>contadores por severidad</b>: crítica, alta, media, baja, info y total.", "En <b>Ver hallazgos activos</b> abro uno: <b>Cookie Without Secure Flag</b>.", "Tiene severidad <b>Medium</b> y <b>CWE 614</b>: el tipo de debilidad, una cookie sin la marca Secure.", "Trae la <b>descripción</b>, la <b>mitigación</b> para corregirlo, las referencias y el <b>endpoint</b> afectado: mainsite.com.", "El hallazgo es el nivel cinco: <b>cada problema</b> que encontró la herramienta. Se llama hallazgo porque <b>todavía hay que confirmarlo</b>.", "Y en el <b>Panel de métricas</b> lo vemos en gráficas."], "keys": ["contadores por severidad", "Cookie Without Secure Flag", "Medium · CWE-614", "descripción · mitigación", "endpoint", "hallazgo = por confirmar"], "tran": "Encontrar no basta: ahora decidimos qué hacer con cada hallazgo.", "d": "Paso 7", "do": ["Página del activo: contadores CRÍTICA / ALTA / MEDIA / BAJA / INFO / TOTAL.", "Menú Hallazgos → Ver hallazgos activos.", "Clic en Zap1: Cookie Without Secure Flag: Severity, CWE, Description, Mitigation, References, Vulnerable Endpoints / Systems.", "Lateral Métricas → Panel de métricas."]}, {"n": "5", "t": "Gestionar el ciclo de vida", "sec": 90, "say": ["Cada hallazgo tiene un <b>ciclo de vida</b>: nace <b>Active</b>, abierto.", "La cookie sin Secure la <b>verifico</b>: confirmo que es real y queda <b>Verified</b>.", "La marca de tiempo la paso a <b>False Positive</b>: no era real, y deja de estar activa.", "A la cookie sin SameSite le hago <b>Add Risk Acceptance</b>: el riesgo <b>sí existe</b>, pero se acepta convivir con él por ahora.", "La de CSP la <b>cierro</b>: se corrigió, queda <b>Mitigated</b>.", "Y dejo una <b>nota</b> para el equipo: así queda la <b>trazabilidad</b> de quién decidió qué."], "keys": ["ciclo de vida", "Active → Verified", "False Positive", "Risk Accepted", "Close → Mitigated", "nota = trazabilidad"], "tran": "¿Y cómo sabemos si una corrección funcionó de verdad? Reimportando.", "d": "Paso 8", "do": ["Zap1: Cookie Without Secure Flag → Verify Finding.", "Zap5: Timestamp Disclosure - Unix → Edit Finding → marcar False Positive, desmarcar Active → Finished.", "Zap2: Cookie Without SameSite Attribute → Add Risk Acceptance...", "Zap3: CSP Scanner: Wildcard Directive → Close Finding.", "En cualquiera: campo Notas → Revisado en la charla, pendiente de corregir → Add Note."]}, {"n": "6", "t": "Reimportar para verificar", "sec": 60, "say": ["Ahora simulo el escaneo <b>antes y después</b> de corregir.", "Importo un primer escaneo de ZAP en un test nuevo: <b>Prueba ZAP, reescaneo</b>.", "Luego, en ese mismo test, <b>Volver a cargar escaneo</b> con el segundo archivo.", "<b>Reimportar</b> actualiza el <b>mismo test</b>: lo nuevo se crea, lo que <b>ya no aparece se cierra solo</b> y lo que vuelve a aparecer se <b>reactiva</b>.", "En <b>Importar historial</b> se ve cuántos se crearon, cerraron y reactivaron: así se <b>verifica la corrección</b>."], "keys": ["antes y después", "Volver a cargar escaneo", "mismo test", "se cierra solo", "se reactiva", "Importar historial"], "tran": "Para terminar, todo esto se entrega en un informe.", "d": "Paso 9", "do": ["Compromiso → Import Scan Results: Prueba ZAP - reescaneo · ZAP Scan · Development · zap\\zap-results-first-scan.xml → Import.", "Abrir ese test → Volver a cargar escaneo (en la página del compromiso el botón dice Re-Upload Scan Results).", "Página Volver a cargar un ZAP Scan → zap\\zap-results-second-scan.xml → Import.", "En el test → Importar historial."]}, {"n": "7", "t": "Generar el informe", "sec": 30, "say": ["La salida final es el <b>informe</b>.", "Lo puedo sacar del <b>activo completo</b> o solo de este <b>compromiso</b>, con <b>Report</b> y <b>Generate Report</b>.", "Y con el <b>Constructor de informes</b> armo uno a medida arrastrando bloques: portada, tabla de contenido, lista de hallazgos y texto libre."], "keys": ["Informe del activo", "Report → Generate Report", "Constructor de informes"], "tran": "Y con eso cerramos el recorrido.", "d": "Paso 10", "do": ["Menú del activo → Informe del activo.", "En el compromiso: Report → Generate Report.", "(Avanzado) lateral Informes → Constructor de informes."]}, {"n": "FIN", "t": "Cierre", "sec": 30, "say": ["En resumen: armamos la jerarquía, <b>importamos cuatro herramientas</b> en un solo lugar, leímos y <b>gestionamos</b> los hallazgos, <b>verificamos</b> correcciones reimportando y sacamos el <b>informe</b>.", "DefectDojo <b>no escanea</b>: <b>centraliza, deduplica y da seguimiento</b>.", "Es <b>gratuito y de código abierto</b>, y con su <b>API</b> se automatiza en un pipeline de CI/CD.", "Quedamos atentos a sus preguntas."], "keys": ["armo · importo · junto · leo · decido · reimporto · informo", "centraliza · deduplica · seguimiento", "gratis · API · CI/CD", "¿preguntas?"], "tran": "", "d": "Volver a la página del activo para mostrar los contadores finales", "do": ["Volver a la página del activo: contadores finales."]}];
+var PRE = "qa_demo_";
+var blks = Array.prototype.slice.call(document.querySelectorAll("section.blk"));
+var acc = 0; STAGE.forEach(function(b){ acc += b.sec; b.acc = acc; });
+
+/* ---------- modo 🏢 / 🚌 ---------- */
+var mode = load(PRE+"modo_v1") || (matchMedia("(max-width:560px)").matches ? "transit" : "office");
+function setOpen(sec, open){ sec.classList.toggle("closed", !open); sec.querySelector(".bh").setAttribute("aria-expanded", open ? "true" : "false"); if(open) save(PRE+"pos_v1", sec.id); }
+function applyMode(){
+  document.body.classList.toggle("transit", mode === "transit");
+  Array.prototype.forEach.call(document.querySelectorAll(".seg button"), function(b){ var on = b.getAttribute("data-m") === mode; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
+  $("notice").textContent = mode === "transit" ? "🚌 Activa No Molestar · repasa en silencio o susurrando · los bloques están plegados: toca uno para abrirlo." : "🏢 Teléfono fuera de la vista · ensaya de pie y en voz alta.";
+  blks.forEach(function(s){ s.classList.toggle("closed", mode === "transit"); s.querySelector(".bh").setAttribute("aria-expanded", mode === "transit" ? "false" : "true"); });
+}
+Array.prototype.forEach.call(document.querySelectorAll(".seg button"), function(b){ b.addEventListener("click", function(){ mode = b.getAttribute("data-m"); save(PRE+"modo_v1", mode); applyMode(); }); });
+blks.forEach(function(s){
+  var h = s.querySelector(".bh");
+  function tog(e){ if(e.target.closest(".kit-tts")) return; setOpen(s, s.classList.contains("closed")); }
+  h.addEventListener("click", tog);
+  h.addEventListener("keydown", function(e){ if(e.key === "Enter" || e.key === " "){ e.preventDefault(); tog(e); } });
+});
+applyMode();
+$("btnCont").addEventListener("click", function(){
+  var id = load(PRE+"pos_v1"), s = id && $(id); if(!s) s = blks[0];
+  setOpen(s, true); s.scrollIntoView({behavior:"smooth", block:"start"});
+});
+
+/* ---------- progreso, posición y barra lateral ---------- */
+var side = document.querySelectorAll("aside.side a");
+function onScroll(){
+  var h = document.documentElement; $("prog").style.width = (h.scrollTop/(h.scrollHeight-h.clientHeight)*100 || 0) + "%";
+  var cur = null; blks.forEach(function(s){ if(s.getBoundingClientRect().top < 160) cur = s; });
+  if(cur){ Array.prototype.forEach.call(side, function(a){ a.classList.toggle("cur", a.getAttribute("data-id") === cur.id); }); if(!cur.classList.contains("closed")) save(PRE+"pos_v1", cur.id); }
+}
+addEventListener("scroll", onScroll, {passive:true}); onScroll();
+Array.prototype.forEach.call(side, function(a){ a.addEventListener("click", function(){ var s = $(a.getAttribute("data-id")); if(s) setOpen(s, true); }); });
+
+/* ---------- pausa sugerida (oficina) ---------- */
+var pomo = null;
+function toast(t){ var el = $("toast"); el.textContent = t; el.style.display = "block"; setTimeout(function(){ el.style.display = "none"; }, 6000); }
+$("btnPomo").addEventListener("click", function(){
+  if(pomo){ clearInterval(pomo); pomo = null; $("btnPomo").textContent = "⏱ Pausa en 25 min"; return; }
+  var end = Date.now() + 25*60000;
+  pomo = setInterval(function(){
+    var left = (end - Date.now())/1000;
+    if(left <= 0){ clearInterval(pomo); pomo = null; $("btnPomo").textContent = "⏱ Pausa en 25 min"; toast("☕ Pausa de 5 min lejos de la pantalla"); return; }
+    $("btnPomo").textContent = "⏱ " + fmt(left) + " · detener";
+  }, 1000);
+});
+
+/* ---------- 3 frases y frase de arranque ---------- */
+var tres = $("tres"); tres.value = load(PRE+"tres_v1") || ""; tres.addEventListener("input", function(){ save(PRE+"tres_v1", tres.value); });
+var arr = $("arr"); arr.value = load(PRE+"arranque_v1") || "Cuando me siente en el bus / llegue a la oficina, abro ▶ Continuar y digo la transición del último punto.";
+arr.addEventListener("input", function(){ save(PRE+"arranque_v1", arr.value); });
+
+/* ---------- modo escenario ---------- */
+var st = $("stage"), cur = 0, lock = null;
+function show(i){
+  cur = Math.max(0, Math.min(STAGE.length-1, i)); var b = STAGE[cur];
+  $("sPos").textContent = (cur+1) + " / " + STAGE.length + " · " + b.n + (b.d ? " · " + b.d : "");
+  $("sT").textContent = b.t; $("sTime").textContent = "⏱ " + fmt(b.sec) + "  → " + fmt(b.acc);
+  $("sSay").innerHTML = b.say.map(function(s){ return "<li>"+s+"</li>"; }).join("");
+  $("sKeys").innerHTML = b.keys.map(function(k){ return "<span>"+k+"</span>"; }).join("");
+  $("sTran").textContent = b.tran ? "➜ " + b.tran : "";
+  $("sDo").textContent = b.do && b.do.length ? "🖱️ " + b.do.join("  ·  ") : "";
+}
+$("goStage").addEventListener("click", function(){
+  st.classList.add("on"); show(0); document.body.style.overflow = "hidden";
+  try{ if(navigator.wakeLock) navigator.wakeLock.request("screen").then(function(l){ lock = l; }).catch(function(){}); }catch(e){}
+});
+$("sClose").addEventListener("click", function(){ st.classList.remove("on"); document.body.style.overflow = ""; try{ if(lock) lock.release(); }catch(e){} lock = null; });
+$("tapR").addEventListener("click", function(){ show(cur+1); });
+$("tapL").addEventListener("click", function(){ show(cur-1); });
+addEventListener("keydown", function(e){ if(!st.classList.contains("on")) return; if(e.key === "ArrowRight" || e.key === " "){ e.preventDefault(); show(cur+1); } if(e.key === "ArrowLeft") show(cur-1); if(e.key === "Escape") $("sClose").click(); });
+
+/* ---------- 🔊 escuchar (MP3 con respaldo de voz del navegador) ---------- */
+if(window.Voz){
+  Voz.init({
+    sections: blks, key: function(s){ return s.id; },
+    title: function(s){ var i = +s.getAttribute("data-i"); return STAGE[i].n + " · " + STAGE[i].t; },
+    blocks: ".say li, .trans", skip: ".pre, .mem, details",
+    target: function(s){ return s.querySelector(".bh"); },
+    onOpen: function(s){ if(s.classList.contains("closed")) setOpen(s, true); },
+    playerId: "vozPlayer", btnClass: "kit-tts", allClass: "btn", allTarget: $("actions"),
+    rateKey: PRE+"tts_rate_v1", artist: "Demo · DefectDojo · Banco Horizonte"
+  });
+  var all = $("actions").querySelector(".btn:last-child"); if(all && /Escuchar todo/.test(all.textContent)) all.textContent = "🎧 Escuchar toda la demo";
+}
+})();
+</script>
+</body>
+</html>

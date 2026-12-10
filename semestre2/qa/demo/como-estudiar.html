@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+<title>Cómo estudiar · Demo DefectDojo</title>
+<style>
+:root{
+  --bg:#0a1410; --bg-grid:#0d1a15; --surface:#101f19; --surface-2:#152720; --line:#1f3a2e; --line-soft:#16281f;
+  --text:#e9f3ec; --text-dim:#a9c2b6; --text-faint:#6f8c7e;
+  --accent:#4ade80; --accent-dim:#1f5233; --cyan:#5ecbe8; --cyan-dim:#173842; --amber:#f5b942; --amber-dim:#4a3510;
+  --red:#f38080; --red-dim:#4a1f1f; --violet:#c9a6f0; --violet-dim:#2e2144;
+  --mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",Menlo,monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html{scroll-behavior:smooth;}
+body{margin:0;font-family:var(--sans);color:var(--text);background-color:var(--bg);
+  background-image:linear-gradient(var(--bg-grid) 1px,transparent 1px),linear-gradient(90deg,var(--bg-grid) 1px,transparent 1px);
+  background-size:28px 28px;font-size:clamp(15px,1rem + 0.2vw,18px);line-height:1.55;overflow-wrap:anywhere;
+  padding-bottom:calc(40px + env(safe-area-inset-bottom,0px));}
+a{color:var(--cyan);}
+header{position:sticky;top:0;z-index:50;background:rgba(10,20,16,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);
+  padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px;}
+.hd{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:10px;}
+.hd h1{margin:0;font-size:clamp(1.05rem,1rem + .6vw,1.4rem);flex:1;}
+.hd h1 em{font-style:normal;color:var(--accent);}
+.back{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;border:1px solid var(--line);border-radius:22px;color:var(--text);text-decoration:none;background:var(--surface);font-weight:700;padding:0 12px;}
+nav.chips{max-width:1100px;margin:8px auto 0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;}
+nav.chips::-webkit-scrollbar{display:none;}
+nav.chips a{flex-shrink:0;font-size:.74rem;font-weight:700;text-decoration:none;color:var(--text-dim);background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:7px 11px;}
+main{max-width:1100px;margin:0 auto;padding:16px;}
+.hero{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:18px;}
+.hero h2{margin:0 0 6px;font-size:clamp(1.15rem,1rem + .8vw,1.6rem);}
+.hero p{margin:0;color:var(--text-dim);max-width:70ch;}
+section{margin:26px 0;scroll-margin-top:120px;}
+section > h2{font-family:var(--mono);font-size:.8rem;letter-spacing:.1em;color:var(--amber);margin:0 0 10px;}
+p.lead{color:var(--text-dim);margin:0 0 12px;max-width:70ch;}
+.grid{display:grid;gap:12px;grid-template-columns:1fr;}
+@media (min-width:561px){ .grid{grid-template-columns:1fr 1fr;} }
+@media (min-width:1024px){ .grid.g3{grid-template-columns:repeat(3,1fr);} }
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;}
+.card h3{margin:0 0 6px;font-size:1rem;display:flex;gap:8px;align-items:flex-start;}
+.card p,.card li{color:var(--text-dim);font-size:.92rem;}
+.card p{margin:6px 0;}
+.card ul,.card ol{margin:6px 0 0;padding-left:20px;}
+.card li{margin:4px 0;}
+.n{font-family:var(--mono);font-weight:800;color:#06140c;background:var(--accent);border-radius:8px;padding:1px 8px;font-size:.8rem;flex-shrink:0;}
+.ej{margin-top:8px;background:var(--cyan-dim);border:1px solid #1f4d5c;border-radius:10px;padding:8px 10px;font-size:.86rem;color:var(--text);}
+.ej b{color:var(--cyan);}
+.no{background:var(--red-dim);border-color:#5c2a2a;}
+.no h3{color:var(--red);}
+.si{background:var(--accent-dim);border-color:#265c3a;}
+/* selector de sesión */
+.picker{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px;}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px;}
+.seg button{flex:1 1 120px;min-height:44px;background:var(--bg);border:1px solid var(--line);color:var(--text-dim);border-radius:12px;font:700 .88rem var(--sans);cursor:pointer;padding:8px 10px;}
+.seg button small{display:block;font-weight:400;font-size:.7rem;color:var(--text-faint);}
+.seg button.on{border-color:var(--accent);background:var(--accent-dim);color:var(--text);}
+.lbl{font-family:var(--mono);font-size:.68rem;color:var(--text-faint);letter-spacing:.08em;}
+#plan{border-top:1px dashed var(--line);padding-top:12px;}
+#plan h3{margin:0 0 4px;font-size:1.05rem;}
+#plan .meta{font-size:.8rem;color:var(--amber);margin-bottom:8px;}
+.steps{list-style:none;padding:0;margin:0;counter-reset:s;}
+.steps li{counter-increment:s;display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--line-soft);font-size:.92rem;color:var(--text-dim);}
+.steps li:last-child{border-bottom:none;}
+.steps li::before{content:counter(s);flex-shrink:0;width:26px;height:26px;border-radius:50%;background:var(--cyan-dim);color:var(--cyan);font:800 .78rem var(--mono);display:flex;align-items:center;justify-content:center;}
+.steps li b{color:var(--text);}
+.steps .t{font-family:var(--mono);font-size:.72rem;color:var(--accent);white-space:nowrap;margin-left:auto;padding-left:8px;}
+.tip{margin-top:10px;font-size:.86rem;background:var(--amber-dim);border:1px solid #5c4515;border-radius:10px;padding:8px 10px;}
+/* tablas */
+.tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface);}
+table{border-collapse:collapse;width:100%;font-size:.86rem;}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line-soft);text-align:left;vertical-align:top;}
+th{font-family:var(--mono);font-size:.7rem;color:var(--accent);letter-spacing:.05em;background:var(--surface-2);}
+td{color:var(--text-dim);}
+td b{color:var(--text);}
+/* checklist */
+.check{list-style:none;padding:0;margin:0;}
+.check label{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line-soft);cursor:pointer;font-size:.92rem;color:var(--text-dim);min-height:44px;}
+.check input{width:22px;height:22px;accent-color:var(--accent);flex-shrink:0;margin-top:1px;}
+.check input:checked + span{color:var(--text);text-decoration:line-through;text-decoration-color:var(--accent);}
+.bar{height:8px;background:var(--surface-2);border-radius:8px;overflow:hidden;margin:8px 0 4px;}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s;}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:.82rem;color:var(--text-dim);}
+.btn{min-height:40px;background:var(--surface-2);border:1px solid var(--line);color:var(--text);border-radius:20px;font:700 .8rem var(--sans);padding:0 14px;cursor:pointer;}
+footer{max-width:1100px;margin:20px auto 0;padding:0 16px;font-size:.78rem;color:var(--text-faint);text-align:center;}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+@media (hover:hover){ .seg button:hover,.btn:hover,nav.chips a:hover{border-color:var(--accent);} }
+@media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto;} .bar i{transition:none;} }
+
+code{font-family:var(--mono);font-size:.84em;background:var(--surface-2);border:1px solid var(--line);border-radius:5px;padding:0 4px;color:var(--amber);overflow-wrap:anywhere;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hd">
+    <a class="back" href="index.html" aria-label="Volver al menú de la demo">←</a>
+    <h1>Cómo <em>preparar</em> la demo</h1>
+  </div>
+  <nav class="chips" aria-label="Secciones">
+    <a href="#elige">⏱️ Elige tu sesión</a><a href="#reglas">📜 10 reglas</a><a href="#lugar">🏢 Oficina · 🚌 Transporte</a>
+    <a href="#paginas">🧭 Cada página</a><a href="#tecnicas">🧠 Técnicas</a><a href="#semana">📅 Plan</a><a href="#evita">🚫 Evita</a><a href="#hoy">✅ Hoy</a>
+  </nav>
+</header>
+
+<main>
+  <div class="hero">
+    <h2>Reglas y rutinas para dominar tus 10:00 de demo en vivo: DefectDojo con el caso Banco Horizonte</h2>
+    <p>En una demo no basta con saber qué decir: tienes que <b>hacer los clics</b> mientras hablas. Necesitas el <b>orden</b> de los 10 pasos, los <b>nombres exactos de los botones</b> (varios en inglés), las <b>palabras clave</b> y las <b>transiciones</b>, y haberlo <b>ensayado con DefectDojo abierto</b>. Elige abajo dónde estás y cuánto tiempo tienes.</p>
+  </div>
+
+  <!-- ===================== SELECTOR ===================== -->
+  <section id="elige">
+    <h2>⏱️ ELIGE TU SESIÓN DE HOY</h2>
+    <div class="picker">
+      <div class="lbl">¿DÓNDE ESTÁS?</div>
+      <div class="seg" id="segLugar" role="group" aria-label="Lugar">
+        <button type="button" data-v="transit" aria-pressed="false">🚌 Transporte<small>celular · audífonos · cortes</small></button>
+        <button type="button" data-v="office" aria-pressed="false">🏢 Oficina / casa<small>puedes hablar en voz alta</small></button>
+      </div>
+      <div class="lbl">¿CUÁNTO TIEMPO TIENES?</div>
+      <div class="seg" id="segTiempo" role="group" aria-label="Tiempo disponible">
+        <button type="button" data-v="5" aria-pressed="false">5 min<small>una parada</small></button>
+        <button type="button" data-v="15" aria-pressed="false">15 min<small>un trayecto corto</small></button>
+        <button type="button" data-v="30" aria-pressed="false">30 min<small>un pomodoro</small></button>
+        <button type="button" data-v="90" aria-pressed="false">60–90 min<small>sesión larga</small></button>
+      </div>
+      <div id="plan" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- ===================== REGLAS ===================== -->
+  <section id="reglas">
+    <h2>📜 LAS 10 REGLAS QUE DEBES CUMPLIR</h2>
+    <div class="grid"><div class="card"><h3><span class="n">1</span>Primero el orden, después los detalles</h3><p>Si sabes qué paso sigue, nunca te quedas en blanco frente a la pantalla.</p><div class="ej"><b>Ejemplo:</b> los 7 verbos: <b>armo, importo, junto, leo, decido, reimporto, informo</b>.</div></div><div class="card"><h3><span class="n">2</span>Dilo antes de leerlo</h3><p>Antes de abrir un bloque del guion, responde la 🎯. Equivocarte antes de leer hace que se te quede.</p><div class="ej"><b>Ejemplo:</b> antes de abrir «5 · Gestionar el ciclo de vida»: ¿qué le haces a Zap1, Zap5, Zap2 y Zap3? → VeFaRiCi.</div></div><div class="card"><h3><span class="n">3</span>Ensaya con DefectDojo abierto</h3><p>La demo se aprende con las manos: haz los clics reales mientras hablas, no solo el texto.</p><div class="ej"><b>Ejemplo:</b> <code>docker compose up -d</code> y sigue el guion en la otra pantalla, paso por paso, en <b>http://localhost:6767</b>.</div></div><div class="card"><h3><span class="n">4</span>Palabras clave, no párrafos</h3><p>Memoriza las palabras clave de cada punto y arma la frase en el momento: suena natural y no te pierdes si un clic tarda.</p><div class="ej"><b>Ejemplo:</b> en Reimportar te basta «Crea, Cierra, Revive».</div></div><div class="card"><h3><span class="n">5</span>Aprende las transiciones de memoria</h3><p>Son las que llenan el silencio mientras cambias de pantalla. Una sola frase: apréndela literal.</p><div class="ej"><b>Ejemplo:</b> de ZAP a Centralizar: «ZAP es solo una herramienta; veamos qué pasa cuando juntamos varias».</div></div><div class="card"><h3><span class="n">6</span>Nombres de botones tal cual</h3><p>La interfaz mezcla idiomas: di el botón como aparece, así el público lo encuentra.</p><div class="ej"><b>Ejemplo:</b> <b>Import Scan Results</b>, <b>Volver a cargar escaneo</b>, <b>Add Risk Acceptance...</b>, <b>Enviar / Submit / Done</b>.</div></div><div class="card"><h3><span class="n">7</span>Cronométrate</h3><p>Son 10:00. El <a href="ensayo.html">Ensayo</a> te dice qué bloque se pasa de tiempo.</p><div class="ej"><b>Ejemplo:</b> la jerarquía tiene 2:00 porque son 3 formularios; si te pasas, llena solo los campos obligatorios.</div></div><div class="card"><h3><span class="n">8</span>Repasa espaciado</h3><p>Varios ensayos cortos separados rinden más que uno largo. La pestaña <b>📅 Hoy</b> de las flashcards programa los repasos.</p></div><div class="card"><h3><span class="n">9</span>Ten un plan B</h3><p>Si algo falla en vivo, sigue hablando: explica qué debería salir con el dato del guion.</p><div class="ej"><b>Ejemplo:</b> si la importación tarda, di «el resultado esperado son 4 hallazgos, 1 media y 3 bajas».</div></div><div class="card"><h3><span class="n">10</span>Prepárate para las preguntas</h3><p>Las 16 preguntas del profesor están en el Resumen Completo; responde cada una en una sola frase.</p><div class="ej"><b>Ejemplo:</b> «¿DefectDojo escanea?» → No: gestiona los reportes de otras herramientas.</div></div></div>
+  </section>
+
+  <!-- ===================== LUGAR ===================== -->
+  <section id="lugar">
+    <h2>🏢 OFICINA VS. 🚌 TRANSPORTE</h2>
+    <div class="grid">
+      <div class="card"><h3>🚌 En el transporte</h3><ul>
+        <li>Guion en modo <b>🚌 Transporte</b>: bloques plegados y «🚏 Pausa segura» entre grupos de pasos.</li>
+        <li>Al subir, <b>▶ Continuar donde quedé</b>.</li>
+        <li>Con audífonos, <b>🎧 Escuchar toda la demo</b> en el guion: sigue sonando con la pantalla apagada.</li>
+        <li>Imagina la pantalla: di en tu mente el <b>botón</b> que tocarías en cada paso.</li>
+        <li><b>🚌 Ensayo mental</b>, <b>FlashCards</b> de 📅 Hoy y <b>Palabras Clave</b> con 🙈.</li></ul>
+        <div class="ej"><b>Ejemplo:</b> una parada = 🎧 el bloque «6 · Reimportar» + decir «Crea, Cierra, Revive».</div></div>
+      <div class="card"><h3>🏢 En la oficina o en casa</h3><ul>
+        <li>Levanta DefectDojo (<code>docker compose up -d</code>) y ensaya <b>con los clics reales</b>.</li>
+        <li>Guion en modo <b>🏢 Oficina</b> en otra pantalla o impreso; o el <b>🎤 Modo escenario</b>, que muestra también los clics.</li>
+        <li><b>🎤 Ensayo completo en voz alta</b>, con cronómetro.</li>
+        <li>Grábate la pantalla y la voz: ¿hay silencios largos mientras carga algo?</li>
+        <li>Al terminar, apaga con <code>docker compose stop</code>.</li></ul>
+        <div class="ej"><b>Ejemplo:</b> ensayo completo → bloques en rojo → ⚡ Ensayo rápido solo de esos.</div></div>
+    </div>
+  </section>
+
+  <!-- ===================== PÁGINAS ===================== -->
+  <section id="paginas">
+    <h2>🧭 PARA QUÉ SIRVE CADA PÁGINA</h2>
+    <div class="tblwrap"><table>
+      <thead><tr><th>Página</th><th>Úsala para…</th><th>Mejor en</th><th>Tiempo</th></tr></thead>
+      <tbody>
+        <tr><td><a href="guion.html"><b>Guion</b></a></td><td>Aprender qué hacer en pantalla y qué decir en cada bloque, con 🎯, 🧠, transiciones y 🎤 Modo escenario</td><td>🏢 y 🚌</td><td>10 min la primera vez</td></tr>
+        <tr><td><a href="claves.html"><b>Palabras Clave</b></a></td><td>Memorizar niveles, botones, estados y «No confundir» con 🙈 Modo práctica</td><td>🚌</td><td>5 min</td></tr>
+        <tr><td><a href="tema.html"><b>Resumen Completo del Tema</b></a></td><td>Entender todo DefectDojo: entorno, cada menú del sistema y las 16 preguntas del profesor</td><td>🏢 y 🚌</td><td>15 min</td></tr>
+        <tr><td><a href="resumen.html"><b>Resumen General</b></a></td><td>Ver la demo entera, los 10 pasos y tu plan de repaso</td><td>🏢 y 🚌</td><td>3 min</td></tr>
+        <tr><td><a href="puntos.html"><b>Resumen por Punto</b></a></td><td>Saber todo lo que dice el material de cada punto y las preguntas del público</td><td>🏢</td><td>10 min</td></tr>
+        <tr><td><a href="flash.html"><b>FlashCards</b></a></td><td>Recordar sin mirar el orden, las siglas y las transiciones (pestaña 📅 Hoy)</td><td>🚌</td><td>5–10 min</td></tr>
+        <tr><td><a href="ensayo.html"><b>Ensayo</b></a></td><td>Medirte: 🎤 en voz alta en la oficina, 🚌 mental en el bus, ⚡ rápido para tus puntos débiles</td><td>🏢 voz alta · 🚌 mental</td><td>10:00</td></tr>
+        <tr><td><a href="dudas.html"><b>Mis Dudas</b></a></td><td>Anotar y resolver lo que no entiendas</td><td>🏢</td><td>cuando surja</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <!-- ===================== TÉCNICAS ===================== -->
+  <section id="tecnicas">
+    <h2>🧠 TÉCNICAS CON EJEMPLOS DE TU DEMO</h2>
+    <div class="grid g3">
+      <div class="card"><h3>🏛️ Palacio de la memoria</h3><p>Asocia cada nivel a un lugar de un edificio que conoces.</p><div class="ej"><b>Ejemplo:</b> el edificio del Banco Horizonte (organización) → la oficina de la banca en línea (activo) → la sala reservada del 10 al 17 (compromiso) → cada auditor con su herramienta (tests) → las notas que dejan sobre la mesa (hallazgos).</div></div>
+      <div class="card"><h3>🧒 Explícalo a alguien</h3><p>Cuéntale la demo a alguien que no sabe de seguridad en 1 minuto.</p><div class="ej"><b>Ejemplo:</b> «Varias herramientas revisan la app del banco; DefectDojo junta sus reportes, quita repetidos, deja decidir qué es real y comprueba al volver a escanear si se corrigió».</div></div>
+      <div class="card"><h3>🔗 Analogía propia</h3><p>Si la inventas tú, se te olvida menos.</p><div class="ej"><b>Reimportar:</b> como volver al médico con análisis nuevos: lo que ya salió bien se da de alta, lo nuevo se anota y lo que reapareció se vuelve a tratar.</div></div>
+      <div class="card"><h3>✍️ Hoja en blanco</h3><p>En 2 minutos escribe los 10 pasos con su botón principal. Luego compara con el Resumen General.</p></div>
+      <div class="card"><h3>🎙️ Grábate la pantalla</h3><p>Graba la demo completa y mírala: detectas silencios, clics perdidos y partes donde corres.</p></div>
+      <div class="card"><h3>❓ Anticipa preguntas</h3><p>¿Qué preguntaría el profesor en cada paso? Responde en una frase.</p><div class="ej"><b>Ejemplo:</b> «¿Y si el Scan type no coincide?» → la importación falla o sale vacía.</div></div>
+    </div>
+  </section>
+
+  <!-- ===================== PLAN ===================== -->
+  <section id="semana">
+    <h2>📅 PLAN HASTA LA DEMO</h2>
+    <p class="lead">Pon la fecha en el <a href="resumen.html#r-plan">📅 Plan de repaso</a> del Resumen General y lo arma con fechas reales. Si la demo es hoy, sigue el plan exprés:</p>
+    <div class="tblwrap"><table>
+      <thead><tr><th>Cuándo</th><th>Qué hacer</th><th>Ejemplo</th></tr></thead>
+      <tbody>
+        <tr><td><b>Primero (15 min)</b></td><td>Leer el guion completo con 🎯 y 🧠; aprender los 7 verbos</td><td>«OACTH» y «VeFaRiCi»</td></tr>
+        <tr><td><b>Luego (20 min)</b></td><td>Una pasada real en DefectDojo siguiendo el guion, sin cronómetro</td><td>Crear Banco Horizonte e importar los 4 reportes</td></tr>
+        <tr><td><b>Luego (25 min)</b></td><td>Dos 🎤 ensayos cronometrados (10:00) + ⚡ rápido de los débiles</td><td>Si la jerarquía pasa de 2:00, llena solo lo obligatorio</td></tr>
+        <tr><td><b>Antes de entrar</b></td><td>Docker Desktop abierto, <code>docker compose up -d</code>, login probado y las 16 preguntas del Resumen Completo</td><td>Ten a mano la ruta unittests\scans</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <!-- ===================== EVITA ===================== -->
+  <section id="evita">
+    <h2>🚫 LO QUE DEBES EVITAR</h2>
+    <div class="grid">
+      <div class="card no"><h3>🔍 Decir que DefectDojo «escanea»</h3><p>Recibe y gestiona los reportes de otras herramientas; no los produce.</p></div>
+      <div class="card no"><h3>🐳 Llegar con Docker apagado</h3><p>Abre Docker Desktop y levanta DefectDojo antes de que te toque; prueba el login.</p></div>
+      <div class="card no"><h3>🔀 Equivocar el Scan type</h3><p>Si no coincide con el archivo, la importación falla o sale vacía. Revisa la tabla del paso 6.</p></div>
+      <div class="card no"><h3>🔑 Mostrar o publicar la contraseña</h3><p>Escríbela fuera de la vista del proyector; no la pongas en las láminas ni en estas páginas.</p></div>
+      <div class="card no"><h3>🤐 Quedarte callado mientras carga</h3><p>Usa ese tiempo para la transición o el dato del guion.</p></div>
+      <div class="card no"><h3>⏩ Ignorar el reloj</h3><p>Son 10 minutos: los formularios largos se comen el tiempo.</p></div>
+    </div>
+  </section>
+
+  <!-- ===================== HOY ===================== -->
+  <section id="hoy">
+    <h2>✅ CHECKLIST DE HOY</h2>
+    <div class="card">
+      <p style="margin-top:0">Marca lo que cumpliste. Se reinicia solo cada día y se guarda en este dispositivo.</p>
+      <ul class="check" id="check">
+        <li><label><input type="checkbox" data-i="0"><span>Activé No Molestar antes de empezar</span></label></li>
+        <li><label><input type="checkbox" data-i="1"><span>Dije los 7 verbos de la demo sin mirar</span></label></li>
+        <li><label><input type="checkbox" data-i="2"><span>Hice mis tarjetas de 📅 Hoy</span></label></li>
+        <li><label><input type="checkbox" data-i="3"><span>Hice un ensayo (🎤 en voz alta o 🚌 mental)</span></label></li>
+        <li><label><input type="checkbox" data-i="4"><span>Hice al menos una pasada real en DefectDojo</span></label></li>
+        <li><label><input type="checkbox" data-i="5"><span>Repetí las transiciones de memoria</span></label></li>
+        <li><label><input type="checkbox" data-i="6"><span>Respondí al menos 3 de las 16 preguntas del profesor</span></label></li>
+        <li><label><input type="checkbox" data-i="7"><span>Anoté mis dudas en Mis Dudas</span></label></li>
+      </ul>
+      <div class="bar"><i id="checkBar"></i></div>
+      <div class="row"><span id="checkTxt">0 de 8</span><button class="btn" type="button" id="checkReset">↺ Reiniciar</button></div>
+    </div>
+  </section>
+</main>
+
+<footer>Demo · DefectDojo · Guía de método de estudio · <a href="index.html">← Menú de la demo</a></footer>
+
+<script>
+(function(){
+  "use strict";
+  function load(k){ try{ var v = localStorage.getItem(k); return v ? JSON.parse(v) : null; }catch(e){ return null; } }
+  function save(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+  var $ = function(id){ return document.getElementById(id); };
+
+  /* ---------- rutinas por lugar y tiempo ---------- */
+  var R = {
+ "transit": {
+  "5": {
+   "t": "🚌 5 minutos · una parada",
+   "s": [
+    [
+     "Abre el <b>Guion</b> y toca 🔊 en un solo bloque",
+     "0:30"
+    ],
+    [
+     "Escúchalo con los ojos cerrados imaginando la pantalla",
+     "1:30"
+    ],
+    [
+     "Di en tu mente los <b>botones</b> del paso, sus <b>palabras clave</b> y la <b>transición</b>",
+     "2:00"
+    ],
+    [
+     "Al bajarte, repite los 7 verbos: armo, importo, junto, leo, decido, reimporto, informo",
+     "1:00"
+    ]
+   ],
+   "ej": "Ejemplo: bloque «5 · Gestionar el ciclo de vida» → en tu mente: Verify Finding, Edit Finding → False Positive, Add Risk Acceptance, Close Finding → «¿Y cómo sabemos si una corrección funcionó de verdad? Reimportando».",
+   "tip": "Si vas sentado y prefieres pantalla: 8 tarjetas de 📅 Hoy en FlashCards."
+  },
+  "15": {
+   "t": "🚌 15 minutos · un trayecto corto",
+   "s": [
+    [
+     "<b>🎧 Escuchar toda la demo</b> en el Guion (sigue con la pantalla apagada)",
+     "9:00"
+    ],
+    [
+     "<b>🚌 Ensayo mental</b> de los bloques que menos dominas",
+     "3:00"
+    ],
+    [
+     "<b>Palabras Clave</b> (🙈) del punto con menos claves",
+     "3:00"
+    ]
+   ],
+   "ej": "Ejemplo: en el ensayo mental olvidas «se reactiva» → repasas «Crea, Cierra, Revive».",
+   "tip": "Si se corta el viaje, el ensayo queda guardado: «⏸️ Tienes un ensayo en curso»."
+  },
+  "30": {
+   "t": "🚌 30 minutos · trayecto largo",
+   "s": [
+    [
+     "Guion en <b>🚌 Transporte</b>: abre cada bloque, responde la 🎯 y lee «Qué hacer» y «Qué decir»",
+     "12:00"
+    ],
+    [
+     "<b>🧠 Recuerda sin mirar</b> y <b>🔀 Repaso mezclado</b>",
+     "6:00"
+    ],
+    [
+     "<b>FlashCards</b> de 📅 Hoy",
+     "8:00"
+    ],
+    [
+     "En el Resumen Completo, 4 de las 16 preguntas del profesor",
+     "4:00"
+    ]
+   ],
+   "ej": "Ejemplo: 🎯 «¿Qué crea cada archivo que importas?» → un test: una ejecución de una herramienta.",
+   "tip": "En cada 🚏 Pausa segura puedes bajarte sin perder el hilo."
+  },
+  "90": {
+   "t": "🚌 Viaje de una hora o más",
+   "s": [
+    [
+     "<b>🎧 Escuchar toda la demo</b> dos veces",
+     "18:00"
+    ],
+    [
+     "<b>Resumen Completo del Tema</b>: menús del sistema con 🎧",
+     "20:00"
+    ],
+    [
+     "Pausa: mira por la ventana, sin pantalla",
+     "5:00"
+    ],
+    [
+     "<b>🚌 Ensayo mental</b> completo",
+     "8:00"
+    ],
+    [
+     "<b>FlashCards</b> y <b>Palabras Clave</b> (🙈) de tus puntos débiles",
+     "15:00"
+    ]
+   ],
+   "ej": "Ejemplo: tu punto débil es la jerarquía → en FlashCards el filtro «1 · Armar la jerarquía» y en Palabras Clave «E · S · D».",
+   "tip": "Alterna audio y pantalla para no cansar la vista."
+  }
+ },
+ "office": {
+  "5": {
+   "t": "🏢 5 minutos · entre tareas",
+   "s": [
+    [
+     "Abre el <b>Guion</b> y activa <b>🎤 Modo escenario</b>",
+     "0:30"
+    ],
+    [
+     "Di en voz baja la <b>intro</b> y el <b>cierre</b>",
+     "2:00"
+    ],
+    [
+     "Repite de memoria las <b>transiciones</b>",
+     "2:30"
+    ]
+   ],
+   "ej": "Ejemplo: intro «La idea clave: DefectDojo no escanea…» y cierre «…Quedamos atentos a sus preguntas».",
+   "tip": "La intro y el cierre son lo que más recuerda el público: que salgan perfectos."
+  },
+  "15": {
+   "t": "🏢 15 minutos · un hueco en el día",
+   "s": [
+    [
+     "<b>🎤 Ensayo completo en voz alta</b> con cronómetro",
+     "10:00"
+    ],
+    [
+     "Revisa el resultado: bloques en ámbar o rojo y palabras clave olvidadas",
+     "2:00"
+    ],
+    [
+     "<b>⚡ Ensayo rápido</b> solo de los puntos débiles",
+     "3:00"
+    ]
+   ],
+   "ej": "Ejemplo: «1 · Armar la jerarquía» en 3:10 de 2:00 → en el ensayo rápido lo dices solo con sus 6 palabras clave.",
+   "tip": "Hazlo de pie, como el día de la demo."
+  },
+  "30": {
+   "t": "🏢 30 minutos · un pomodoro",
+   "s": [
+    [
+     "Docker Desktop + <code>docker compose up -d</code> y login",
+     "3:00"
+    ],
+    [
+     "<b>Una pasada real</b> en DefectDojo siguiendo el guion, diciendo «Qué decir»",
+     "15:00"
+    ],
+    [
+     "Anota dónde te perdiste buscando un botón",
+     "3:00"
+    ],
+    [
+     "Pausa de 5 min lejos de la pantalla",
+     "5:00"
+    ],
+    [
+     "Lee el 📋 detalle de esos pasos en el Resumen por Punto",
+     "4:00"
+    ]
+   ],
+   "ej": "Ejemplo: no encuentras «Volver a cargar escaneo» → está dentro del test, no del compromiso (allí dice Re-Upload Scan Results).",
+   "tip": "Si te surge una duda, anótala en Mis Dudas y sigue."
+  },
+  "90": {
+   "t": "🏢 60–90 minutos · sesión larga",
+   "s": [
+    [
+     "Bloque 1 (25 min): <b>Resumen Completo del Tema</b> (menús y 16 preguntas)",
+     "25:00"
+    ],
+    [
+     "Pausa 5 min",
+     "5:00"
+    ],
+    [
+     "Bloque 2 (25 min): <b>dos demos reales cronometradas</b> en DefectDojo",
+     "25:00"
+    ],
+    [
+     "Pausa 5 min",
+     "5:00"
+    ],
+    [
+     "Bloque 3 (20 min): demo frente a alguien o grabando la pantalla; responde 3 preguntas improvisadas",
+     "20:00"
+    ],
+    [
+     "Cierre: hoja en blanco con los 10 pasos y checklist de hoy",
+     "5:00"
+    ]
+   ],
+   "ej": "Ejemplo: te preguntan «¿falso positivo y Close no es lo mismo?» → «No: el falso positivo nunca existió; Close es que existía y se corrigió».",
+   "tip": "Más de 90 minutos seguidos rinde menos: mejor dos sesiones con una pausa larga."
+  }
+ }
+};
+  var K = "qa_demo_metodo_sel_v1", sel = load(K) || {};
+  if(!sel.l) sel.l = window.matchMedia("(max-width:560px)").matches ? "transit" : "office";
+  if(!sel.t) sel.t = "15";
+  function draw(){
+    [["segLugar","l"],["segTiempo","t"]].forEach(function(p){
+      Array.prototype.forEach.call($(p[0]).children, function(b){
+        var on = b.getAttribute("data-v") === sel[p[1]];
+        b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+    });
+    var r = R[sel.l][sel.t];
+    $("plan").innerHTML = '<h3>'+r.t+'</h3><div class="meta">Sigue los pasos en orden · el tiempo es aproximado</div>'+
+      '<ol class="steps">'+r.s.map(function(x){ return '<li><span>'+x[0]+'</span><span class="t">'+x[1]+'</span></li>'; }).join("")+'</ol>'+
+      '<div class="ej">💡 '+r.ej+'</div><div class="tip">⚠️ '+r.tip+'</div>';
+  }
+  $("segLugar").addEventListener("click", function(e){ var b = e.target.closest("button"); if(!b) return; sel.l = b.getAttribute("data-v"); save(K, sel); draw(); });
+  $("segTiempo").addEventListener("click", function(e){ var b = e.target.closest("button"); if(!b) return; sel.t = b.getAttribute("data-v"); save(K, sel); draw(); });
+  draw();
+
+  /* ---------- checklist diaria ---------- */
+  var CK = "qa_demo_metodo_check_v1", d = new Date(), today = d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();
+  var ck = load(CK); if(!ck || ck.d !== today) ck = {d:today, v:{}};
+  var boxes = document.querySelectorAll("#check input");
+  function upd(){
+    var n = 0; Array.prototype.forEach.call(boxes, function(b){ if(b.checked) n++; });
+    $("checkBar").style.width = (n/boxes.length*100)+"%";
+    $("checkTxt").textContent = n+" de "+boxes.length+(n === boxes.length ? " · ¡Día cumplido! 🎉" : "");
+  }
+  Array.prototype.forEach.call(boxes, function(b){
+    b.checked = !!ck.v[b.getAttribute("data-i")];
+    b.addEventListener("change", function(){ ck.v[b.getAttribute("data-i")] = b.checked; save(CK, ck); upd(); });
+  });
+  $("checkReset").addEventListener("click", function(){ ck.v = {}; save(CK, ck); Array.prototype.forEach.call(boxes, function(b){ b.checked = false; }); upd(); });
+  upd();
+})();
+</script>
+</body>
+</html>
