@@ -168,6 +168,20 @@ footer{max-width:1000px;margin:28px auto 0;padding:0 16px;font-size:.74rem;color
 a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;}}
 @media print{header.top{position:static;} body{background:#fff;} section{break-inside:avoid;}}
+/* pasos en la interfaz */
+.how{margin-top:14px;border:1px solid var(--violet);border-radius:12px;background:var(--violet-dim);padding:4px 12px 10px;}
+.how>summary{cursor:pointer;list-style:none;min-height:42px;display:flex;align-items:center;gap:8px;font:800 .82rem var(--sans);color:var(--violet);}
+.how>summary::-webkit-details-marker{display:none;}
+.how>summary::after{content:"▾";margin-left:auto;transition:transform .2s;}
+.how:not([open])>summary::after{transform:rotate(-90deg);}
+.how h4{margin:10px 0 2px;font:800 .7rem var(--mono);letter-spacing:.05em;color:var(--text-faint);text-transform:uppercase;}
+.how ol{margin:6px 0 0;padding:0;list-style:none;counter-reset:h;display:grid;gap:7px;}
+.how ol li{counter-increment:h;position:relative;padding-left:32px;font-size:.88rem;color:var(--text-dim);}
+.how ol li::before{content:counter(h);position:absolute;left:0;top:0;width:23px;height:23px;border-radius:50%;background:var(--violet);color:#1b1030;font:800 .72rem var(--mono);display:flex;align-items:center;justify-content:center;}
+.how ol li b{color:var(--text);}
+.ui{display:inline-block;font:700 .78rem var(--sans);color:#1b1030;background:#e7dbf8;border-radius:6px;padding:0 6px;margin:1px 0;white-space:nowrap;}
+.how .res{margin-top:8px;font-size:.82rem;color:var(--text);border-top:1px dashed var(--violet);padding-top:6px;}
+.how .res::before{content:"✅ Resultado: ";font-weight:800;color:var(--accent);}
 </style>
 </head>
 <body>
@@ -201,6 +215,15 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
     <span>🏗️ Armo</span><i>→</i><span>📥 Importo</span><i>→</i><span>🧩 Junto</span><i>→</i><span>🔎 Leo</span><i>→</i><span>⚖️ Decido</span><i>→</i><span>🔁 Reimporto</span><i>→</i><span>📄 Informo</span>
   </div>
   <p>Son los 7 verbos de la demo. Cada sección de abajo dibuja uno de ellos con los datos reales del caso <b>Banco Horizonte</b>.</p>
+  <details class="how" open>
+    <summary>🖱️ Antes de empezar: entrar a DefectDojo</summary>
+    <ol>
+      <li>Abre <b>Docker Desktop</b> y levanta DefectDojo: en la carpeta <code>django-DefectDojo</code> corre <code>docker compose up -d</code>.</li>
+      <li>En el navegador entra a <code>http://localhost:6767</code> (en tu PC el puerto es 6767 porque el 8080 estaba ocupado).</li>
+      <li>Escribe el usuario <b>admin</b> y la contraseña, y pulsa <span class="ui">Login</span>.</li>
+    </ol>
+    <div class="res">se abre el <b>Panel</b>, la pantalla de inicio. No es un nivel de la jerarquía.</div>
+  </details>
 </section>
 
 <section id="tiempo">
@@ -264,6 +287,30 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
       </div>
     </div>
   </div>
+  <details class="how" open>
+    <summary>🖱️ Cómo crearlo en DefectDojo (pasos 2 a 4)</summary>
+    <h4>Nivel 1 · Organización</h4>
+    <ol>
+      <li>Menú lateral <span class="ui">Activos</span> → <span class="ui">Añadir organización</span>.</li>
+      <li><b>Name</b>: <code>Banco Horizonte</code>. <b>Description</b>: «Entidad bancaria dueña de los sistemas que vamos a evaluar».</li>
+      <li>Pulsa <span class="ui">Enviar</span>.</li>
+    </ol>
+    <h4>Nivel 2 · Activo</h4>
+    <ol>
+      <li><span class="ui">Activos</span> → <span class="ui">Añadir activo</span>.</li>
+      <li><b>Name</b>: <code>Banca en Línea Horizonte</code>, una <b>Description</b> y <b>Organización</b>: Banco Horizonte.</li>
+      <li><b>Configuración de SLA</b>: <code>Default</code>. Opcionales: <b>Business criticality</b> High, <b>Platform</b> Web, <b>Lifecycle</b> Production.</li>
+      <li>Pulsa <span class="ui">Submit</span>.</li>
+    </ol>
+    <h4>Nivel 3 · Compromiso</h4>
+    <ol>
+      <li>Dentro del activo: <span class="ui">Compromisos</span> → <span class="ui">Añadir nuevo compromiso interactivo</span>.</li>
+      <li><b>Name</b>: <code>Auditoría de seguridad - Diciembre 2026</code>.</li>
+      <li><b>Target start</b> 10/12/2026, <b>Target end</b> 17/12/2026, <b>Responsable de las pruebas</b>: admin, <b>Status</b>: In Progress.</li>
+      <li>Pulsa <span class="ui">Done</span>.</li>
+    </ol>
+    <div class="res">ya existe dónde guardar los reportes. Los niveles 4 y 5 se crean solos al importar.</div>
+  </details>
   <div class="say">Organización, activo, compromiso, test y hallazgo: «Oye Ana, Cada Test Halla». Los tres primeros los creo yo; los dos últimos los crea el reporte.</div>
 </section>
 
@@ -289,6 +336,19 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
     <div class="fc off" style="--c:var(--info)"><div class="t"><span class="sev s-i">—</span><b>Zap4</b></div><p>Cookie No HttpOnly Flag</p><small>Está comentado dentro del XML: DefectDojo no lo lee</small></div>
   </div>
   <div class="warn">El de severidad <b>Medium es Zap3 (CSP)</b>, no Zap1. Así sale en la captura de la prueba del grupo (<i>Test _ DefectDojo.pdf</i>) y así lo marca el XML (Zap3 tiene <code>riskcode 2</code>; los demás, <code>1</code>).</div>
+  <details class="how" open>
+    <summary>🖱️ Cómo importar en DefectDojo (paso 5)</summary>
+    <ol>
+      <li>Entra al compromiso <b>Auditoría de seguridad - Diciembre 2026</b>.</li>
+      <li>Pulsa <span class="ui">Import Scan Results</span>.</li>
+      <li><b>Título del test</b>: <code>Prueba ZAP - sitio web de la banca</code>.</li>
+      <li><b>Scan type</b>: <span class="ui">ZAP Scan</span>. <b>Minimum severity</b>: Info, para que entre todo.</li>
+      <li><b>Active</b> y <b>Verified</b> como vienen. <b>Environment</b>: Development.</li>
+      <li>En <b>Elija el archivo de informe</b> selecciona <code>unittests\scans\zap\0_zap_sample.xml</code>.</li>
+      <li>Pulsa <span class="ui">Import</span>.</li>
+    </ol>
+    <div class="res">aparece el test «Prueba ZAP» con <b>4 hallazgos: 1 Medium y 3 Low</b>.</div>
+  </details>
 </section>
 
 <section id="centralizar">
@@ -313,6 +373,16 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
     <div class="br"><div class="bl"><b>Gitleaks · 3</b><small>3 altas</small></div><div class="bar"><i class="s-h" style="flex:3">3</i></div></div>
   </div>
   <div class="legend"><span style="--c:var(--crit)">Critical</span><span style="--c:var(--high)">High</span><span style="--c:var(--med)">Medium</span><span style="--c:var(--low)">Low</span><span style="--c:var(--info)">Info</span></div>
+  <details class="how" open>
+    <summary>🖱️ Cómo importar las otras 3 herramientas (paso 6)</summary>
+    <p style="font-size:.84rem">Repite <b>Import Scan Results</b> en el <b>mismo compromiso</b> una vez por herramienta. Solo cambian el título, el Scan type y el archivo (todos en <code>unittests\scans\</code>):</p>
+    <ol>
+      <li><b>Prueba Bandit - backend Python</b> · Scan type <span class="ui">Bandit Scan</span> · archivo <code>bandit\many_vulns.json</code> → <span class="ui">Import</span>.</li>
+      <li><b>Prueba Trivy - contenedor de la app</b> · <span class="ui">Trivy Scan</span> · <code>trivy\scheme_2_many_vulns.json</code> → <span class="ui">Import</span>.</li>
+      <li><b>Prueba Gitleaks - claves en el repositorio</b> · <span class="ui">Gitleaks Scan</span> · <code>gitleaks\gitleaks8_many.json</code> → <span class="ui">Import</span>.</li>
+    </ol>
+    <div class="res">el compromiso muestra <b>4 tests de 4 herramientas</b>. Si el Scan type no coincide con el archivo, la importación falla o sale vacía.</div>
+  </details>
   <div class="say">ZAP solo encontró cosas leves, pero Trivy trae una crítica y Gitleaks tres altas. Si solo miráramos ZAP, nos perderíamos lo más grave: por eso se centraliza.</div>
   <p style="font-size:.78rem">Cifras de los analizadores de DefectDojo sobre los archivos de ejemplo. En pantalla manda el contador: la deduplicación puede bajar el total.</p>
 </section>
@@ -345,6 +415,17 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
       <li><span class="dot">8</span><span><b>SLA</b>: cuántos días quedan para corregirlo según su severidad.</span></li>
     </ul>
   </div>
+  <details class="how" open>
+    <summary>🖱️ Cómo llegar a este detalle (paso 7)</summary>
+    <ol>
+      <li>Abre la página del activo <b>Banca en Línea Horizonte</b>. Arriba están los contadores <b>CRÍTICA · ALTA · MEDIA · BAJA · INFO · TOTAL</b>.</li>
+      <li>Menú <span class="ui">Hallazgos</span> → <span class="ui">Ver hallazgos activos</span>.</li>
+      <li>Haz clic en <b>Zap1: Cookie Without Secure Flag</b>.</li>
+      <li>Baja por la página: <b>Severity</b>, <b>CWE</b>, <b>Description</b>, <b>Mitigation</b>, <b>References</b> y <b>Vulnerable Endpoints / Systems</b>.</li>
+      <li>Para ver gráficas: menú lateral <span class="ui">Métricas</span> → <span class="ui">Panel de métricas</span>.</li>
+    </ol>
+    <div class="res">sabes qué es el problema, qué tan grave es, dónde está y cómo se arregla.</div>
+  </details>
   <div class="say">Se llama hallazgo y no vulnerabilidad porque todavía hay que confirmarlo: puede ser real o un falso positivo.</div>
 </section>
 
@@ -425,6 +506,32 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
       <div class="col" style="--c:var(--accent)"><h4>CLOSE</h4><div class="card"><b>Zap3</b><span>Mitigated · corregido</span></div></div>
     </div>
   </div>
+  <details class="how" open>
+    <summary>🖱️ Cómo cambiar el estado de cada hallazgo (paso 8)</summary>
+    <p style="font-size:.84rem">Abre cada hallazgo y usa su <b>menú de acciones</b>, que sale en inglés:</p>
+    <h4>Zap1 → Verified</h4>
+    <ol><li>Abre <b>Zap1</b> → menú de acciones → <span class="ui">Verify Finding</span>.</li></ol>
+    <h4>Zap5 → False Positive</h4>
+    <ol>
+      <li>Abre <b>Zap5</b> → <span class="ui">Edit Finding</span>.</li>
+      <li>Marca la casilla <b>False Positive</b> y desmarca <b>Active</b>.</li>
+      <li>Pulsa <span class="ui">Finished</span>.</li>
+    </ol>
+    <h4>Zap2 → Risk Accepted</h4>
+    <ol>
+      <li>Abre <b>Zap2</b> → <span class="ui">Add Risk Acceptance...</span>.</li>
+      <li>En el formulario pon un <b>nombre</b>, la <b>decisión</b> (aceptar) con su justificación, el <b>dueño</b> (Owner) y revisa la <b>fecha de vencimiento</b> (Expiration date), que ya viene propuesta. Opcional: adjunta una prueba (Proof).</li>
+      <li>Guarda el formulario.</li>
+    </ol>
+    <h4>Zap3 → Mitigated</h4>
+    <ol>
+      <li>Abre <b>Zap3</b> → <span class="ui">Close Finding</span>.</li>
+      <li>Escribe por qué se cierra (por ejemplo, «Se corrigió la política CSP») y confirma.</li>
+    </ol>
+    <h4>Dejar una nota (en cualquiera)</h4>
+    <ol><li>Al final del hallazgo, campo <b>Notas</b>: «Revisado en la charla, pendiente de corregir» → <span class="ui">Add Note</span>.</li></ol>
+    <div class="res">en <b>Ver hallazgos activos</b> ya solo quedan Zap1 (Verified) y los que siguen abiertos. En <span class="ui">View History</span> de cada hallazgo queda quién cambió qué y cuándo.</div>
+  </details>
   <div class="say">«VeFaRiCi»: Verifico Zap1, Falso positivo Zap5, Riesgo aceptado Zap2 y Cierro Zap3. Y dejo una nota para que quede quién decidió qué.</div>
   <div class="warn"><b>Falso positivo ≠ riesgo aceptado.</b> Falso positivo: el problema no existe. Riesgo aceptado: sí existe, pero se decide convivir con él por un tiempo y queda documentado. Cuando vence la aceptación, vuelve a estar activo.</div>
 </section>
@@ -441,6 +548,15 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
   </div>
   <p>Ejemplo: si ZAP se importa el <b>10/12/2026</b>, Zap3 (Medium) vence el <b>10/03/2027</b> y Zap1 (Low) el <b>09/04/2027</b>. La crítica de Trivy tendría solo hasta el <b>17/12/2026</b>, el último día de la auditoría.</p>
   <div class="say">Lo más grave se corrige primero: una crítica tiene una semana; una baja, cuatro meses.</div>
+  <details class="how" open>
+    <summary>🖱️ Dónde se ve y se configura el SLA</summary>
+    <ol>
+      <li><b>Dónde se elige:</b> al crear o editar el activo, campo <b>Configuración de SLA</b> (en la demo: Default).</li>
+      <li><b>Dónde se ve:</b> dentro de un test, columna <b>SLA</b>, con los días que quedan para cada hallazgo.</li>
+      <li><b>Dónde se cambian los días:</b> menú lateral <span class="ui">Configuración</span> → <span class="ui">Configuración de SLA</span>.</li>
+    </ol>
+    <div class="res">si un hallazgo pasa su plazo, DefectDojo lo muestra como <b>fuera de SLA</b>.</div>
+  </details>
 </section>
 
 <section id="reimportar">
@@ -479,6 +595,23 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
   </div>
   <p>Las barras usan la misma escala: el espacio vacío del primero son los 3 hallazgos de diferencia.</p>
   <div class="warn">Un hallazgo cerrado que <b>vuelve a aparecer</b> en un reimport se <b>reactiva</b> solo. En la pantalla del test, <b>Importar historial</b> muestra cuántos se crearon, cerraron y reactivaron.</div>
+  <details class="how" open>
+    <summary>🖱️ Cómo reimportar en DefectDojo (paso 9)</summary>
+    <h4>Primer escaneo, en un test nuevo</h4>
+    <ol>
+      <li>En el compromiso → <span class="ui">Import Scan Results</span>.</li>
+      <li>Título <code>Prueba ZAP - reescaneo</code> · Scan type <span class="ui">ZAP Scan</span> · Environment Development · archivo <code>zap\zap-results-first-scan.xml</code> → <span class="ui">Import</span>.</li>
+    </ol>
+    <h4>Segundo escaneo, en el mismo test</h4>
+    <ol>
+      <li>Abre el test <b>Prueba ZAP - reescaneo</b>.</li>
+      <li>Pulsa <span class="ui">Volver a cargar escaneo</span>. En la página del compromiso el mismo botón se llama <span class="ui">Re-Upload Scan Results</span>.</li>
+      <li>Elige <code>zap\zap-results-second-scan.xml</code> → <span class="ui">Import</span>.</li>
+    </ol>
+    <h4>Ver qué cambió</h4>
+    <ol><li>Dentro del test → <span class="ui">Importar historial</span>: muestra cuántos hallazgos se crearon, se cerraron y se reactivaron.</li></ol>
+    <div class="res">PII Disclosure queda cerrado solo y aparecen 4 hallazgos nuevos, como en el dibujo.</div>
+  </details>
   <div class="say">Reimportar actualiza el mismo test: lo nuevo se crea, lo que ya no aparece se cierra solo y lo que vuelve se reactiva. Así se verifica una corrección sin hacerlo a mano.</div>
 </section>
 
@@ -491,6 +624,15 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
     <div class="out"><div class="ic">📅</div><b>Report → Generate Report</b><span>Solo la auditoría de diciembre.</span></div>
     <div class="out"><div class="ic">🧱</div><b>Constructor de informes</b><span>A medida, arrastrando bloques: portada, índice, lista de hallazgos y texto libre.</span></div>
   </div>
+  <details class="how" open>
+    <summary>🖱️ Cómo sacar cada informe (paso 10)</summary>
+    <ol>
+      <li><b>Del activo completo:</b> menú del activo → <span class="ui">Informe del activo</span>.</li>
+      <li><b>Solo de la auditoría:</b> dentro del compromiso → <span class="ui">Report</span> → <span class="ui">Generate Report</span>.</li>
+      <li><b>A medida:</b> menú lateral <span class="ui">Informes</span> → <span class="ui">Constructor de informes</span>. Arrastra los bloques (portada, tabla de contenido, lista de hallazgos, texto libre) y exporta.</li>
+    </ol>
+    <div class="res">tienes un documento con el estado de seguridad para entregar.</div>
+  </details>
 </section>
 
 <section id="historia">
@@ -507,6 +649,17 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
     <li><small>PASO 10 · INFORMAR</small><b>Queda registrado</b> en el informe como corregido, con todo su historial.</li>
   </ol>
   <div class="say">DefectDojo no escanea: centraliza, deduplica y da seguimiento a cada hallazgo, de principio a fin.</div>
+  <details class="how" open>
+    <summary>🖱️ La vida de Zap3 en clics</summary>
+    <ol>
+      <li><b>Nace:</b> compromiso → <span class="ui">Import Scan Results</span> → ZAP Scan → <code>0_zap_sample.xml</code> → <span class="ui">Import</span>.</li>
+      <li><b>Se lee:</b> <span class="ui">Hallazgos</span> → <span class="ui">Ver hallazgos activos</span> → <b>Zap3</b>. Revisa Severity, CWE, Mitigation y el endpoint.</li>
+      <li><b>Se cierra:</b> dentro de Zap3 → <span class="ui">Close Finding</span> → motivo → confirmar. Opcional: <span class="ui">Add Note</span>.</li>
+      <li><b>Se comprueba:</b> en su test → <span class="ui">Volver a cargar escaneo</span> con el reporte nuevo → <span class="ui">Importar historial</span>.</li>
+      <li><b>Se informa:</b> compromiso → <span class="ui">Report</span> → <span class="ui">Generate Report</span>.</li>
+      <li><b>Trazabilidad:</b> dentro de Zap3 → <span class="ui">View History</span>: quién hizo cada cambio y cuándo.</li>
+    </ol>
+  </details>
 </section>
 
 </main>
