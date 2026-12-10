@@ -470,7 +470,8 @@ def index():
 def audio():
     a = OUT / "audio"
     for f in ("generar_paginas.py", "generar_audio.py"):
-        shutil.copy(SRC / "audio" / f, a / f)
+        if not (a / f).exists():  # la demo conserva su propia lista PAGES
+            shutil.copy(SRC / "audio" / f, a / f)
     v = (SRC / "audio" / "voz.js").read_text(encoding="utf-8")
     v = v.replace('"SLA": "S L A, acuerdo de nivel de servicio,"',
                   '"SLA": "S L A, acuerdo de nivel de servicio,", "CVE": "C V E, identificador de una vulnerabilidad concreta,", '

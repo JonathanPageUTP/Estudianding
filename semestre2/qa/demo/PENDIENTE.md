@@ -10,6 +10,9 @@ Se actualiza y se hace push en cada paso.
 - [x] MP3 de las 4 páginas con sus manifiestos `audio/*.js`: guion 6 min, puntos 14 min, resumen 4 min, tema 22 min.
 - [x] Generador en `_generador/` (gen_demo.py + datos). Para regenerar: `python _generador/gen_demo.py` (escribe en esta carpeta).
 
+- [x] Cifras verificadas con los analizadores reales de la instalación (DefectDojo 3.5.400, solo lectura, sin crear datos): ZAP 4 (1 media, 3 bajas) · Bandit 214 (155 medias, 59 bajas) · Trivy 5 (1 crítica, 1 alta, 3 medias) · Gitleaks 3 (3 altas) · ZAP first-scan 15 · second-scan 18. Puestas en guion, puntos, claves y flashcards (53 tarjetas); MP3 de puntos regenerados.
+- [x] El generador ya no pisa `audio/generar_paginas.py` (la charla agregó a-fondo y presentacion-final a su lista; la demo usa solo guion, puntos, resumen, tema).
+
 ## Falta
 - [ ] Ensayar la demo en DefectDojo real (pendiente del seguimiento).
 
