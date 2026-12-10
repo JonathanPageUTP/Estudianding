@@ -212,7 +212,7 @@ def resumen():
         ("Compromiso", "Paso 4", ["Compromisos → Añadir nuevo compromiso interactivo: Auditoría de seguridad - Diciembre 2026, 10 al 17/12 → Done.", "Nivel 3: jornada de pruebas; interactivo = persona, CI/CD = pipeline."]),
         ("Importar ZAP", "Paso 5", ["Import Scan Results · ZAP Scan · Info · Development · 0_zap_sample.xml → Import.", "4 hallazgos: 1 media, 3 bajas. Cada archivo = un test (nivel 4)."]),
         ("Otras herramientas", "Paso 6", ["Bandit Scan, Trivy Scan y Gitleaks Scan con sus archivos de unittests\\scans.", "4 tests de 4 herramientas en un compromiso: centralización."]),
-        ("Ver hallazgos", "Paso 7", ["Contadores del activo · Ver hallazgos activos · Zap1: Medium, CWE-614, mitigación, endpoint mainsite.com.", "Nivel 5: hallazgo, aún por confirmar. Métricas → Panel de métricas."]),
+        ("Ver hallazgos", "Paso 7", ["Contadores del activo · Ver hallazgos activos · Zap1: Low, CWE-614, mitigación, endpoint mainsite.com.", "Nivel 5: hallazgo, aún por confirmar. Métricas → Panel de métricas."]),
         ("Ciclo de vida", "Paso 8", ["Zap1 Verify · Zap5 False Positive · Zap2 Add Risk Acceptance · Zap3 Close Finding · Add Note."]),
         ("Reimportar", "Paso 9", ["first-scan con Import → Volver a cargar escaneo con second-scan → Importar historial.", "Lo que ya no aparece se cierra solo: así se verifica la corrección."]),
         ("Informe", "Paso 10", ["Informe del activo · Report → Generate Report · Constructor de informes."]),
@@ -230,7 +230,7 @@ def resumen():
 <div class="grid2">
 <section class="r" id="r-mapa"><div class="rh"><h2>🗺️ MAPA DE LA DEMO · {fmt(TOTAL)}</h2></div><div class="flow">{steps}</div></section>
 <div>
-<section class="r" id="r-contenido"><div class="rh"><h2>📌 LA DEMO EN 7 VIÑETAS</h2></div><ul class="c"><li><b>Jerarquía</b>: Organización Banco Horizonte → Activo Banca en Línea Horizonte → Compromiso Auditoría de seguridad - Diciembre 2026 → Tests → Hallazgos.</li><li><b>ZAP</b>: Import Scan Results con 0_zap_sample.xml da 4 hallazgos, 1 media y 3 bajas.</li><li><b>Centralización</b>: Bandit (SAST), Trivy (contenedor y dependencias) y Gitleaks (secretos) en el mismo compromiso.</li><li><b>Leer</b>: Cookie Without Secure Flag, Medium, CWE-614, con mitigación y endpoint.</li><li><b>Gestionar</b>: Verify, False Positive, Risk Acceptance, Close y una nota para la trazabilidad.</li><li><b>Reimportar</b>: el mismo test crea lo nuevo, cierra lo que ya no aparece y reactiva lo que vuelve.</li><li><b>Informe</b>: del activo, del compromiso o con el Constructor de informes.</li></ul></section>
+<section class="r" id="r-contenido"><div class="rh"><h2>📌 LA DEMO EN 7 VIÑETAS</h2></div><ul class="c"><li><b>Jerarquía</b>: Organización Banco Horizonte → Activo Banca en Línea Horizonte → Compromiso Auditoría de seguridad - Diciembre 2026 → Tests → Hallazgos.</li><li><b>ZAP</b>: Import Scan Results con 0_zap_sample.xml da 4 hallazgos, 1 media y 3 bajas.</li><li><b>Centralización</b>: Bandit (SAST), Trivy (contenedor y dependencias) y Gitleaks (secretos) en el mismo compromiso.</li><li><b>Leer</b>: Cookie Without Secure Flag, Low, CWE-614, con mitigación y endpoint.</li><li><b>Gestionar</b>: Verify, False Positive, Risk Acceptance, Close y una nota para la trazabilidad.</li><li><b>Reimportar</b>: el mismo test crea lo nuevo, cierra lo que ya no aparece y reactiva lo que vuelve.</li><li><b>Informe</b>: del activo, del compromiso o con el Constructor de informes.</li></ul></section>
 <section class="r" id="r-cierre"><div class="rh"><h2>🎯 MENSAJE DE CIERRE</h2></div>
   <p class="cta">«DefectDojo no escanea: centraliza, deduplica y da seguimiento.»</p>
   <ul class="c"><li>Gratis, de código abierto y automatizable con su API en CI/CD.</li><li>Cierras con: «Quedamos atentos a sus preguntas».</li></ul></section>
@@ -448,6 +448,7 @@ def index():
     menu = '''<nav class="menu">
             <a href="como-estudiar.html" class="btn">Cómo Estudiar</a>
             <a href="guion.html" class="btn">Guion</a>
+            <a href="visual.html" class="btn">Demo en Imágenes</a>
             <a href="claves.html" class="btn">Palabras Clave</a>
             <a href="tema.html" class="btn">Resumen Completo del Tema</a>
             <a href="resumen.html" class="btn">Resumen General</a>
