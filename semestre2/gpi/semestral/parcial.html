@@ -1,0 +1,1354 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Simulacro del Semestral · Gerencia de Proyectos Informáticos</title>
+<style>
+/* ============================================================
+   TOKENS
+   ============================================================ */
+:root{
+  --bg:#0a1410;
+  --bg-grid:#0d1a15;
+  --surface:#101f19;
+  --surface-2:#152720;
+  --line:#1f3a2e;
+  --line-soft:#16281f;
+  --text:#e9f3ec;
+  --text-dim:#a9c2b6;
+  --text-faint:#6f8c7e;
+  --accent:#4ade80;
+  --accent-dim:#1f5233;
+  --cyan:#5ecbe8;
+  --cyan-dim:#173842;
+  --amber:#f5b942;
+  --amber-dim:#4a3510;
+  --red:#f38080;
+  --red-dim:#4a1f1f;
+  --violet:#c9a6f0;
+  --violet-dim:#2e2144;
+  --mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",Menlo,monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --serif:Georgia,"Times New Roman",serif;
+  --maxw:680px;
+  --radius:14px;
+  --safe-b:env(safe-area-inset-bottom,0px);
+}
+*,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;font-family:var(--sans);color:var(--text);line-height:1.5;min-height:100vh;
+  background:
+    linear-gradient(var(--bg-grid) 1px,transparent 1px) 0 0/100% 28px,
+    linear-gradient(90deg,var(--bg-grid) 1px,transparent 1px) 0 0/28px 100%,
+    var(--bg);
+}
+h1,h2,h3,p{margin:0;}
+button{font-family:inherit;cursor:pointer;}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 16px;}
+.hidden{display:none !important;}
+a{color:var(--cyan);}
+
+/* ============================================================
+   BOTONES
+   ============================================================ */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  border:1px solid var(--line);background:var(--surface);color:var(--text);
+  padding:13px 18px;border-radius:12px;font-size:.92rem;font-weight:700;text-decoration:none;
+}
+.btn:active{transform:translateY(1px);}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#06140c;}
+.btn.danger{background:var(--red-dim);border-color:#5c2a2a;color:var(--red);}
+.btn.block{width:100%;}
+.btn.sm{padding:9px 13px;font-size:.8rem;border-radius:10px;}
+
+/* ============================================================
+   PORTADA
+   ============================================================ */
+.cover{margin:22px auto 30px;}
+.paper{
+  background:var(--surface);border:1px solid var(--line);border-radius:18px;
+  padding:22px 20px;position:relative;overflow:hidden;
+}
+.paper::before{
+  content:"";position:absolute;inset:0 0 auto 0;height:4px;
+  background:linear-gradient(90deg,var(--accent),var(--cyan));
+}
+.inst{text-align:center;font-family:var(--serif);}
+.inst .u{font-size:.95rem;font-weight:700;letter-spacing:.02em;}
+.inst .f{font-size:.78rem;color:var(--text-dim);margin-top:2px;}
+.inst .c{font-size:1.02rem;margin-top:12px;font-weight:700;color:var(--accent);}
+.inst .t{font-size:1.45rem;margin-top:4px;font-weight:700;}
+.inst .p{font-size:.8rem;color:var(--text-faint);margin-top:4px;}
+.rule{border:none;border-top:1px dashed var(--line);margin:18px 0;}
+
+.fields{display:grid;grid-template-columns:1fr;gap:10px;}
+.field label{display:block;font-family:var(--mono);font-size:.66rem;color:var(--text-faint);margin-bottom:4px;letter-spacing:.03em;}
+.field input,.field select{
+  width:100%;background:var(--bg);border:1px solid var(--line);color:var(--text);
+  border-radius:10px;padding:11px 12px;font-size:16px;font-family:var(--sans);
+}
+.field input:focus,.field select:focus{outline:2px solid var(--accent);outline-offset:1px;}
+
+.sec-title{font-size:.78rem;font-family:var(--mono);color:var(--accent);letter-spacing:.04em;margin-bottom:8px;}
+ol.rules{margin:0;padding-left:20px;}
+ol.rules li{font-size:.86rem;color:var(--text-dim);margin-bottom:6px;}
+ol.rules li b{color:var(--text);}
+
+.valtable{width:100%;border-collapse:collapse;font-size:.84rem;}
+.valtable td{padding:8px 4px;border-bottom:1px solid var(--line-soft);color:var(--text-dim);}
+.valtable td:last-child{text-align:right;font-family:var(--mono);color:var(--text);white-space:nowrap;}
+.valtable tr:last-child td{border-bottom:none;font-weight:700;color:var(--text);}
+
+.resume{
+  background:var(--amber-dim);border:1px solid #5c4515;border-radius:14px;padding:14px;margin-bottom:14px;
+}
+.resume p{font-size:.86rem;color:var(--text);margin-bottom:10px;}
+.resume .row{display:flex;gap:8px;flex-wrap:wrap;}
+
+.history{margin-top:4px;}
+.hist-item{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--line-soft);font-size:.82rem;color:var(--text-dim);}
+.hist-item:last-child{border-bottom:none;}
+.hist-item b{font-family:var(--mono);color:var(--text);}
+
+/* ============================================================
+   BARRA DE EXAMEN
+   ============================================================ */
+#topbar{
+  position:sticky;top:0;z-index:50;background:rgba(10,20,16,.94);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.tb-inner{max-width:var(--maxw);margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:10px;}
+.timer{
+  font-family:var(--mono);font-weight:800;font-size:1.05rem;color:var(--accent);
+  background:var(--accent-dim);border-radius:10px;padding:7px 10px;min-width:84px;text-align:center;
+}
+.timer.warn{color:var(--amber);background:var(--amber-dim);}
+.timer.crit{color:var(--red);background:var(--red-dim);animation:pulse 1s infinite;}
+@keyframes pulse{50%{opacity:.6}}
+.tb-mid{flex:1;min-width:0;}
+.tb-label{font-size:.68rem;color:var(--text-faint);font-family:var(--mono);}
+.tb-prog{height:6px;background:var(--surface-2);border-radius:99px;overflow:hidden;margin-top:4px;}
+.tb-prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--cyan));transition:width .3s;}
+
+/* ============================================================
+   SECCIONES Y PREGUNTAS
+   ============================================================ */
+#exam main{padding:8px 16px 110px;}
+.part{margin-top:22px;}
+.part-head{
+  background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:13px 15px;margin-bottom:12px;
+}
+.part-head h2{font-size:1rem;font-family:var(--serif);}
+.part-head h2 span{float:right;font-family:var(--mono);font-size:.78rem;color:var(--accent);margin-top:3px;}
+.part-head p{font-size:.8rem;color:var(--text-dim);margin-top:4px;}
+
+.q{
+  background:var(--surface);border:1px solid var(--line);border-radius:14px;
+  padding:14px 14px 12px;margin-bottom:10px;scroll-margin-top:80px;
+}
+.q.unanswered-flag{border-color:var(--amber);}
+.q-top{display:flex;gap:10px;align-items:flex-start;}
+.q-num{
+  font-family:var(--mono);font-size:.72rem;font-weight:800;color:var(--accent);
+  border:1px solid var(--accent-dim);background:var(--accent-dim);border-radius:8px;
+  min-width:30px;height:26px;display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.q-text{font-size:.94rem;color:var(--text);flex:1;}
+.q-pts{font-family:var(--mono);font-size:.64rem;color:var(--text-faint);white-space:nowrap;margin-top:4px;}
+
+.opts{display:flex;flex-direction:column;gap:7px;margin-top:12px;}
+.opt{
+  display:flex;align-items:flex-start;gap:10px;text-align:left;
+  background:var(--bg);border:1px solid var(--line);border-radius:11px;
+  padding:11px 12px;font-size:.9rem;color:var(--text-dim);width:100%;
+}
+.opt .l{
+  font-family:var(--mono);font-weight:800;font-size:.75rem;color:var(--text-faint);
+  border:1px solid var(--line);border-radius:6px;min-width:22px;height:22px;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.opt.sel{border-color:var(--accent);background:var(--accent-dim);color:var(--text);}
+.opt.sel .l{border-color:var(--accent);color:var(--accent);}
+.vf{flex-direction:row;}
+.vf .opt{justify-content:center;font-weight:700;}
+
+.defs{list-style:none;margin:0 0 12px;padding:0;display:flex;flex-direction:column;gap:6px;}
+.defs li{
+  display:flex;gap:10px;background:var(--bg);border:1px solid var(--line-soft);border-radius:10px;
+  padding:9px 11px;font-size:.85rem;color:var(--text-dim);
+}
+.defs li b{font-family:var(--mono);color:var(--cyan);min-width:18px;}
+.match-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line-soft);}
+.match-row:last-child{border-bottom:none;}
+.match-row .term{flex:1;font-size:.9rem;color:var(--text);font-weight:600;}
+.match-row select,.ord-row select{
+  background:var(--bg);border:1px solid var(--line);color:var(--text);border-radius:9px;
+  padding:9px 8px;font-size:16px;font-family:var(--mono);min-width:74px;
+}
+.match-row select.filled,.ord-row select.filled{border-color:var(--accent);color:var(--accent);}
+.ord-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line-soft);}
+.ord-row:last-child{border-bottom:none;}
+.ord-row .item{flex:1;font-size:.88rem;color:var(--text-dim);}
+
+textarea{
+  width:100%;min-height:150px;margin-top:12px;resize:vertical;
+  background:var(--bg);border:1px solid var(--line);color:var(--text);border-radius:11px;
+  padding:11px 12px;font-size:16px;font-family:var(--sans);line-height:1.5;
+}
+textarea:focus{outline:2px solid var(--accent);outline-offset:1px;}
+.wc{font-family:var(--mono);font-size:.64rem;color:var(--text-faint);text-align:right;margin-top:4px;}
+
+.submit-zone{margin-top:22px;}
+
+/* ============================================================
+   MODAL
+   ============================================================ */
+.modal{position:fixed;inset:0;background:rgba(4,9,7,.82);z-index:200;display:flex;align-items:flex-end;justify-content:center;padding:16px;}
+.modal-box{
+  width:100%;max-width:460px;background:var(--surface);border:1px solid var(--line);border-radius:18px;
+  padding:20px 18px calc(18px + var(--safe-b));margin-bottom:max(0px,var(--safe-b));
+}
+.modal-box h3{font-size:1.05rem;margin-bottom:8px;}
+.modal-box p{font-size:.88rem;color:var(--text-dim);margin-bottom:12px;}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;}
+.chip{font-family:var(--mono);font-size:.72rem;background:var(--amber-dim);color:var(--amber);border:none;border-radius:20px;padding:5px 10px;}
+.modal-actions{display:flex;gap:8px;}
+.modal-actions .btn{flex:1;}
+@media (min-width:600px){.modal{align-items:center;}}
+
+/* ============================================================
+   AUTOEVALUACIÓN
+   ============================================================ */
+.sg{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:15px;margin-bottom:14px;}
+.sg h3{font-size:.95rem;margin-bottom:10px;}
+.sg .lbl{font-family:var(--mono);font-size:.66rem;color:var(--accent);letter-spacing:.03em;margin:12px 0 5px;}
+.sg .mine{background:var(--bg);border:1px solid var(--line-soft);border-radius:10px;padding:10px 12px;font-size:.86rem;color:var(--text-dim);white-space:pre-wrap;word-break:break-word;}
+.sg .model{background:var(--cyan-dim);border:1px solid #1f4d5c;border-radius:10px;padding:10px 12px;font-size:.86rem;color:var(--text);}
+.rub{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px dashed var(--line-soft);cursor:pointer;}
+.rub:last-child{border-bottom:none;}
+.rub input{width:20px;height:20px;accent-color:var(--accent);flex-shrink:0;margin-top:1px;}
+.rub span{flex:1;font-size:.86rem;color:var(--text-dim);}
+.rub em{font-style:normal;font-family:var(--mono);font-size:.72rem;color:var(--accent);white-space:nowrap;}
+.sg-total{text-align:right;font-family:var(--mono);font-size:.8rem;color:var(--text);margin-top:8px;}
+
+/* ============================================================
+   RESULTADOS
+   ============================================================ */
+.score-card{text-align:center;padding:26px 18px;}
+.score-big{font-size:3.4rem;font-weight:800;line-height:1;font-family:var(--mono);}
+.score-big small{font-size:1.1rem;color:var(--text-faint);}
+.grade{display:inline-block;margin-top:10px;font-family:var(--serif);font-size:1.1rem;font-weight:700;padding:5px 16px;border-radius:30px;}
+.g-A{background:var(--accent-dim);color:var(--accent);}
+.g-B{background:var(--cyan-dim);color:var(--cyan);}
+.g-C{background:var(--violet-dim);color:var(--violet);}
+.g-D{background:var(--amber-dim);color:var(--amber);}
+.g-F{background:var(--red-dim);color:var(--red);}
+.score-meta{font-size:.8rem;color:var(--text-faint);margin-top:10px;}
+.bars{margin-top:6px;}
+.bar-row{margin-bottom:12px;}
+.bar-top{display:flex;justify-content:space-between;font-size:.82rem;color:var(--text-dim);margin-bottom:4px;}
+.bar-top b{font-family:var(--mono);color:var(--text);}
+.bar{height:8px;background:var(--surface-2);border-radius:99px;overflow:hidden;}
+.bar i{display:block;height:100%;border-radius:99px;}
+
+.filters{display:flex;gap:6px;margin:6px 0 12px;overflow-x:auto;scrollbar-width:none;}
+.filters::-webkit-scrollbar{display:none;}
+.fbtn{flex-shrink:0;background:var(--surface);border:1px solid var(--line);color:var(--text-dim);padding:8px 13px;border-radius:30px;font-size:.78rem;font-weight:700;}
+.fbtn.on{background:var(--accent);border-color:var(--accent);color:#06140c;}
+
+.rv{background:var(--surface);border:1px solid var(--line);border-left-width:4px;border-radius:12px;padding:12px 13px;margin-bottom:9px;}
+.rv.ok{border-left-color:var(--accent);}
+.rv.bad{border-left-color:var(--red);}
+.rv.part{border-left-color:var(--amber);}
+.rv-top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start;}
+.rv-q{font-size:.88rem;color:var(--text);flex:1;}
+.rv-pts{font-family:var(--mono);font-size:.72rem;white-space:nowrap;}
+.rv-line{font-size:.82rem;color:var(--text-dim);margin-top:6px;}
+.rv-line b{color:var(--text);}
+.rv-exp{font-size:.8rem;color:var(--text-dim);background:var(--bg);border-radius:9px;padding:8px 10px;margin-top:8px;}
+.c-ok{color:var(--accent);}
+.c-bad{color:var(--red);}
+.c-part{color:var(--amber);}
+
+.actions{display:flex;flex-direction:column;gap:8px;margin:20px 0 40px;}
+
+footer{text-align:center;padding:10px 16px 30px;}
+footer p{font-size:.7rem;color:var(--text-faint);}
+
+@media (min-width:600px){
+  .fields{grid-template-columns:1fr 1fr;}
+  .fields .field.full{grid-column:1 / -1;}
+  .actions{flex-direction:row;}
+  .actions .btn{flex:1;}
+}
+/* ============================================================
+   MODOS, VERIFICACIÓN INMEDIATA Y RESPONSIVE
+   ============================================================ */
+body{font-size:clamp(15px, 1rem + 0.2vw, 18px);overflow-wrap:anywhere;}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.seg button{background:var(--bg);border:1px solid var(--line);color:var(--text-dim);border-radius:12px;padding:11px 10px;font-size:.86rem;font-weight:700;text-align:left;min-height:44px;}
+.seg button small{display:block;font-weight:400;font-size:.7rem;color:var(--text-faint);margin-top:2px;}
+.seg button.on{border-color:var(--accent);background:var(--accent-dim);color:var(--text);}
+.field label.switch,.switch{display:flex;gap:12px;letter-spacing:0;margin:4px 0 0;align-items:flex-start;cursor:pointer;font-family:var(--sans) !important;font-size:.9rem !important;color:var(--text) !important;}
+.switch input{position:absolute;opacity:0;width:1px;height:1px;}
+.switch .sw{flex-shrink:0;width:46px;height:26px;border-radius:99px;background:var(--surface-2);border:1px solid var(--line);position:relative;transition:background .2s;}
+.switch .sw::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:var(--text-faint);transition:transform .2s,background .2s;}
+.switch input:checked + .sw{background:var(--accent-dim);border-color:var(--accent);}
+.switch input:checked + .sw::after{transform:translateX(20px);background:var(--accent);}
+.switch input:focus-visible + .sw{outline:2px solid var(--accent);outline-offset:2px;}
+.swt small{display:block;color:var(--text-faint);font-size:.74rem;margin-top:2px;}
+.live{font-family:var(--mono);font-size:.78rem;color:var(--text-dim);white-space:nowrap;}
+.live b{color:var(--accent);}
+.opt.right{border-color:var(--accent);background:var(--accent-dim);color:var(--text);}
+.opt.wrong{border-color:#5c2a2a;background:var(--red-dim);color:var(--text);}
+.opt:disabled{cursor:default;opacity:1;}
+.q.locked{border-color:var(--line);}
+.fb{margin-top:10px;font-size:.84rem;font-weight:700;border-radius:9px;padding:8px 10px;}
+.fb.ok{background:var(--accent-dim);color:var(--accent);}
+.fb.bad{background:var(--red-dim);color:var(--red);}
+.fb.part{background:var(--amber-dim);color:var(--amber);}
+.fb b{color:var(--text);}
+.fbi{display:block;font-size:.78rem;font-weight:700;margin-top:4px;}
+.fbi.ok{color:var(--accent);} .fbi.bad{color:var(--red);}
+.lnk{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;}
+.lnk a{font-size:.78rem;font-weight:700;text-decoration:none;background:var(--cyan-dim);color:var(--cyan);border-radius:20px;padding:7px 12px;min-height:32px;display:inline-flex;align-items:center;}
+.chkbtn{margin-top:10px;}
+.vhint{display:inline-block;margin:10px 0 0 8px;font-size:.72rem;color:var(--text-faint);}
+.vtop{white-space:nowrap;background:var(--surface-2);color:var(--text-dim);}
+.vtop.on{background:var(--amber-dim);border-color:var(--amber);color:var(--amber);}
+@media (max-width:560px){ .vtop{padding:9px 9px;font-size:.72rem;} .tb-inner{gap:6px;} }
+.ovr{display:flex;align-items:center;gap:4px;font-size:.9rem;cursor:pointer;flex-shrink:0;}
+.ovr input{width:20px;height:20px;accent-color:var(--accent);}
+.blank input:disabled{opacity:.85;}
+.vtag{font-size:.66rem;color:var(--accent);font-family:var(--mono);margin-left:4px;}
+.history .lbl{font-family:var(--mono);font-size:.66rem;color:var(--accent);margin:10px 0 2px;}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+@media (hover:hover){
+  .opt:not(:disabled):hover{border-color:var(--accent);}
+  .btn:hover{filter:brightness(1.08);}
+  .lnk a:hover{background:#1f4d5c;}
+}
+@media (max-width:560px){
+  .btn,.opt,.seg button{min-height:44px;}
+  .live{font-size:.7rem;}
+  .concepts{grid-template-columns:1fr;}
+}
+@media (min-width:561px) and (max-width:1023px){
+  :root{--maxw:720px;}
+}
+@media (min-width:1024px){
+  :root{--maxw:800px;}
+  .cover{margin-top:40px;}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important;scroll-behavior:auto !important;}
+}
+
+.sg-inline .lbl{font-family:var(--mono);font-size:.66rem;color:var(--accent);letter-spacing:.03em;margin:12px 0 5px;}
+.sg-inline .model{background:var(--cyan-dim);border:1px solid #1f4d5c;border-radius:10px;padding:10px 12px;font-size:.86rem;color:var(--text);}
+.match-row .term .fbi{font-weight:700;}
+.ord-row .item .fbi{font-size:.74rem;}
+textarea[readonly]{opacity:.85;}
+@media (min-width:1024px){ .tb-inner{max-width:800px;} }
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     PORTADA
+     ============================================================ -->
+<section id="start" class="wrap cover">
+  <div id="resumeBox" class="resume hidden">
+    <p>⏸️ Tienes un intento en curso. <b id="resumeInfo"></b></p>
+    <div class="row">
+      <button class="btn primary sm" id="btnResume">Continuar intento</button>
+      <button class="btn sm" id="btnDiscard">Descartar</button>
+    </div>
+  </div>
+
+  <div class="paper">
+    <div class="inst">
+      <div class="u">UNIVERSIDAD TECNOLÓGICA DE PANAMÁ</div>
+      <div class="f">Facultad de Ingeniería de Sistemas Computacionales</div>
+      <div class="c">Gerencia de Proyectos Informáticos</div>
+      <div class="t">Examen Semestral</div>
+      <div class="p">Simulacro · Mgtr. Henry D. De Gracia R. · II Semestre 2026</div>
+    </div>
+
+    <hr class="rule">
+
+    <div class="fields">
+      <div class="field"><label>NOMBRE (OPCIONAL)</label><input id="fName" type="text" autocomplete="off" placeholder="Tu nombre"></div>
+      <div class="field"><label>CÉDULA (OPCIONAL)</label><input id="fId" type="text" autocomplete="off" placeholder="8-000-0000"></div>
+      <div class="field full"><label>TIPO</label>
+        <div class="seg" id="fType" role="group" aria-label="Tipo de simulacro">
+          <button type="button" data-m="full" class="on" aria-pressed="true">📝 Simulacro completo<small>100 pts · 5 partes</small></button>
+          <button type="button" data-m="mini" aria-pressed="false">⚡ Mini simulacro<small>10 min · 5 V/F + 5 selección</small></button>
+        </div>
+      </div>
+      <div class="field full" id="timeField"><label>DURACIÓN</label>
+        <select id="fTime">
+          <option value="60">60 minutos</option>
+          <option value="90" selected>90 minutos (recomendado)</option>
+          <option value="120">120 minutos</option>
+          <option value="150">150 minutos</option>
+          <option value="0">Sin límite de tiempo</option>
+        </select>
+      </div>
+      <div class="field full">
+        <label class="switch"><input type="checkbox" id="fVerif"><span class="sw"></span><span class="swt"><b>⚡ Respuestas instantáneas</b><small>Misma estructura del examen, pero cada respuesta se corrige en el momento: ves si acertaste, la explicación y enlaces a la guía y a las tarjetas. Apagado = examen real.</small></span></label>
+      </div>
+    </div>
+
+    <hr class="rule">
+
+    <div class="sec-title">INDICACIONES GENERALES</div>
+    <ol class="rules">
+      <li>El examen completo tiene <b>5 partes</b> y vale <b>100 puntos</b>; el mini simulacro tiene 10 preguntas y se califica sobre 100.</li>
+      <li>Cada intento genera una <b>variante distinta</b> a partir del banco <b>acumulativo</b> de los Módulos 1, 2 y 3, con preguntas de cada módulo y preguntas <b>integradoras</b> que los cruzan.</li>
+      <li>El tiempo empieza al presionar <b>Iniciar examen</b>. Al llegar a cero, el examen se entrega solo.</li>
+      <li>La Parte V (desarrollo) la <b>autoevalúas</b> con una rúbrica: una pregunta es de un módulo y la otra es <b>integradora</b>.</li>
+      <li>Con <b>⚡ respuestas instantáneas</b> cada respuesta queda bloqueada después de corregirse. Puedes activarlas o apagarlas durante el examen con el botón ⚡ de arriba.</li>
+      <li>Tus respuestas se guardan en este dispositivo: si recargas la página, puedes continuar.</li>
+    </ol>
+
+    <hr class="rule">
+
+    <div class="sec-title">DISTRIBUCIÓN DE PUNTOS</div>
+    <table class="valtable" id="valFull">
+      <tr><td>I. Verdadero o falso (10 × 2)</td><td>20 pts</td></tr>
+      <tr><td>II. Selección múltiple (15 × 2)</td><td>30 pts</td></tr>
+      <tr><td>III. Pareo (8 × 2.5)</td><td>20 pts</td></tr>
+      <tr><td>IV. Ordenamiento (2 × 5)</td><td>10 pts</td></tr>
+      <tr><td>V. Desarrollo (2 × 10)</td><td>20 pts</td></tr>
+      <tr><td>Total</td><td>100 pts</td></tr>
+    </table>
+    <table class="valtable hidden" id="valMini">
+      <tr><td>I. Verdadero o falso (5 × 2)</td><td>10 pts</td></tr>
+      <tr><td>II. Selección múltiple (5 × 2)</td><td>10 pts</td></tr>
+      <tr><td>Nota proporcional</td><td>/100</td></tr>
+    </table>
+
+    <hr class="rule">
+    <button class="btn primary block" id="btnStart">✍️ Iniciar examen</button>
+  </div>
+
+  <div class="paper" id="histBox" style="margin-top:14px;display:none;">
+    <div class="sec-title">INTENTOS ANTERIORES</div>
+    <div class="history" id="histList"></div>
+  </div>
+
+  <p style="text-align:center;margin-top:16px;"><a href="index.html">← Volver al índice del semestral</a></p>
+</section>
+
+<!-- ============================================================
+     EXAMEN
+     ============================================================ -->
+<section id="exam" class="hidden">
+  <div id="topbar">
+    <div class="tb-inner">
+      <div class="timer" id="timer">--:--</div>
+      <div class="tb-mid">
+        <div class="tb-label" id="tbLabel">0 de 0 respondidas</div>
+        <div class="tb-prog"><i id="tbProg"></i></div>
+      </div>
+      <div class="live hidden" id="live" aria-live="polite"></div>
+      <button class="btn sm vtop" id="btnVerifTop" type="button" aria-pressed="false">⚡ Instantáneas</button>
+      <button class="btn primary sm" id="btnSubmitTop">Entregar</button>
+    </div>
+  </div>
+  <main class="wrap" id="examBody"></main>
+</section>
+
+<!-- ============================================================
+     AUTOEVALUACIÓN (PARTE V)
+     ============================================================ -->
+<section id="selfgrade" class="wrap hidden" style="padding:22px 16px 40px;">
+  <div class="paper" style="margin-bottom:14px;">
+    <div class="sec-title">PARTE V · AUTOEVALUACIÓN</div>
+    <p style="font-size:.88rem;color:var(--text-dim);">Compara tu respuesta con la respuesta modelo y marca con honestidad los puntos que <b style="color:var(--text)">sí incluiste</b>. Cada criterio suma los puntos indicados.</p>
+  </div>
+  <div id="sgBody"></div>
+  <button class="btn primary block" id="btnFinish">📊 Ver calificación final</button>
+</section>
+
+<!-- ============================================================
+     RESULTADOS
+     ============================================================ -->
+<section id="results" class="wrap hidden" style="padding:22px 16px 0;">
+  <div class="paper score-card">
+    <div class="sec-title" id="rsWho">RESULTADO</div>
+    <div class="score-big" id="rsScore">0<small>/100</small></div>
+    <div class="grade" id="rsGrade">F</div>
+    <div class="score-meta" id="rsMeta"></div>
+  </div>
+
+  <div class="paper" style="margin-top:14px;">
+    <div class="sec-title">PUNTAJE POR PARTE</div>
+    <div class="bars" id="rsBars"></div>
+  </div>
+
+  <div style="margin-top:20px;">
+    <div class="sec-title">REVISIÓN DETALLADA</div>
+    <div class="filters" id="rsFilters">
+      <button class="fbtn on" data-f="all">Todas</button>
+      <button class="fbtn" data-f="bad">❌ Incorrectas</button>
+      <button class="fbtn" data-f="part">⚠️ Parciales</button>
+      <button class="fbtn" data-f="ok">✅ Correctas</button>
+    </div>
+    <div id="rsReview"></div>
+  </div>
+
+  <div class="actions">
+    <button class="btn primary" id="btnRetry">🔄 Nuevo intento (otra variante)</button>
+    <a class="btn" href="guia.html">📘 Repasar en la guía</a>
+    <a class="btn" href="index.html">← Índice del semestral</a>
+  </div>
+</section>
+
+<!-- MODAL -->
+<div class="modal hidden" id="modal">
+  <div class="modal-box">
+    <h3 id="mTitle">¿Entregar examen?</h3>
+    <p id="mText"></p>
+    <div class="chips" id="mChips"></div>
+    <div class="modal-actions">
+      <button class="btn" id="mCancel">Seguir respondiendo</button>
+      <button class="btn primary" id="mOk">Entregar</button>
+    </div>
+  </div>
+</div>
+
+<footer><p>Simulacro acumulativo del Examen Semestral (Módulos 1, 2 y 3 + integradoras) · UTP · FISC · uso académico.</p></footer>
+
+<script>
+(function(){
+  "use strict";
+  /* ============================================================
+     BANCO DE PREGUNTAS — Examen Semestral (acumulativo)
+     Fuentes: Mod1_Fundamentos, CicloVida, Certificaciones_PM, Mod2_ProyectosTradicionales, Mod3_ProyectosAgiles
+     ============================================================ */
+
+  // Banco acumulativo: Módulo 1 (nuevo) + Módulo 2 (Parcial 2) + Módulo 3 (Parcial 3) + Integrador
+  var VF = [
+    {"s": "Un proyecto es un esfuerzo temporal que crea un producto, servicio o resultado único.", "a": true, "e": "Es la definición del PMBOK que usa el módulo.", "cat": "M1 · Fundamentos"},
+    {"s": "Dar soporte técnico diario a los usuarios de un sistema es un proyecto.", "a": false, "e": "Es <b>operación</b>: continua y repetitiva. El proyecto tiene inicio y fin.", "cat": "M1 · Fundamentos"},
+    {"s": "La triple restricción está formada por alcance, tiempo y costo, con la calidad como resultado del equilibrio.", "a": true, "e": "Si se mueve un lado, se afectan los otros y la calidad.", "cat": "M1 · Fundamentos"},
+    {"s": "Si el alcance crece sin ajustar tiempo ni costo, la calidad se mantiene igual.", "a": false, "e": "Con scope creep sin ajustes, la <b>calidad se resiente</b>.", "cat": "M1 · Fundamentos"},
+    {"s": "La elaboración progresiva significa que el proyecto se detalla a medida que se conoce más.", "a": true, "e": "Es una de las características de un proyecto.", "cat": "M1 · Fundamentos"},
+    {"s": "El apoyo de la alta dirección es un factor de éxito de los proyectos.", "a": true, "e": "Junto con objetivos claros, involucrar a los stakeholders, buen equipo y gestión de riesgos.", "cat": "M1 · Éxito y fracaso"},
+    {"s": "Los requisitos ambiguos o cambiantes son un factor típico de fracaso.", "a": true, "e": "Es el primer factor de fracaso de la lista del módulo.", "cat": "M1 · Éxito y fracaso"},
+    {"s": "e-Estonia se cita en el módulo como un caso de fracaso de gobierno digital.", "a": false, "e": "e-Estonia es el caso de <b>éxito</b>; Healthcare.gov, Denver y FBI VCF son fracasos.", "cat": "M1 · Casos reales"},
+    {"s": "Healthcare.gov fracasó en su lanzamiento y luego se recuperó.", "a": true, "e": "Caso «fracaso → recuperación»: el rescate usó entregas ágiles.", "cat": "M1 · Casos reales"},
+    {"s": "La Guía PMBOK® es publicada por la ISO.", "a": false, "e": "La publica el <b>PMI</b>. La ISO publica la norma ISO 21500/21502.", "cat": "M1 · Guías internacionales"},
+    {"s": "PRINCE2 es un método estructurado por procesos, muy usado en el sector público europeo.", "a": true, "e": "Nació en el Reino Unido; hoy lo administra PeopleCert/Axelos.", "cat": "M1 · Guías internacionales"},
+    {"s": "La 7.ª edición del PMBOK® está basada en principios.", "a": true, "e": "Se organiza por principios y dominios de desempeño.", "cat": "M1 · Guías internacionales"},
+    {"s": "En una estructura funcional el director de proyecto tiene máxima autoridad.", "a": false, "e": "En la funcional la autoridad es <b>baja</b>: está en los gerentes de área.", "cat": "M1 · Organización"},
+    {"s": "En una estructura proyectizada el equipo reporta al director del proyecto.", "a": true, "e": "Es la estructura con mayor autoridad del PM.", "cat": "M1 · Organización"},
+    {"s": "En la estructura matricial la autoridad se comparte entre el PM y los gerentes de área.", "a": true, "e": "Puede ser débil, equilibrada o fuerte.", "cat": "M1 · Organización"},
+    {"s": "La PMO estandariza procesos, define la metodología y gobierna el portafolio de proyectos.", "a": true, "e": "Es la Oficina de Gestión de Proyectos.", "cat": "M1 · Organización"},
+    {"s": "El patrocinador es quien ejecuta las actividades y produce los entregables.", "a": false, "e": "Eso lo hace el <b>equipo</b>. El patrocinador provee recursos, respalda y autoriza.", "cat": "M1 · Roles"},
+    {"s": "El esfuerzo y el costo del proyecto alcanzan su máximo en la fase de ejecución.", "a": true, "e": "Es la curva de esfuerzo: bajo al inicio, máximo en ejecución, baja en el cierre.", "cat": "M1 · Ciclo del proyecto"},
+    {"s": "El monitoreo y control es una fase que solo ocurre al final del proyecto.", "a": false, "e": "Acompaña a la ejecución de forma <b>continua</b>.", "cat": "M1 · Ciclo del proyecto"},
+    {"s": "El costo de hacer cambios aumenta a medida que avanza el proyecto.", "a": true, "e": "Por eso conviene definir bien al inicio.", "cat": "M1 · Ciclo del proyecto"},
+    {"s": "El ciclo de vida del producto incluye la operación y el mantenimiento.", "a": true, "e": "El producto vive hasta su retiro; el proyecto termina al entregar.", "cat": "M1 · Proyecto vs. Producto"},
+    {"s": "El ciclo de vida del producto tiene las fases Inicio, Planificación, Ejecución, Control y Cierre.", "a": false, "e": "Esas son las del <b>proyecto</b>. Producto: desarrollo, introducción, crecimiento, madurez y declive.", "cat": "M1 · Proyecto vs. Producto"},
+    {"s": "La CAPM es la certificación de entrada del PMI y no exige experiencia previa.", "a": true, "e": "Requisitos: secundaria + 23 h de formación.", "cat": "M1 · Certificaciones"},
+    {"s": "La certificación PSM I de Scrum.org exige un curso oficial obligatorio de 2 días.", "a": false, "e": "Eso es la <b>CSM</b> (Scrum Alliance). La PSM no exige curso y no expira.", "cat": "M1 · Certificaciones"},
+    {"s": "La PMP exige experiencia dirigiendo proyectos.", "a": true, "e": "Título + 36 meses de experiencia + 35 h de formación.", "cat": "M1 · Certificaciones"},
+    {"s": "El enfoque tradicional se recomienda cuando los requisitos son estables.", "a": true, "e": "Predictivo = requisitos estables; ágil = requisitos cambiantes.", "cat": "M1 · Tradicional vs. Ágil"},
+    {"s": "El Acta de Constitución autoriza formalmente el proyecto y otorga al director la autoridad para asignar los recursos de la organización.", "a": true, "e": "Es la definición del Acta (Project Charter) del Lab 2 y del Módulo 2.", "cat": "M2 · Acta"},
+    {"s": "El Acta de Constitución contiene el detalle completo de los requerimientos funcionales y no funcionales.", "a": false, "e": "El Acta es de <b>alto nivel</b>. El detalle de los requerimientos se recopila en <b>Planificación</b>.", "cat": "M2 · Acta"},
+    {"s": "El Acta de Constitución se elabora en el grupo de proceso de Iniciación.", "a": true, "e": "Así lo indica el marco teórico del Lab 2.", "cat": "M2 · Acta"},
+    {"s": "Un supuesto es una condición que se da por cierta sin confirmar; si falla, se convierte en riesgo.", "a": true, "e": "Es la definición de supuesto del Lab 2.", "cat": "M2 · Acta"},
+    {"s": "Las restricciones son condiciones que se dan por ciertas sin confirmar.", "a": false, "e": "Eso es un <b>supuesto</b>. Las restricciones son <b>límites reales</b>: tiempo, costo, alcance, recursos, calidad y normativas.", "cat": "M2 · Acta"},
+    {"s": "A un interesado con alto poder y bajo interés se le debe mantener satisfecho.", "a": true, "e": "Alto poder · bajo interés → mantener satisfechos: consultar en decisiones clave.", "cat": "M2 · Acta"},
+    {"s": "A un interesado con bajo poder y alto interés se le debe gestionar de cerca.", "a": false, "e": "Bajo poder · alto interés → <b>mantener informado</b>. Se gestiona de cerca al de alto poder y alto interés.", "cat": "M2 · Acta"},
+    {"s": "La EDT descompone el alcance del proyecto, por eso incluye ramas como Gestión del proyecto, Pruebas o Capacitación.", "a": true, "e": "No son funciones del sistema, pero sí son trabajo del proyecto.", "cat": "M2 · Alcance y EDT"},
+    {"s": "La regla del 100% indica que el proyecto debe completarse en 100 días.", "a": false, "e": "Indica que la EDT incluye <b>todo el trabajo</b> del proyecto, ni más ni menos.", "cat": "M2 · Alcance y EDT"},
+    {"s": "Según la regla 8/80, un paquete de trabajo debería tomar entre 8 y 80 horas.", "a": true, "e": "Entre 1 y 10 días: menos es microgestión; más no se puede estimar ni controlar.", "cat": "M2 · Alcance y EDT"},
+    {"s": "En la EDT los elementos se nombran con verbos en infinitivo, como «Diseñar la base de datos».", "a": false, "e": "La EDT usa <b>sustantivos</b> (resultados): «Modelo de base de datos». Los verbos van en la lista de actividades.", "cat": "M2 · Alcance y EDT"},
+    {"s": "El código 1.4.2 indica un elemento de nivel 3 de la EDT.", "a": true, "e": "Tiene tres segmentos → nivel 3.", "cat": "M2 · Alcance y EDT"},
+    {"s": "El paquete de trabajo es el nivel más bajo de la EDT y de él se derivan las actividades.", "a": true, "e": "Se puede estimar en tiempo y costo y asignar a un responsable.", "cat": "M2 · Alcance y EDT"},
+    {"s": "Un hito tiene duración porque representa el trabajo de cerrar un entregable.", "a": false, "e": "El hito tiene <b>duración cero</b>: es el instante en que un trabajo terminó, no trabajo.", "cat": "M2 · Alcance y EDT"},
+    {"s": "En un Diagrama de Gantt, los hitos se representan como rombos.", "a": true, "e": "Los entregables/actividades son barras; los hitos, rombos ◆.", "cat": "M2 · Cronograma"},
+    {"s": "La dependencia Fin–Comienzo es la más usada.", "a": true, "e": "Una actividad no empieza hasta que termina la anterior.", "cat": "M2 · Cronograma"},
+    {"s": "La dependencia Comienzo–Fin es la más común en proyectos de software.", "a": false, "e": "La CF es <b>rarísima</b> (el sistema viejo se apaga cuando el nuevo arranca).", "cat": "M2 · Cronograma"},
+    {"s": "Un adelanto (lead) acelera el cronograma, pero introduce riesgo de retrabajo.", "a": true, "e": "Se construye sobre algo que aún puede cambiar.", "cat": "M2 · Cronograma"},
+    {"s": "Las dependencias discrecionales son impuestas por la naturaleza del trabajo y no pueden cambiarse.", "a": false, "e": "Eso describe la dependencia <b>obligatoria</b>. La discrecional es decisión del equipo y sí se puede cambiar.", "cat": "M2 · Cronograma"},
+    {"s": "En PERT, la duración esperada es tₑ = (O + 4M + P) / 6.", "a": true, "e": "Da más peso al valor más probable.", "cat": "M2 · Cronograma"},
+    {"s": "Con O = 4, M = 6 y P = 14, la duración PERT es 6 días.", "a": false, "e": "(4 + 24 + 14) / 6 = <b>7 días</b>.", "cat": "M2 · Cronograma"},
+    {"s": "El esfuerzo y la duración son lo mismo: ambos se miden en días de calendario.", "a": false, "e": "El esfuerzo se mide en <b>horas-persona</b>; la duración es tiempo de calendario.", "cat": "M2 · Cronograma"},
+    {"s": "La ley de Parkinson dice que el trabajo se expande hasta llenar el tiempo disponible para completarlo.", "a": true, "e": "Por eso el colchón escondido en cada actividad se consume.", "cat": "M2 · Cronograma"},
+    {"s": "La ruta crítica es la secuencia de actividades más corta del proyecto.", "a": false, "e": "Es la <b>más larga</b>; determina la duración mínima del proyecto.", "cat": "M2 · Cronograma"},
+    {"s": "Las actividades de la ruta crítica tienen holgura cero.", "a": true, "e": "Cualquier retraso en ellas retrasa todo el proyecto.", "cat": "M2 · Cronograma"},
+    {"s": "La holgura se calcula como Inicio más tardío − Inicio más temprano.", "a": true, "e": "También: Fin tardío − Fin temprano.", "cat": "M2 · Cronograma"},
+    {"s": "La holgura libre siempre es mayor que la holgura total.", "a": false, "e": "La holgura libre es <b>menor o igual</b> que la total.", "cat": "M2 · Cronograma"},
+    {"s": "La intensificación (crashing) agrega recursos a actividades críticas y su costo principal es el dinero.", "a": true, "e": "Más personal, horas extra o licencias.", "cat": "M2 · Cronograma"},
+    {"s": "La ejecución rápida (fast tracking) no tiene riesgo porque no cuesta dinero.", "a": false, "e": "Cuesta <b>riesgo</b> de retrabajo si lo adelantado cambia.", "cat": "M2 · Cronograma"},
+    {"s": "Acortar una actividad con holgura adelanta la fecha final del proyecto.", "a": false, "e": "La compresión solo funciona sobre la <b>ruta crítica</b>.", "cat": "M2 · Cronograma"},
+    {"s": "Según la ley de Brooks, añadir gente a un proyecto de software atrasado lo atrasa todavía más.", "a": true, "e": "Fred Brooks, The Mythical Man-Month, 1975.", "cat": "M2 · Cronograma"},
+    {"s": "En una matriz RACI debe haber exactamente una A por actividad.", "a": true, "e": "Dos A diluyen la responsabilidad; ninguna deja el entregable huérfano.", "cat": "M2 · RACI y costos"},
+    {"s": "En una matriz RACI las columnas deben llevar los nombres de las personas.", "a": false, "e": "Van <b>roles</b>, no nombres: si una persona se va, el rol queda.", "cat": "M2 · RACI y costos"},
+    {"s": "La reserva de gestión forma parte de la línea base de costos.", "a": false, "e": "La de <b>contingencia</b> está dentro; la de gestión queda <b>fuera</b>.", "cat": "M2 · RACI y costos"},
+    {"s": "Un riesgo que se materializa se convierte en problema (incidencia).", "a": true, "e": "El problema ya ocurrió y se gestiona en el registro de incidencias.", "cat": "M2 · Riesgos y calidad"},
+    {"s": "El aseguramiento de la calidad se enfoca en el producto y en detectar defectos.", "a": false, "e": "El aseguramiento se enfoca en el <b>proceso</b> y <b>previene</b>; el control se enfoca en el producto y detecta.", "cat": "M2 · Riesgos y calidad"},
+    {"s": "La gestión ágil es un enfoque iterativo e incremental que entrega valor de forma temprana y continua.", "a": true, "e": "Es la definición del módulo: responde al cambio en lugar de seguir un plan rígido.", "cat": "M3 · Ágil"},
+    {"s": "La gestión ágil sigue un plan rígido definido al inicio del proyecto.", "a": false, "e": "Ágil <b>responde al cambio</b> en lugar de seguir un plan rígido.", "cat": "M3 · Ágil"},
+    {"s": "El Manifiesto Ágil fue firmado en 2001 por 17 profesionales.", "a": true, "e": "Es el origen que cita el módulo.", "cat": "M3 · Ágil"},
+    {"s": "En el enfoque ágil los equipos son autoorganizados.", "a": true, "e": "Es la característica «Colaborativo».", "cat": "M3 · Ágil"},
+    {"s": "El Manifiesto Ágil tiene 12 valores y 4 principios.", "a": false, "e": "Es al revés: <b>4 valores</b> y <b>12 principios</b>.", "cat": "M3 · Manifiesto"},
+    {"s": "El Manifiesto valora el software funcionando por encima de la documentación extensiva.", "a": true, "e": "Es el segundo valor.", "cat": "M3 · Manifiesto"},
+    {"s": "Según el Manifiesto, los procesos y las herramientas no tienen ningún valor.", "a": false, "e": "Se valoran los elementos de la derecha, pero se valoran <b>más</b> los de la izquierda.", "cat": "M3 · Manifiesto"},
+    {"s": "El Manifiesto valora la negociación contractual por encima de la colaboración con el cliente.", "a": false, "e": "Es al revés: <b>colaboración con el cliente</b> sobre negociación contractual.", "cat": "M3 · Manifiesto"},
+    {"s": "Cada iteración produce un incremento potencialmente entregable.", "a": true, "e": "Por eso el ciclo es iterativo e incremental.", "cat": "M3 · Ciclo y eventos"},
+    {"s": "Un Sprint dura de 1 a 4 semanas.", "a": true, "e": "Es un periodo de tiempo fijo que se repite.", "cat": "M3 · Ciclo y eventos"},
+    {"s": "El Daily Scrum es un reporte de estado del equipo al jefe y puede durar lo que haga falta.", "a": false, "e": "Dura <b>15 minutos</b>, lo facilita el equipo y <b>no es un reporte al jefe</b>.", "cat": "M3 · Ciclo y eventos"},
+    {"s": "El time-box es la duración máxima fija de un evento.", "a": true, "e": "Todos los eventos del Sprint tienen time-box.", "cat": "M3 · Ciclo y eventos"},
+    {"s": "La Retrospectiva sirve para mostrar el incremento a los interesados.", "a": false, "e": "Eso es la <b>Sprint Review</b>. La Retro es para que el equipo mejore su forma de trabajar.", "cat": "M3 · Ciclo y eventos"},
+    {"s": "El Sprint Planning tiene un time-box de hasta 8 h para un Sprint de 1 mes.", "a": true, "e": "Review hasta 4 h y Retro hasta 3 h.", "cat": "M3 · Ciclo y eventos"},
+    {"s": "Los pilares de Scrum son transparencia, inspección y adaptación.", "a": true, "e": "Son sus pilares empíricos.", "cat": "M3 · Scrum"},
+    {"s": "El Scrum Master prioriza el Product Backlog.", "a": false, "e": "Lo prioriza el <b>Product Owner</b>. El Scrum Master facilita y elimina impedimentos.", "cat": "M3 · Scrum"},
+    {"s": "El Scrum Master es el jefe que da órdenes al equipo.", "a": false, "e": "Es un <b>facilitador</b> (líder-servidor), no el jefe.", "cat": "M3 · Scrum"},
+    {"s": "El Sprint Backlog contiene los ítems del Sprint más el plan para lograrlos.", "a": true, "e": "El Product Backlog, en cambio, tiene todo lo necesario para el producto.", "cat": "M3 · Scrum"},
+    {"s": "El Incremento son los ítems terminados que cumplen la Definición de Hecho.", "a": true, "e": "Es el tercer artefacto de Scrum.", "cat": "M3 · Scrum"},
+    {"s": "Kanban organiza el trabajo en sprints fijos de dos semanas.", "a": false, "e": "Kanban usa <b>flujo continuo</b>, sin sprints fijos.", "cat": "M3 · XP y Kanban"},
+    {"s": "XP se enfoca en la excelencia técnica, con prácticas como pair programming y TDD.", "a": true, "e": "También integración continua y refactorización.", "cat": "M3 · XP y Kanban"},
+    {"s": "El límite WIP evita empezar demasiadas cosas a la vez.", "a": true, "e": "WIP = Work In Progress; se limita para mejorar el flujo.", "cat": "M3 · XP y Kanban"},
+    {"s": "Jira es el estándar de la industria para Scrum y Kanban y tiene plan gratuito hasta 10 personas.", "a": true, "e": "Trello es la opción sencilla para empezar.", "cat": "M3 · Herramientas"},
+    {"s": "Miro es una herramienta de tableros ligados directamente al código.", "a": false, "e": "Eso es <b>GitHub Projects</b>. Miro es una pizarra colaborativa.", "cat": "M3 · Herramientas"},
+    {"s": "En el enfoque tradicional los cambios son bienvenidos.", "a": false, "e": "En el tradicional son <b>controlados y costosos</b>; en ágil son bienvenidos.", "cat": "M3 · Tradicional vs. Ágil"},
+    {"s": "El enfoque (tradicional o ágil) se elige según la estabilidad de los requisitos.", "a": true, "e": "Es una de las conclusiones del resumen del módulo.", "cat": "M3 · Tradicional vs. Ágil"},
+    {"s": "En un Burndown, si la línea real va por encima de la ideal, el equipo va adelantado.", "a": false, "e": "Va <b>atrasado</b>: le queda más trabajo del que debería.", "cat": "M3 · Ejemplo guiado"},
+    {"s": "La Definición de Hecho indica cuándo una historia está realmente terminada y no solo «casi lista».", "a": true, "e": "Ej.: código revisado, pruebas pasan, funciona en ambiente de prueba, documentación mínima.", "cat": "M3 · Ejemplo guiado"},
+    {"s": "Spotify recomendó copiar su modelo de squads tal cual en cualquier empresa.", "a": false, "e": "Advirtió que <b>no es una receta para copiar tal cual</b>: lo ágil se adapta.", "cat": "M3 · Casos reales"},
+    {"s": "El «Agile teatral» enseña que los valores del Manifiesto importan más que las ceremonias.", "a": true, "e": "Son equipos con dailies y sprints pero sin colaboración real ni valor.", "cat": "M3 · Casos reales"},
+    {"s": "En el simulador, recortar pruebas para terminar el Sprint es la decisión correcta.", "a": false, "e": "Baja la calidad y genera deuda técnica y defectos: no hay que saltarse la DoD.", "cat": "M3 · Simulador"},
+    {"s": "La plantilla Backlog Scrum incluye historias de usuario, prioridad, estimación y sprint.", "a": true, "e": "Excel, hoja «Backlog».", "cat": "M3 · Plantillas"},
+    {"s": "TDD significa que el código se escribe antes que la prueba.", "a": false, "e": "En TDD se escribe la <b>prueba antes que el código</b>.", "cat": "M3 · Glosario"},
+    {"s": "Un MVP es la versión más simple del producto que ya aporta valor.", "a": true, "e": "Minimum Viable Product: Producto Mínimo Viable.", "cat": "M3 · Glosario"},
+    {"s": "En Scrum, el rol de director de proyecto (PM) es obligatorio para dirigir el Sprint.", "a": false, "e": "Scrum no define PM: el PO decide qué, el equipo se autoorganiza y el SM facilita.", "cat": "Integrador"},
+    {"s": "La Retrospectiva cumple una función parecida a las lecciones aprendidas, pero se hace al final de cada Sprint.", "a": true, "e": "Las lecciones aprendidas se documentan sobre todo en el cierre; la Retro mejora en cada sprint.", "cat": "Integrador"},
+    {"s": "En el enfoque tradicional el alcance es fijo y se estiman el tiempo y el costo; en ágil es al revés.", "a": true, "e": "Es el triángulo invertido.", "cat": "Integrador"},
+    {"s": "La Definición de Hecho (DoD) reemplaza en ágil a los criterios de aceptación y la aceptación formal del enfoque tradicional.", "a": true, "e": "Ambos definen cuándo algo está terminado; la DoD se aplica a cada incremento.", "cat": "Integrador"},
+    {"s": "Como ágil acepta cambios, en un proyecto ágil no hace falta gestionar riesgos.", "a": false, "e": "Se gestionan con iteraciones cortas, Daily (impedimentos), Review y Retro.", "cat": "Integrador"},
+    {"s": "El burndown y el Gantt con línea base sirven ambos para comparar lo planificado con lo real.", "a": true, "e": "Burndown: trabajo restante vs. ideal. Gantt: fechas reales vs. línea base.", "cat": "Integrador"},
+    {"s": "Detectar un defecto en producción cuesta aproximadamente lo mismo que detectarlo en requisitos.", "a": false, "e": "Cuesta del orden de <b>×100</b>; por eso conviene detectar temprano.", "cat": "Integrador"},
+    {"s": "Un enfoque híbrido puede combinar un plan general fijo con entregas por sprints.", "a": true, "e": "Está en el espectro entre predictivo y ágil.", "cat": "Integrador"}
+  ];
+  var MC = [
+    {"q": "¿Qué dos características definen a un proyecto?", "o": ["Es temporal y genera un resultado único", "Es repetitivo y permanente", "No tiene presupuesto ni plazo", "Es continuo y sin fin"], "e": "Temporal (inicio y fin) y único.", "cat": "M1 · Fundamentos"},
+    {"q": "La triple restricción de un proyecto es:", "o": ["Alcance, tiempo y costo", "Personas, procesos y tecnología", "Inicio, ejecución y cierre", "Riesgo, calidad y comunicación"], "e": "Con la calidad en el centro.", "cat": "M1 · Fundamentos"},
+    {"q": "¿Cuál de estos es un proyecto y no una operación?", "o": ["Implantar un nuevo sistema de nómina", "Pagar la nómina cada quincena", "Respaldar la base de datos cada noche", "Atender llamadas de soporte"], "e": "Tiene inicio, fin y un resultado único.", "cat": "M1 · Fundamentos"},
+    {"q": "¿Cuál es un factor típico de FRACASO?", "o": ["Requisitos ambiguos o cambiantes", "Objetivos claros", "Apoyo de la alta dirección", "Gestión activa de riesgos"], "e": "Los otros tres son factores de éxito.", "cat": "M1 · Éxito y fracaso"},
+    {"q": "El caso de éxito de gobierno digital citado en el módulo es:", "o": ["e-Estonia", "Healthcare.gov", "FBI Virtual Case File", "Aeropuerto de Denver"], "e": "Los otros tres son fracasos.", "cat": "M1 · Casos reales"},
+    {"q": "La Guía PMBOK® es publicada por:", "o": ["PMI", "ISO", "Scrum.org", "Axelos"], "e": "Project Management Institute.", "cat": "M1 · Guías internacionales"},
+    {"q": "¿Cuál es una NORMA internacional para la gestión de proyectos?", "o": ["ISO 21500 / 21502", "PMBOK®", "Scrum", "Kanban"], "e": "PMBOK es guía; Scrum, marco; Kanban, método.", "cat": "M1 · Guías internacionales"},
+    {"q": "En una estructura FUNCIONAL, la autoridad del director de proyecto es:", "o": ["Baja", "Máxima", "Media", "Total"], "e": "La autoridad está en los gerentes de área.", "cat": "M1 · Organización"},
+    {"q": "¿En qué estructura el equipo reporta a dos jefes?", "o": ["Matricial", "Funcional", "Proyectizada", "Ninguna"], "e": "Al gerente de área y al director del proyecto.", "cat": "M1 · Organización"},
+    {"q": "¿Para qué sirve una PMO?", "o": ["Estandarizar y gobernar los proyectos", "Programar reuniones", "Reemplazar al equipo", "Vender el producto"], "e": "Define metodología, plantillas e indicadores.", "cat": "M1 · Organización"},
+    {"q": "¿Quién provee recursos, respalda y autoriza el proyecto?", "o": ["El patrocinador", "El equipo", "El Scrum Master", "El usuario final"], "e": "El PM planifica y controla; el equipo ejecuta.", "cat": "M1 · Roles"},
+    {"q": "El Acta de Constitución se elabora en la fase de:", "o": ["Inicio", "Cierre", "Ejecución", "Monitoreo y control"], "e": "Es el entregable clave del Inicio.", "cat": "M1 · Ciclo del proyecto"},
+    {"q": "¿En qué fase es máximo el esfuerzo (costo y personal)?", "o": ["Ejecución", "Inicio", "Planificación", "Cierre"], "e": "La curva sube en planificación, llega al máximo en ejecución y baja en el cierre.", "cat": "M1 · Ciclo del proyecto"},
+    {"q": "¿Cuándo es máxima la influencia de los interesados y el riesgo?", "o": ["Al inicio", "En la ejecución", "En el cierre", "Después del cierre"], "e": "Disminuyen a medida que avanza el proyecto.", "cat": "M1 · Ciclo del proyecto"},
+    {"q": "El ciclo de vida del PRODUCTO se diferencia del proyecto porque:", "o": ["Incluye la operación y el mantenimiento", "Es más corto", "No tiene fases", "Termina al entregar"], "e": "El producto vive hasta su retiro.", "cat": "M1 · Proyecto vs. Producto"},
+    {"q": "¿Cuál es una etapa del ciclo de vida del producto?", "o": ["Madurez", "Planificación", "Monitoreo y control", "Cierre"], "e": "Desarrollo, introducción, crecimiento, madurez y declive.", "cat": "M1 · Proyecto vs. Producto"},
+    {"q": "¿Qué certificación es el punto de partida ideal para un estudiante sin experiencia?", "o": ["CAPM", "PMP", "PgMP", "PMI-ACP"], "e": "Nivel de entrada del PMI.", "cat": "M1 · Certificaciones"},
+    {"q": "¿Qué certificación de Scrum no expira?", "o": ["PSM I (Scrum.org)", "CSM (Scrum Alliance)", "PMP", "CAPM"], "e": "La CSM se renueva cada 2 años; PMP y CAPM cada 3.", "cat": "M1 · Certificaciones"},
+    {"q": "¿Cuántas PDU se necesitan para renovar la PMP cada 3 años?", "o": ["60", "35", "23", "100"], "e": "60 unidades de desarrollo profesional.", "cat": "M1 · Certificaciones"},
+    {"q": "¿Qué caracteriza al enfoque ÁGIL?", "o": ["Entregas iterativas e incrementales", "Planificación total por adelantado", "Documentación extensa y fija", "Alcance fijo"], "e": "Ciclos cortos y requisitos cambiantes.", "cat": "M1 · Tradicional vs. Ágil"},
+    {"q": "El rol que estandariza metodología y gobierna el portafolio se asocia a la certificación:", "o": ["PMP · PfMP (Analista de PMO)", "PSPO", "CSM", "CAPM únicamente"], "e": "Es la salida profesional de Analista de PMO.", "cat": "M1 · Carrera profesional"},
+    {"q": "¿Para qué sirve el Acta de Constitución?", "o": ["Autorizar el proyecto y dar autoridad al director", "Cerrar el proyecto", "Diseñar la base de datos", "Detallar los requerimientos funcionales"], "e": "El Acta autoriza formalmente el proyecto y da autoridad al PM.", "cat": "M2 · Acta"},
+    {"q": "¿Cuál de los siguientes es un objetivo SMART?", "o": ["Reducir en 40% el tiempo de matrícula antes del 30 de noviembre de 2026", "Mejorar el sistema de matrícula", "Hacer un portal moderno y rápido", "Que los estudiantes estén contentos"], "e": "Es específico, medible, alcanzable, relevante y con tiempo definido.", "cat": "M2 · Acta"},
+    {"q": "Una condición que se da por cierta sin confirmar es:", "o": ["Un supuesto", "Una restricción", "Un hito", "Un entregable"], "e": "Si el supuesto falla, se convierte en riesgo.", "cat": "M2 · Acta"},
+    {"q": "¿Qué estrategia corresponde a un interesado de alto poder y alto interés?", "o": ["Gestionar de cerca", "Mantener satisfecho", "Mantener informado", "Monitorear con esfuerzo mínimo"], "e": "Involucrar activamente y satisfacer.", "cat": "M2 · Acta"},
+    {"q": "¿Cuál de los siguientes NO es un apartado de la plantilla del Acta de Constitución?", "o": ["Matriz RACI", "Supuestos y restricciones", "Criterios de éxito", "Riesgos iniciales"], "e": "La RACI es del Lab 5; el Acta incluye información general, justificación, objetivos, alcance, entregables, interesados, requisitos, supuestos/restricciones, riesgos, presupuesto, hitos, criterios de éxito y aprobaciones.", "cat": "M2 · Acta"},
+    {"q": "El alcance del producto responde a la pregunta:", "o": ["¿Qué debe hacer el sistema?", "¿Qué hay que hacer para construirlo?", "¿Cuánto cuesta?", "¿Quién aprueba?"], "e": "El alcance del proyecto responde a qué hay que hacer para construirlo.", "cat": "M2 · Alcance y EDT"},
+    {"q": "El «crecimiento silencioso del alcance» se llama:", "o": ["Scope creep", "Fast tracking", "Crashing", "Baseline"], "e": "Se previene con alcance escrito, exclusiones y control de cambios.", "cat": "M2 · Alcance y EDT"},
+    {"q": "La regla del 100% de la EDT significa que:", "o": ["La EDT incluye todo el trabajo, ni más ni menos", "El proyecto dura 100 días", "Todo se hace al 100% el primer día", "El equipo trabaja al 100%"], "e": "Si algo no está en la EDT, no forma parte del proyecto.", "cat": "M2 · Alcance y EDT"},
+    {"q": "¿Cuál es el nivel más bajo de la EDT?", "o": ["Paquete de trabajo", "Entregable", "Actividad", "Hito"], "e": "Se estima en tiempo y costo y se asigna a un responsable. Las actividades no forman parte de la EDT.", "cat": "M2 · Alcance y EDT"},
+    {"q": "¿Cuál de estos nombres es correcto para un elemento de la EDT?", "o": ["Módulo de autenticación", "Programar el login", "Diseñar la base de datos", "Redactar el manual"], "e": "La EDT usa sustantivos (resultados); los verbos son actividades.", "cat": "M2 · Alcance y EDT"},
+    {"q": "Un mismo trabajo no debe aparecer en dos ramas de la EDT. Esto es la regla de:", "o": ["Exclusión mutua", "100%", "8/80", "Codificación jerárquica"], "e": "Si aparece dos veces se contaría y pagaría dos veces.", "cat": "M2 · Alcance y EDT"},
+    {"q": "Del paquete 1.4.2 «Módulo de inscripción» se derivan tres actividades. ¿Qué código EDT llevan?", "o": ["1.4.2 las tres", "1.4.2.1, 1.4.2.2 y 1.4.2.3", "A7, A8 y A9 únicamente", "1.4 las tres"], "e": "La columna «Paquete de trabajo (código EDT)» debe decir 1.4.2 en las tres.", "cat": "M2 · Alcance y EDT"},
+    {"q": "Un punto de control de duración cero que marca un logro es:", "o": ["Un hito", "Un entregable", "Un paquete de trabajo", "Una actividad"], "e": "Ej.: «Requisitos aprobados».", "cat": "M2 · Alcance y EDT"},
+    {"q": "¿Cuál es un criterio de aceptación verificable?", "o": ["Un estudiante inscribe 5 materias sin errores", "El sistema funciona bien", "El cliente queda satisfecho", "El módulo está listo"], "e": "«Funciona bien» no se puede verificar.", "cat": "M2 · Alcance y EDT"},
+    {"q": "En la columna «Tipo» de la EDT, un elemento que tiene hijos es:", "o": ["Entregable", "Paquete de trabajo", "Actividad", "Hito"], "e": "Si no tiene hijos es paquete de trabajo.", "cat": "M2 · Alcance y EDT"},
+    {"q": "¿Cuáles son los cuatro tipos de recurso que pide el Lab 4?", "o": ["Humano, hardware, software y comunicación", "Tiempo, costo, alcance y calidad", "Analista, desarrollador, QA y PM", "Inicio, planificación, ejecución y cierre"], "e": "Son exactamente las categorías de la tabla 5.1 del Lab 4.", "cat": "M2 · Cronograma"},
+    {"q": "«Escribir el manual mientras se programa» es un ejemplo de dependencia:", "o": ["Comienzo–Comienzo", "Fin–Comienzo", "Fin–Fin", "Comienzo–Fin"], "e": "B no puede empezar hasta que A empiece; luego avanzan juntas.", "cat": "M2 · Cronograma"},
+    {"q": "«El sistema viejo se apaga cuando el nuevo arranca» es un ejemplo de dependencia:", "o": ["Comienzo–Fin", "Fin–Comienzo", "Comienzo–Comienzo", "Fin–Fin"], "e": "La CF es rarísima: B no puede terminar hasta que A empiece.", "cat": "M2 · Cronograma"},
+    {"q": "«Capacitar comienza 3 días después de desplegar» se expresa como:", "o": ["FC + 3 d (retraso o lag)", "FC − 3 d (adelanto o lead)", "CC + 3 d", "FF − 3 d"], "e": "El lag es una espera obligatoria entre las dos actividades.", "cat": "M2 · Cronograma"},
+    {"q": "Esperar a que el proveedor entregue el servidor es una dependencia:", "o": ["Externa", "Interna", "Discrecional", "Comienzo–Fin"], "e": "Depende de algo fuera del proyecto que no controlas.", "cat": "M2 · Cronograma"},
+    {"q": "«12 pantallas × 0,5 día por pantalla = 6 días» es una estimación:", "o": ["Paramétrica", "Por analogía", "Por juicio de expertos", "Por tres valores"], "e": "Cantidad × rendimiento conocido.", "cat": "M2 · Cronograma"},
+    {"q": "Con O = 3, M = 6 y P = 9 días, la duración PERT esperada es:", "o": ["6 días", "7 días", "5 días", "9 días"], "e": "(3 + 24 + 9) / 6 = 36 / 6 = 6 días.", "cat": "M2 · Cronograma"},
+    {"q": "El planning poker ayuda a evitar:", "o": ["El sesgo de anclaje", "La ley de Brooks", "El scope creep", "La sobreasignación"], "e": "Todos revelan su estimación a la vez y nadie se deja arrastrar por el primero.", "cat": "M2 · Cronograma"},
+    {"q": "La alternativa recomendada al colchón escondido en cada actividad es:", "o": ["Una reserva de contingencia explícita y separada", "Duplicar todas las duraciones", "Eliminar los hitos", "Usar solo estimación por analogía"], "e": "Es la idea de la cadena crítica de Goldratt: un solo buffer de proyecto.", "cat": "M2 · Cronograma"},
+    {"q": "La ruta crítica es:", "o": ["La secuencia de actividades más larga que define la duración mínima", "La actividad más costosa", "La tarea con más holgura", "El camino más corto"], "e": "Sus actividades tienen holgura cero.", "cat": "M2 · Cronograma"},
+    {"q": "En la pasada hacia adelante, el Inicio temprano de una actividad con dos predecesoras es:", "o": ["El mayor Fin temprano de sus predecesoras", "El menor Fin temprano de sus predecesoras", "La suma de sus duraciones", "El Inicio tardío menos la duración"], "e": "Arranca cuando termina la más lenta.", "cat": "M2 · Cronograma"},
+    {"q": "En el Portal (A5, B6, C4, D10, E5, F2), ¿cuánta holgura tiene la actividad C?", "o": ["2 días", "0 días", "4 días", "5 días"], "e": "Inicio tardío 7 − Inicio temprano 5 = 2 días.", "cat": "M2 · Cronograma"},
+    {"q": "En el Portal, la duración total del proyecto es:", "o": ["28 días", "26 días", "32 días", "21 días"], "e": "Ruta crítica A → B → D → E → F = 5 + 6 + 10 + 5 + 2 = 28.", "cat": "M2 · Cronograma"},
+    {"q": "Si la actividad C del Portal se retrasa 3 días, el proyecto pasa a durar:", "o": ["29 días", "28 días", "31 días", "26 días"], "e": "Se pasa 1 día de su holgura de 2 y arrastra todo el proyecto.", "cat": "M2 · Cronograma"},
+    {"q": "Agregar un segundo programador a la actividad crítica «Desarrollo» es:", "o": ["Intensificación (crashing)", "Ejecución rápida (fast tracking)", "Nivelación de recursos", "Negociar el alcance"], "e": "Agrega recursos y cuesta dinero.", "cat": "M2 · Cronograma"},
+    {"q": "El fast tracking solo funciona si la dependencia es:", "o": ["Discrecional", "Obligatoria", "Externa", "Comienzo–Fin"], "e": "Una dependencia obligatoria no se puede solapar.", "cat": "M2 · Cronograma"},
+    {"q": "En una matriz RACI, ¿cuántas A debe haber por actividad?", "o": ["Una sola", "Ninguna", "Al menos dos", "Una por persona"], "e": "La A no se comparte.", "cat": "M2 · RACI y costos"},
+    {"q": "La reserva de gestión cubre:", "o": ["Imprevistos no identificados («desconocidos desconocidos»)", "Riesgos identificados", "El costo de las actividades", "Las horas del PM"], "e": "Queda fuera de la línea base y la autoriza el patrocinador.", "cat": "M2 · RACI y costos"},
+    {"q": "¿Cuál NO es una respuesta a una amenaza?", "o": ["Explotar", "Evitar", "Mitigar", "Transferir"], "e": "Explotar es una respuesta a oportunidades.", "cat": "M2 · Riesgos y calidad"},
+    {"q": "Un riesgo con P = 4 e I = 5 tiene un nivel:", "o": ["Alto (20)", "Medio (9)", "Bajo (5)", "Medio (12)"], "e": "Alto es 15–25.", "cat": "M2 · Riesgos y calidad"},
+    {"q": "Las lecciones aprendidas se documentan principalmente en:", "o": ["El cierre", "La iniciación", "La planificación", "El acta"], "e": "En el cierre se registran lecciones aprendidas e histórico.", "cat": "M2 · Cierre"},
+    {"q": "El Manifiesto Ágil valora «individuos e interacciones» por encima de:", "o": ["Procesos y herramientas", "El cliente", "El código", "La calidad"], "e": "Valora a las personas y su interacción sobre los procesos y las herramientas.", "cat": "M3 · Manifiesto"},
+    {"q": "¿Cuántos valores tiene el Manifiesto Ágil?", "o": ["4", "3", "12", "7"], "e": "Son 4 valores (y 12 principios).", "cat": "M3 · Manifiesto"},
+    {"q": "«Respuesta ante el cambio» se valora por encima de:", "o": ["Seguir un plan", "Documentación extensiva", "Negociación contractual", "Procesos y herramientas"], "e": "Es el cuarto valor del Manifiesto.", "cat": "M3 · Manifiesto"},
+    {"q": "¿Cuál NO es una de las ideas de los 12 principios que menciona el módulo?", "o": ["Documentación exhaustiva", "Valor temprano", "Bienvenido el cambio", "Mejora continua"], "e": "Los principios citados son valor temprano, bienvenido el cambio, entregas frecuentes, sostenibilidad y mejora continua.", "cat": "M3 · Manifiesto"},
+    {"q": "¿Qué característica de lo ágil se asocia a «equipos autoorganizados»?", "o": ["Colaborativo", "Adaptativo", "Valor temprano", "Origen (2001)"], "e": "Adaptativo = responde al cambio; Valor temprano = entregas frecuentes.", "cat": "M3 · Ágil"},
+    {"q": "¿Cuál es el orden del ciclo de vida iterativo e incremental?", "o": ["Backlog → Sprint → Incremento → Retro", "Sprint → Backlog → Retro → Incremento", "Incremento → Sprint → Backlog → Retro", "Retro → Backlog → Incremento → Sprint"], "e": "Luego el ciclo se repite.", "cat": "M3 · Ciclo y eventos"},
+    {"q": "La duración típica de un Sprint es:", "o": ["1 a 4 semanas", "1 día", "6 meses", "1 año"], "e": "Es un time-box fijo que se repite.", "cat": "M3 · Ciclo y eventos"},
+    {"q": "El Daily Scrum dura aproximadamente:", "o": ["15 minutos", "1 hora", "Media jornada", "Lo que haga falta"], "e": "Tiene un time-box de 15 minutos.", "cat": "M3 · Ciclo y eventos"},
+    {"q": "¿En qué evento se muestra el incremento a los interesados y se recoge feedback?", "o": ["Sprint Review", "Retrospectiva", "Sprint Planning", "Daily Scrum"], "e": "Time-box: hasta 4 h.", "cat": "M3 · Ciclo y eventos"},
+    {"q": "¿Cuál es el time-box de la Retrospectiva?", "o": ["Hasta 3 h", "Hasta 8 h", "15 minutos", "Hasta 4 h"], "e": "Planning 8 h · Daily 15 min · Review 4 h · Retro 3 h.", "cat": "M3 · Ciclo y eventos"},
+    {"q": "¿Qué se define en el Sprint Planning?", "o": ["Qué se hará (objetivo) y cómo", "Cómo mejorar la forma de trabajar", "El incremento terminado", "Los impedimentos del día"], "e": "Hasta 8 h para un Sprint de 1 mes.", "cat": "M3 · Ciclo y eventos"},
+    {"q": "¿Quién prioriza el Product Backlog?", "o": ["Product Owner", "Scrum Master", "El equipo", "El patrocinador"], "e": "El Product Owner ordena el backlog para maximizar el valor.", "cat": "M3 · Scrum"},
+    {"q": "El Scrum Master principalmente:", "o": ["Facilita el proceso y elimina impedimentos", "Da órdenes al equipo", "Escribe el código", "Aprueba el presupuesto"], "e": "Es un facilitador (líder-servidor), no el jefe del equipo.", "cat": "M3 · Scrum"},
+    {"q": "¿Qué artefacto es la lista ordenada de todo lo necesario para el producto?", "o": ["Product Backlog", "Sprint Backlog", "Incremento", "Burndown"], "e": "El Product Backlog contiene todo el trabajo del producto, priorizado.", "cat": "M3 · Scrum"},
+    {"q": "Los tres pilares de Scrum son:", "o": ["Transparencia, inspección y adaptación", "Roles, artefactos y eventos", "Alcance, tiempo y costo", "Planificar, hacer y revisar"], "e": "Son los pilares empíricos de Scrum.", "cat": "M3 · Scrum"},
+    {"q": "¿Qué rol de Scrum es autoorganizado y construye el incremento?", "o": ["Equipo de Desarrollo", "Product Owner", "Scrum Master", "Cliente"], "e": "El PO maximiza el valor; el SM facilita.", "cat": "M3 · Scrum"},
+    {"q": "¿Para qué usa Scrum el time-boxing?", "o": ["Para dar ritmo al equipo", "Para eliminar el backlog", "Para evitar las entregas", "Para fijar el alcance del producto"], "e": "Los eventos tienen una duración fija.", "cat": "M3 · Scrum"},
+    {"q": "En Kanban, «WIP» se refiere a:", "o": ["El límite de trabajo en progreso", "El presupuesto", "El número de sprints", "La velocidad"], "e": "WIP = Work In Progress; se limita para mejorar el flujo.", "cat": "M3 · XP y Kanban"},
+    {"q": "¿Cuál es una práctica de XP?", "o": ["Programación en parejas", "Tablero visual con columnas", "Flujo continuo sin sprints", "Límite WIP"], "e": "Las otras tres son rasgos de Kanban.", "cat": "M3 · XP y Kanban"},
+    {"q": "Kanban busca optimizar:", "o": ["El tiempo de ciclo", "La documentación", "El contrato", "El número de reuniones"], "e": "Flujo continuo, tablero visual, límite WIP y tiempo de ciclo.", "cat": "M3 · XP y Kanban"},
+    {"q": "Para el proyecto grupal, el módulo recomienda empezar con:", "o": ["Trello o Jira", "Miro o Notion", "Asana o ClickUp", "monday.com o GitHub Projects"], "e": "Trello por su sencillez y Jira por ser el estándar profesional.", "cat": "M3 · Herramientas"},
+    {"q": "¿Qué herramienta es una pizarra colaborativa para retrospectivas y mapas de historias?", "o": ["Miro", "Jira", "Trello", "GitHub Projects"], "e": "Jira es el estándar; Trello, Kanban simple; GitHub Projects, ligado al código.", "cat": "M3 · Herramientas"},
+    {"q": "En el enfoque ágil, la documentación es:", "o": ["Mínima suficiente", "Extensa", "Inexistente", "Igual que en el tradicional"], "e": "En el tradicional es extensa.", "cat": "M3 · Tradicional vs. Ágil"},
+    {"q": "¿Cuál describe al enfoque tradicional?", "o": ["Alcance fijo y entrega al final", "Alcance flexible y entregas incrementales", "Cambios bienvenidos", "Documentación mínima suficiente"], "e": "Las otras tres opciones describen al enfoque ágil.", "cat": "M3 · Tradicional vs. Ágil"},
+    {"q": "La estructura de una historia de usuario es:", "o": ["Como… quiero… para…", "Si… entonces… sino…", "Dado… cuando… entonces…", "Qué… cuánto… cuándo…"], "e": "Ej.: Como estudiante quiero matricularme en línea para evitar filas.", "cat": "M3 · Ejemplo guiado"},
+    {"q": "La «Definición de Hecho» (DoD) sirve para:", "o": ["Saber cuándo un ítem está realmente terminado", "Priorizar el backlog", "Estimar costos", "Elegir al Product Owner"], "e": "La DoD fija los criterios de calidad para considerar terminado un ítem.", "cat": "M3 · Ejemplo guiado"},
+    {"q": "¿Qué muestra un gráfico Burndown?", "o": ["El trabajo restante del Sprint", "El presupuesto gastado", "La moral del equipo", "Las historias terminadas del producto completo"], "e": "Si la línea real va por encima de la ideal, el equipo va atrasado.", "cat": "M3 · Ejemplo guiado"},
+    {"q": "¿Qué lección deja el rescate de Healthcare.gov?", "o": ["Entregar en iteraciones cortas reduce el riesgo", "Copiar un modelo ágil tal cual", "Los rituales importan más que los valores", "La documentación extensa asegura el éxito"], "e": "Priorizar, iterar y entregar por partes estabilizó el sistema en semanas.", "cat": "M3 · Casos reales"},
+    {"q": "Según los informes CHAOS, los proyectos ágiles:", "o": ["Suelen tener mayor tasa de éxito que los de cascada", "Fracasan más en proyectos grandes", "No se diferencian de cascada", "Solo sirven en proyectos pequeños"], "e": "Especialmente en proyectos grandes, por el feedback temprano y frecuente.", "cat": "M3 · Casos reales"},
+    {"q": "A mitad del Sprint, el PO quiere meter una historia urgente. La mejor decisión es:", "o": ["Dejarla para el próximo Sprint", "Agregarla encima de todo lo demás", "Eliminar el Daily para ganar tiempo", "Recortar pruebas para que quepa"], "e": "El Sprint Backlog no se cambia a la ligera; también vale negociar sacar otra de igual tamaño.", "cat": "M3 · Simulador"},
+    {"q": "El Daily se volvió un reporte de 40 min al Scrum Master. ¿Qué haces?", "o": ["Lo reenfoco: 15 min, equipo e impedimentos", "Lo elimino", "Lo dejo tal cual", "Lo hago semanal"], "e": "El Daily es del equipo para sincronizarse, no un informe de estado.", "cat": "M3 · Simulador"},
+    {"q": "CI (Continuous Integration) significa:", "o": ["Fusionar y probar el código con frecuencia", "Escribir la prueba antes que el código", "Programar en parejas", "Limitar el trabajo en progreso"], "e": "Escribir la prueba antes es TDD.", "cat": "M3 · Glosario"},
+    {"q": "¿Qué certificación ágil otorga el PMI?", "o": ["PMI-ACP", "PSM", "CSPO", "CSM"], "e": "PSM: Scrum.org; CSM y CSPO: Scrum Alliance.", "cat": "M3 · Glosario"},
+    {"q": "¿Qué equivale en Scrum a las lecciones aprendidas del cierre?", "o": ["La Retrospectiva", "El Daily Scrum", "El Product Backlog", "El Sprint Planning"], "e": "Ambas buscan mejorar la forma de trabajar.", "cat": "Integrador"},
+    {"q": "En el enfoque tradicional, ¿quién decide qué se construye? ¿Y en Scrum?", "o": ["Patrocinador con el Acta y control de cambios · Product Owner con el backlog", "Scrum Master · PM", "El equipo · el patrocinador", "QA · Scrum Master"], "e": "En ágil el PO ordena el Product Backlog.", "cat": "Integrador"},
+    {"q": "¿Qué herramienta ágil cumple el papel del Gantt para seguir el avance?", "o": ["Burndown", "Definición de Hecho", "Historia de usuario", "Planning poker"], "e": "Muestra el trabajo restante frente a la línea ideal.", "cat": "Integrador"},
+    {"q": "Un banco necesita un sistema regulado con requisitos estables y contrato cerrado. ¿Qué enfoque conviene?", "o": ["Tradicional (predictivo)", "Ágil puro con sprints de 1 semana", "Kanban sin planificación", "Ninguno"], "e": "Requisitos estables y regulación favorecen lo predictivo.", "cat": "Integrador"},
+    {"q": "Una startup crea una app nueva y los requisitos cambian cada mes. ¿Qué enfoque conviene?", "o": ["Ágil", "Tradicional con alcance fijo", "Cascada estricta", "Ninguno"], "e": "Requisitos inciertos favorecen lo ágil.", "cat": "Integrador"},
+    {"q": "¿Qué argumento une los tres módulos para preferir entregas cortas?", "o": ["El costo del cambio y de los defectos crece con el tiempo", "La documentación extensa evita errores", "El PM tiene más autoridad", "Las certificaciones lo exigen"], "e": "M1 curva del cambio, M2 costo de la calidad, M3 entregas incrementales.", "cat": "Integrador"},
+    {"q": "¿Qué tienen en común el Acta (M2) y el Product Backlog (M3)?", "o": ["Ambos expresan qué se espera del proyecto o producto", "Ambos tienen duración cero", "Ambos los firma el Scrum Master", "Ambos se hacen al final"], "e": "Acta: alto nivel al inicio; backlog: lista ordenada y viva.", "cat": "Integrador"},
+    {"q": "En el Portal de matrícula, ¿qué dato NO corresponde al plan tradicional?", "o": ["Sprints de 2 semanas con burndown", "Ruta crítica de 28 días", "Línea base de B/.7,768", "Riesgo R1 con P×I = 20"], "e": "El burndown es de la versión ágil (M3).", "cat": "Integrador"}
+  ];
+  var PAREO = [
+    {"title": "Fundamentos, guías y estructuras", "cat": "M1 · Organización", "pairs": [["PMBOK®", "Guía de buenas prácticas del PMI"], ["ISO 21500", "Norma internacional de dirección de proyectos"], ["PRINCE2", "Método por procesos del Reino Unido"], ["Funcional", "El PM tiene poca autoridad"], ["Proyectizada", "El equipo reporta al PM"], ["Matricial", "Autoridad compartida, dos jefes"], ["PMO", "Estandariza y gobierna el portafolio"], ["Patrocinador", "Provee recursos y autoriza el proyecto"]], "extra": ["Facilita y elimina impedimentos", "Lista ordenada del producto"]},
+    {"title": "Ciclos de vida y certificaciones", "cat": "M1 · Certificaciones", "pairs": [["Inicio", "Se autoriza el proyecto con el Acta"], ["Ejecución", "Fase de máximo esfuerzo"], ["Monitoreo y control", "Compara plan vs. real de forma continua"], ["Madurez", "Etapa del producto con uso estable"], ["CAPM", "Certificación de entrada del PMI"], ["PMP", "Requiere 36 meses de experiencia"], ["PSM I", "Scrum.org, sin curso y no expira"], ["CSM", "Scrum Alliance, curso de 2 días"]], "extra": ["Regla de 8 a 80 horas", "Duración cero"]},
+    {"title": "Iniciación y Acta", "pairs": [["Acta de Constitución", "Autoriza formalmente el proyecto y da autoridad al director"], ["Requerimientos", "Detalle funcional y no funcional que se recopila en Planificación"], ["Objetivo SMART", "Específico, medible, alcanzable, relevante y con plazo"], ["Restricción", "Límite real: tiempo, costo, alcance, recursos, calidad, normativas"], ["Supuesto", "Condición dada por cierta sin confirmar; si falla, es riesgo"], ["Alto poder · alto interés", "Gestionar de cerca"], ["Alto poder · bajo interés", "Mantener satisfechos"], ["Bajo poder · alto interés", "Mantener informados"]], "extra": ["Agregar recursos a la ruta crítica", "Punto de control sin duración"], "cat": "M2 · Acta"},
+    {"title": "Alcance y EDT", "pairs": [["Regla del 100%", "La EDT incluye todo el trabajo, ni más ni menos"], ["Regla 8/80", "Paquetes de entre 8 y 80 horas"], ["Exclusión mutua", "Un trabajo no aparece en dos ramas"], ["Paquete de trabajo", "Nivel más bajo: se estima y se asigna a un responsable"], ["Actividad", "Acción en verbo infinitivo derivada de un paquete"], ["Entregable", "Resultado verificable con duración y criterio de aceptación"], ["Hito", "Punto de control de duración cero"], ["Scope creep", "Crecimiento silencioso del alcance"]], "extra": ["Holgura cero", "Aprobador único de la actividad"], "cat": "M2 · Alcance y EDT"},
+    {"title": "Cronograma y ruta crítica", "pairs": [["Fin–Comienzo", "B no empieza hasta que A termine"], ["Comienzo–Comienzo", "B no empieza hasta que A empiece"], ["Fin–Fin", "B no termina hasta que A termine"], ["Comienzo–Fin", "B no termina hasta que A empiece"], ["Ruta crítica", "Secuencia más larga que define la duración mínima"], ["Holgura", "Inicio tardío menos inicio temprano"], ["Crashing", "Agregar recursos; cuesta dinero"], ["Fast tracking", "Solapar actividades; cuesta riesgo"]], "extra": ["Una sola A por fila", "Desconocidos desconocidos"], "cat": "M2 · Cronograma"},
+    {"title": "RACI, costos, riesgos y calidad", "pairs": [["R (Responsible)", "Ejecuta el trabajo"], ["A (Accountable)", "Rinde cuentas y aprueba; uno solo"], ["Tarifa cargada", "Salario más ≈32 % de cargas y prestaciones"], ["Reserva de contingencia", "Riesgos identificados, dentro de la línea base"], ["Reserva de gestión", "Imprevistos, fuera de la línea base"], ["Transferir", "Pasar el impacto económico a un tercero"], ["Aseguramiento (QA)", "Previene; se enfoca en el proceso"], ["Control (QC)", "Detecta; se enfoca en el producto"]], "extra": ["Inicio tardío menos inicio temprano", "Paquetes de 8 a 80 horas"], "cat": "M2 · RACI y costos"},
+    {"title": "Scrum: roles, artefactos y eventos", "cat": "M3 · Scrum", "pairs": [["Product Owner", "Maximiza el valor y prioriza el Product Backlog"], ["Scrum Master", "Facilita el proceso y elimina impedimentos"], ["Equipo de Desarrollo", "Autoorganizado; construye el incremento"], ["Product Backlog", "Lista ordenada de todo lo necesario para el producto"], ["Sprint Backlog", "Ítems del Sprint más el plan para lograrlos"], ["Incremento", "Ítems terminados que cumplen la Definición de Hecho"], ["Daily Scrum", "Sincronización diaria de 15 minutos"], ["Retrospectiva", "Reflexionar sobre cómo mejorar la forma de trabajar"]], "extra": ["Tablero con límite de trabajo en progreso", "Firma de 17 profesionales en 2001"]},
+    {"title": "Manifiesto, ciclo y comparación", "cat": "M3 · Manifiesto", "pairs": [["Individuos e interacciones", "…sobre procesos y herramientas"], ["Software funcionando", "…sobre documentación extensiva"], ["Colaboración con el cliente", "…sobre negociación contractual"], ["Respuesta ante el cambio", "…sobre seguir un plan"], ["Time-box", "Duración máxima fija de un evento"], ["Sprint", "Periodo fijo de 1 a 4 semanas que produce un incremento"], ["Enfoque tradicional", "Alcance fijo y entrega al final"], ["Enfoque ágil", "Alcance flexible y entregas incrementales"]], "extra": ["Fusionar y probar el código con frecuencia", "Pizarra colaborativa"]},
+    {"title": "XP, Kanban, herramientas y siglas", "cat": "M3 · Glosario", "pairs": [["XP", "Metodología centrada en la excelencia técnica"], ["Kanban", "Flujo continuo con tablero visual"], ["WIP", "Trabajo en progreso que se limita"], ["TDD", "La prueba se escribe antes que el código"], ["CI", "Fusionar y probar el código con frecuencia"], ["MVP", "La versión más simple que ya aporta valor"], ["Jira", "Estándar de la industria para Scrum y Kanban"], ["Trello", "Tableros Kanban simples, ideal para empezar"]], "extra": ["Maximiza el valor y prioriza el backlog", "Reunión diaria de 15 minutos"]},
+    {"title": "Ejemplo, casos y simulador", "cat": "M3 · Casos reales", "pairs": [["Historia de usuario", "Como… quiero… para…"], ["Burndown", "Muestra el trabajo restante del Sprint"], ["Definición de Hecho", "Cuándo una historia está realmente terminada"], ["Spotify", "Squads, tribes y chapters; no es receta para copiar"], ["Healthcare.gov", "Iteraciones cortas estabilizaron un lanzamiento fallido"], ["Informes CHAOS", "Ágil con mayor tasa de éxito que cascada"], ["Agile teatral", "Rituales sin valores; ágil solo de nombre"], ["Historia urgente a mitad del Sprint", "Dejarla para el próximo Sprint"]], "extra": ["Alcance fijo y plan detallado", "Duración máxima fija de un evento"]},
+    {"title": "Equivalencias tradicional ↔ ágil", "cat": "Integrador", "pairs": [["Lecciones aprendidas", "Retrospectiva"], ["Gantt y línea base", "Burndown"], ["Aceptación formal", "Definición de Hecho"], ["Patrocinador decide el alcance", "Product Owner prioriza el backlog"], ["Fases secuenciales", "Sprints iterativos"], ["Alcance fijo", "Tiempo y costo fijos"], ["Registro de riesgos", "Impedimentos en el Daily"], ["Cronograma completo al inicio", "Sprint Planning en cada sprint"]], "extra": ["Regla del 100 %", "Matriz poder/interés"]}
+  ];
+  var ORD = [
+    {"q": "Ordena las 5 fases del ciclo de vida del proyecto.", "items": ["Inicio", "Planificación", "Ejecución", "Monitoreo y control", "Cierre"], "cat": "M1 · Ciclo del proyecto"},
+    {"q": "Ordena las etapas del ciclo de vida del producto.", "items": ["Desarrollo", "Introducción", "Crecimiento", "Madurez", "Declive / retiro"], "cat": "M1 · Proyecto vs. Producto"},
+    {"q": "Ordena las estructuras de menor a mayor autoridad del director de proyecto.", "items": ["Funcional", "Matricial débil", "Matricial equilibrada", "Matricial fuerte", "Proyectizada"], "cat": "M1 · Organización"},
+    {"q": "Ordena la ruta de crecimiento tradicional.", "items": ["Estudiante", "CAPM", "1–3 años de experiencia", "PMP"], "cat": "M1 · Certificaciones"},
+    {"q": "Ordena los 5 grupos de proceso.", "items": ["Inicio", "Planificación", "Ejecución", "Control", "Cierre"], "cat": "M2 · Acta"},
+    {"q": "Ordena los niveles de la EDT, del más alto al más bajo.", "items": ["Proyecto", "Entregables", "Sub-entregables", "Paquetes de trabajo"], "cat": "M2 · Alcance y EDT"},
+    {"q": "Ordena los 6 procesos de la Gestión del Cronograma (PMBOK).", "items": ["Definir actividades", "Secuenciar", "Estimar recursos", "Estimar duraciones", "Desarrollar el cronograma", "Controlar"], "cat": "M2 · Cronograma"},
+    {"q": "Ordena las actividades de la ruta crítica del Portal de matrícula.", "items": ["Requisitos", "Diseño", "Desarrollo", "Pruebas", "Despliegue"], "cat": "M2 · Cronograma"},
+    {"q": "Ordena las capas del presupuesto del Portal, de la base a la cima.", "items": ["Costos de actividades (B/.7,068)", "Reserva de contingencia (B/.700)", "Línea base de costos (B/.7,768)", "Reserva de gestión (B/.388)", "Presupuesto del proyecto (B/.8,156)"], "cat": "M2 · RACI y costos"},
+    {"q": "Ordena los 7 procesos de la Gestión de los Riesgos.", "items": ["Planificar", "Identificar", "Análisis cualitativo", "Análisis cuantitativo", "Planificar respuestas", "Implementar respuestas", "Monitorear"], "cat": "M2 · Riesgos y calidad"},
+    {"q": "Ordena el ciclo de vida iterativo e incremental.", "items": ["Backlog", "Sprint", "Incremento", "Retro"], "cat": "M3 · Ciclo y eventos"},
+    {"q": "Ordena los eventos dentro de un Sprint, tal como los presenta el diagrama del módulo.", "items": ["Sprint Planning", "Daily Scrum", "Trabajo del Sprint", "Sprint Review", "Retrospectiva"], "cat": "M3 · Ciclo y eventos"},
+    {"q": "Ordena los time-box de mayor a menor duración.", "items": ["Sprint Planning (8 h)", "Sprint Review (4 h)", "Retrospectiva (3 h)", "Daily Scrum (15 min)"], "cat": "M3 · Ciclo y eventos"},
+    {"q": "Ordena las partes de una historia de usuario.", "items": ["Como (quién)", "Quiero (qué)", "Para (para qué)"], "cat": "M3 · Ejemplo guiado"},
+    {"q": "Ordena las columnas del tablero Kanban de ejemplo.", "items": ["Por hacer", "En progreso", "Hecho"], "cat": "M3 · XP y Kanban"},
+    {"q": "Ordena el recorrido del Portal de matrícula a lo largo del curso.", "items": ["Se define como proyecto (M1)", "Se autoriza con el Acta (M2)", "Se descompone en la EDT (M2)", "Se calcula la ruta crítica (M2)", "Se rehace en sprints con Scrum (M3)"], "cat": "Integrador"}
+  ];
+  var DES = [
+    {"q": "Define proyecto, explica sus características y la triple restricción, y diferéncialo de una operación con un ejemplo.", "cat": "M1 · Fundamentos", "model": "Un <b>proyecto</b> es un esfuerzo <b>temporal</b> para crear un producto, servicio o resultado <b>único</b>; se elabora de forma <b>progresiva</b> y con <b>recursos limitados</b>. La <b>triple restricción</b> une alcance, tiempo y costo, con la calidad en el centro: si el cliente agrega funciones (alcance) sin mover fecha, sube el costo o baja la calidad. La <b>operación</b> es continua y repetitiva: construir el Portal de matrícula es proyecto; atender la matrícula cada semestre es operación.", "rubric": [["Define proyecto (temporal + único)", 2], ["Menciona progresivo y recursos limitados", 2], ["Explica la triple restricción y la calidad", 3], ["Diferencia proyecto de operación con ejemplo", 3]]},
+    {"q": "Compara las estructuras funcional, matricial y proyectizada según la autoridad del director, y explica el papel de la PMO.", "cat": "M1 · Organización", "model": "En la <b>funcional</b> la autoridad está en los gerentes de área; el PM coordina con poco poder. En la <b>matricial</b> la autoridad se comparte (débil, equilibrada o fuerte) y el equipo tiene dos jefes. En la <b>proyectizada</b> la organización gira en torno a proyectos y el equipo reporta al PM, con autoridad máxima. La <b>PMO</b> estandariza procesos, define metodología y plantillas, gobierna el portafolio y apoya a los directores.", "rubric": [["Explica la funcional", 2], ["Explica la matricial y sus variantes", 3], ["Explica la proyectizada", 2], ["Explica la PMO", 3]]},
+    {"q": "Explica las 5 fases del ciclo de vida del proyecto y qué ocurre con el esfuerzo, la influencia de los interesados y el costo de los cambios.", "cat": "M1 · Ciclo del proyecto", "model": "<b>Inicio</b> (se autoriza con el Acta), <b>Planificación</b> (alcance, cronograma, costos, riesgos), <b>Ejecución</b> (se construye), <b>Monitoreo y control</b> (continuo: plan vs. real) y <b>Cierre</b> (aceptación y lecciones). El <b>esfuerzo</b> es bajo al inicio, máximo en ejecución y baja en el cierre. La <b>influencia</b> y el riesgo son máximos al inicio y bajan. El <b>costo del cambio</b> sube con el tiempo.", "rubric": [["Nombra y explica las 5 fases", 4], ["Indica que monitoreo y control es continuo", 1], ["Describe la curva de esfuerzo", 2], ["Describe influencia/riesgo y costo del cambio", 3]]},
+    {"q": "Diferencia el ciclo de vida del proyecto del ciclo de vida del producto, con un ejemplo.", "cat": "M1 · Proyecto vs. Producto", "model": "El <b>proyecto</b> es temporal y sus fases son Inicio, Planificación, Ejecución, Control y Cierre; termina al entregar y ser aceptado. El <b>producto</b> vive años: Desarrollo, Introducción, Crecimiento, Madurez y Declive/retiro, e incluye operación y mantenimiento. El proyecto ocurre <b>dentro</b> del ciclo del producto (en el desarrollo o en cada versión nueva). Ej.: el proyecto construye el Portal; el producto Portal se usa y mantiene cada semestre.", "rubric": [["Explica el ciclo del proyecto", 3], ["Explica el ciclo del producto", 3], ["Relaciona ambos (el proyecto dentro del producto)", 2], ["Da un ejemplo", 2]]},
+    {"q": "Explica los factores de éxito y de fracaso de un proyecto y relaciónalos con un caso real.", "cat": "M1 · Éxito y fracaso", "model": "<b>Éxito</b>: objetivos y alcance bien definidos, apoyo de la alta dirección, involucramiento de los stakeholders, equipo competente con buena comunicación y gestión activa de riesgos y cambios. <b>Fracaso</b>: requisitos ambiguos o cambiantes, estimaciones irreales, falta de patrocinio, comunicación deficiente y scope creep. Ej.: el <b>FBI VCF</b> fracasó por requisitos inestables sin control de cambios; <b>e-Estonia</b> tuvo éxito por visión de largo plazo y crecimiento por etapas.", "rubric": [["Menciona al menos 4 factores de éxito", 3], ["Menciona al menos 4 factores de fracaso", 3], ["Relaciona con un caso real correctamente", 3], ["Concluye con una lección", 1]]},
+    {"q": "¿Qué es el Acta de Constitución, qué autoridad le otorga al director y en qué se diferencia de los requerimientos?", "model": "El <b>Acta de Constitución</b> (Project Charter) es el documento que autoriza formalmente la existencia del proyecto y otorga al director la autoridad para <b>asignar los recursos</b> de la organización. Se elabora en <b>Iniciación</b> y es de <b>alto nivel</b>: propósito, objetivos, patrocinador, director y estimaciones preliminares. Los <b>requerimientos</b> son el detalle de lo que el producto debe hacer (funcionales y no funcionales) y se recopilan en <b>Planificación</b>.", "rubric": [["Indica que autoriza formalmente el proyecto", 2.5], ["Menciona la autoridad para asignar recursos", 2.5], ["Indica que se elabora en Iniciación y es de alto nivel", 2.5], ["Explica que los requerimientos son el detalle y van en Planificación", 2.5]], "cat": "M2 · Acta"},
+    {"q": "Explica la diferencia entre una restricción y un supuesto, con un ejemplo de cada uno.", "model": "Una <b>restricción</b> es un límite real del proyecto: tiempo (fecha tope), costo (presupuesto aprobado), alcance, recursos, calidad o normativas. Ej.: presupuesto de B/. 12,000. Un <b>supuesto</b> es una condición que se da por cierta sin confirmarla; si resulta falsa, se convierte en riesgo. Ej.: «La Secretaría tendrá tiempo para las pruebas».", "rubric": [["Define la restricción como límite real", 3], ["Define el supuesto como condición no confirmada", 3], ["Indica que un supuesto que falla se convierte en riesgo", 2], ["Da un ejemplo correcto de cada uno", 2]], "cat": "M2 · Acta"},
+    {"q": "Explica la regla del 100% de la EDT, cómo se verifica y qué ocurriría si un entregable importante quedara fuera.", "model": "La <b>regla del 100%</b> dice que la EDT incluye <b>todo el trabajo</b> del proyecto, ni más ni menos: los hijos suman exactamente el alcance del padre. Se verifica preguntando en cada nodo: «si completo todos sus hijos, ¿el padre queda terminado?», y revisando que todo lo del Acta aparezca en alguna rama. Si un entregable quedara fuera, <b>no formaría parte del proyecto</b>: no se estimaría, no se programaría ni se presupuestaría, y no tendría responsable.", "rubric": [["Enuncia la regla (todo el trabajo, ni más ni menos)", 3], ["Explica la verificación por nodo", 3], ["Menciona revisar contra el alcance del Acta", 1], ["Explica la consecuencia de dejar un entregable fuera", 3]], "cat": "M2 · Alcance y EDT"},
+    {"q": "Diferencia paquete de trabajo, actividad, entregable e hito. Explica por qué un hito no tiene duración.", "model": "El <b>paquete de trabajo</b> es el nivel más bajo de la EDT (sustantivo), se estima en tiempo y costo y se asigna a un responsable. La <b>actividad</b> es la acción (verbo en infinitivo) que produce ese resultado; de un paquete salen varias. El <b>entregable</b> es un resultado verificable con duración y criterio de aceptación. El <b>hito</b> es un punto de control que marca un logro y tiene <b>duración cero</b> porque no representa trabajo, sino el instante en que un trabajo terminó.", "rubric": [["Define paquete de trabajo", 2], ["Define actividad y su relación con el paquete", 2], ["Define entregable", 2], ["Define hito", 2], ["Explica por qué el hito no tiene duración", 2]], "cat": "M2 · Alcance y EDT"},
+    {"q": "Explica los cuatro tipos de dependencia lógica con un ejemplo de cada uno, y qué son el adelanto y el retraso.", "model": "<b>Fin–Comienzo</b>: B no empieza hasta que A termine (no puedo programar sin el diseño); es la más usada. <b>Comienzo–Comienzo</b>: B no empieza hasta que A empiece (escribir el manual mientras se programa). <b>Fin–Fin</b>: B no termina hasta que A termine (las pruebas no cierran antes que el desarrollo). <b>Comienzo–Fin</b>: B no termina hasta que A empiece (el sistema viejo se apaga cuando arranca el nuevo); es rarísima. El <b>retraso (lag)</b> es una espera obligatoria (FC + 3 d); el <b>adelanto (lead)</b> solapa la sucesora (FC − 2 d) y acelera, pero con riesgo de retrabajo.", "rubric": [["Explica FC y CC", 3], ["Explica FF y CF", 3], ["Da ejemplos correctos", 2], ["Explica lead y lag", 2]], "cat": "M2 · Cronograma"},
+    {"q": "Explica la ruta crítica y la holgura. Con el Portal (A5; B6 y C4 dependen de A; D10 de B y C; E5; F2), indica la ruta crítica, la duración y la holgura de C.", "model": "La <b>ruta crítica</b> es la secuencia de actividades más larga; determina la duración mínima del proyecto y sus actividades tienen <b>holgura cero</b>. La <b>holgura</b> es el tiempo que una actividad puede retrasarse sin afectar la fecha final: Inicio tardío − Inicio temprano. En el Portal la ruta crítica es <b>A → B → D → E → F = 28 días</b>; C tiene Inicio temprano 5 e Inicio tardío 7, por lo que su holgura es <b>2 días</b>.", "rubric": [["Define la ruta crítica", 2], ["Define la holgura y su fórmula", 2], ["Identifica la ruta A → B → D → E → F", 2], ["Indica la duración de 28 días", 2], ["Calcula la holgura de C = 2 días", 2]], "cat": "M2 · Cronograma"},
+    {"q": "Necesitas acortar el proyecto una semana. Explica qué técnicas aplicarías, sobre qué actividades y qué te costaría cada una.", "model": "Se actúa <b>solo sobre la ruta crítica</b>, porque acortar una actividad con holgura no adelanta nada. <b>Intensificación (crashing)</b>: agregar recursos a actividades críticas (un segundo programador en Desarrollo); cuesta <b>dinero</b> y tiene rendimientos decrecientes (ley de Brooks). <b>Ejecución rápida (fast tracking)</b>: solapar actividades que iban en secuencia (probar módulos terminados sin esperar el cierre del desarrollo); cuesta <b>riesgo de retrabajo</b> y solo funciona con dependencias discrecionales. Una tercera salida es <b>negociar el alcance</b>.", "rubric": [["Indica que se actúa solo sobre la ruta crítica", 2], ["Explica crashing y su costo (dinero)", 3], ["Explica fast tracking y su costo (riesgo)", 3], ["Menciona un límite (Brooks o dependencia obligatoria) o la negociación del alcance", 2]], "cat": "M2 · Cronograma"},
+    {"q": "Explica la estimación PERT con un ejemplo y la diferencia entre duración y esfuerzo.", "model": "<b>PERT</b> estima tres valores: optimista (O), más probable (M) y pesimista (P). La duración esperada es <b>tₑ = (O + 4M + P) / 6</b>. Ej.: O = 4, M = 6, P = 14 → 42 / 6 = <b>7 días</b>; el pesimista eleva la estimación y así captura el riesgo. El <b>esfuerzo</b> son horas-persona (40 h) y la <b>duración</b> es tiempo de calendario (40 h entre 2 personas ≈ 3 días). En el Gantt va la duración; el esfuerzo se usa para el costo.", "rubric": [["Nombra los tres valores O, M, P", 2], ["Escribe la fórmula correctamente", 3], ["Resuelve un ejemplo correctamente", 2], ["Diferencia duración y esfuerzo", 3]], "cat": "M2 · Cronograma"},
+    {"q": "Explica la matriz RACI y sus reglas de oro.", "model": "La <b>RACI</b> cruza actividades (filas) con roles (columnas). <b>R</b> Responsable: ejecuta (puede haber varios). <b>A</b> Aprobador: rinde cuentas, uno solo. <b>C</b> Consultado: se le escucha antes, doble vía. <b>I</b> Informado: se le comunica después, una vía. Reglas: <b>exactamente una A por fila</b>, <b>al menos una R</b>, <b>roles y no nombres</b>, <b>pocas C y las I necesarias</b>.", "rubric": [["Explica qué cruza la matriz", 2], ["Define correctamente R, A, C e I", 4], ["Menciona una sola A y al menos una R", 2], ["Menciona roles, no nombres o pocas C", 2]], "cat": "M2 · RACI y costos"},
+    {"q": "Explica la diferencia entre reserva de contingencia y reserva de gestión, y cómo se forman la línea base y el presupuesto del Portal.", "model": "La <b>reserva de contingencia</b> cubre riesgos identificados («desconocidos conocidos»), está <b>dentro</b> de la línea base y la usa el director; se calcula con un % o con el VME (P × impacto). La <b>reserva de gestión</b> cubre imprevistos («desconocidos desconocidos»), queda <b>fuera</b> de la línea base y la autoriza el patrocinador. Portal: actividades <b>B/.7,068</b> + contingencia 700 = línea base <b>B/.7,768</b> + gestión 388 = presupuesto <b>B/.8,156</b>.", "rubric": [["Define la reserva de contingencia y que está en la línea base", 3], ["Define la reserva de gestión y que está fuera", 3], ["Indica quién usa cada una", 2], ["Arma correctamente las capas del presupuesto", 2]], "cat": "M2 · RACI y costos"},
+    {"q": "Explica qué es un riesgo, cómo se redacta, cómo se prioriza y las estrategias de respuesta ante amenazas.", "model": "Un <b>riesgo</b> es un evento o condición incierta que, si ocurre, afecta positiva o negativamente al menos un objetivo. Se redacta como <b>causa → evento → consecuencia</b>: «Debido a…, puede ocurrir…, lo que provocaría…». Se prioriza con <b>P × I</b> usando escalas definidas: bajo 1–6, medio 8–12, alto 15–25. Estrategias ante amenazas: <b>evitar, mitigar, transferir, aceptar y escalar</b>; cada riesgo tiene dueño y disparador.", "rubric": [["Define el riesgo (incierto y con efecto)", 2], ["Explica la redacción causa → evento → consecuencia", 2], ["Explica P × I y sus niveles", 3], ["Menciona las cinco estrategias", 3]], "cat": "M2 · Riesgos y calidad"},
+    {"q": "Explica qué es calidad, la diferencia entre calidad y grado, y entre aseguramiento y control de calidad.", "model": "<b>Calidad</b> es el grado en que un conjunto de características cumple los requisitos. El <b>grado</b> es la categoría o cantidad de funciones; la calidad, si lo que tiene funciona bien: grado alto con calidad baja es siempre un problema. El <b>aseguramiento (QA)</b> se enfoca en el proceso y previene; el <b>control (QC)</b> se enfoca en el producto y detecta. Prevenir cuesta menos que corregir en producción.", "rubric": [["Define calidad como cumplir requisitos", 2], ["Diferencia calidad y grado", 3], ["Explica el aseguramiento (proceso, prevenir)", 2.5], ["Explica el control (producto, detectar)", 2.5]], "cat": "M2 · Riesgos y calidad"},
+    {"q": "Define la gestión ágil y explica los 4 valores del Manifiesto Ágil.", "cat": "M3 · Manifiesto", "model": "La <b>gestión ágil</b> es un enfoque <b>iterativo e incremental</b> que entrega valor de forma temprana y continua, respondiendo al cambio en lugar de seguir un plan rígido. El <b>Manifiesto Ágil</b> (2001, 17 profesionales) valora: <b>individuos e interacciones</b> sobre procesos y herramientas; <b>software funcionando</b> sobre documentación extensiva; <b>colaboración con el cliente</b> sobre negociación contractual; y <b>respuesta ante el cambio</b> sobre seguir un plan. Se valoran los elementos de la derecha, pero <b>más</b> los de la izquierda; lo guían 12 principios.", "rubric": [["Define ágil como iterativo e incremental con valor temprano", 2], ["Menciona que responde al cambio y no a un plan rígido", 1], ["Explica correctamente los 4 valores con su contraparte", 4], ["Aclara que la derecha también se valora, pero menos", 2], ["Menciona 2001 o los 12 principios", 1]]},
+    {"q": "Explica el marco Scrum: sus pilares, roles y artefactos.", "cat": "M3 · Scrum", "model": "Scrum se basa en tres <b>pilares</b>: transparencia, inspección y adaptación, y usa time-boxing para dar ritmo. <b>Roles</b>: el <b>Product Owner</b> maximiza el valor y prioriza el Product Backlog; el <b>Scrum Master</b> facilita el proceso y elimina impedimentos (no es el jefe); el <b>Equipo de Desarrollo</b> es autoorganizado y construye el incremento. <b>Artefactos</b>: <b>Product Backlog</b> (lista ordenada de todo lo necesario para el producto), <b>Sprint Backlog</b> (ítems del Sprint más el plan) e <b>Incremento</b> (ítems terminados que cumplen la Definición de Hecho).", "rubric": [["Nombra los 3 pilares", 2], ["Explica los 3 roles", 4], ["Explica los 3 artefactos", 3], ["Relaciona el Incremento con la DoD o menciona el time-boxing", 1]]},
+    {"q": "Describe los eventos del Sprint, qué se hace en cada uno y su time-box.", "cat": "M3 · Ciclo y eventos", "model": "Todo ocurre dentro de un <b>Sprint de 1 a 4 semanas</b>. <b>Sprint Planning</b>: el equipo planifica qué se hará (objetivo) y cómo; hasta <b>8 h</b> para un Sprint de 1 mes. <b>Daily Scrum</b>: reunión diaria de <b>15 min</b> para sincronizarse y detectar impedimentos; la facilita el equipo y no es un reporte al jefe. <b>Trabajo del Sprint</b>: se construye el incremento según el Sprint Backlog. <b>Sprint Review</b>: se muestra el incremento a los interesados y se recoge feedback; hasta <b>4 h</b>. <b>Retrospectiva</b>: el equipo reflexiona sobre cómo mejorar su forma de trabajar; hasta <b>3 h</b>.", "rubric": [["Indica que el Sprint dura 1 a 4 semanas", 1], ["Explica Planning y su time-box", 2], ["Explica Daily (15 min, no es reporte)", 2], ["Explica Review y su time-box", 2], ["Explica Retro y su time-box", 2], ["Diferencia Review de Retro", 1]]},
+    {"q": "Compara XP y Kanban, y explica para qué sirve el límite WIP.", "cat": "M3 · XP y Kanban", "model": "<b>XP (eXtreme Programming)</b> se enfoca en la <b>excelencia técnica</b>: programación en parejas, desarrollo guiado por pruebas (TDD), integración continua y refactorización. <b>Kanban</b> trabaja con <b>flujo continuo</b> (sin sprints fijos), un <b>tablero visual</b> con columnas, un <b>límite de trabajo en progreso (WIP)</b> y optimiza el <b>tiempo de ciclo</b>. El <b>límite WIP</b> evita empezar demasiadas cosas a la vez; en el tablero de ejemplo, «En progreso» admite máximo 2. En resumen: XP aporta prácticas técnicas y Kanban optimiza el flujo.", "rubric": [["Explica el foco y prácticas de XP", 3], ["Explica los rasgos de Kanban", 3], ["Explica el límite WIP", 2], ["Concluye XP = prácticas técnicas / Kanban = flujo", 2]]},
+    {"q": "Compara el enfoque tradicional con el ágil e indica cómo se elige entre ellos.", "cat": "M3 · Tradicional vs. Ágil", "model": "<b>Tradicional</b>: alcance fijo con plan detallado, entrega al final, cambios controlados y costosos, documentación extensa. <b>Ágil</b>: alcance flexible con plan adaptativo, entregas incrementales, cambios bienvenidos, documentación mínima suficiente. El enfoque se elige según la <b>estabilidad de los requisitos</b>, y el Proyecto Grupal integra la planificación tradicional con un backlog ágil.", "rubric": [["Compara el alcance", 2], ["Compara la entrega", 2], ["Compara los cambios", 2], ["Compara la documentación", 2], ["Indica que se elige según la estabilidad de los requisitos", 2]]},
+    {"q": "Con el Portal de matrícula, explica qué es una historia de usuario, un Burndown y la Definición de Hecho.", "cat": "M3 · Ejemplo guiado", "model": "Una <b>historia de usuario</b> sigue la forma <b>Como… quiero… para…</b>: «Como estudiante quiero matricularme en línea para evitar filas» (también ver mi horario y pagar en línea). El <b>Burndown</b> muestra el <b>trabajo restante del Sprint</b> con una línea ideal y una real; si la real va por encima de la ideal, el equipo va <b>atrasado</b>. La <b>Definición de Hecho</b> define cuándo una historia está realmente terminada: código revisado por un compañero, pruebas que pasan, funciona en el ambiente de prueba y documentación mínima actualizada.", "rubric": [["Explica la forma Como / quiero / para", 2], ["Da un ejemplo del Portal", 1], ["Explica el Burndown", 2], ["Interpreta real por encima de ideal = atrasado", 2], ["Explica la DoD con sus criterios", 3]]},
+    {"q": "Compara cómo se gestiona el cambio en el enfoque tradicional y en el ágil, usando la curva del costo del cambio (M1).", "cat": "Integrador", "model": "Según M1, el <b>costo del cambio</b> crece a medida que avanza el proyecto. El enfoque <b>tradicional</b> responde planificando todo al inicio y controlando los cambios (control de cambios, línea base), porque cambiar tarde es caro. El <b>ágil</b> responde acortando el ciclo: entrega incrementos cada 1–4 semanas, así el cambio llega cuando todavía es barato, y lo da por bienvenido (4.º valor del Manifiesto). Ej.: en el Portal, un cambio tras el diseño (R5) es retrabajo en cascada; en Scrum entra en el siguiente sprint.", "rubric": [["Explica la curva del costo del cambio", 2], ["Explica el manejo tradicional", 3], ["Explica el manejo ágil", 3], ["Da un ejemplo del Portal", 2]]},
+    {"q": "¿Cómo se sabe que el trabajo está terminado y cómo se mejora el proceso en cada enfoque?", "cat": "Integrador", "model": "En el <b>tradicional</b>, se verifica contra los <b>criterios de aceptación</b> y el cliente da la <b>aceptación formal</b> en el cierre; la mejora se registra como <b>lecciones aprendidas</b> para el próximo proyecto. En <b>ágil</b>, cada incremento debe cumplir la <b>Definición de Hecho</b> (código revisado, pruebas pasan, funciona en ambiente de prueba, documentación mínima) y la mejora se hace en la <b>Retrospectiva</b> de cada sprint.", "rubric": [["Criterios y aceptación formal", 3], ["Lecciones aprendidas", 2], ["Definición de Hecho", 3], ["Retrospectiva", 2]]},
+    {"q": "Healthcare.gov fracasó con un enfoque en cascada y se rescató con entregas ágiles. Explícalo con conceptos de los tres módulos.", "cat": "Integrador", "model": "<b>M1</b>: es un caso de fracaso → recuperación; faltaron pruebas integrales y el costo del cambio era altísimo al final. <b>M2</b>: la gestión de <b>riesgos</b> no mitigó la integración ni la carga, y la <b>calidad</b> se controló tarde: los defectos aparecieron en producción (×100). <b>M3</b>: el rescate priorizó <b>software funcionando</b> y <b>respuesta al cambio</b>, con entregas cortas que exponían los problemas cada pocas semanas.", "rubric": [["Concepto de M1 (caso / costo del cambio)", 3], ["Concepto de M2 (riesgos o calidad)", 3], ["Concepto de M3 (valores o entregas)", 3], ["Conclusión", 1]]},
+    {"q": "Compara los roles del enfoque tradicional (patrocinador, PM, equipo, interesados) con los de Scrum (PO, SM, equipo).", "cat": "Integrador", "model": "El <b>patrocinador</b> financia y autoriza; en Scrum el <b>Product Owner</b> maximiza el valor y prioriza el backlog (decide el qué). El <b>PM</b> planifica, dirige y controla; Scrum no tiene PM: el <b>Scrum Master</b> facilita y elimina impedimentos sin mandar, y el <b>equipo</b> se autoorganiza (decide el cómo). Los <b>interesados</b> participan en la Sprint Review. La autoridad pasa de una persona (PM) a un equipo autoorganizado.", "rubric": [["Patrocinador ↔ PO", 3], ["PM ↔ SM + equipo autoorganizado", 4], ["Interesados en la Review", 1], ["Conclusión sobre la autoridad", 2]]},
+    {"q": "Elige un enfoque (tradicional, ágil o híbrido) para el Portal de matrícula y justifícalo con al menos tres criterios.", "cat": "Integrador", "model": "Respuesta modelo (híbrido): la fecha de matrícula es <b>fija</b> y el presupuesto está aprobado (B/.7,768 de línea base), lo que pide un plan general con <b>ruta crítica</b> de 28 días; pero las pantallas y la experiencia del estudiante son <b>inciertas</b> (R5: cambios de requisitos), así que conviene desarrollarlas en <b>sprints</b> con historias de usuario y Review con la Secretaría. Se combinan línea base para el hito y burndown para el avance. Criterios: estabilidad de requisitos, fecha fija, riesgo, participación del cliente.", "rubric": [["Elige un enfoque claramente", 1], ["Justifica con al menos 3 criterios", 6], ["Usa datos del Portal", 2], ["Conclusión coherente", 1]]}
+  ];
+
+  /* ============================================================
+     UTILIDADES
+     ============================================================ */
+  var STORE = "gpi_sem_parcial_sim_v1";
+  var HIST = "gpi_sem_parcial_hist_v1";
+  var MINIH = "gpi_sem_parcial_mini_v1";
+  var VERIF = "gpi_sem_parcial_verif_v1";
+  var LET = "ABCDEFGHIJ";
+  var GUIA = {}; VF.concat(MC,PAREO,ORD,DES).forEach(function(q){ if(q.cat) GUIA[q.cat] = "t-"+slug(q.cat); });
+  var $ = function(id){ return document.getElementById(id); };
+
+  function shuffle(a){ a = a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+  function range(n){ var r=[]; for(var i=0;i<n;i++) r.push(i); return r; }
+  function pick(n, k){ return shuffle(range(n)).slice(0,k); }
+  function esc(s){ return String(s).replace(/[&<>"']/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+  function fmt(sec){ sec=Math.max(0,Math.round(sec)); var m=Math.floor(sec/60), s=sec%60; return (m<10?"0":"")+m+":"+(s<10?"0":"")+s; }
+  function r1(x){ return Math.round(x*10)/10; }
+  function load(k){ try{ var v=localStorage.getItem(k); return v?JSON.parse(v):null; }catch(e){ return null; } }
+  function save(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+  function del(k){ try{ localStorage.removeItem(k); }catch(e){} }
+  function norm(s){ return String(s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9ñ ]+/g," ").replace(/\s+/g," ").trim(); }
+  function slug(c){ return norm(c).replace(/ /g,"-"); }
+  function links(cat){
+    if(!cat || !GUIA[cat]) return "";
+    return '<div class="lnk"><a href="guia.html#'+GUIA[cat]+'">📘 Ver en la guía</a><a href="flash.html#cat-'+slug(cat)+'">🃏 Tarjetas del tema</a></div>';
+  }
+  function show(id){
+    ["start","exam","selfgrade","results"].forEach(function(s){ $(s).classList.toggle("hidden", s!==id); });
+    window.scrollTo({top:0, left:0, behavior:"instant"});
+  }
+
+  /* ============================================================
+     ESTADO
+     ============================================================ */
+  var st = null, tick = null, mode = "full";
+
+  function modOf(q){ var c = q.cat||""; return /^M[123] /.test(c) ? c.slice(0,2) : "INT"; }
+  function pickBy(bank, quota){
+    var used = {}, out = [];
+    Object.keys(quota).forEach(function(m){
+      var idx = shuffle(range(bank.length).filter(function(i){ return modOf(bank[i])===m; })).slice(0, quota[m]);
+      idx.forEach(function(i){ used[i]=1; out.push(i); });
+    });
+    return shuffle(out);
+  }
+  function pickOrd(){
+    var mods = shuffle(["M1","M2","M3","INT"]).slice(0,2);
+    return mods.map(function(m){ return shuffle(range(ORD.length).filter(function(i){ return modOf(ORD[i])===m; }))[0]; });
+  }
+  function pickDes(){
+    var integ = shuffle(range(DES.length).filter(function(i){ return modOf(DES[i])==="INT"; }))[0];
+    var other = shuffle(range(DES.length).filter(function(i){ return modOf(DES[i])!=="INT"; }))[0];
+    return [other, integ];
+  }
+  function newAttempt(){
+    var mini = mode === "mini";
+    var pset = Math.floor(Math.random()*PAREO.length), P = PAREO[pset];
+    var verif = $("fVerif").checked;
+    st = {
+      phase:"exam", mode:mode, verif:verif, everVerif:verif,
+      name:$("fName").value.trim(), cid:$("fId").value.trim(),
+      minutes: mini ? 10 : parseInt($("fTime").value,10),
+      startAt:Date.now(), endAt:0,
+      vf: mini ? pick(VF.length,5) : pickBy(VF, {M1:3, M2:3, M3:3, INT:1}),
+      mc:(mini ? pick(MC.length,5) : pickBy(MC, {M1:4, M2:5, M3:4, INT:2})).map(function(i){ return {i:i, o:shuffle(range(MC[i].o.length))}; }),
+      pareo: mini ? null : {set:pset, terms:shuffle(range(P.pairs.length)), defs:shuffle(range(P.pairs.length + P.extra.length))},
+      ord: mini ? [] : pickOrd().map(function(i){ return {i:i, o:shuffle(range(ORD[i].items.length))}; }),
+      des: mini ? [] : pickDes(),
+      ans:{vf:{}, mc:{}, pareo:{}, ord:{}, des:{}},
+      self:{}, chk:{}, log:[], submittedAt:0
+    };
+    if(st.minutes>0) st.endAt = st.startAt + st.minutes*60000;
+    save(VERIF, verif);
+    persist();
+  }
+  function persist(){ save(STORE, st); }
+  function verify(key, ok){ if(st.chk[key]) return; st.chk[key] = true; st.log.push(!!ok); }
+  function replace(id, html){ var el = $(id); if(el) el.outerHTML = html; }
+
+  /* ============================================================
+     RENDER DEL EXAMEN
+     ============================================================ */
+  function offs(){
+    var a = st.vf.length, b = a + st.mc.length, c = b + (st.pareo ? st.pareo.terms.length : 0), d = c + st.ord.length;
+    return {mc:a, pa:b, ord:c, des:d};
+  }
+  function part(t, pts, desc){
+    return '<div class="part"><div class="part-head"><h2>'+t+'<span>'+pts+'</span></h2><p>'+desc+'</p></div></div>';
+  }
+  function words(s){ s=(s||"").trim(); return s ? s.split(/\s+/).length : 0; }
+  function fb(ok, right, exp, cat){
+    return '<div class="fb '+(ok?"ok":"bad")+'">'+(ok?"✅ Correcto":"❌ Incorrecto"+(right?" · Correcta: <b>"+right+"</b>":""))+'</div>'+
+           (exp?'<div class="rv-exp">💡 '+exp+'</div>':'')+(ok?"":links(cat));
+  }
+
+  function vfHTML(k){
+    var Q = VF[st.vf[k]], v = st.ans.vf[k], done = !!st.chk["vf-"+k];
+    function cls(val){ var c = "opt"; if(v===val) c += " sel"; if(done){ if(Q.a===val) c += " right"; else if(v===val) c += " wrong"; } return c; }
+    return '<div class="q'+(done?" locked":"")+'" id="q-vf-'+k+'"><div class="q-top"><span class="q-num">'+(k+1)+'</span><div class="q-text">'+Q.s+'</div></div>'+
+      '<div class="opts vf">'+
+      '<button class="'+cls(true)+'" data-t="vf" data-k="'+k+'" data-v="1"'+(done?" disabled":"")+'>Verdadero</button>'+
+      '<button class="'+cls(false)+'" data-t="vf" data-k="'+k+'" data-v="0"'+(done?" disabled":"")+'>Falso</button>'+
+      '</div>'+(done?fb(v===Q.a, Q.a?"Verdadero":"Falso", Q.e, Q.cat):"")+'</div>';
+  }
+  function mcHTML(k){
+    var m = st.mc[k], Q = MC[m.i], v = st.ans.mc[k], done = !!st.chk["mc-"+k];
+    var h = '<div class="q'+(done?" locked":"")+'" id="q-mc-'+k+'"><div class="q-top"><span class="q-num">'+(offs().mc+k+1)+'</span><div class="q-text">'+Q.q+'</div></div><div class="opts">';
+    m.o.forEach(function(oi,pos){
+      var c = "opt"; if(v===oi) c += " sel"; if(done){ if(oi===0) c += " right"; else if(v===oi) c += " wrong"; }
+      h += '<button class="'+c+'" data-t="mc" data-k="'+k+'" data-v="'+oi+'"'+(done?" disabled":"")+'><span class="l">'+LET[pos].toLowerCase()+'</span><span>'+Q.o[oi]+'</span></button>';
+    });
+    return h + '</div>'+(done?fb(v===0, Q.o[0], Q.e, Q.cat):"")+'</div>';
+  }
+  function pareoAll(){ var P = PAREO[st.pareo.set]; return P.pairs.map(function(p){ return p[1]; }).concat(P.extra); }
+  function paRowHTML(k){
+    var P = PAREO[st.pareo.set], ti = st.pareo.terms[k], v = st.ans.pareo[k], done = !!st.chk["pa-"+k];
+    var h = '<div class="match-row'+(done?" locked":"")+'" id="q-pa-'+k+'"><span class="q-num">'+(offs().pa+k+1)+'</span><span class="term">'+P.pairs[ti][0]+
+      (done ? '<span class="fbi '+(v===ti?"ok":"bad")+'">'+(v===ti?"✅ Correcto":"❌ Correcta: "+P.pairs[ti][1])+'</span>' : '')+'</span>'+
+      '<select data-t="pareo" data-k="'+k+'" class="'+(v!=null?"filled":"")+'"'+(done?" disabled":"")+' aria-label="Letra para '+esc(P.pairs[ti][0])+'"><option value="">—</option>';
+    st.pareo.defs.forEach(function(di,pos){ h += '<option value="'+di+'"'+(v===di?" selected":"")+'>'+LET[pos]+'</option>'; });
+    return h + '</select></div>';
+  }
+  function ordGood(k){ var o = st.ord[k], Q = ORD[o.i], v = st.ans.ord[k] || {}, g = 0; Q.items.forEach(function(_,ii){ if(v[ii]===ii+1) g++; }); return g; }
+  function ordHTML(k){
+    var o = st.ord[k], Q = ORD[o.i], N = Q.items.length, v = st.ans.ord[k] || {}, done = !!st.chk["ord-"+k];
+    var h = '<div class="q'+(done?" locked":"")+'" id="q-ord-'+k+'"><div class="q-top"><span class="q-num">'+(offs().ord+k+1)+'</span><div class="q-text">'+Q.q+'</div></div><div style="margin-top:8px;">';
+    o.o.forEach(function(ii){
+      h += '<div class="ord-row"><span class="item">'+Q.items[ii]+(done?'<span class="fbi '+(v[ii]===ii+1?"ok":"bad")+'">'+(v[ii]===ii+1?"✅ posición correcta":"❌ va en la posición "+(ii+1))+'</span>':'')+'</span>'+
+           '<select data-t="ord" data-k="'+k+'" data-i="'+ii+'" class="'+(v[ii]!=null?"filled":"")+'"'+(done?" disabled":"")+' aria-label="Posición"><option value="">#</option>';
+      for(var p=1;p<=N;p++) h += '<option value="'+p+'"'+(v[ii]===p?" selected":"")+'>'+p+'</option>';
+      h += '</select></div>';
+    });
+    h += '</div>';
+    if(done){
+      var g = ordGood(k);
+      h += '<div class="fb '+(g===N?"ok":g===0?"bad":"part")+'">'+(g===N?"✅ Orden correcto":"Posiciones correctas: <b>"+g+" de "+N+"</b>")+'</div>'+
+           '<div class="rv-exp">💡 Orden correcto: '+Q.items.map(function(it,ii){ return "<b>"+(ii+1)+".</b> "+it; }).join(" · ")+'</div>'+(g===N?"":links(Q.cat));
+    } else if(st.verif){
+      h += '<button class="btn sm chkbtn" type="button" data-ordchk="'+k+'">✅ Verificar orden</button>';
+    }
+    return h + '</div>';
+  }
+  function rubricHTML(k, disabled){
+    var D = DES[st.des[k]], sel = st.self[k] || [], h = '';
+    D.rubric.forEach(function(r,ri){
+      h += '<label class="rub"><input type="checkbox" data-k="'+k+'" data-r="'+ri+'"'+(sel[ri]?" checked":"")+(disabled?" disabled":"")+'><span>'+r[0]+'</span><em>+'+r[1]+'</em></label>';
+    });
+    return h;
+  }
+  function desHTML(k){
+    var D = DES[st.des[k]], v = st.ans.des[k] || "", done = !!st.chk["des-"+k];
+    var h = '<div class="q'+(done?" locked":"")+'" id="q-des-'+k+'"><div class="q-top"><span class="q-num">'+(offs().des+k+1)+'</span><div class="q-text">'+D.q+'</div></div>'+
+      '<textarea data-t="des" data-k="'+k+'" placeholder="Escribe tu respuesta aquí…"'+(done?" readonly":"")+'>'+esc(v)+'</textarea>'+
+      '<div class="wc" id="wc-'+k+'">'+words(v)+' palabras</div>';
+    if(done){
+      h += '<div class="sg-inline"><div class="lbl">RESPUESTA MODELO</div><div class="model">'+D.model+'</div>'+
+           '<div class="lbl">RÚBRICA · MARCA LO QUE SÍ INCLUISTE</div><div class="rubwrap" data-sgk="'+k+'">'+rubricHTML(k, !v.trim())+'</div>'+
+           '<div class="sg-total" id="sgi-'+k+'">'+desPts(k)+' / 10 pts</div></div>';
+    } else if(st.verif){
+      h += '<button class="btn sm chkbtn" type="button" data-deschk="'+k+'">👀 Ya respondí, ver respuesta</button>';
+    }
+    return h + '</div>';
+  }
+
+  function renderExam(){
+    var h = "", mini = st.mode === "mini";
+    h += '<div class="paper" style="margin-top:16px;"><div class="inst"><div class="c" style="margin-top:0">'+(mini?"⚡ Mini simulacro":"Examen Semestral")+' · GPI</div>'+
+         '<div class="p">'+(st.name?esc(st.name):"Estudiante")+(st.cid?" · "+esc(st.cid):"")+' · '+(st.minutes?st.minutes+" min":"sin límite")+' · '+(mini?"nota sobre 100":"100 pts")+(st.verif?" · ⚡ respuestas instantáneas":"")+'</div></div></div>';
+
+    h += part("I. Verdadero o falso", mini?"10 pts":"20 pts", "Selecciona V si el enunciado es verdadero o F si es falso. Valor: 2 puntos c/u.");
+    st.vf.forEach(function(_,k){ h += vfHTML(k); });
+
+    h += part("II. Selección múltiple", mini?"10 pts":"30 pts", "Selecciona la única respuesta correcta. Valor: 2 puntos c/u.");
+    st.mc.forEach(function(_,k){ h += mcHTML(k); });
+
+    if(!mini){
+      var P = PAREO[st.pareo.set], all = pareoAll();
+      h += part("III. Pareo · "+P.title, "20 pts", "Escribe la letra de la definición que corresponde a cada concepto. Sobran 2 definiciones. Valor: 2.5 puntos c/u.");
+      h += '<div class="q" id="q-pareo"><ul class="defs">';
+      st.pareo.defs.forEach(function(di,pos){ h += '<li><b>'+LET[pos]+'</b><span>'+all[di]+'</span></li>'; });
+      h += '</ul>';
+      st.pareo.terms.forEach(function(_,k){ h += paRowHTML(k); });
+      h += '</div>';
+
+      h += part("IV. Ordenamiento", "10 pts", "Asigna a cada elemento su posición correcta (1 = primero). Valor: 5 puntos c/u, proporcional a las posiciones correctas.");
+      st.ord.forEach(function(_,k){ h += ordHTML(k); });
+
+      h += part("V. Desarrollo", "20 pts", "Responde con tus propias palabras. Se autoevalúa con rúbrica"+(st.verif?" (con ⚡, al tocar «Ya respondí»)":" al entregar")+". Valor: 10 puntos c/u.");
+      st.des.forEach(function(_,k){ h += desHTML(k); });
+    }
+
+    h += '<div class="submit-zone"><button class="btn primary block" id="btnSubmitBottom">📤 Entregar examen</button></div>';
+    $("examBody").innerHTML = h;
+    $("btnSubmitBottom").addEventListener("click", askSubmit);
+    updateProgress(); updateLive(); syncVerifTop();
+  }
+
+  // Delegación de eventos en el examen
+  $("examBody").addEventListener("click", function(e){
+    var oc = e.target.closest("[data-ordchk]");
+    if(oc){
+      var k = +oc.getAttribute("data-ordchk");
+      verify("ord-"+k, ordGood(k)===ORD[st.ord[k].i].items.length);
+      replace("q-ord-"+k, ordHTML(k)); persist(); updateProgress(); updateLive(); return;
+    }
+    var dc = e.target.closest("[data-deschk]");
+    if(dc){
+      var kd = +dc.getAttribute("data-deschk");
+      st.chk["des-"+kd] = true;
+      replace("q-des-"+kd, desHTML(kd)); persist(); updateProgress(); updateLive(); return;
+    }
+    var b = e.target.closest(".opt"); if(!b || b.disabled) return;
+    var t = b.getAttribute("data-t"), kk = +b.getAttribute("data-k"), v = +b.getAttribute("data-v");
+    if(t==="vf"){
+      st.ans.vf[kk] = (v===1);
+      if(st.verif){ verify("vf-"+kk, st.ans.vf[kk]===VF[st.vf[kk]].a); replace("q-vf-"+kk, vfHTML(kk)); }
+    }
+    if(t==="mc"){
+      st.ans.mc[kk] = v;
+      if(st.verif){ verify("mc-"+kk, v===0); replace("q-mc-"+kk, mcHTML(kk)); }
+    }
+    if(!st.verif){
+      Array.prototype.forEach.call(b.parentElement.children, function(x){ x.classList.toggle("sel", x===b); });
+      b.closest(".q").classList.remove("unanswered-flag");
+    }
+    persist(); updateProgress(); updateLive();
+  });
+  $("examBody").addEventListener("change", function(e){
+    var s = e.target;
+    if(s.type==="checkbox"){
+      var ck = +s.getAttribute("data-k"), r = +s.getAttribute("data-r");
+      st.self[ck] = st.self[ck] || []; st.self[ck][r] = s.checked;
+      var tot = $("sgi-"+ck); if(tot) tot.textContent = desPts(ck)+" / 10 pts";
+      persist(); updateLive(); return;
+    }
+    if(s.tagName!=="SELECT") return;
+    var t = s.getAttribute("data-t"), k = +s.getAttribute("data-k"), val = s.value===""?null:+s.value;
+    if(t==="pareo"){
+      if(val==null) delete st.ans.pareo[k]; else st.ans.pareo[k]=val;
+      if(st.verif && val!=null){ verify("pa-"+k, val===st.pareo.terms[k]); replace("q-pa-"+k, paRowHTML(k)); }
+      else s.classList.toggle("filled", val!=null);
+      var qp = $("q-pareo"); if(qp) qp.classList.remove("unanswered-flag");
+    }
+    if(t==="ord"){
+      var i = +s.getAttribute("data-i");
+      st.ans.ord[k] = st.ans.ord[k] || {};
+      if(val==null) delete st.ans.ord[k][i]; else st.ans.ord[k][i]=val;
+      s.classList.toggle("filled", val!=null);
+      var q = s.closest(".q"); if(q) q.classList.remove("unanswered-flag");
+    }
+    persist(); updateProgress(); updateLive();
+  });
+  var typing;
+  $("examBody").addEventListener("input", function(e){
+    var t = e.target; if(t.tagName!=="TEXTAREA") return;
+    var k = +t.getAttribute("data-k");
+    st.ans.des[k] = t.value;
+    $("wc-"+k).textContent = words(t.value)+" palabras";
+    t.closest(".q").classList.remove("unanswered-flag");
+    clearTimeout(typing); typing = setTimeout(function(){ persist(); updateProgress(); }, 400);
+  });
+
+  /* ---------- ⚡ instantáneas durante el examen ---------- */
+  function syncVerifTop(){
+    var b = $("btnVerifTop"); if(!b || !st) return;
+    b.classList.toggle("on", !!st.verif);
+    b.setAttribute("aria-pressed", st.verif ? "true" : "false");
+    b.title = st.verif ? "Respuestas instantáneas: activadas" : "Respuestas instantáneas: desactivadas";
+  }
+  $("btnVerifTop").addEventListener("click", function(){
+    st.verif = !st.verif;
+    st.everVerif = st.everVerif || st.verif;
+    save(VERIF, st.verif);
+    persist(); renderExam();
+  });
+
+  /* ---------- marcador en vivo ---------- */
+  function liveScore(){
+    var got = 0, max = 0;
+    st.vf.forEach(function(i,k){ if(st.chk["vf-"+k]){ max += 2; if(st.ans.vf[k]===VF[i].a) got += 2; } });
+    st.mc.forEach(function(_,k){ if(st.chk["mc-"+k]){ max += 2; if(st.ans.mc[k]===0) got += 2; } });
+    if(st.pareo) st.pareo.terms.forEach(function(ti,k){ if(st.chk["pa-"+k]){ max += 2.5; if(st.ans.pareo[k]===ti) got += 2.5; } });
+    st.ord.forEach(function(o,k){ if(st.chk["ord-"+k]){ max += 5; got += 5*ordGood(k)/ORD[o.i].items.length; } });
+    st.des.forEach(function(_,k){ if(st.chk["des-"+k]){ max += 10; got += desPts(k); } });
+    var streak = 0;
+    for(var i=st.log.length-1;i>=0 && st.log[i];i--) streak++;
+    return {got:r1(got), max:r1(max), streak:streak};
+  }
+  function updateLive(){
+    var el = $("live");
+    if(!st || !st.verif){ el.classList.add("hidden"); return; }
+    var L = liveScore();
+    el.classList.remove("hidden");
+    el.innerHTML = '<b>'+L.got+'</b>/'+L.max+' pts'+(L.streak>1?' · 🔥 '+L.streak:'');
+  }
+
+  /* ---------- progreso / pendientes ---------- */
+  function pending(){
+    var list = [], A = st.ans, o = offs();
+    st.vf.forEach(function(_,k){ if(A.vf[k]==null) list.push({n:k+1,id:"q-vf-"+k}); });
+    st.mc.forEach(function(_,k){ if(A.mc[k]==null) list.push({n:o.mc+k+1,id:"q-mc-"+k}); });
+    if(st.pareo) st.pareo.terms.forEach(function(_,k){ if(A.pareo[k]==null) list.push({n:o.pa+k+1,id:"q-pa-"+k}); });
+    st.ord.forEach(function(q,k){ var v=A.ord[k]||{}; if(Object.keys(v).length<ORD[q.i].items.length) list.push({n:o.ord+k+1,id:"q-ord-"+k}); });
+    st.des.forEach(function(_,k){ if(!(A.des[k]||"").trim()) list.push({n:o.des+k+1,id:"q-des-"+k}); });
+    return {list:list, total:o.des+st.des.length};
+  }
+  function updateProgress(){
+    var p = pending(), done = p.total - p.list.length;
+    $("tbLabel").textContent = done+" de "+p.total+" respondidas";
+    $("tbProg").style.width = (p.total?done/p.total*100:0)+"%";
+  }
+
+  /* ---------- temporizador ---------- */
+  function startTimer(){
+    clearInterval(tick);
+    var el = $("timer");
+    function upd(){
+      if(!st || st.phase!=="exam"){ clearInterval(tick); return; }
+      if(!st.endAt){ el.textContent = fmt((Date.now()-st.startAt)/1000); el.className="timer"; return; }
+      var left = (st.endAt - Date.now())/1000;
+      el.textContent = fmt(left);
+      el.className = "timer" + (left<=60?" crit":left<=600?" warn":"");
+      if(left<=0){ clearInterval(tick); submit(true); }
+    }
+    upd(); tick = setInterval(upd, 1000);
+  }
+
+  /* ---------- entrega ---------- */
+  function askSubmit(){
+    var p = pending();
+    $("mTitle").textContent = "¿Entregar examen?";
+    if(p.list.length){
+      $("mText").textContent = "Tienes "+p.list.length+" pregunta(s) sin responder. Toca un número para ir a ella.";
+      $("mChips").innerHTML = p.list.map(function(x){ return '<button class="chip" data-id="'+x.id+'">#'+x.n+'</button>'; }).join("");
+    } else {
+      $("mText").textContent = "Respondiste todas las preguntas. Una vez entregado no podrás modificar tus respuestas.";
+      $("mChips").innerHTML = "";
+    }
+    $("modal").classList.remove("hidden");
+  }
+  $("mChips").addEventListener("click", function(e){
+    var c = e.target.closest(".chip"); if(!c) return;
+    $("modal").classList.add("hidden");
+    var el = $(c.getAttribute("data-id"));
+    if(el){ el.classList.add("unanswered-flag"); el.scrollIntoView({behavior:"smooth",block:"center"}); }
+  });
+  $("mCancel").addEventListener("click", function(){ $("modal").classList.add("hidden"); });
+  $("mOk").addEventListener("click", function(){ $("modal").classList.add("hidden"); submit(false); });
+  $("btnSubmitTop").addEventListener("click", askSubmit);
+
+  function submit(auto){
+    clearInterval(tick);
+    st.submittedAt = Date.now();
+    st.autoSubmitted = !!auto;
+    if(st.des.length){
+      st.phase = "selfgrade"; persist();
+      renderSelfGrade(); show("selfgrade");
+    } else {
+      st.phase = "results"; persist();
+      renderResults(true); show("results");
+    }
+  }
+
+  /* ============================================================
+     AUTOEVALUACIÓN (PARTE V)
+     ============================================================ */
+  function renderSelfGrade(){
+    var h = "";
+    if(st.autoSubmitted) h += '<div class="resume"><p>⏰ Se acabó el tiempo: el examen se entregó automáticamente.</p></div>';
+    st.des.forEach(function(di,k){
+      var D = DES[di], mine = (st.ans.des[k]||"").trim();
+      h += '<div class="sg"><h3>Pregunta de desarrollo '+(k+1)+'</h3><div style="font-size:.88rem;color:var(--text-dim)">'+D.q+'</div>'+
+           '<div class="lbl">TU RESPUESTA</div><div class="mine">'+(mine?esc(mine):'<i>Sin respuesta.</i>')+'</div>'+
+           '<div class="lbl">RESPUESTA MODELO</div><div class="model">'+D.model+'</div>'+
+           '<div class="lbl">RÚBRICA · MARCA LO QUE SÍ INCLUISTE</div>'+rubricHTML(k, !mine)+
+           '<div class="sg-total" id="sgt-'+k+'"></div></div>';
+    });
+    $("sgBody").innerHTML = h;
+    st.des.forEach(function(_,k){ updSg(k); });
+  }
+  $("sgBody").addEventListener("change", function(e){
+    var c = e.target; if(c.type!=="checkbox") return;
+    var k = +c.getAttribute("data-k"), r = +c.getAttribute("data-r");
+    st.self[k] = st.self[k] || [];
+    st.self[k][r] = c.checked;
+    updSg(k); persist();
+  });
+  function desPts(k){
+    var D = DES[st.des[k]], sel = st.self[k] || [], t = 0;
+    if(!(st.ans.des[k]||"").trim()) return 0;
+    D.rubric.forEach(function(r,ri){ if(sel[ri]) t += r[1]; });
+    return r1(t);
+  }
+  function updSg(k){ $("sgt-"+k).textContent = desPts(k)+" / 10 pts"; }
+  $("btnFinish").addEventListener("click", function(){
+    st.phase = "results"; persist();
+    renderResults(true); show("results");
+  });
+
+  /* ============================================================
+     CALIFICACIÓN Y RESULTADOS
+     ============================================================ */
+  function grade(){
+    var A = st.ans, rv = [], o = offs();
+    var parts = {I:0, II:0, III:0, IV:0, V:0};
+    st.vf.forEach(function(i,k){
+      var Q = VF[i], v = A.vf[k], ok = v===Q.a, pts = ok?2:0; parts.I += pts;
+      rv.push({n:k+1, cls:ok?"ok":"bad", pts:pts, max:2, q:Q.s, cat:Q.cat,
+        lines:["Tu respuesta: <b>"+(v==null?"—":v?"Verdadero":"Falso")+"</b>", ok?"":"Correcta: <b class='c-ok'>"+(Q.a?"Verdadero":"Falso")+"</b>"], exp:Q.e});
+    });
+    st.mc.forEach(function(m,k){
+      var Q = MC[m.i], v = A.mc[k], ok = v===0, pts = ok?2:0; parts.II += pts;
+      rv.push({n:o.mc+k+1, cls:ok?"ok":"bad", pts:pts, max:2, q:Q.q, cat:Q.cat,
+        lines:["Tu respuesta: <b>"+(v==null?"—":Q.o[v])+"</b>", ok?"":"Correcta: <b class='c-ok'>"+Q.o[0]+"</b>"], exp:Q.e});
+    });
+    if(st.pareo){
+      var P = PAREO[st.pareo.set], all = pareoAll();
+      st.pareo.terms.forEach(function(ti,k){
+        var v = A.pareo[k], ok = v===ti, pts = ok?2.5:0; parts.III += pts;
+        rv.push({n:o.pa+k+1, cls:ok?"ok":"bad", pts:pts, max:2.5, q:"Pareo: <b>"+P.pairs[ti][0]+"</b>", cat:P.cat,
+          lines:["Tu respuesta: <b>"+(v==null?"—":all[v])+"</b>", ok?"":"Correcta: <b class='c-ok'>"+P.pairs[ti][1]+"</b>"], exp:""});
+      });
+    }
+    st.ord.forEach(function(q,k){
+      var Q = ORD[q.i], N = Q.items.length, v = A.ord[k] || {}, good = ordGood(k);
+      var pts = r1(5*good/N); parts.IV += pts;
+      var mine = Q.items.map(function(it,ii){ return {it:it, p:v[ii]}; }).filter(function(x){ return x.p!=null; }).sort(function(a,b){ return a.p-b.p; }).map(function(x){ return x.p+". "+x.it; });
+      rv.push({n:o.ord+k+1, cls:good===N?"ok":good===0?"bad":"part", pts:pts, max:5, q:Q.q, cat:Q.cat,
+        lines:["Posiciones correctas: <b>"+good+" de "+N+"</b>", "Tu orden: "+(mine.length?mine.join(" · "):"—")],
+        exp:"Orden correcto: "+Q.items.map(function(it,ii){ return "<b>"+(ii+1)+".</b> "+it; }).join(" · ")});
+    });
+    st.des.forEach(function(di,k){
+      var pts = desPts(k); parts.V += pts;
+      rv.push({n:o.des+k+1, cls:pts>=10?"ok":pts===0?"bad":"part", pts:pts, max:10, q:DES[di].q, cat:DES[di].cat,
+        lines:["Autoevaluación con rúbrica"], exp:DES[di].model});
+    });
+    Object.keys(parts).forEach(function(p){ parts[p] = r1(parts[p]); });
+    var raw = r1(parts.I+parts.II+parts.III+parts.IV+parts.V);
+    var total = st.mode==="mini" ? Math.round(raw/20*100) : raw;
+    return {total:total, raw:raw, parts:parts, rv:rv};
+  }
+
+  function letter(s){ return s>=91?"A":s>=81?"B":s>=71?"C":s>=61?"D":"F"; }
+  var MSG = {A:"¡Excelente! Dominas el material.", B:"Muy bien. Repasa los detalles que fallaste.", C:"Bien, pero hay temas por reforzar.", D:"Aprobado por poco: repasa la guía.", F:"Necesitas repasar el material antes del parcial."};
+
+  function renderResults(addHist){
+    var g = grade(), L = letter(g.total), mini = st.mode==="mini";
+    $("rsWho").textContent = (st.name ? st.name.toUpperCase()+" · " : "") + (mini?"MINI SIMULACRO":"RESULTADO") + (st.everVerif?" · ✅ CON VERIFICACIÓN":"");
+    $("rsScore").innerHTML = g.total+"<small>/100</small>";
+    $("rsGrade").className = "grade g-"+L;
+    $("rsGrade").textContent = "Nota "+L;
+    var used = ((st.submittedAt||Date.now()) - st.startAt)/1000;
+    $("rsMeta").textContent = MSG[L]+(mini?" · "+g.raw+" de 20 pts":"")+" · Tiempo utilizado: "+fmt(used)+(st.minutes?" de "+st.minutes+":00":"")+(st.autoSubmitted?" · entregado por tiempo":"");
+
+    var defs = mini ? [["I. Verdadero o falso","I",10],["II. Selección múltiple","II",10]]
+                    : [["I. Verdadero o falso","I",20],["II. Selección múltiple","II",30],["III. Pareo","III",20],["IV. Ordenamiento","IV",10],["V. Desarrollo","V",20]];
+    $("rsBars").innerHTML = defs.map(function(d){
+      var v = g.parts[d[1]], pct = v/d[2]*100;
+      var col = pct>=81?"var(--accent)":pct>=61?"var(--amber)":"var(--red)";
+      return '<div class="bar-row"><div class="bar-top"><span>'+d[0]+'</span><b>'+v+' / '+d[2]+'</b></div><div class="bar"><i style="width:'+pct+'%;background:'+col+'"></i></div></div>';
+    }).join("");
+
+    renderReview(g.rv, "all");
+    $("rsFilters").onclick = function(e){
+      var b = e.target.closest(".fbtn"); if(!b) return;
+      Array.prototype.forEach.call(this.children, function(x){ x.classList.toggle("on", x===b); });
+      renderReview(g.rv, b.getAttribute("data-f"));
+    };
+
+    if(addHist && !st.saved){
+      var key = mini ? MINIH : HIST, h = load(key) || [];
+      h.unshift({d:Date.now(), s:g.total, g:L, v:!!st.everVerif});
+      save(key, h.slice(0,8));
+      st.saved = true; persist();
+    }
+  }
+
+  function renderReview(rv, f){
+    var list = rv.filter(function(r){ return f==="all" || r.cls===f; });
+    $("rsReview").innerHTML = list.length ? list.map(function(r){
+      var c = r.cls==="ok"?"c-ok":r.cls==="bad"?"c-bad":"c-part";
+      var icon = r.cls==="ok"?"✅":r.cls==="bad"?"❌":"⚠️";
+      return '<div class="rv '+r.cls+'"><div class="rv-top"><div class="rv-q"><b>'+r.n+'.</b> '+r.q+'</div><div class="rv-pts '+c+'">'+icon+' '+r.pts+'/'+r.max+'</div></div>'+
+        r.lines.filter(Boolean).map(function(l){ return '<div class="rv-line">'+l+'</div>'; }).join("")+
+        (r.exp?'<div class="rv-exp">💡 '+r.exp+'</div>':'')+(r.cls!=="ok"?links(r.cat):"")+'</div>';
+    }).join("") : '<p style="font-size:.86rem;color:var(--text-faint);padding:10px 0;">No hay preguntas en este filtro.</p>';
+  }
+
+  /* ============================================================
+     PORTADA: tipo, reanudar e historial
+     ============================================================ */
+  function setMode(m){
+    mode = m;
+    Array.prototype.forEach.call(document.querySelectorAll("#fType button"), function(b){
+      var on = b.getAttribute("data-m")===m;
+      b.classList.toggle("on", on); b.setAttribute("aria-pressed", on?"true":"false");
+    });
+    $("timeField").classList.toggle("hidden", m==="mini");
+    $("valFull").classList.toggle("hidden", m==="mini");
+    $("valMini").classList.toggle("hidden", m!=="mini");
+  }
+  $("fType").addEventListener("click", function(e){ var b = e.target.closest("button"); if(b) setMode(b.getAttribute("data-m")); });
+  $("fVerif").addEventListener("change", function(){ save(VERIF, this.checked); });
+
+  function histHTML(list){
+    return list.map(function(x){
+      var d = new Date(x.d);
+      return '<div class="hist-item"><span>'+d.toLocaleDateString("es-PA")+' · '+d.toLocaleTimeString("es-PA",{hour:"2-digit",minute:"2-digit"})+(x.v?' <span class="vtag">✅ con verificación</span>':'')+'</span><span><b>'+x.s+'</b> · <span class="grade g-'+x.g+'" style="margin:0;padding:2px 9px;font-size:.75rem;">'+x.g+'</span></span></div>';
+    }).join("");
+  }
+  function renderStart(){
+    var saved = load(STORE);
+    if(saved && saved.phase && saved.phase!=="results"){
+      var info;
+      if(saved.phase==="exam") info = (saved.mode==="mini"?"Mini simulacro. ":"Simulacro completo. ")+(saved.endAt ? (saved.endAt>Date.now() ? "Quedan "+fmt((saved.endAt-Date.now())/1000)+"." : "El tiempo ya terminó; se entregará al continuar.") : "Sin límite de tiempo.");
+      else info = "Falta autoevaluar la Parte V.";
+      $("resumeInfo").textContent = info;
+      $("resumeBox").classList.remove("hidden");
+    } else {
+      $("resumeBox").classList.add("hidden");
+    }
+    var h = load(HIST) || [], m = load(MINIH) || [];
+    $("histBox").style.display = (h.length || m.length) ? "block" : "none";
+    $("histList").innerHTML = (h.length?'<div class="lbl">📝 SIMULACRO COMPLETO</div>'+histHTML(h):"")+(m.length?'<div class="lbl">⚡ MINI SIMULACRO</div>'+histHTML(m):"");
+    $("fVerif").checked = load(VERIF)===true;
+  }
+
+  function enter(){
+    renderExam(); show("exam");
+    if(st.endAt && st.endAt<=Date.now()) submit(true); else startTimer();
+  }
+  $("btnStart").addEventListener("click", function(){ newAttempt(); enter(); });
+  $("btnResume").addEventListener("click", function(){
+    st = load(STORE); if(!st) return renderStart();
+    st.chk = st.chk || {}; st.log = st.log || []; st.mode = st.mode || "full";
+    if(st.phase==="exam") enter();
+    else if(st.phase==="selfgrade"){ renderSelfGrade(); show("selfgrade"); }
+  });
+  $("btnDiscard").addEventListener("click", function(){ del(STORE); renderStart(); });
+  $("btnRetry").addEventListener("click", function(){ del(STORE); st = null; renderStart(); show("start"); });
+
+  window.addEventListener("beforeunload", function(e){
+    if(st && st.phase==="exam"){ persist(); e.preventDefault(); e.returnValue = ""; }
+  });
+
+  setMode("full");
+  renderStart();
+})();
+</script>
+</body>
+</html>
