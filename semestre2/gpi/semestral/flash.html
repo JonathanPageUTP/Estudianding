@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+<title>Repaso GPI · Semestral</title>
+<style>
+:root{
+  --bg:#0a100c;
+  --bg-2:#0f1712;
+  --surface:#132019;
+  --surface-2:#182a20;
+  --edge:#22352b;
+  --text:#eaf2ec;
+  --text-dim:#8fa79a;
+  --text-faint:#5e7268;
+  --brand:#37b978;
+  --brand-dim:#245b3e;
+  --brand-glow:rgba(55,185,120,.18);
+  --gold:#e0a458;
+  --gold-dim:#4a3620;
+  --gold-glow:rgba(224,164,88,.16);
+  --danger:#d97a6b;
+  --radius-l:22px;
+  --radius-m:14px;
+  --radius-s:9px;
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-t: env(safe-area-inset-top, 0px);
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+html,body{height:100%;}
+body{
+  margin:0;
+  background:
+    radial-gradient(ellipse 900px 500px at 50% -10%, rgba(55,185,120,.14), transparent 60%),
+    var(--bg);
+  color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  display:flex;
+  flex-direction:column;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+.app{
+  width:100%;
+  max-width:460px;
+  margin:0 auto;
+  display:flex;
+  flex-direction:column;
+  min-height:100vh;
+  padding-top:var(--safe-t);
+}
+
+/* ---------- HEADER ---------- */
+header{
+  padding:18px 18px 10px;
+  flex-shrink:0;
+}
+.brand-row{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  margin-bottom:2px;
+}
+.brand-row h1{
+  font-size:1.32rem;
+  font-weight:800;
+  letter-spacing:-.02em;
+  margin:0;
+}
+.brand-row h1 em{
+  font-style:normal;
+  color:var(--brand);
+}
+.subtitle{
+  font-size:.76rem;
+  color:var(--text-faint);
+  margin:0 0 14px;
+}
+
+/* progress bar */
+.progress-wrap{
+  height:9px;
+  border-radius:99px;
+  background:var(--surface-2);
+  overflow:hidden;
+  border:1px solid var(--edge);
+  margin-bottom:12px;
+}
+.progress-fill{
+  height:100%;
+  border-radius:99px;
+  background:linear-gradient(90deg,var(--brand-dim),var(--brand));
+  transition:width .4s cubic-bezier(.4,0,.2,1);
+  width:0%;
+}
+
+.stats-row{
+  display:flex;
+  gap:8px;
+  font-size:.72rem;
+  color:var(--text-dim);
+  margin-bottom:14px;
+  flex-wrap:wrap;
+}
+.stat-pill{
+  display:flex;
+  align-items:center;
+  gap:5px;
+  background:var(--surface);
+  border:1px solid var(--edge);
+  padding:5px 10px;
+  border-radius:99px;
+  font-weight:600;
+}
+.stat-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;}
+.dot-learned{background:var(--brand);}
+.dot-hard{background:var(--gold);}
+.dot-new{background:var(--text-faint);}
+
+/* filter tabs */
+.tabs{
+  display:flex;
+  gap:8px;
+  overflow-x:auto;
+  padding-bottom:2px;
+  scrollbar-width:none;
+}
+.tabs::-webkit-scrollbar{display:none;}
+.tab{
+  flex-shrink:0;
+  padding:9px 15px;
+  border-radius:99px;
+  background:var(--surface);
+  border:1px solid var(--edge);
+  color:var(--text-dim);
+  font-size:.8rem;
+  font-weight:700;
+  cursor:pointer;
+}
+.tab.active{
+  background:var(--brand);
+  border-color:var(--brand);
+  color:#06140c;
+}
+
+/* ---------- CARD STAGE ---------- */
+main{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  padding:14px 18px 6px;
+  min-height:0;
+}
+.counter{
+  text-align:center;
+  font-size:.78rem;
+  font-weight:700;
+  color:var(--text-dim);
+  margin-bottom:12px;
+  letter-spacing:.02em;
+}
+.counter b{color:var(--text);}
+
+.stage{
+  flex:1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  perspective:1600px;
+  min-height:300px;
+  touch-action: pan-y;
+}
+.card3d{
+  position:relative;
+  width:100%;
+  max-width:400px;
+  height:min(56vh,420px);
+  min-height:280px;
+  cursor:pointer;
+}
+.card-inner{
+  position:relative;
+  width:100%;
+  height:100%;
+  transition:transform .55s cubic-bezier(.34,1.15,.4,1);
+  transform-style:preserve-3d;
+}
+.card3d.flipped .card-inner{transform:rotateY(180deg);}
+.face{
+  position:absolute;
+  inset:0;
+  border-radius:var(--radius-l);
+  backface-visibility:hidden;
+  -webkit-backface-visibility:hidden;
+  padding:26px 24px;
+  display:flex;
+  flex-direction:column;
+  border:1px solid var(--edge);
+  overflow-y:auto;
+}
+.face::-webkit-scrollbar{width:0;}
+.face-front{
+  background:linear-gradient(160deg,var(--surface-2),var(--surface));
+  justify-content:center;
+}
+.face-back{
+  background:linear-gradient(160deg,var(--surface),#0f1a14);
+  transform:rotateY(180deg);
+  justify-content:flex-start;
+}
+.face-tag{
+  position:absolute;
+  top:16px;
+  left:16px;
+  font-size:.62rem;
+  font-weight:800;
+  letter-spacing:.06em;
+  color:var(--brand);
+  background:var(--brand-glow);
+  padding:4px 9px;
+  border-radius:99px;
+}
+.face-status{
+  position:absolute;
+  top:16px;
+  right:16px;
+  font-size:1rem;
+}
+.cat-label{
+  font-size:.68rem;
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:.06em;
+  color:var(--text-faint);
+  margin-bottom:10px;
+}
+.face-front .q-text{
+  font-size:1.18rem;
+  font-weight:700;
+  line-height:1.42;
+  color:var(--text);
+}
+.tap-hint{
+  position:absolute;
+  bottom:16px;
+  left:0; right:0;
+  text-align:center;
+  font-size:.68rem;
+  color:var(--text-faint);
+  font-weight:600;
+}
+.face-back .a-label{
+  font-size:.68rem;
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:.06em;
+  color:var(--brand);
+  margin-bottom:8px;
+  margin-top:6px;
+}
+.face-back .a-text{
+  font-size:1.02rem;
+  line-height:1.5;
+  color:var(--text);
+  font-weight:500;
+}
+.a-text b, .a-text strong{color:var(--brand);}
+
+/* ---------- RATE BUTTONS (only visible when flipped) ---------- */
+.rate-row{
+  display:flex;
+  gap:10px;
+  padding:14px 18px 4px;
+  flex-shrink:0;
+  opacity:0;
+  transform:translateY(6px);
+  pointer-events:none;
+  transition:opacity .25s ease, transform .25s ease;
+}
+.rate-row.show{
+  opacity:1;
+  transform:translateY(0);
+  pointer-events:auto;
+}
+.rate-btn{
+  flex:1;
+  border:none;
+  border-radius:var(--radius-m);
+  padding:14px 8px;
+  font-size:.86rem;
+  font-weight:800;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  cursor:pointer;
+}
+.rate-hard{
+  background:var(--gold-dim);
+  color:var(--gold);
+  border:1px solid #5c451f;
+}
+.rate-hard.on{background:var(--gold);color:#2a1c08;}
+.rate-easy{
+  background:var(--brand-dim);
+  color:#a8f0c6;
+  border:1px solid #2a5c40;
+}
+.rate-easy.on{background:var(--brand);color:#06140c;}
+
+/* ---------- NAV CONTROLS ---------- */
+nav.controls{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:14px 18px calc(16px + var(--safe-b));
+  flex-shrink:0;
+}
+.nav-btn{
+  flex:1;
+  background:var(--surface);
+  border:1px solid var(--edge);
+  color:var(--text);
+  border-radius:var(--radius-m);
+  padding:15px 6px;
+  font-size:.92rem;
+  font-weight:700;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  cursor:pointer;
+}
+.nav-btn:active{background:var(--surface-2);}
+.nav-btn:disabled{opacity:.35;}
+.nav-btn.shuffle{
+  flex:0 0 54px;
+  font-size:1.15rem;
+  padding:15px 0;
+}
+.nav-btn.shuffle.on{
+  border-color:var(--brand);
+  color:var(--brand);
+  background:var(--brand-glow);
+}
+
+.empty-state{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:40px 30px;
+  color:var(--text-dim);
+  gap:10px;
+}
+.empty-state .emoji{font-size:2.4rem;}
+.empty-state p{margin:0;font-size:.9rem;line-height:1.5;}
+.empty-state button{
+  margin-top:8px;
+  background:var(--brand);
+  color:#06140c;
+  border:none;
+  padding:11px 20px;
+  border-radius:99px;
+  font-weight:800;
+  font-size:.82rem;
+  cursor:pointer;
+}
+
+@media (min-width:480px){
+  .app{max-width:420px; margin:0 auto; box-shadow:0 0 60px rgba(0,0,0,.4);}
+}
+
+/* ============================================================
+   MOBILE LAYOUT (teléfonos ≤ 560px, ej. S25 Ultra ~412px)
+   ============================================================ */
+@media (max-width:560px){
+  /* ocupar exactamente la pantalla visible (descontando la barra del navegador) */
+  body{min-height:100vh;min-height:100dvh;}
+  .app{height:100vh;height:100dvh;min-height:0;overflow:hidden;}
+
+  header{padding:12px 16px 6px;}
+  .brand-row h1{font-size:1.2rem;}
+  .subtitle{margin:0 0 10px;}
+  .progress-wrap{height:7px;margin-bottom:10px;}
+  .stats-row{gap:6px;margin-bottom:10px;font-size:.68rem;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;}
+  .stats-row::-webkit-scrollbar{display:none;}
+  .stat-pill{padding:4px 9px;white-space:nowrap;flex-shrink:0;}
+  .tab{padding:8px 14px;font-size:.78rem;}
+
+  main{padding:8px 16px 0;min-height:0;}
+  .counter{margin-bottom:8px;}
+
+  /* la tarjeta llena todo el espacio disponible */
+  .stage{min-height:0;align-items:stretch;}
+  .card3d{height:100%;max-width:none;min-height:240px;}
+  .face{padding:50px 20px 40px;}
+  .face-tag{top:14px;left:14px;max-width:calc(100% - 60px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .face-status{top:12px;right:14px;}
+  .face-front .q-text{font-size:1.15rem;}
+  .face-back{justify-content:flex-start;padding-bottom:20px;}
+  .face-back .a-label{margin-top:0;}
+  .face-back .a-text{font-size:.98rem;line-height:1.5;}
+  .tap-hint{bottom:14px;}
+
+  /* botones de valoración alineados con la tarjeta */
+  .rate-row{padding:10px 0 0;gap:8px;}
+  .rate-btn{padding:12px 6px;font-size:.82rem;}
+
+  nav.controls{padding:10px 16px calc(12px + var(--safe-b));gap:8px;}
+  .nav-btn{padding:13px 6px;font-size:.88rem;}
+  .nav-btn.shuffle{flex:0 0 50px;padding:13px 0;}
+}
+@media (max-width:560px) and (max-height:700px){
+  .subtitle{display:none;}
+  .face{padding-top:44px;}
+  .face-front .q-text{font-size:1.05rem;}
+}
+
+/* ---------- HERRAMIENTAS, RESPONSIVE Y ACCESIBILIDAD ---------- */
+body{font-size:clamp(15px, 1rem + 0.2vw, 18px);}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;}
+.tool{display:flex;align-items:center;gap:6px;background:var(--surface);border:1px solid var(--edge);border-radius:99px;padding:4px 6px 4px 12px;font-size:.74rem;font-weight:700;color:var(--text-dim);min-height:36px;}
+.tool select,.tool input{background:transparent;border:none;color:var(--text);font-size:16px;font-family:inherit;max-width:170px;padding:4px;}
+.tool select option{background:var(--surface);}
+.tool input[type=date]{color-scheme:dark;}
+.tbtn{cursor:pointer;padding:4px 12px;color:var(--text);}
+.kbd-hint{display:none;text-align:center;font-size:.7rem;color:var(--text-faint);margin:0 0 14px;}
+.tab:focus-visible,.nav-btn:focus-visible,.rate-btn:focus-visible,.tbtn:focus-visible,.card3d:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--brand);outline-offset:3px;}
+.face-back .face-status{font-size:.68rem;}
+@media (hover:hover){
+  .tab:hover,.nav-btn:hover,.tbtn:hover{border-color:var(--brand);}
+}
+@media (max-width:560px){
+  .tools{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-top:8px;}
+  .tools::-webkit-scrollbar{display:none;}
+  .tool{flex-shrink:0;}
+}
+@media (min-width:561px){
+  .app{max-width:720px;box-shadow:none;}
+  .card3d{max-width:640px;margin:0 auto;}
+  .rate-row,nav.controls{max-width:640px;width:100%;margin-left:auto;margin-right:auto;}
+}
+@media (min-width:1024px){
+  .app{max-width:1100px;}
+  header{max-width:760px;width:100%;margin:0 auto;}
+  .stage{min-height:0;}
+  .card3d{height:clamp(260px, calc(100vh - 400px), 460px);min-height:0;}
+  .face-front .q-text{font-size:1.35rem;}
+  .kbd-hint{display:block;}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important;}
+}
+
+/* ---------- TELÉFONO: todo en una pantalla, sin scroll ---------- */
+.tool-toggle{display:none;}
+@media (max-width:560px){
+  /* svh = alto visible con la barra del navegador mostrada: nunca queda nada por fuera */
+  html,body{height:100%;overflow:hidden;}
+  body{min-height:0 !important;}
+  .app{height:100vh;height:100svh;min-height:0;overflow:hidden;}
+  header{padding:10px 16px 4px;}
+  .brand-row{margin-bottom:6px;}
+  .subtitle{display:none;}
+  .progress-wrap{margin-bottom:8px;}
+  .stats-row{margin-bottom:8px;}
+  .tools{margin-top:8px;flex-wrap:wrap;overflow:visible;}
+  .tool-toggle{display:inline-flex;}
+  .tools:not(.open) .tool-more{display:none;}
+  .tools .tool:first-child{flex:1;min-width:0;}
+  .tools .tool:first-child select{max-width:none;flex:1;min-width:0;}
+  main{padding:6px 16px 0;}
+  .counter{margin-bottom:6px;}
+  .card3d{min-height:150px;}
+  .rate-row{padding-top:8px;}
+  nav.controls{padding:8px 16px calc(10px + var(--safe-b));}
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <header>
+    <div class="brand-row">
+      <h1>Repaso <em>GPI</em></h1>
+      <span style="font-size:.68rem;color:var(--text-faint);font-weight:700;">Semestral</span>
+    </div>
+    <p class="subtitle">Gerencia de Proyectos Informáticos · Semestral · Módulos 1, 2 y 3</p>
+
+    <div class="progress-wrap"><div class="progress-fill" id="progressFill"></div></div>
+
+    <div class="stats-row">
+      <span class="stat-pill"><span class="stat-dot dot-learned"></span>Aprendidas: <span id="statLearned">0</span></span>
+      <span class="stat-pill"><span class="stat-dot dot-hard"></span>Por repasar: <span id="statHard">0</span></span>
+      <span class="stat-pill"><span class="stat-dot dot-new"></span>Sin ver: <span id="statNew">0</span></span>
+    </div>
+
+    <div class="tabs" id="tabs" role="tablist">
+      <div class="tab active" data-filter="today" role="tab" tabindex="0" aria-selected="true">📅 Hoy</div>
+      <div class="tab" data-filter="all" role="tab" tabindex="0">Todas</div>
+      <div class="tab" data-filter="hard" role="tab" tabindex="0">Por repasar</div>
+      <div class="tab" data-filter="learned" role="tab" tabindex="0">Aprendidas</div>
+    </div>
+
+    <div class="tools" id="tools">
+      <label class="tool"><span>🗂️</span><select id="catSel" aria-label="Filtrar por tema"><option value="">Todos los temas</option></select></label>
+      <button class="tool tbtn tool-toggle" id="btnMore" type="button" aria-expanded="false" aria-controls="tools" aria-label="Más opciones: fecha del examen y exportar">⚙️</button>
+      <label class="tool tool-more" title="Fecha del examen: ninguna tarjeta se programa después del día anterior"><span>📅 Examen</span><input type="date" id="examDate"></label>
+      <button class="tool tbtn tool-more" id="btnAnki" type="button">⬇️ Exportar a Anki</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="counter" id="counter"><b>1</b> de 242</div>
+
+    <div class="stage" id="stage">
+      <div class="card3d" id="card3d" tabindex="0" role="button" aria-label="Tarjeta: toca o pulsa espacio para girar">
+        <div class="card-inner" id="cardInner">
+          <div class="face face-front">
+            <span class="face-tag" id="tagFront">Tema</span>
+            <span class="face-status" id="statusFront"></span>
+            <div class="q-text" id="qText">Cargando…</div>
+            <div class="tap-hint">Toca la tarjeta para ver la respuesta ↻</div>
+          </div>
+          <div class="face face-back">
+            <span class="face-tag" id="tagBack">Tema</span>
+            <span class="face-status" id="statusBack"></span>
+            <div class="a-label">Respuesta</div>
+            <div class="a-text" id="aText">…</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="rate-row" id="rateRow">
+      <button class="rate-btn rate-hard" id="btnHard">😅 Difícil / Repasar</button>
+      <button class="rate-btn rate-easy" id="btnEasy">✅ Aprendida</button>
+    </div>
+  </main>
+
+  <nav class="controls">
+    <button class="nav-btn" id="btnPrev">‹ Anterior</button>
+    <button class="nav-btn shuffle" id="btnShuffle" title="Mezclar">🔀</button>
+    <button class="nav-btn" id="btnNext">Siguiente ›</button>
+  </nav>
+  <p class="kbd-hint">Teclado: ← → navegar · espacio girar · 1 difícil · 2 aprendida</p>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ========================================================
+     242 FLASHCARDS — Fuentes: Mod1, Mod2, Mod3 + integradoras
+     (Módulos 1, 2 y 3 + integradoras), en su orden
+  ======================================================== */
+  var CARDS = [
+    {cat:"M1 · Fundamentos", q:"¿Qué es un proyecto según el PMBOK®?", a:"Un <b>esfuerzo temporal</b> que se emprende para crear un producto, servicio o resultado <b>único</b>.<br><br><i>Mnemotecnia:</i> piensa en las 3 iniciales <b>T-U-P</b>: Temporal, Único, Progresivo."},
+    {cat:"M1 · Fundamentos", q:"¿Qué significa que un proyecto sea \"temporal\"?", a:"Tiene un <b>inicio y un fin definidos</b>; concluye cuando se logran los objetivos (no es una actividad permanente)."},
+    {cat:"M1 · Fundamentos", q:"¿Qué significa que el resultado de un proyecto sea \"único\"?", a:"El resultado <b>no es repetitivo</b>: cada proyecto produce algo distinto a la operación rutinaria de la organización."},
+    {cat:"M1 · Fundamentos", q:"¿Qué es la \"elaboración progresiva\" de un proyecto?", a:"El proyecto se <b>detalla y refina</b> con mayor nivel de precisión a medida que avanza, en lugar de definirse todo desde el inicio."},
+    {cat:"M1 · Fundamentos", q:"¿Cuáles son los tres elementos de la Triple Restricción?", a:"<b>Alcance, Tiempo y Costo.</b><br><br><i>Analogía:</i> son como las patas de un banco de 3 patas — si acortas una, el banco (la calidad) se tambalea."},
+    {cat:"M1 · Fundamentos", q:"Si el alcance de un proyecto crece sin ajustar tiempo ni costo, ¿qué se sacrifica?", a:"La <b>calidad</b>: es el resultado del equilibrio entre alcance, tiempo y costo; forzar uno sin ajustar los otros la afecta."},
+    {cat:"M1 · Fundamentos", q:"¿Qué es el \"scope creep\"?", a:"El <b>crecimiento no controlado del alcance</b> de un proyecto, sin ajustar tiempo, costo o calidad en consecuencia."},
+    {cat:"M1 · Fundamentos", q:"¿Por qué los proyectos de TI son estratégicamente importantes?", a:"Porque habilitan la <b>transformación digital</b>, integran sistemas y datos del negocio, y son inversiones estratégicas con <b>alta incertidumbre</b>."},
+    {cat:"M1 · Éxito y fracaso", q:"Nombra tres factores típicos de ÉXITO en un proyecto.", a:"Objetivos y alcance bien definidos, apoyo de la alta dirección e involucramiento de los stakeholders (también: equipo competente y gestión activa de riesgos)."},
+    {cat:"M1 · Éxito y fracaso", q:"Nombra tres factores típicos de FRACASO en un proyecto.", a:"Requisitos ambiguos o cambiantes, estimaciones de tiempo/costo irreales y falta de patrocinio (también: comunicación deficiente y scope creep)."},
+    {cat:"M1 · Casos reales", q:"Healthcare.gov (EE. UU., 2013): ¿qué falló?", a:"El portal de seguros de salud <b>colapsó el primer día</b> por un plazo político inamovible, contratistas sin integrar y pruebas insuficientes. Un equipo pequeño lo estabilizó en ~2 meses priorizando y probando."},
+    {cat:"M1 · Casos reales", q:"Aeropuerto de Denver (años 90): ¿qué lección deja el sistema de equipaje?", a:"Un sistema automatizado demasiado ambicioso retrasó la apertura ~16 meses. <b>Lección:</b> dimensiona el alcance a lo viable y gestiona el riesgo desde el inicio."},
+    {cat:"M1 · Casos reales", q:"FBI Virtual Case File (2000–2005): ¿qué pasó?", a:"Se <b>canceló sin usarse</b> tras invertir más de US$170 millones, por requisitos que cambiaban constantemente y una gestión débil."},
+    {cat:"M1 · Casos reales", q:"e-Estonia (gobierno digital): ¿por qué fue un caso de ÉXITO?", a:"Digitalizó casi todos los servicios públicos con una <b>visión clara</b>, apoyo del Estado como patrocinador y <b>entregas incrementales</b> por etapas."},
+    {cat:"M1 · Guías internacionales", q:"¿Cuáles son las tres guías internacionales de referencia en gestión de proyectos?", a:"La <b>Guía del PMBOK®</b> (PMI), la norma <b>ISO 21500/21502</b> y el método <b>PRINCE2</b>."},
+    {cat:"M1 · Guías internacionales", q:"¿Qué es la Guía del PMBOK®?", a:"Conjunto de <b>buenas prácticas del PMI</b>, organizado por dominios y principios (7ª edición); es la base del enfoque predictivo, ágil e híbrido."},
+    {cat:"M1 · Guías internacionales", q:"¿Qué es la norma ISO 21500 / 21502?", a:"Una <b>norma internacional</b> con directrices para la dirección y gestión de proyectos; es un marco de referencia neutral y global."},
+    {cat:"M1 · Guías internacionales", q:"¿Qué es PRINCE2 y dónde se originó?", a:"Un <b>método estructurado por procesos y roles</b>, nacido en el <b>Reino Unido</b> para el sector público; hoy muy valorado en Europa y grandes proyectos."},
+    {cat:"M1 · Tradicional vs. Ágil", q:"Menciona dos rasgos del enfoque TRADICIONAL (predictivo).", a:"Planificación detallada por adelantado y fases secuenciales (cascada), con alcance fijo y cambios controlados."},
+    {cat:"M1 · Tradicional vs. Ágil", q:"Menciona dos rasgos del enfoque ÁGIL (adaptativo).", a:"Planificación iterativa e incremental en <b>sprints</b> cortos, con alcance flexible y entregas frecuentes de valor."},
+    {cat:"M1 · Tradicional vs. Ágil", q:"¿Para qué tipo de requisitos es ideal cada enfoque?", a:"El <b>tradicional</b> es ideal para requisitos <b>estables</b>; el <b>ágil</b> es ideal para requisitos <b>cambiantes</b>."},
+    {cat:"M1 · Organización", q:"¿Qué es una PMO y qué funciones cumple?", a:"<b>Project Management Office</b> (Oficina de Gestión de Proyectos): estandariza la metodología, gobierna el portafolio y da soporte a la dirección de proyectos."},
+    {cat:"M1 · Organización", q:"En una estructura FUNCIONAL, ¿qué autoridad tiene el director de proyecto?", a:"<b>Baja.</b> La autoridad está en los gerentes de área; el PM coordina pero comparte los recursos y tiene poco poder formal."},
+    {cat:"M1 · Organización", q:"En una estructura PROYECTIZADA, ¿qué autoridad tiene el director de proyecto?", a:"<b>Máxima.</b> La organización gira en torno a proyectos y el equipo reporta directamente al director de proyecto."},
+    {cat:"M1 · Organización", q:"¿Qué caracteriza a una estructura MATRICIAL (mixta)?", a:"La autoridad se <b>comparte</b> entre los gerentes de área y el director de proyecto; puede ser débil, equilibrada o fuerte."},
+    {cat:"M1 · Roles", q:"¿Cuál es el rol del Patrocinador (sponsor)?", a:"<b>Provee recursos y respaldo</b>; es quien autoriza el proyecto."},
+    {cat:"M1 · Roles", q:"¿Cuál es el rol del Director de Proyecto (PM)?", a:"<b>Planifica, ejecuta y controla</b> el proyecto; es responsable de cumplir alcance, tiempo y costo."},
+    {cat:"M1 · Roles", q:"¿Qué son los \"stakeholders\" o interesados?", a:"Personas o grupos que <b>afectan o son afectados</b> por el proyecto (ej. estudiantes, decano, TI y docentes en el ejemplo del portal de matrícula)."},
+    {cat:"M1 · Ciclo del proyecto", q:"¿Cuáles son las 5 fases del ciclo de vida del PROYECTO?", a:"<b>Inicio → Planificación → Ejecución → Monitoreo y Control → Cierre.</b><br><br><i>Mnemotecnia:</i> \"Inicia, Planea, Ejecuta, Mide, Cierra\" (IPEMC)."},
+    {cat:"M1 · Ciclo del proyecto", q:"¿Qué se produce en la fase de INICIO del proyecto?", a:"El <b>Acta de Constitución</b> (autorización, objetivos, interesados y restricciones); el esfuerzo es bajo."},
+    {cat:"M1 · Ciclo del proyecto", q:"¿Qué se hace en la fase de PLANIFICACIÓN?", a:"Se detalla el alcance, cronograma, costos, riesgos, calidad y comunicaciones — se generan la EDT, el Gantt y el presupuesto."},
+    {cat:"M1 · Ciclo del proyecto", q:"¿Qué caracteriza a la fase de EJECUCIÓN?", a:"Se construye el producto y se coordina al equipo; aquí se consume la <b>mayor parte del esfuerzo y del presupuesto</b>."},
+    {cat:"M1 · Ciclo del proyecto", q:"¿Cómo se relaciona el Monitoreo y Control con la Ejecución?", a:"Lo <b>acompaña de forma continua</b>: compara lo real contra lo planificado y gestiona los cambios necesarios."},
+    {cat:"M1 · Ciclo del proyecto", q:"¿Qué ocurre en la fase de CIERRE?", a:"Se entrega el producto, se documentan las <b>lecciones aprendidas</b> y se libera al equipo; el esfuerzo vuelve a ser bajo."},
+    {cat:"M1 · Proyecto vs. Producto", q:"¿Cuál es la diferencia esencial entre el ciclo de vida del PROYECTO y del PRODUCTO?", a:"El del <b>proyecto</b> es temporal (de inicio a cierre); el del <b>producto</b> abarca toda su vida útil, incluyendo operación y mantenimiento."},
+    {cat:"M1 · Proyecto vs. Producto", q:"¿Cuáles son las 5 etapas del ciclo de vida del PRODUCTO?", a:"<b>Desarrollo → Introducción → Crecimiento → Madurez → Declive/Retiro.</b>"},
+    {cat:"M1 · Proyecto vs. Producto", q:"En el ciclo de vida del producto, ¿en qué etapa \"ocurre\" el proyecto?", a:"En la etapa de <b>Desarrollo</b>: ahí se concibe y construye el producto."},
+    {cat:"M1 · Proyecto vs. Producto", q:"¿Cómo se relacionan un producto y sus proyectos a lo largo del tiempo?", a:"Un producto puede <b>contener varios proyectos</b> durante su vida: el que lo crea, y otros para mejorarlo, migrarlo o retirarlo."},
+    {cat:"M1 · Proyecto vs. Producto", q:"En el ejemplo de la app de banca móvil, ¿cuándo termina el proyecto?", a:"Cuando la app se <b>publica</b> y se acepta el entregable (la versión 1.0)."},
+    {cat:"M1 · Proyecto vs. Producto", q:"En el ejemplo de la app de banca móvil, ¿qué le pasa al producto después del proyecto?", a:"Sigue vivo por años: uso diario, mantenimiento, nuevas versiones y parches de seguridad. <b>Cada mejora es un nuevo proyecto.</b><br><br><i>Frase clave:</i> \"Un proyecto <b>crea</b> el producto; el producto <b>vive</b> mucho más allá del proyecto que lo originó.\""},
+    {cat:"M1 · Carrera profesional", q:"¿Qué hace un Analista/Coordinador de Proyectos y qué certificación lo refuerza?", a:"Da <b>seguimiento a tareas, cronograma y documentación</b>, apoyando al director de proyecto. Certificación asociada: <b>CAPM</b>."},
+    {cat:"M1 · Carrera profesional", q:"¿Qué hace un Scrum Master y qué certificaciones lo respaldan?", a:"<b>Facilita el marco ágil</b>, remueve obstáculos y protege al equipo. Certificaciones: <b>PSM</b> (Scrum.org) o <b>CSM</b> (Scrum Alliance)."},
+    {cat:"M1 · Carrera profesional", q:"¿Qué hace un Product Owner?", a:"<b>Prioriza el Product Backlog</b> y maximiza el valor del producto entregado al cliente."},
+    {cat:"M1 · Carrera profesional", q:"¿Cuál es la ruta de crecimiento TRADICIONAL sugerida?", a:"Estudiante → <b>CAPM</b> → experiencia (1–3 años) → <b>PMP</b> → PgMP / PfMP."},
+    {cat:"M1 · Carrera profesional", q:"¿Cuál es la ruta de crecimiento ÁGIL sugerida?", a:"Estudiante → <b>PSM I / CSM</b> → práctica Scrum → PSM II / A-CSM → PSPO / CSPO."},
+    {cat:"M1 · Certificaciones", q:"¿Qué es el PMI y qué guía publica?", a:"<b>Project Management Institute</b>: organización sin fines de lucro (EE. UU., 1969) que publica la Guía del PMBOK® y emite CAPM, PMP y PMI-ACP."},
+    {cat:"M1 · Certificaciones", q:"¿Qué es la certificación PMP y cuáles son sus requisitos?", a:"<b>Project Management Professional</b> (PMI), la más valorada del mercado. Requiere título + 36 meses de experiencia + 35 h de formación; vigencia 3 años (60 PDU)."},
+    {cat:"M1 · Certificaciones", q:"¿Qué es la certificación CAPM y para quién es ideal?", a:"<b>Certified Associate in Project Management</b> (PMI), nivel de entrada. Requiere secundaria + 23 h de formación; ideal para estudiantes sin experiencia."},
+    {cat:"M1 · Certificaciones", q:"¿Qué es PMI-ACP?", a:"<b>PMI Agile Certified Practitioner</b>: certificación ágil del PMI que requiere 21 h de formación ágil más experiencia en proyectos ágiles."},
+    {cat:"M1 · Certificaciones", q:"¿Qué diferencia a Scrum.org de Scrum Alliance en requisitos?", a:"<b>Scrum.org</b> (PSM/PSPO) <b>no exige curso obligatorio</b>; <b>Scrum Alliance</b> (CSM) exige un curso oficial presencial de 2 días."},
+    {cat:"M1 · Certificaciones", q:"¿Qué es PSM I y cuánto cuesta aproximadamente?", a:"<b>Professional Scrum Master I</b> (Scrum.org); examen ~$200; certificación <b>vitalicia</b>, no expira."},
+    {cat:"M1 · Certificaciones", q:"¿Qué es CSM y cuál es su costo aproximado?", a:"<b>Certified ScrumMaster</b> (Scrum Alliance); cuesta entre $1,000 y $1,400 (curso + examen); vigencia de 2 años."},
+    {cat:"M1 · Certificaciones", q:"¿Qué organización creó SAFe y para qué sirve?", a:"<b>Scaled Agile, Inc.</b> creó el framework SAFe® (Scaled Agile Framework), usado para aplicar agilidad en grandes organizaciones con muchos equipos."},
+    {cat:"M1 · Certificaciones", q:"¿Qué certificación ofrece Axelos/PeopleCert y dónde es más valorada?", a:"<b>PRINCE2</b> (Foundation y Practitioner); muy valorada en <b>Europa</b>, el sector público y grandes proyectos estructurados."},
+    {cat:"M1 · Certificaciones", q:"¿Qué certificación de Google es ideal para principiantes?", a:"El <b>Google Project Management Certificate</b>, en la plataforma Coursera; sin requisitos, se completa en menos de 6 meses."},
+    {cat:"M1 · Certificaciones", q:"¿Qué es CompTIA Project+ y qué la caracteriza?", a:"Certificación <b>vendor-neutral</b> de CompTIA, ideal para proyectos pequeños y equipos de TI; su vigencia es <b>vitalicia</b>."},
+    {cat:"M1 · Certificaciones", q:"¿Qué beneficio da la membresía anual de PMI (~$164/año)?", a:"Otorga el <b>precio de \"socio\"</b>, más económico, al presentar cualquiera de los exámenes de certificación del PMI."},
+    {cat:"M1 · Certificaciones", q:"Según la ruta recomendada, ¿por dónde debe empezar alguien SIN experiencia?", a:"Con el <b>Google PM Certificate</b> o la <b>CAPM</b>, para aprender los fundamentos antes de avanzar a certificaciones profesionales."},
+    {cat:"M1 · Glosario", q:"¿Qué es la matriz RACI?", a:"Herramienta de asignación de responsabilidades: <b>R</b>esponsable (ejecuta), <b>A</b>probador (rinde cuentas, solo uno), <b>C</b>onsultado e <b>I</b>nformado."},
+    {cat:"M1 · Glosario", q:"¿Qué es la EDT/WBS y cuál es su \"regla del 100%\"?", a:"<b>Estructura de Desglose del Trabajo</b> (Work Breakdown Structure): descompone el proyecto en entregables y paquetes de trabajo. La regla del 100% dice que debe incluir <b>todo</b> el trabajo, ni más ni menos."},
+    {cat:"M2 · Acta", q:"¿Cuáles son los 5 grupos de proceso?", a:"<b>Inicio · Planificación · Ejecución · Control · Cierre</b>.<br><br><i>Mnemotecnia:</i> \"<b>I</b>ngenieros <b>P</b>lanifican, <b>E</b>jecutan, <b>C</b>ontrolan y <b>C</b>ierran\"."},
+    {cat:"M2 · Acta", q:"¿Qué es el Acta de Constitución (Project Charter)?", a:"El documento que <b>autoriza formalmente</b> la existencia del proyecto y otorga al <b>director de proyecto</b> la autoridad para <b>asignar los recursos</b> de la organización. Se elabora en <b>Iniciación</b>."},
+    {cat:"M2 · Acta", q:"¿En qué se diferencia el Acta de los requerimientos?", a:"El Acta es de <b>alto nivel</b> (por qué existe, objetivos, patrocinador, director, estimaciones preliminares) y se hace en <b>Inicio</b>. Los requerimientos son el <b>detalle</b> (funcionales y no funcionales) y se recopilan en <b>Planificación</b>.<br><br><i>Frase:</i> el Acta autoriza y enmarca; los requerimientos detallan."},
+    {cat:"M2 · Acta", q:"¿Qué autoridad le otorga el Acta al director del proyecto?", a:"La autoridad para <b>asignar los recursos de la organización</b> al proyecto."},
+    {cat:"M2 · Acta", q:"¿Qué significa SMART?", a:"<b>S</b>pecific (específico) · <b>M</b>easurable (medible) · <b>A</b>chievable (alcanzable) · <b>R</b>elevant (relevante) · <b>T</b>ime-bound (con tiempo definido).<br><br><i>Ejemplo:</i> «Reducir en 40% el tiempo de matrícula antes del 30 de noviembre de 2026»."},
+    {cat:"M2 · Acta", q:"¿Cuál es la diferencia entre una restricción y un supuesto?", a:"<b>Restricción:</b> límite real (tiempo, costo, alcance, recursos, calidad, normativas).<br><b>Supuesto:</b> condición que se da por cierta <b>sin confirmar</b>; si falla, <b>se convierte en riesgo</b>."},
+    {cat:"M2 · Acta", q:"¿Cuáles son las 6 restricciones típicas desde el inicio?", a:"<b>Tiempo</b> (fecha tope) · <b>costo</b> (presupuesto aprobado) · <b>alcance</b> · <b>recursos</b> (personal y equipos) · <b>calidad</b> · <b>normativas</b> legales o técnicas.<br><br><i>Mnemotecnia:</i> TCA-RCN."},
+    {cat:"M2 · Acta", q:"Matriz poder/interés: ¿qué estrategia para cada cuadrante?", a:"Alto poder · alto interés → <b>gestionar de cerca</b>.<br>Alto poder · bajo interés → <b>mantener satisfechos</b>.<br>Bajo poder · alto interés → <b>mantener informados</b>.<br>Bajo poder · bajo interés → <b>monitorear</b> con esfuerzo mínimo."},
+    {cat:"M2 · Acta", q:"¿Cuáles son los 13 apartados de la plantilla del Acta?", a:"1 Información general · 2 Justificación · 3 Objetivos · 4 Descripción y alcance · 5 Entregables · 6 Interesados · 7 Requisitos de alto nivel · 8 Supuestos y restricciones · 9 Riesgos iniciales · 10 Presupuesto · 11 Cronograma/hitos · 12 Criterios de éxito · 13 Aprobaciones."},
+    {cat:"M2 · Acta", q:"Lab 2: ¿cuántos objetivos, interesados, restricciones y supuestos se piden como mínimo?", a:"Al menos <b>3 objetivos SMART</b>, <b>5 interesados</b> en la matriz poder/interés, <b>4 restricciones</b> y <b>3 supuestos</b>."},
+    {cat:"M2 · Acta", q:"¿Cuál es el caso de respaldo del Lab 2?", a:"Sistema web de <b>reserva y préstamo de libros</b> para la biblioteca de la UTP: presupuesto preliminar <b>B/. 12,000</b>, plazo <b>4 meses</b>, accesible desde el celular, con notificaciones de vencimiento."},
+    {cat:"M2 · Alcance y EDT", q:"¿Qué diferencia hay entre alcance del producto y alcance del proyecto?", a:"<b>Producto:</b> características y funciones (¿qué debe hacer el sistema?).<br><b>Proyecto:</b> todo el trabajo para entregarlo (¿qué hay que hacer para construirlo?).<br><br>La EDT descompone el alcance del <b>proyecto</b>."},
+    {cat:"M2 · Alcance y EDT", q:"¿Qué es el scope creep y cómo se previene?", a:"El <b>crecimiento silencioso del alcance</b>: «pequeños extras» sin ajustar tiempo ni presupuesto («ya que estamos, ¿le podrías agregar…?»). Se previene con <b>alcance escrito, exclusiones explícitas y control de cambios formal</b>."},
+    {cat:"M2 · Alcance y EDT", q:"¿Por qué es importante definir lo que NO incluye el alcance?", a:"Porque las <b>exclusiones</b> son tan importantes como las inclusiones: son la <b>defensa contra el scope creep</b>."},
+    {cat:"M2 · Alcance y EDT", q:"¿Cuáles son los niveles de la EDT?", a:"<b>N1</b> Proyecto → <b>N2</b> Entregables → <b>N3</b> Sub-entregables → <b>N4</b> Paquetes de trabajo (nivel más bajo)."},
+    {cat:"M2 · Alcance y EDT", q:"¿Qué es un paquete de trabajo?", a:"El <b>nivel más bajo</b> de la EDT: se puede <b>estimar en tiempo y costo</b> y <b>asignar a un responsable</b>. De cada paquete se derivan las actividades."},
+    {cat:"M2 · Alcance y EDT", q:"¿Qué dice la regla del 100%?", a:"La EDT incluye <b>TODO el trabajo</b> del proyecto, <b>ni más ni menos</b>. Los hijos suman exactamente el alcance del padre. Si algo no está en la EDT, no forma parte del proyecto."},
+    {cat:"M2 · Alcance y EDT", q:"¿Cómo se verifica la regla del 100%?", a:"Parándose en cualquier nodo y preguntando: <b>«si completo todos sus hijos, ¿el padre queda terminado?»</b> Si falta algo, se agrega; si sobra, no pertenece a esa rama."},
+    {cat:"M2 · Alcance y EDT", q:"¿Qué dice la regla 8/80?", a:"Un paquete de trabajo debería tomar entre <b>8 y 80 horas</b> (1 a 10 días). Menos = microgestión; más = no se puede estimar ni controlar.<br><br><i>Alterno:</i> ningún paquete más largo que un período de reporte."},
+    {cat:"M2 · Alcance y EDT", q:"¿La EDT se escribe con sustantivos o con verbos?", a:"Con <b>sustantivos</b> (resultados): «Modelo de base de datos», no «Diseñar la base de datos». Los verbos van en la <b>lista de actividades</b>."},
+    {cat:"M2 · Alcance y EDT", q:"¿Para qué sirve la codificación jerárquica (1, 1.1, 1.1.1)?", a:"Muestra a qué padre pertenece cada elemento y da <b>trazabilidad</b>: presupuesto → paquete → actividad → responsable. El número de segmentos indica el nivel (1.4.2 → nivel 3)."},
+    {cat:"M2 · Alcance y EDT", q:"¿Qué es la regla de la exclusión mutua?", a:"Un mismo trabajo <b>no debe aparecer en dos ramas</b> distintas, porque se contaría (y se pagaría) dos veces."},
+    {cat:"M2 · Alcance y EDT", q:"¿Cuál es la diferencia entre paquete de trabajo y actividad?", a:"<b>Paquete:</b> resultado (sustantivo), vive en la EDT, sirve para asignar responsable y estimar costo.<br><b>Actividad:</b> acción (verbo en infinitivo), vive en la lista y el cronograma, sirve para duración, secuencia y Gantt. De un paquete salen <b>2 a 5</b> actividades."},
+    {cat:"M2 · Alcance y EDT", q:"¿Cuál es la diferencia entre entregable e hito?", a:"<b>Entregable:</b> resultado verificable, <b>tiene duración</b> y criterio de aceptación (barra en el Gantt).<br><b>Hito:</b> punto de control que marca un logro, <b>duración cero</b> (rombo ◆)."},
+    {cat:"M2 · Alcance y EDT", q:"¿Por qué un hito no tiene duración?", a:"Porque <b>no representa trabajo</b>, sino el <b>instante</b> en que un trabajo terminó. No consume recursos ni presupuesto."},
+    {cat:"M2 · Alcance y EDT", q:"En la columna «Tipo» de la EDT, ¿cuándo un elemento es entregable y cuándo paquete de trabajo?", a:"Si <b>tiene hijos</b> → <b>entregable</b>. Si <b>no tiene hijos</b> → <b>paquete de trabajo</b>."},
+    {cat:"M2 · Alcance y EDT", q:"Lab 3: ¿cuáles son los mínimos de la EDT?", a:"<b>3 niveles</b>, <b>8 paquetes de trabajo</b>, <b>12 actividades</b> derivadas y <b>3 hitos</b>, todo codificado."},
+    {cat:"M2 · Alcance y EDT", q:"¿Cuáles son los 5 errores que más bajan la nota en el Lab 3?", a:"1 Poner <b>actividades en la EDT</b> · 2 Olvidar la <b>rama de gestión</b> · 3 Ponerle <b>duración al hito</b> · 4 Actividades <b>sin código EDT</b> válido · 5 EDT de <b>dos niveles</b>."},
+    {cat:"M2 · Cronograma", q:"¿Cuáles son los 6 procesos de la Gestión del Cronograma?", a:"1 Definir actividades · 2 Secuenciar · 3 Estimar recursos · 4 Estimar duraciones · 5 Desarrollar el cronograma · 6 Controlar."},
+    {cat:"M2 · Cronograma", q:"¿Cuáles son los 4 tipos de recurso que pide el Lab 4?", a:"<b>Humano</b>, <b>hardware</b>, <b>software</b> y <b>comunicación</b>.<br><br><i>Mnemotecnia:</i> \"<b>H</b>umanos con <b>H</b>ardware y <b>S</b>oftware se <b>C</b>omunican\"."},
+    {cat:"M2 · Cronograma", q:"¿Qué es la sobreasignación y cómo se corrige?", a:"Una persona asignada a más trabajo del que cabe en su jornada (el «desarrollador al 180 %»). Se corrige con <b>nivelación</b> (corre actividades; el proyecto puede alargarse) o <b>equilibrado</b> (solo usa la holgura; no mueve la fecha final)."},
+    {cat:"M2 · Cronograma", q:"¿Cuáles son los 4 tipos de dependencia lógica?", a:"<b>FC</b> Fin→Comienzo (la más usada) · <b>CC</b> Comienzo→Comienzo · <b>FF</b> Fin→Fin · <b>CF</b> Comienzo→Fin (rarísima)."},
+    {cat:"M2 · Cronograma", q:"Da un ejemplo de dependencia Comienzo→Fin (CF).", a:"<b>El sistema viejo se apaga cuando el nuevo arranca</b>: B no puede terminar hasta que A empiece."},
+    {cat:"M2 · Cronograma", q:"¿Qué son el adelanto (lead) y el retraso (lag)?", a:"<b>Lag (+):</b> espera obligatoria («capacitar 3 días después de desplegar» → FC + 3 d).<br><b>Lead (−):</b> la sucesora se solapa («probar cuando falte 20 % del desarrollo» → FC − 2 d). El lead acelera pero introduce riesgo de <b>retrabajo</b>."},
+    {cat:"M2 · Cronograma", q:"Dependencia obligatoria vs. discrecional", a:"<b>Obligatoria (dura):</b> impuesta por la naturaleza del trabajo (no se prueba un módulo que no existe).<br><b>Discrecional (blanda):</b> decisión del equipo; se puede cambiar y es donde se gana tiempo al comprimir."},
+    {cat:"M2 · Cronograma", q:"Dependencia externa vs. interna", a:"<b>Externa:</b> depende de algo fuera del proyecto; no la controlas (esperar el servidor del proveedor).<br><b>Interna:</b> entre actividades del proyecto; el equipo la controla."},
+    {cat:"M2 · Cronograma", q:"¿Cuáles son las 4 técnicas para estimar duraciones?", a:"<b>Analogía</b> (proyecto parecido) · <b>paramétrica</b> (cantidad × rendimiento) · <b>juicio de expertos</b> · <b>tres valores (PERT)</b>."},
+    {cat:"M2 · Cronograma", q:"¿Cuál es la fórmula PERT?", a:"<b>tₑ = (O + 4M + P) ÷ 6</b><br>O = optimista · M = más probable · P = pesimista."},
+    {cat:"M2 · Cronograma", q:"PERT: O = 4, M = 6, P = 14. ¿Cuál es la duración esperada?", a:"(4 + 24 + 14) ÷ 6 = 42 ÷ 6 = <b>7 días</b>. El pesimista empuja la estimación por encima de M."},
+    {cat:"M2 · Cronograma", q:"¿Qué es el planning poker y qué sesgo evita?", a:"Variante ágil del juicio de expertos: cada uno escribe su estimación <b>en secreto</b> y se revelan a la vez. Evita el <b>sesgo de anclaje</b>."},
+    {cat:"M2 · Cronograma", q:"¿Cuál es la diferencia entre duración y esfuerzo?", a:"<b>Esfuerzo:</b> horas-persona (40 h). <b>Duración:</b> tiempo de calendario (40 h entre 2 personas ≈ 3 días). En el Gantt va la <b>duración</b>; el esfuerzo se usa para el <b>costo</b>."},
+    {cat:"M2 · Cronograma", q:"¿Qué dice la ley de Parkinson?", a:"«El trabajo se <b>expande hasta llenar el tiempo disponible</b> para completarlo» (C. Northcote Parkinson, The Economist, 1955). Por eso el colchón escondido en cada actividad se consume."},
+    {cat:"M2 · Cronograma", q:"¿Qué se recomienda en lugar de poner colchón en cada actividad?", a:"Estimar con honestidad y, si hace falta, una <b>reserva de contingencia explícita y separada</b> al final, gestionada por el director: la <b>cadena crítica de Eliyahu Goldratt</b> (un solo buffer de proyecto)."},
+    {cat:"M2 · Cronograma", q:"¿Qué dice la ley de Hofstadter?", a:"«<b>Siempre toma más tiempo del que esperas</b>, incluso contando con la ley de Hofstadter». Es el contrapeso de Parkinson: en software se falla más por subestimar."},
+    {cat:"M2 · Cronograma", q:"¿Qué muestra y qué NO muestra el Diagrama de Gantt?", a:"<b>Muestra:</b> cuándo ocurre cada actividad, solapes, avance real vs. plan, hitos.<br><b>No muestra:</b> las dependencias (implícitas), por qué una actividad está ahí ni la carga de cada persona.<br>Lo inventó <b>Henry Gantt hacia 1910</b>."},
+    {cat:"M2 · Cronograma", q:"¿Qué es la línea base (baseline) del cronograma?", a:"El cronograma aprobado y <b>congelado</b>: la foto contra la que se mide el avance. Con cambios aprobados se re-planifica, pero la original se conserva."},
+    {cat:"M2 · Cronograma", q:"¿Qué es la ruta crítica?", a:"La <b>secuencia de actividades más larga</b>; determina la <b>duración mínima</b> del proyecto. Sus actividades tienen <b>holgura cero</b>: cualquier retraso retrasa todo el proyecto."},
+    {cat:"M2 · Cronograma", q:"¿Cómo se calcula la holgura total?", a:"<b>Holgura = Inicio más tardío − Inicio más temprano</b> (= Fin tardío − Fin temprano)."},
+    {cat:"M2 · Cronograma", q:"Holgura total vs. holgura libre", a:"<b>Total:</b> retraso posible sin mover la <b>fecha final del proyecto</b>.<br><b>Libre:</b> retraso posible sin afectar el <b>inicio temprano de la siguiente</b>. Siempre libre ≤ total."},
+    {cat:"M2 · Cronograma", q:"Pasada hacia adelante y hacia atrás: ¿mayor o menor?", a:"<b>Adelante:</b> IT = el <b>mayor</b> FT de las predecesoras; FT = IT + duración.<br><b>Atrás:</b> FT tardío = el <b>menor</b> IT tardío de las sucesoras; IT tardío = FT tardío − duración."},
+    {cat:"M2 · Cronograma", q:"Portal de matrícula: ¿cuál es la ruta crítica y cuánto dura?", a:"<b>A → B → D → E → F = 28 días</b> (Requisitos 5, Diseño 6, Desarrollo 10, Pruebas 5, Despliegue 2). El camino A → C → D → E → F suma 26 días."},
+    {cat:"M2 · Cronograma", q:"Portal: ¿cuánta holgura tiene C (Base de datos) y qué pasa si se retrasa 3 días?", a:"Holgura <b>2 días</b> (7 − 5). Con 2 días de retraso hay <b>dos rutas críticas</b>; con 3 días el proyecto pasa a <b>29 días</b> y la ruta crítica pasa por C."},
+    {cat:"M2 · Cronograma", q:"Crashing vs. fast tracking", a:"<b>Crashing (intensificación):</b> agregar recursos a actividades críticas → cuesta <b>dinero</b>.<br><b>Fast tracking (ejecución rápida):</b> solapar actividades en secuencia → cuesta <b>riesgo</b> de retrabajo; solo con dependencias discrecionales.<br>Ambas <b>solo sobre la ruta crítica</b>."},
+    {cat:"M2 · Cronograma", q:"¿Qué dice la ley de Brooks?", a:"«<b>Añadir gente a un proyecto de software atrasado lo atrasa todavía más</b>» (Fred Brooks, The Mythical Man-Month, 1975). Límite del crashing: rendimientos decrecientes."},
+    {cat:"M2 · Cronograma", q:"Además de crashing y fast tracking, ¿qué otra salida hay para no llegar a la fecha?", a:"<b>Negociar el alcance</b>: qué entregables pasan a la siguiente fase. La más honesta y la única que no cuesta dinero ni calidad."},
+    {cat:"M2 · Cronograma", q:"Planificador Gantt: ¿qué columnas reconoce al importar?", a:"<b>nombre, inicio, fin</b> (o <b>duracion</b> en días), <b>fase, responsable, avance, hito, depende</b>. Fechas 2026-10-05 o 05/10/2026. Las flechas rojas señalan dependencias que no se cumplen; hay que <b>descargar el CSV</b> porque el trabajo vive en el navegador."},
+    {cat:"M2 · RACI y costos", q:"¿Qué significan las letras R, A, C, I?", a:"<b>R</b> Responsible · Responsable (ejecuta; puede haber varios)<br><b>A</b> Accountable · Aprobador (rinde cuentas; uno solo)<br><b>C</b> Consulted · Consultado (antes, doble vía)<br><b>I</b> Informed · Informado (después, una vía)"},
+    {cat:"M2 · RACI y costos", q:"¿Cuáles son las 4 reglas de oro de la RACI?", a:"1 <b>Exactamente una A</b> por fila · 2 <b>Al menos una R</b> por fila · 3 <b>Roles, no nombres</b> · 4 <b>Pocas C, las I necesarias</b>."},
+    {cat:"M2 · RACI y costos", q:"¿Cuál es la diferencia real entre C e I?", a:"No es de importancia sino de <b>momento y dirección</b>: al consultado se le escucha <b>antes</b> y puede cambiar la decisión; al informado se le cuenta <b>después</b>."},
+    {cat:"M2 · RACI y costos", q:"RASCI, RACI-VS y DACI: ¿qué agrega cada una?", a:"<b>RASCI:</b> S = Support. <b>RACI-VS:</b> V = Verifies, S = Signs (entornos regulados). <b>DACI:</b> Driver, Approver, Contributors, Informed (para decisiones)."},
+    {cat:"M2 · RACI y costos", q:"¿Qué es la tarifa cargada y cuánto se suma aprox. en Panamá?", a:"Lo que una persona le cuesta realmente a la empresa: salario + cargas patronales y prestaciones ≈ <b>32 %</b> (CSS 12.25 · seguro educativo 1.50 · riesgos ≈1.05 · décimo 8.33 · vacaciones 9.09)."},
+    {cat:"M2 · RACI y costos", q:"Calcula la tarifa cargada de un desarrollador con salario B/.1,800.", a:"1,800 × 1.32 = <b>B/.2,376</b> al mes · ÷ 173 h ≈ <b>B/.13.7 → B/.14 por hora</b>."},
+    {cat:"M2 · RACI y costos", q:"¿Cuáles son las 4 técnicas de estimación de costos?", a:"<b>Análoga (top-down)</b> · <b>paramétrica</b> · <b>ascendente (bottom-up)</b>, la más precisa · <b>tres valores</b> (O + 4M + P) ÷ 6."},
+    {cat:"M2 · RACI y costos", q:"¿Qué rango tiene una estimación ROM y una definitiva?", a:"<b>ROM</b> (orden de magnitud, con el Acta): <b>−25 % a +75 %</b>.<br><b>Definitiva</b> (con EDT y cronograma): <b>−5 % a +10 %</b>."},
+    {cat:"M2 · RACI y costos", q:"Reserva de contingencia vs. reserva de gestión", a:"<b>Contingencia:</b> riesgos identificados («desconocidos conocidos»), <b>dentro</b> de la línea base, la usa el director.<br><b>Gestión:</b> imprevistos («desconocidos desconocidos»), <b>fuera</b> de la línea base, la autoriza el patrocinador vía control de cambios."},
+    {cat:"M2 · RACI y costos", q:"Portal: ¿cuáles son los tres pisos del presupuesto?", a:"Actividades <b>B/.7,068</b> + contingencia 700 = línea base <b>B/.7,768</b> + reserva de gestión 388 = presupuesto <b>B/.8,156</b>."},
+    {cat:"M2 · RACI y costos", q:"¿Por qué Desarrollo dura 10 días pero cuesta 160 horas?", a:"Porque son <b>2 desarrolladores × 10 días × 8 h</b>: el costo sale del <b>esfuerzo</b>, no de la duración."},
+    {cat:"M2 · Riesgos y calidad", q:"¿Qué es un riesgo según el PMBOK?", a:"Un evento o condición <b>incierta</b> que, si ocurre, tiene un <b>efecto positivo o negativo</b> sobre al menos un objetivo (alcance, tiempo, costo o calidad)."},
+    {cat:"M2 · Riesgos y calidad", q:"¿Cómo se redacta correctamente un riesgo?", a:"«Debido a <b>&lt;causa&gt;</b>, puede ocurrir <b>&lt;evento incierto&gt;</b>, lo que provocaría <b>&lt;efecto sobre un objetivo&gt;</b>.» Si no tiene «puede», probablemente es un problema o una causa."},
+    {cat:"M2 · Riesgos y calidad", q:"¿Cómo se clasifica el nivel de un riesgo con P × I?", a:"<b>Bajo 1–6</b> (aceptar/monitorear) · <b>Medio 8–12</b> (mitigar, con dueño y disparador) · <b>Alto 15–25</b> (respuesta inmediata, se reporta al patrocinador)."},
+    {cat:"M2 · Riesgos y calidad", q:"¿Cuáles son las estrategias para amenazas y para oportunidades?", a:"<b>Amenazas:</b> evitar, mitigar, transferir, aceptar, escalar.<br><b>Oportunidades:</b> explotar, mejorar, compartir, aceptar/escalar."},
+    {cat:"M2 · Riesgos y calidad", q:"Calidad vs. grado", a:"<b>Grado:</b> categoría o cantidad de funciones. <b>Calidad:</b> si lo que tiene funciona bien. Grado alto con calidad baja es <b>siempre un problema</b>; el cliente decide el grado, la calidad no se negocia."},
+    {cat:"M2 · Riesgos y calidad", q:"Aseguramiento (QA) vs. control de calidad (QC)", a:"<b>QA:</b> se enfoca en el <b>proceso</b> y <b>previene</b> (revisiones de código, estándares).<br><b>QC:</b> se enfoca en el <b>producto</b> y <b>detecta</b> (ejecutar casos de prueba, registrar defectos)."},
+    {cat:"M2 · Riesgos y calidad", q:"Riesgo vs. problema vs. supuesto", a:"<b>Riesgo</b>: puede ocurrir, aún no ocurre (se gestiona antes). <b>Problema</b>: ya ocurrió (registro de incidencias). <b>Supuesto</b>: algo que se da por cierto sin confirmarlo; cada supuesto es un riesgo escondido."},
+    {cat:"M2 · Riesgos y calidad", q:"¿Cuáles son los 7 procesos de la gestión de riesgos?", a:"Planificar → Identificar → Análisis <b>cualitativo</b> → Análisis <b>cuantitativo</b> → Planificar respuestas → Implementar respuestas → Monitorear."},
+    {cat:"M2 · Riesgos y calidad", q:"¿Qué es el VME y cómo se calcula?", a:"<b>Valor monetario esperado</b> = probabilidad × impacto en dinero. Ej.: 30 % × B/.1,200 = <b>B/.360</b>. La suma de VME de los riesgos identificados da la <b>reserva de contingencia</b> (Portal: 360 + 240 + 100 = B/.700)."},
+    {cat:"M2 · Riesgos y calidad", q:"Riesgo más alto del Portal y su respuesta", a:"<b>R1</b>: saturación del servidor el día de matrícula. P = 4 × I = 5 = <b>20 (alto)</b>. Estrategia: <b>mitigar</b> con pruebas de carga y matrícula escalonada."},
+    {cat:"M2 · Riesgos y calidad", q:"¿Qué es un disparador (trigger)?", a:"Una <b>señal de alerta</b> de que el riesgo está por ocurrir. Ej. R2: «al final de la semana 1 no tenemos credenciales de la pasarela». Al cumplirse, el dueño activa el plan de contingencia."},
+    {cat:"M2 · Riesgos y calidad", q:"Riesgo residual vs. riesgo secundario", a:"<b>Residual</b>: lo que queda del riesgo después de responder (R1 baja de 20 a 10). <b>Secundario</b>: un riesgo <b>nuevo</b> creado por la propia respuesta."},
+    {cat:"M2 · Riesgos y calidad", q:"Plan de contingencia vs. plan de respaldo (fallback)", a:"El de <b>contingencia</b> se ejecuta cuando se cumple el disparador. Si no funciona, se pasa al de <b>respaldo</b>."},
+    {cat:"M2 · Riesgos y calidad", q:"¿Cuándo se usa «escalar» como respuesta?", a:"Cuando el riesgo está <b>fuera del alcance o la autoridad</b> del director; se pasa a quien corresponde (p. ej., un cambio en la normativa nacional de pagos)."},
+    {cat:"M2 · Riesgos y calidad", q:"¿Qué técnicas sirven para identificar riesgos?", a:"Lluvia de ideas, revisión de <b>supuestos</b> del Acta, listas de verificación y lecciones aprendidas, juicio de expertos, <b>FODA</b>, recorrer la EDT y el cronograma."},
+    {cat:"M2 · Riesgos y calidad", q:"Costo de conformidad vs. de no conformidad", a:"<b>Conformidad</b> (para que salga bien): prevención y evaluación. <b>No conformidad</b> (porque salió mal): fallas internas (retrabajo) y externas (soporte, parches, reclamos). Un defecto cuesta ~×1 en requisitos y ~×100 en producción."},
+    {cat:"M2 · Riesgos y calidad", q:"¿Para qué sirven Pareto e Ishikawa?", a:"<b>Pareto</b>: ver qué pocas causas concentran la mayoría de defectos (80/20: Formularios, Pagos y Horarios = 36 de 45). <b>Ishikawa</b> (espina de pescado): agrupar las posibles causas de un efecto."},
+    {cat:"M2 · Riesgos y calidad", q:"¿Qué estándar de calidad aplica a qué?", a:"<b>ISO 9001</b>: gestión de calidad de la organización. <b>ISO/IEC 25010</b>: calidad del producto de software. <b>ISO 21500/21502</b>: dirección de proyectos."},
+    {cat:"M2 · Riesgos y calidad", q:"¿Qué es una métrica de calidad? Da un ejemplo", a:"Dice <b>qué</b> se mide, <b>cómo</b> y el <b>umbral</b> aceptable. Ej.: tiempo de respuesta con 500 usuarios ≤ <b>2 s</b>; disponibilidad ≥ 99.5 %; cobertura de pruebas ≥ 70 %."},
+    {cat:"M2 · Cierre", q:"¿Qué define el plan de comunicaciones?", a:"<b>Quién</b> recibe <b>qué</b> información, <b>cuándo</b> y por <b>qué medio</b>."},
+    {cat:"M2 · Cierre", q:"¿Qué es monitorear y controlar?", a:"Comparar lo <b>planificado vs. lo real</b> (contra la línea base) y aplicar <b>acciones correctivas</b>. Acompaña a la ejecución de forma continua."},
+    {cat:"M2 · Cierre", q:"¿Qué se hace en el cierre del proyecto?", a:"Verificar entregables contra criterios → <b>aceptación formal</b> del cliente → liberar recursos y contratos → documentar <b>lecciones aprendidas</b> y archivar en el histórico."},
+    {cat:"M2 · Cierre", q:"¿Para qué sirve el histórico de proyectos?", a:"Es un <b>activo de la organización</b>: plantillas, datos reales y lecciones que se reutilizan (p. ej., para la estimación <b>análoga</b> del próximo proyecto)."},
+    {cat:"M3 · Ágil", q:"¿Qué es la gestión ágil?", a:"Un enfoque <b>iterativo e incremental</b> que entrega valor de forma <b>temprana y continua</b>, respondiendo al cambio en lugar de seguir un plan rígido."},
+    {cat:"M3 · Ágil", q:"¿Cuándo se firmó el Manifiesto Ágil y cuántos lo firmaron?", a:"En <b>2001</b>, por <b>17 profesionales</b>."},
+    {cat:"M3 · Ágil", q:"¿Qué significa que lo ágil es adaptativo?", a:"Que <b>responde al cambio</b>."},
+    {cat:"M3 · Ágil", q:"¿Qué significa que lo ágil es colaborativo?", a:"Que trabaja con <b>equipos autoorganizados</b>."},
+    {cat:"M3 · Ágil", q:"¿Cómo se logra el valor temprano en ágil?", a:"Con <b>entregas frecuentes</b>."},
+    {cat:"M3 · Ágil", q:"¿Cuáles son las 4 características de la gestión ágil del módulo?", a:"<b>O</b>rigen (2001) · <b>A</b>daptativo · <b>C</b>olaborativo · <b>V</b>alor temprano.<br><br><i>Mnemotecnia:</i> «Otra Agilidad Con Valor»."},
+    {cat:"M3 · Manifiesto", q:"¿Cuántos valores y cuántos principios tiene el Manifiesto Ágil?", a:"<b>4 valores</b> y <b>12 principios</b>."},
+    {cat:"M3 · Manifiesto", q:"Primer valor del Manifiesto: «Individuos e interacciones» sobre…", a:"…<b>procesos y herramientas</b>."},
+    {cat:"M3 · Manifiesto", q:"Segundo valor: «Software funcionando» sobre…", a:"…<b>documentación extensiva</b>."},
+    {cat:"M3 · Manifiesto", q:"Tercer valor: «Colaboración con el cliente» sobre…", a:"…<b>negociación contractual</b>."},
+    {cat:"M3 · Manifiesto", q:"Cuarto valor: «Respuesta ante el cambio» sobre…", a:"…<b>seguir un plan</b>."},
+    {cat:"M3 · Manifiesto", q:"Di los 4 valores del Manifiesto (lado izquierdo).", a:"<b>I</b>ndividuos e interacciones · <b>S</b>oftware funcionando · <b>C</b>olaboración con el cliente · <b>R</b>espuesta ante el cambio.<br><br><i>Mnemotecnia:</i> «Individuos Siempre Colaboran Rápido»."},
+    {cat:"M3 · Manifiesto", q:"¿Los elementos de la derecha del Manifiesto no tienen valor?", a:"Sí lo tienen: <b>se valoran los de la derecha, pero se valoran más los de la izquierda</b>."},
+    {cat:"M3 · Manifiesto", q:"¿Qué ideas de los 12 principios menciona el módulo?", a:"Valor temprano · bienvenido el cambio · entregas frecuentes · sostenibilidad · mejora continua."},
+    {cat:"M3 · Ciclo y eventos", q:"¿Cuáles son los 4 pasos del ciclo de vida iterativo e incremental?", a:"<b>Backlog → Sprint → Incremento → Retro</b>, y el ciclo se repite ↻."},
+    {cat:"M3 · Ciclo y eventos", q:"¿Qué produce cada iteración?", a:"Un <b>incremento potencialmente entregable</b>."},
+    {cat:"M3 · Ciclo y eventos", q:"¿Qué es un time-box?", a:"Una <b>duración máxima fija</b>. Todos los eventos de Scrum la tienen."},
+    {cat:"M3 · Ciclo y eventos", q:"¿Cuánto dura un Sprint?", a:"De <b>1 a 4 semanas</b>, y se repite."},
+    {cat:"M3 · Ciclo y eventos", q:"¿Qué se hace en el Sprint Planning y cuál es su time-box?", a:"El equipo planifica el Sprint: <b>qué</b> se hará (objetivo) y <b>cómo</b>. Hasta <b>8 h</b> para un Sprint de 1 mes."},
+    {cat:"M3 · Ciclo y eventos", q:"¿Qué es el Daily Scrum y cuánto dura?", a:"Reunión diaria de <b>15 minutos</b>: el equipo se sincroniza y detecta impedimentos. La facilita el equipo; <b>no es un reporte al jefe</b>."},
+    {cat:"M3 · Ciclo y eventos", q:"¿Qué pasa durante el Trabajo del Sprint?", a:"Durante el Sprint (1–4 semanas) el equipo construye el <b>incremento</b> según el <b>Sprint Backlog</b>."},
+    {cat:"M3 · Ciclo y eventos", q:"¿Qué se hace en la Sprint Review y cuál es su time-box?", a:"Se <b>muestra el incremento</b> a los interesados y se recoge <b>feedback</b>. Hasta <b>4 h</b>."},
+    {cat:"M3 · Ciclo y eventos", q:"¿Qué se hace en la Retrospectiva y cuál es su time-box?", a:"El equipo reflexiona sobre cómo <b>mejorar su forma de trabajar</b>. Hasta <b>3 h</b>."},
+    {cat:"M3 · Ciclo y eventos", q:"Ordena los time-box: Planning, Daily, Review, Retro.", a:"Planning <b>8 h</b> · Daily <b>15 min</b> · Review <b>4 h</b> · Retro <b>3 h</b>.<br><br><i>Mnemotecnia:</i> «Planeo 8, hablo 15, muestro 4, mejoro 3»."},
+    {cat:"M3 · Ciclo y eventos", q:"¿Diferencia entre Sprint Review y Retrospectiva?", a:"<b>Review</b>: muestra el <b>producto</b> (incremento) a los interesados. <b>Retro</b>: el equipo mejora su <b>forma de trabajar</b>."},
+    {cat:"M3 · Scrum", q:"¿Cuáles son los 3 pilares de Scrum?", a:"<b>Transparencia, inspección y adaptación</b>.<br><br><i>Mnemotecnia:</i> tu «TIA»."},
+    {cat:"M3 · Scrum", q:"¿Para qué usa Scrum el time-boxing?", a:"Para <b>dar ritmo</b> al equipo (duración fija de los eventos)."},
+    {cat:"M3 · Scrum", q:"¿Qué hace el Product Owner?", a:"<b>Maximiza el valor</b>; gestiona y <b>prioriza el Product Backlog</b>."},
+    {cat:"M3 · Scrum", q:"¿Qué hace el Scrum Master?", a:"<b>Facilita</b> el proceso y <b>elimina impedimentos</b>; protege al equipo. Es un facilitador (líder-servidor), <b>no el jefe</b>."},
+    {cat:"M3 · Scrum", q:"¿Cómo es el Equipo de Desarrollo y qué hace?", a:"Es <b>autoorganizado</b> y <b>construye el incremento</b>."},
+    {cat:"M3 · Scrum", q:"¿Qué es el Product Backlog?", a:"La <b>lista ordenada de todo lo necesario</b> para el producto."},
+    {cat:"M3 · Scrum", q:"¿Qué es el Sprint Backlog?", a:"Los <b>ítems del Sprint más el plan</b> para lograrlos."},
+    {cat:"M3 · Scrum", q:"¿Qué es el Incremento?", a:"Los <b>ítems terminados</b> que cumplen la <b>Definición de Hecho</b>."},
+    {cat:"M3 · Scrum", q:"¿Cuáles son los 3 roles de Scrum?", a:"<b>Product Owner</b> · <b>Scrum Master</b> · <b>Equipo de Desarrollo</b>."},
+    {cat:"M3 · Scrum", q:"¿Cuáles son los 3 artefactos de Scrum?", a:"<b>Product Backlog</b> · <b>Sprint Backlog</b> · <b>Incremento</b>."},
+    {cat:"M3 · Scrum", q:"¿Cuáles son los 4 eventos de Scrum en la sección del marco?", a:"<b>Sprint Planning</b> (planifica) · <b>Daily Scrum</b> (sincroniza en 15 min) · <b>Sprint Review</b> (muestra el incremento) · <b>Retrospective</b> (define mejoras).<br><br><i>Mnemotecnia:</i> Scrum 3-3-4."},
+    {cat:"M3 · XP y Kanban", q:"¿En qué se enfoca eXtreme Programming (XP)?", a:"En la <b>excelencia técnica</b>."},
+    {cat:"M3 · XP y Kanban", q:"¿Qué prácticas tiene XP?", a:"Programación en parejas (<b>pair programming</b>) · desarrollo guiado por pruebas (<b>TDD</b>) · <b>integración continua</b> y <b>refactorización</b>.<br><br><i>Mnemotecnia:</i> PTIR."},
+    {cat:"M3 · XP y Kanban", q:"¿Kanban usa sprints fijos?", a:"No: trabaja con <b>flujo continuo</b>, sin sprints fijos."},
+    {cat:"M3 · XP y Kanban", q:"¿Cuáles son los 4 rasgos de Kanban?", a:"<b>F</b>lujo continuo · <b>T</b>ablero visual con columnas · <b>L</b>ímite WIP · optimiza el tiempo de <b>C</b>iclo.<br><br><i>Mnemotecnia:</i> «Fluye Tranquilo, Limita y Corre»."},
+    {cat:"M3 · XP y Kanban", q:"¿Para qué sirve el límite WIP?", a:"Evita <b>empezar demasiadas cosas a la vez</b> y mejora el flujo."},
+    {cat:"M3 · XP y Kanban", q:"En el tablero de ejemplo, ¿qué columnas hay y cuál es el WIP máximo?", a:"<b>Por hacer · En progreso · Hecho</b>. En progreso tiene <b>WIP máx 2</b>; si lo supera, el contador se pone rojo."},
+    {cat:"M3 · XP y Kanban", q:"¿Qué aporta XP y qué optimiza Kanban (resumen del módulo)?", a:"<b>XP</b> aporta <b>prácticas técnicas</b>; <b>Kanban</b> optimiza el <b>flujo</b>."},
+    {cat:"M3 · Herramientas", q:"¿Qué es Jira según el módulo?", a:"El <b>estándar de la industria</b> para Scrum y Kanban: backlogs, sprints e informes. Plan gratuito hasta <b>10 personas</b>."},
+    {cat:"M3 · Herramientas", q:"¿Qué es Trello?", a:"Tableros <b>Kanban simples</b> con tarjetas arrastrables. Ideal para empezar; tiene plan gratuito."},
+    {cat:"M3 · Herramientas", q:"¿Qué ofrecen Asana y monday.com?", a:"<b>Asana</b>: tareas y proyectos con vistas de lista, tablero y cronograma. <b>monday.com</b>: tableros visuales muy personalizables con automatizaciones."},
+    {cat:"M3 · Herramientas", q:"¿Qué ofrecen ClickUp y Notion?", a:"<b>ClickUp</b>: todo en uno (tareas, documentos, metas y tableros). <b>Notion</b>: documentos + bases de datos + tableros en un mismo espacio."},
+    {cat:"M3 · Herramientas", q:"¿Qué ofrecen GitHub Projects y Miro?", a:"<b>GitHub Projects</b>: tableros ligados al código. <b>Miro</b>: pizarra colaborativa para retrospectivas, mapas de historias y planificación."},
+    {cat:"M3 · Herramientas", q:"¿Qué herramientas recomienda el módulo para el proyecto grupal y por qué?", a:"<b>Trello</b> por su sencillez o <b>Jira</b> por ser el estándar profesional."},
+    {cat:"M3 · Herramientas", q:"Menciona las 8 herramientas del módulo.", a:"Jira · Trello · Asana · monday.com · ClickUp · Notion · GitHub Projects · Miro.<br><br><i>Mnemotecnia:</i> «Juan Trabaja Así: Muchas Cosas, Nada Grande, Mucho»."},
+    {cat:"M3 · Tradicional vs. Ágil", q:"¿Cómo es el alcance en el enfoque tradicional y en el ágil?", a:"Tradicional: <b>alcance fijo</b>, plan detallado. Ágil: <b>alcance flexible</b>, plan adaptativo."},
+    {cat:"M3 · Tradicional vs. Ágil", q:"¿Cuándo se entrega en cada enfoque?", a:"Tradicional: <b>al final</b>. Ágil: <b>entregas incrementales</b>."},
+    {cat:"M3 · Tradicional vs. Ágil", q:"¿Cómo se tratan los cambios en cada enfoque?", a:"Tradicional: <b>controlados y costosos</b>. Ágil: <b>bienvenidos</b>."},
+    {cat:"M3 · Tradicional vs. Ágil", q:"¿Cómo es la documentación en cada enfoque?", a:"Tradicional: <b>extensa</b>. Ágil: <b>mínima suficiente</b>.<br><br><i>Mnemotecnia:</i> AECD (Alcance · Entrega · Cambios · Documentación)."},
+    {cat:"M3 · Tradicional vs. Ágil", q:"¿Según qué se elige el enfoque (tradicional o ágil)?", a:"Según la <b>estabilidad de los requisitos</b>."},
+    {cat:"M3 · Tradicional vs. Ágil", q:"¿Qué integra el Proyecto Grupal?", a:"La <b>planificación tradicional</b> con un <b>backlog ágil</b>."},
+    {cat:"M3 · Ejemplo guiado", q:"¿Qué proyecto se usa como ejemplo guiado en modo ágil?", a:"El <b>«Portal de matrícula»</b>, gestionado con Scrum: historias, sprint y avance."},
+    {cat:"M3 · Ejemplo guiado", q:"¿Qué estructura tiene una historia de usuario?", a:"<b>Como</b> [quién] <b>quiero</b> [qué] <b>para</b> [para qué]."},
+    {cat:"M3 · Ejemplo guiado", q:"Menciona las 3 historias de usuario del Portal de matrícula.", a:"Como estudiante quiero <b>matricularme en línea</b> para evitar filas · quiero <b>ver mi horario</b> para organizar mis clases · quiero <b>pagar en línea</b> para no ir a caja."},
+    {cat:"M3 · Ejemplo guiado", q:"¿Qué muestra un gráfico Burndown?", a:"El <b>trabajo restante del Sprint</b> (puntos restantes contra días del Sprint), con una línea ideal y una real."},
+    {cat:"M3 · Ejemplo guiado", q:"En el Burndown, ¿qué significa que la línea real vaya por encima de la ideal?", a:"Que el equipo va <b>atrasado</b>."},
+    {cat:"M3 · Ejemplo guiado", q:"¿Cuáles son los 4 criterios de la Definición de Hecho del ejemplo?", a:"Código <b>revisado</b> por un compañero · <b>pruebas</b> pasan correctamente · funciona en el <b>ambiente de prueba</b> · <b>documentación</b> mínima actualizada.<br><br><i>Mnemotecnia:</i> RPAD «Real, Probada, Activa y Documentada»."},
+    {cat:"M3 · Ejemplo guiado", q:"¿Para qué sirve la DoD?", a:"Define cuándo una historia está <b>realmente terminada</b>, no solo «casi lista»."},
+    {cat:"M3 · Casos reales", q:"¿Qué popularizó Spotify y cuál es la lección?", a:"Un modelo de equipos ágiles autónomos (<b>squads, tribes, chapters</b>). Lección: lo ágil se <b>adapta</b> a cada organización; la propia Spotify advirtió que <b>no es una receta para copiar tal cual</b>."},
+    {cat:"M3 · Casos reales", q:"¿Qué pasó con Healthcare.gov y cuál es la lección?", a:"Tras un lanzamiento fallido (cascada), un equipo aplicó prácticas ágiles (priorizar, iterar y entregar por partes) y estabilizó el sistema en semanas. Lección: <b>iteraciones cortas reducen el riesgo</b> y permiten corregir rápido."},
+    {cat:"M3 · Casos reales", q:"¿Qué dicen los informes CHAOS?", a:"Que los proyectos ágiles suelen tener <b>mayor tasa de éxito</b> que los de cascada, especialmente en <b>proyectos grandes</b>. Lección: el <b>feedback temprano y frecuente</b> ayuda a acertar con lo que el cliente necesita."},
+    {cat:"M3 · Casos reales", q:"¿Qué es el «Agile teatral» (cargo cult) y cuál es la lección?", a:"Equipos que hacen dailies y sprints pero sin colaboración real, sin entregar valor ni mejorar: ágil solo de nombre. Lección: los <b>valores</b> del Manifiesto importan más que las <b>ceremonias</b>."},
+    {cat:"M3 · Simulador", q:"¿Qué 4 indicadores mide el simulador del Sprint?", a:"<b>Valor, calidad, moral</b> del equipo y <b>predictibilidad</b>."},
+    {cat:"M3 · Simulador", q:"A mitad del Sprint el PO quiere meter una historia urgente. ¿Qué haces?", a:"La dejas para el <b>próximo Sprint</b>: el Sprint Backlog no se cambia a la ligera (protege foco y predictibilidad). También válido: negociar sacar otra de igual tamaño (<b>si entra algo, sale algo</b>)."},
+    {cat:"M3 · Simulador", q:"El equipo no terminará el Sprint Backlog a tiempo. ¿Qué haces?", a:"Mueves lo no terminado al <b>siguiente Sprint</b>: se entrega lo que sí está «Hecho» y lo demás vuelve al backlog. Recortar pruebas genera deuda técnica; horas extra desgastan al equipo."},
+    {cat:"M3 · Simulador", q:"El Daily se volvió un reporte de 40 min al Scrum Master. ¿Qué haces?", a:"Lo <b>reenfocas: 15 min, equipo e impedimentos</b>. El Daily es del equipo para sincronizarse, no un informe de estado. Eliminarlo oculta bloqueos."},
+    {cat:"M3 · Plantillas", q:"¿Qué contiene la plantilla Backlog Scrum?", a:"Excel · hoja <b>«Backlog»</b> con <b>historias de usuario, prioridad, estimación y sprint</b>."},
+    {cat:"M3 · Plantillas", q:"¿Para qué sirve el Acta de Constitución en un proyecto ágil?", a:"Para <b>enmarcar el proyecto</b> (plantilla en Word)."},
+    {cat:"M3 · Glosario", q:"¿Qué significan PO y SM?", a:"<b>PO</b>: Product Owner. <b>SM</b>: Scrum Master."},
+    {cat:"M3 · Glosario", q:"¿Qué significa DoD?", a:"<b>Definition of Done</b> (Definición de Hecho): criterios que un ítem debe cumplir para considerarse terminado."},
+    {cat:"M3 · Glosario", q:"¿Qué significa WIP?", a:"<b>Work In Progress</b>: trabajo en progreso; en Kanban se limita para mejorar el flujo."},
+    {cat:"M3 · Glosario", q:"¿Qué es TDD?", a:"<b>Test-Driven Development</b>: desarrollo guiado por pruebas; se escribe la <b>prueba antes que el código</b>."},
+    {cat:"M3 · Glosario", q:"¿Qué es CI?", a:"<b>Continuous Integration</b>: integración continua, <b>fusionar y probar el código con frecuencia</b>."},
+    {cat:"M3 · Glosario", q:"¿Qué es un MVP?", a:"<b>Minimum Viable Product</b>: Producto Mínimo Viable, la <b>versión más simple que ya aporta valor</b>."},
+    {cat:"M3 · Glosario", q:"¿Qué son PSM/CSM, PSPO/CSPO y PMI-ACP?", a:"<b>PSM / CSM</b>: certificaciones de Scrum Master (Scrum.org / Scrum Alliance). <b>PSPO / CSPO</b>: certificaciones de Product Owner. <b>PMI-ACP</b>: certificación ágil del PMI."},
+    {cat:"Integrador", q:"¿Qué tienen en común los tres módulos?", a:"El mismo ejemplo: el <b>Portal de matrícula en línea</b>. M1 lo define como proyecto; M2 lo planifica (EDT, 28 días, RACI, B/.8,156, 7 riesgos); M3 lo rehace con Scrum (historias, sprint, burndown)."},
+    {cat:"Integrador", q:"¿Quién decide qué se hace? (tradicional vs. ágil)", a:"<b>Tradicional</b>: patrocinador con el Acta, alcance y control de cambios. <b>Ágil</b>: el <b>Product Owner</b> ordenando el Product Backlog."},
+    {cat:"Integrador", q:"¿Cómo se sabe que algo está terminado en cada enfoque?", a:"<b>Tradicional</b>: criterios de aceptación + <b>aceptación formal</b> en el cierre. <b>Ágil</b>: la <b>Definición de Hecho (DoD)</b> en cada incremento."},
+    {cat:"Integrador", q:"Lecciones aprendidas vs. Retrospectiva", a:"Las dos buscan mejorar. Las <b>lecciones aprendidas</b> se documentan sobre todo en el <b>cierre</b> (para el próximo proyecto); la <b>Retrospectiva</b> ocurre al final de <b>cada sprint</b> (mejora inmediata)."},
+    {cat:"Integrador", q:"Gantt/línea base vs. burndown", a:"Los dos miden avance. El <b>Gantt</b> compara fechas planificadas vs. reales contra la línea base; el <b>burndown</b> muestra el trabajo <b>restante</b> del sprint contra la línea ideal."},
+    {cat:"Integrador", q:"¿Qué es el triángulo invertido?", a:"<b>Tradicional</b>: alcance <b>fijo</b>, tiempo y costo se estiman. <b>Ágil</b>: tiempo y costo <b>fijos</b> (sprint y equipo), el <b>alcance</b> se estima y prioriza."},
+    {cat:"Integrador", q:"¿Por qué cambiar tarde cuesta más? Relaciónalo con ágil", a:"La curva del <b>costo del cambio</b> sube con el tiempo (M1) y corregir un defecto en producción cuesta ~×100 (M2). Ágil reduce ese costo con <b>entregas cortas</b> que muestran errores cada pocas semanas (M3)."},
+    {cat:"Integrador", q:"¿Dónde está el PM en Scrum?", a:"Scrum <b>no</b> define un rol de PM. Sus tareas se reparten: el <b>PO</b> decide qué (valor), el <b>equipo</b> se autoorganiza en el cómo y el <b>Scrum Master</b> facilita y quita impedimentos."},
+    {cat:"Integrador", q:"¿Cuándo conviene tradicional y cuándo ágil?", a:"<b>Tradicional</b>: requisitos estables, regulación, contratos cerrados. <b>Ágil</b>: requisitos inciertos o cambiantes, innovación, necesidad de valor temprano. <b>Híbrido</b>: plan general fijo + entregas por sprints."},
+    {cat:"Integrador", q:"¿Cómo se gestiona el riesgo en ágil?", a:"Con iteraciones cortas: cada sprint expone problemas pronto, el Daily detecta <b>impedimentos</b>, la Review recoge feedback y la Retro corrige el proceso. Menos análisis previo, más inspección y adaptación."},
+    {cat:"Integrador", q:"Healthcare.gov en los tres módulos", a:"<b>M1</b>: caso de fracaso (sin pruebas integrales). <b>M2</b>: falló la gestión de riesgos y calidad (los defectos aparecieron en producción). <b>M3</b>: se rescató con <b>entregas ágiles</b> frecuentes."},
+    {cat:"Integrador", q:"Estructura de respuesta para una pregunta de desarrollo", a:"1) <b>Define</b> con palabras del curso. 2) <b>Explica</b> o compara. 3) <b>Ejemplo</b> con el Portal y un número. 4) <b>Cierra</b> con consecuencia o recomendación."}
+  ];
+
+  var TOTAL = CARDS.length;
+  CARDS.forEach(function(c,i){ c.id = "c" + i; });
+
+  /* ---------------- UTILIDADES ---------------- */
+  function load(k){ try{ var v = localStorage.getItem(k); return v ? JSON.parse(v) : null; }catch(e){ return null; } }
+  function save(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+  function norm(s){ return String(s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9ñ ]+/g," ").replace(/\s+/g," ").trim(); }
+  function slug(c){ return norm(c).replace(/ /g,"-"); }
+  function ymd(d){ var m = d.getMonth()+1, x = d.getDate(); return d.getFullYear()+"-"+(m<10?"0":"")+m+"-"+(x<10?"0":"")+x; }
+  function addDays(base, n){ var d = new Date(base.getFullYear(), base.getMonth(), base.getDate()); d.setDate(d.getDate()+n); return d; }
+  function parseYmd(s){ if(!s || !/^\d{4}-\d{2}-\d{2}$/.test(s)) return null; var p = s.split("-"); return new Date(+p[0], +p[1]-1, +p[2]); }
+  var TODAY = ymd(new Date());
+
+  /* ---------------- REPETICIÓN ESPACIADA ----------------
+     status[id] = {lvl, due:"AAAA-MM-DD", last:"easy"|"hard"}
+     Aprendida: 1 → 3 → 7 → 14 días · Difícil: vuelve a 1 día y reaparece al final de la sesión.
+     Con fecha de examen, nada se programa después del día anterior al examen. */
+  var STORE_KEY = "gpi_sem_flashcards_status_v2";
+  var OLD_KEY = "gpi_sem_flashcards_status_v1";
+  var EXAM_KEY = "gpi_sem_examen_v1";
+  var STEPS = [1,3,7,14];
+
+  var status = load(STORE_KEY);
+  if(!status){
+    status = {};
+    var old = load(OLD_KEY) || {};
+    Object.keys(old).forEach(function(id){
+      if(old[id]==="easy") status[id] = {lvl:1, due:ymd(addDays(new Date(),1)), last:"easy"};
+      else if(old[id]==="hard") status[id] = {lvl:0, due:TODAY, last:"hard"};
+    });
+    save(STORE_KEY, status);
+  }
+  function saveStatus(){ save(STORE_KEY, status); }
+
+  function examEve(){
+    var ex = parseYmd(load(EXAM_KEY));
+    if(!ex) return null;
+    var eve = addDays(ex,-1), today = parseYmd(TODAY);
+    return eve < today ? null : eve;   // examen pasado: sin tope
+  }
+  function schedule(days){
+    var d = addDays(new Date(), days), cap = examEve();
+    if(cap && d > cap) d = cap;
+    return ymd(d);
+  }
+
+  var sessionHard = [];   // ids marcados "Difícil" en esta sesión (reaparecen al final)
+
+  function stateOf(c){ var s = status[c.id]; return s ? s.last : null; }
+  function isDue(c){ var s = status[c.id]; return !s || s.due <= TODAY; }
+
+  /* ---------------- STATE ---------------- */
+  var order = CARDS.map(function(c,i){return i;});
+  var filter = "today";
+  var catFilter = "";
+  var filteredOrder = order.slice();
+  var pos = 0;
+  var flipped = false;
+  var shuffleOn = false;
+
+  /* ---------------- DOM ---------------- */
+  var $ = function(id){ return document.getElementById(id); };
+  var stage = $("stage"), card3d = $("card3d");
+  var qText = $("qText"), aText = $("aText");
+  var tagFront = $("tagFront"), tagBack = $("tagBack");
+  var statusFront = $("statusFront"), statusBack = $("statusBack");
+  var counter = $("counter");
+  var progressFill = $("progressFill");
+  var statLearned = $("statLearned"), statHard = $("statHard"), statNew = $("statNew");
+  var rateRow = $("rateRow"), btnHard = $("btnHard"), btnEasy = $("btnEasy");
+  var btnPrev = $("btnPrev"), btnNext = $("btnNext"), btnShuffle = $("btnShuffle");
+  var tabs = document.querySelectorAll(".tab");
+  var catSel = $("catSel"), examIn = $("examDate");
+
+  // Categorías
+  var CATS = [];
+  CARDS.forEach(function(c){ if(CATS.indexOf(c.cat)<0) CATS.push(c.cat); });
+  CATS.forEach(function(c){ var o = document.createElement("option"); o.value = slug(c); o.textContent = c; catSel.appendChild(o); });
+
+  function statusIcon(c){
+    var s = stateOf(c);
+    if(s === "easy") return "✅";
+    if(s === "hard") return "😅";
+    return "";
+  }
+  function inCat(i){ return !catFilter || slug(CARDS[i].cat) === catFilter; }
+
+  function computeStats(){
+    var learned=0, hard=0, today=0, all=0;
+    CARDS.forEach(function(c,i){
+      if(!inCat(i)) return;
+      all++;
+      var s = stateOf(c);
+      if(s === "easy") learned++;
+      else if(s === "hard") hard++;
+      if(isDue(c) || sessionHard.indexOf(c.id)>=0) today++;
+    });
+    return {learned:learned, hard:hard, news:all-learned-hard, today:today, all:all};
+  }
+
+  function refreshStats(){
+    var st = computeStats();
+    statLearned.textContent = st.learned;
+    statHard.textContent = st.hard;
+    statNew.textContent = st.news;
+    progressFill.style.width = (st.all ? Math.round(st.learned / st.all * 100) : 0) + "%";
+    tabs.forEach(function(t){
+      var f = t.getAttribute("data-filter");
+      if(f==="today") t.textContent = "📅 Hoy · " + st.today;
+      if(f==="all") t.textContent = "Todas · " + st.all;
+    });
+  }
+
+  function buildFilteredOrder(){
+    var base = (shuffleOn ? order : order.slice().sort(function(a,b){return a-b;})).filter(inCat);
+    if(filter === "today"){
+      var first = base.filter(function(i){ return isDue(CARDS[i]) && sessionHard.indexOf(CARDS[i].id)<0; });
+      var again = sessionHard.map(function(id){ return +id.slice(1); }).filter(inCat);
+      filteredOrder = first.concat(again);
+    } else if(filter === "hard"){
+      filteredOrder = base.filter(function(i){ return stateOf(CARDS[i]) === "hard"; });
+    } else if(filter === "learned"){
+      filteredOrder = base.filter(function(i){ return stateOf(CARDS[i]) === "easy"; });
+    } else {
+      filteredOrder = base.slice();
+    }
+  }
+
+  function shuffleArray(arr){
+    for(var i=arr.length-1;i>0;i--){
+      var j = Math.floor(Math.random()*(i+1));
+      var tmp = arr[i]; arr[i]=arr[j]; arr[j]=tmp;
+    }
+    return arr;
+  }
+
+  function render(){
+    refreshStats();
+    if(filteredOrder.length === 0){ renderEmpty(); return; }
+    if(pos >= filteredOrder.length) pos = filteredOrder.length - 1;
+    if(pos < 0) pos = 0;
+
+    stage.innerHTML = "";
+    stage.appendChild(card3d);
+
+    var c = CARDS[filteredOrder[pos]];
+    var s = status[c.id];
+    qText.textContent = c.q;
+    aText.innerHTML = c.a;
+    tagFront.textContent = c.cat;
+    tagBack.textContent = c.cat;
+    statusFront.textContent = statusIcon(c);
+    statusBack.textContent = s ? statusIcon(c)+" próx. "+s.due.slice(8)+"/"+s.due.slice(5,7) : "";
+
+    counter.innerHTML = "<b>" + (pos+1) + "</b> de " + filteredOrder.length;
+
+    card3d.classList.remove("flipped");
+    flipped = false;
+    rateRow.classList.remove("show");
+    btnHard.classList.toggle("on", stateOf(c) === "hard");
+    btnEasy.classList.toggle("on", stateOf(c) === "easy");
+    btnPrev.disabled = filteredOrder.length <= 1;
+    btnNext.disabled = filteredOrder.length <= 1;
+  }
+
+  function renderEmpty(){
+    var msg = filter === "learned" ? ["🌱","Aún no marcas tarjetas como aprendidas.<br>Repasa y valora tu progreso."]
+            : filter === "today"   ? ["🎉","¡Nada pendiente para hoy!<br>Vuelve mañana o repasa \"Todas\"."]
+            : filter === "hard"    ? ["🎉","¡No tienes tarjetas por repasar!"]
+            : ["😶","No hay tarjetas en este tema."];
+    stage.innerHTML = '<div class="empty-state"><div class="emoji">'+msg[0]+'</div><p>'+msg[1]+'</p><button id="emptyBack">Ver todas las tarjetas</button></div>';
+    counter.innerHTML = "<b>0</b> de 0";
+    var btn = $("emptyBack");
+    if(btn) btn.addEventListener("click", function(){ setFilter("all"); });
+  }
+
+  function setFilter(f){
+    filter = f;
+    tabs.forEach(function(t){
+      var on = t.getAttribute("data-filter") === f;
+      t.classList.toggle("active", on); t.setAttribute("aria-selected", on?"true":"false");
+    });
+    pos = 0;
+    buildFilteredOrder();
+    render();
+  }
+
+  function setCat(sl, fromHash){
+    catFilter = CATS.some(function(c){ return slug(c)===sl; }) ? sl : "";
+    catSel.value = catFilter;
+    if(!fromHash){
+      try{ history.replaceState(null, "", catFilter ? "#cat-"+catFilter : location.pathname + location.search); }catch(e){}
+    }
+    pos = 0;
+    buildFilteredOrder();
+    render();
+  }
+
+  function flipCard(){
+    if(filteredOrder.length === 0) return;
+    flipped = !flipped;
+    card3d.classList.toggle("flipped", flipped);
+    rateRow.classList.toggle("show", flipped);
+  }
+
+  function goNext(){
+    if(filteredOrder.length === 0) return;
+    pos = (pos + 1) % filteredOrder.length;
+    render();
+  }
+  function goPrev(){
+    if(filteredOrder.length === 0) return;
+    pos = (pos - 1 + filteredOrder.length) % filteredOrder.length;
+    render();
+  }
+
+  function setRating(kind){
+    if(filteredOrder.length === 0) return;
+    var c = CARDS[filteredOrder[pos]];
+    var s = status[c.id] || {lvl:0};
+    var k = sessionHard.indexOf(c.id);
+    if(k >= 0) sessionHard.splice(k,1);
+    if(kind === "easy"){
+      var lvl = Math.min((s.last==="easy" ? s.lvl : 0) + 1, STEPS.length);
+      status[c.id] = {lvl:lvl, due:schedule(STEPS[lvl-1]), last:"easy"};
+    } else {
+      status[c.id] = {lvl:0, due:schedule(1), last:"hard"};
+      sessionHard.push(c.id);
+    }
+    saveStatus();
+    btnHard.classList.toggle("on", kind === "hard");
+    btnEasy.classList.toggle("on", kind === "easy");
+    statusFront.textContent = statusIcon(c);
+    refreshStats();
+
+    // avanzar: en "Hoy" la tarjeta sale de la cola (o pasa al final si fue difícil)
+    setTimeout(function(){
+      var cur = filteredOrder[pos];
+      buildFilteredOrder();
+      var at = filteredOrder.indexOf(cur);
+      if(filter === "all") pos = (at >= 0 ? at + 1 : pos) % Math.max(1, filteredOrder.length);
+      else if(at >= 0 && at > pos) pos = pos;            // difícil movida al final: seguir en la misma posición
+      else if(at >= 0) pos = (at + 1) % filteredOrder.length;
+      render();
+    }, 320);
+  }
+
+  function toggleShuffle(){
+    shuffleOn = !shuffleOn;
+    btnShuffle.classList.toggle("on", shuffleOn);
+    if(shuffleOn) shuffleArray(order); else order.sort(function(a,b){return a-b;});
+    pos = 0;
+    buildFilteredOrder();
+    render();
+  }
+
+  /* ---------------- EXPORTAR A ANKI (TSV) ---------------- */
+  function exportAnki(){
+    var clean = function(s){ return String(s).replace(/\t/g," ").replace(/\r?\n/g,"<br>"); };
+    var rows = CARDS.map(function(c){ return clean(c.q) + "\t" + clean(c.a) + "\t" + clean(c.cat); });
+    var blob = new Blob(["#separator:tab\n#html:true\n#tags column:3\n" + rows.join("\n")], {type:"text/tab-separated-values;charset=utf-8"});
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "gpi_semestral_flashcards.tsv";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1000);
+  }
+
+  /* ---------------- EVENTS ---------------- */
+  card3d.addEventListener("click", flipCard);
+  card3d.addEventListener("keydown", function(e){ if(e.key==="Enter"){ e.preventDefault(); flipCard(); } });
+  btnNext.addEventListener("click", goNext);
+  btnPrev.addEventListener("click", goPrev);
+  btnShuffle.addEventListener("click", toggleShuffle);
+  btnHard.addEventListener("click", function(e){ e.stopPropagation(); setRating("hard"); });
+  btnEasy.addEventListener("click", function(e){ e.stopPropagation(); setRating("easy"); });
+  tabs.forEach(function(t){
+    t.addEventListener("click", function(){ setFilter(t.getAttribute("data-filter")); });
+    t.addEventListener("keydown", function(e){ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); setFilter(t.getAttribute("data-filter")); } });
+  });
+  catSel.addEventListener("change", function(){ setCat(catSel.value, false); });
+  $("btnAnki").addEventListener("click", exportAnki);
+  $("btnMore").addEventListener("click", function(){
+    var open = $("tools").classList.toggle("open");
+    this.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+  examIn.value = load(EXAM_KEY) || "";
+  examIn.addEventListener("change", function(){ save(EXAM_KEY, examIn.value || null); });
+  window.addEventListener("hashchange", function(){
+    var m = location.hash.match(/^#cat-(.+)$/);
+    setCat(m ? decodeURIComponent(m[1]) : "", true);
+  });
+
+  // gestos (izquierda/derecha)
+  var touchStartX = null, touchStartY = null;
+  stage.addEventListener("touchstart", function(e){
+    var t = e.touches[0];
+    touchStartX = t.clientX; touchStartY = t.clientY;
+  }, {passive:true});
+  stage.addEventListener("touchend", function(e){
+    if(touchStartX === null) return;
+    var t = e.changedTouches[0];
+    var dx = t.clientX - touchStartX, dy = t.clientY - touchStartY;
+    if(Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy)*1.4){ if(dx < 0) goNext(); else goPrev(); }
+    touchStartX = null; touchStartY = null;
+  }, {passive:true});
+
+  // atajos de teclado: ← → navegar · espacio girar · 1 difícil · 2 aprendida
+  document.addEventListener("keydown", function(e){
+    var tg = e.target.tagName;
+    if(tg==="INPUT" || tg==="SELECT" || tg==="TEXTAREA" || e.ctrlKey || e.metaKey || e.altKey) return;
+    if(e.key === "ArrowRight") goNext();
+    else if(e.key === "ArrowLeft") goPrev();
+    else if(e.key === " "){ if(tg==="BUTTON") return; e.preventDefault(); flipCard(); }
+    else if(e.key === "1"){ if(!flipped) flipCard(); setRating("hard"); }
+    else if(e.key === "2"){ if(!flipped) flipCard(); setRating("easy"); }
+  });
+
+  /* ---------------- INIT ---------------- */
+  var hm = location.hash.match(/^#cat-(.+)$/);
+  if(hm){ catFilter = decodeURIComponent(hm[1]); catSel.value = catFilter; if(catSel.value !== catFilter) catFilter = ""; }
+  setFilter(hm && catFilter ? "all" : "today");
+
+})();
+</script>
+</body>
+</html>

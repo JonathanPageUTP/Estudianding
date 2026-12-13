@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+<title>Siglas y Mnemotecnias · GPI Semestral</title>
+<style>
+:root{
+  --bg:#0a1410; --surface:#101f19; --surface-2:#152720; --line:#1f3a2e; --line-soft:#16281f;
+  --text:#e9f3ec; --dim:#a9c2b6; --faint:#6f8c7e;
+  --accent:#4ade80; --accent-dim:#1f5233; --cyan:#5ecbe8; --cyan-dim:#173842;
+  --amber:#f5b942; --amber-dim:#4a3510; --red:#f38080; --red-dim:#4a1f1f;
+  --violet:#c9a6f0; --violet-dim:#2e2144;
+  --mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",Menlo,monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html{scroll-behavior:smooth;}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.4;padding-bottom:40px;}
+h1,h2,p{margin:0;}
+
+/* HEADER */
+header{position:sticky;top:0;z-index:20;background:rgba(10,20,16,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);}
+.hd{max-width:760px;margin:0 auto;padding:10px 16px 8px;display:flex;align-items:center;gap:10px;}
+.hd h1{font-size:1.05rem;flex:1;}
+.hd h1 em{font-style:normal;color:var(--accent);}
+.practice{
+  border:1px solid var(--line);background:var(--surface);color:var(--dim);
+  border-radius:30px;padding:8px 12px;font-size:.75rem;font-weight:700;font-family:inherit;cursor:pointer;white-space:nowrap;
+}
+.practice.on{background:var(--amber);border-color:var(--amber);color:#2a1c08;}
+nav.chips{max-width:760px;margin:0 auto;display:flex;gap:6px;overflow-x:auto;padding:0 16px 10px;scrollbar-width:none;}
+nav.chips::-webkit-scrollbar{display:none;}
+nav.chips a{flex-shrink:0;text-decoration:none;font-size:.72rem;font-weight:700;color:var(--dim);background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:6px 11px;}
+
+main{max-width:760px;margin:0 auto;padding:4px 16px 0;}
+.hint{font-size:.74rem;color:var(--faint);margin:12px 0 0;text-align:center;}
+
+.part-label{margin:30px 0 -6px;font-family:var(--mono);font-size:.68rem;font-weight:800;letter-spacing:.08em;color:#06140c;background:var(--accent);border-radius:8px;padding:6px 10px;display:inline-block;}
+/* SECCIONES */
+section{margin-top:22px;scroll-margin-top:100px;}
+section h2{font-size:.72rem;font-family:var(--mono);letter-spacing:.06em;color:var(--accent);margin-bottom:8px;display:flex;align-items:center;gap:8px;}
+section h2::after{content:"";flex:1;height:1px;background:var(--line);}
+.grid{display:grid;grid-template-columns:1fr;gap:7px;}
+@media (min-width:620px){.grid{grid-template-columns:1fr 1fr;}}
+
+/* TARJETA DE SIGLA */
+.s{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;gap:11px;align-items:flex-start;cursor:default;}
+.k{
+  font-family:var(--mono);font-weight:800;font-size:.9rem;letter-spacing:.03em;color:var(--accent);
+  background:var(--accent-dim);border-radius:8px;padding:5px 8px;flex-shrink:0;min-width:58px;text-align:center;
+}
+.k.c{color:var(--cyan);background:var(--cyan-dim);}
+.k.a{color:var(--amber);background:var(--amber-dim);}
+.k.v{color:var(--violet);background:var(--violet-dim);}
+.k.r{color:var(--red);background:var(--red-dim);}
+.b{flex:1;min-width:0;}
+.x{font-size:.84rem;color:var(--text);}
+.x b{color:var(--accent);}
+.m{font-size:.74rem;color:var(--faint);font-style:italic;margin-top:3px;}
+
+/* CONFUSIONES */
+.vs{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:9px 12px;display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;font-size:.8rem;}
+.vs .l{color:var(--text);}
+.vs .r{color:var(--text);text-align:right;}
+.vs .l b,.vs .r b{font-family:var(--mono);color:var(--cyan);display:block;font-size:.82rem;}
+.vs .o{font-family:var(--mono);font-size:.68rem;color:var(--red);}
+
+/* NÚMEROS */
+.nums{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;}
+@media (min-width:620px){.nums{grid-template-columns:repeat(4,1fr);}}
+.n{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center;}
+.n .v{font-family:var(--mono);font-size:1.3rem;font-weight:800;color:var(--amber);}
+.n .t{font-size:.7rem;color:var(--dim);margin-top:2px;}
+
+/* MODO PRÁCTICA */
+body.quiz .s{cursor:pointer;}
+body.quiz .s .b,body.quiz .vs .l span,body.quiz .vs .r span,body.quiz .n .t{filter:blur(6px);opacity:.5;transition:filter .2s,opacity .2s;user-select:none;}
+body.quiz .s.show .b,body.quiz .vs.show .l span,body.quiz .vs.show .r span,body.quiz .n.show .t{filter:none;opacity:1;}
+body.quiz .vs,body.quiz .n{cursor:pointer;}
+
+.top{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));width:42px;height:42px;border-radius:50%;border:none;background:var(--accent);color:#06140c;font-size:1rem;font-weight:900;display:none;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.5);}
+footer{text-align:center;font-size:.68rem;color:var(--faint);margin-top:28px;padding:0 16px;}
+/* RESPONSIVE-P2 */
+body{font-size:clamp(15px, 1rem + 0.2vw, 18px);overflow-wrap:anywhere;}
+.practice{min-height:40px;}
+@media (max-width:560px){ .practice{min-height:44px;} }
+@media (min-width:561px) and (max-width:1023px){
+  .hd,nav.chips,main{max-width:720px;}
+  .grid{grid-template-columns:1fr 1fr;}
+}
+@media (min-width:1024px){
+  .hd,nav.chips,main{max-width:1120px;}
+  .grid{grid-template-columns:1fr 1fr;gap:9px;}
+  nav.chips{flex-wrap:wrap;}
+}
+@media (hover:hover){ nav.chips a:hover,.practice:hover{border-color:var(--accent);} }
+
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important;scroll-behavior:auto !important;}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hd">
+    <h1>Siglas y <em>mnemotecnias</em></h1>
+    <button class="practice" id="practice">🙈 Modo práctica</button>
+  </div>
+  <nav class="chips">
+    <a href="#m1-f">M1 ¿qué es un proyecto?</a><a href="#m1-o">M1 Éxito, organización y </a><a href="#m1-c">M1 Ciclos de vida y certi</a><a href="#m2-a">M2 Iniciación y acta de c</a><a href="#m2-e">M2 Alcance y edt/wbs (lab</a><a href="#m2-c">M2 Recursos, secuencia y </a><a href="#m2-p">M2 Gantt, ruta crítica y </a><a href="#m2-r">M2 Matriz raci</a><a href="#m2-k">M2 Costos y presupuesto</a><a href="#m2-g">M2 Gestión de riesgos</a><a href="#m2-q">M2 Calidad y cierre</a><a href="#m2-n">M2 Números clave</a><a href="#m2-x">M2 No confundir</a><a href="#m3-ag">M3 ¿qué es la gestión ági</a><a href="#m3-man">M3 Los 4 valores del mani</a><a href="#m3-ci">M3 Ciclo de vida iterativ</a><a href="#m3-sc">M3 Marco de trabajo scrum</a><a href="#m3-xk">M3 Otras metodologías: xp</a><a href="#m3-he">M3 Herramientas para proy</a><a href="#m3-tv">M3 Tradicional vs. ágil</a><a href="#m3-ej">M3 El proyecto en modo ág</a><a href="#m3-ca">M3 Lo ágil en la práctica</a><a href="#m3-si">M3 Simulador: dentro de u</a><a href="#m3-pl">M3 Plantillas ágiles</a><a href="#m3-gl">M3 Glosario de siglas y t</a><a href="#m3-n">M3 Números clave</a><a href="#m3-v">M3 No confundir</a><a href="#int">INT El mismo concepto en l</a>
+  </nav>
+</header>
+
+<main>
+<p class="hint" id="hint">Toca <b>Modo práctica</b> para ocultar los significados y adivinarlos.</p>
+<p class="hint" style="margin-top:4px;">Examen Semestral · orden: <b>Módulo 1 → Módulo 2 → Módulo 3 → Integrador</b></p>
+
+<div class="part-label">MÓDULO 1 · FUNDAMENTOS DE LA GESTIÓN DE PROYECTOS</div>
+
+<section id="m1-f">
+  <h2>1 · ¿QUÉ ES UN PROYECTO?</h2>
+  <div class="grid">
+    <div class="s"><span class="k">TUP + L</span><div class="b"><div class="x"><b>T</b>emporal · <b>Ú</b>nico · <b>P</b>rogresivo (elaboración gradual) · recursos <b>L</b>imitados</div><div class="m">«TUPL»: un proyecto es un TUPLe que termina</div></div></div>
+    <div class="s"><span class="k r">PROY ≠ OPER</span><div class="b"><div class="x">Proyecto = <b>temporal</b> y único · Operación = <b>continua</b> y repetitiva</div><div class="m">El proyecto se acaba; la operación se repite cada quincena</div></div></div>
+    <div class="s"><span class="k a">A · T · C (+Q)</span><div class="b"><div class="x"><b>A</b>lcance · <b>T</b>iempo · <b>C</b>osto, con la <b>calidad</b> en el centro</div><div class="m">Mueves un lado y se mueven los otros</div></div></div>
+    <div class="s"><span class="k">PMBOK®</span><div class="b"><div class="x"><b>P</b>roject <b>M</b>anagement <b>B</b>ody <b>o</b>f <b>K</b>nowledge · 7.ª ed. basada en <b>principios</b></div><div class="m">Guía de buenas prácticas, no metodología obligatoria</div></div></div>
+    <div class="s"><span class="k c">ISO 21500</span><div class="b"><div class="x">Directrices para la dirección y gestión de proyectos (actualizada como <b>ISO 21502</b>)</div><div class="m">ISO = norma</div></div></div>
+    <div class="s"><span class="k v">PRINCE2</span><div class="b"><div class="x"><b>PR</b>ojects <b>IN</b> <b>C</b>ontrolled <b>E</b>nvironments · por procesos y roles · sector público</div><div class="m">«Proyectos en ambientes controlados»</div></div></div>
+  </div>
+</section>
+
+<section id="m1-o">
+  <h2>2 · ÉXITO, ORGANIZACIÓN Y ROLES</h2>
+  <div class="grid">
+    <div class="s"><span class="k">OPUPC</span><div class="b"><div class="x"><b>O</b>bjetivos claros · <b>P</b>atrocinador comprometido · <b>U</b>suarios involucrados · <b>P</b>lanificación realista · <b>C</b>omunicación</div><div class="m">Si faltan, son las causas de fracaso</div></div></div>
+    <div class="s"><span class="k r">HDFE</span><div class="b"><div class="x"><b>H</b>ealthcare.gov (fracaso → rescate ágil) · <b>D</b>enver (fracaso) · <b>F</b>BI VCF (fracaso) · <b>E</b>-Estonia (éxito)</div><div class="m">Tres caídas y un éxito</div></div></div>
+    <div class="s"><span class="k a">F · M · P</span><div class="b"><div class="x"><b>F</b>uncional (PM con poca autoridad) · <b>M</b>atricial débil/equilibrada/fuerte (compartida) · <b>P</b>royectizada (autoridad total)</div><div class="m">La autoridad del PM sube de F a P</div></div></div>
+    <div class="s"><span class="k c">PMO</span><div class="b"><div class="x"><b>P</b>roject <b>M</b>anagement <b>O</b>ffice: estandariza procesos, define metodología y gobierna el portafolio</div><div class="m">Tipos (ampliación): apoyo · control · directiva</div></div></div>
+    <div class="s"><span class="k">PM</span><div class="b"><div class="x"><b>P</b>roject <b>M</b>anager: planifica, dirige y controla; responde por alcance, tiempo y costo</div><div class="m">El patrocinador financia; el PM dirige</div></div></div>
+    <div class="s"><span class="k v">S · PM · E · I</span><div class="b"><div class="x"><b>S</b>ponsor (patrocinador) · <b>PM</b> · <b>E</b>quipo · <b>I</b>nteresados (stakeholders)</div><div class="m">En Scrum: PO · SM · equipo</div></div></div>
+  </div>
+</section>
+
+<section id="m1-c">
+  <h2>3 · CICLOS DE VIDA Y CERTIFICACIONES</h2>
+  <div class="grid">
+    <div class="s"><span class="k">IPEMC</span><div class="b"><div class="x"><b>I</b>nicio · <b>P</b>lanificación · <b>E</b>jecución · <b>M</b>onitoreo y control · <b>C</b>ierre</div><div class="m">El esfuerzo es máximo en la ejecución</div></div></div>
+    <div class="s"><span class="k c">DICMD</span><div class="b"><div class="x"><b>D</b>esarrollo · <b>I</b>ntroducción · <b>C</b>recimiento · <b>M</b>adurez · <b>D</b>eclive/retiro</div><div class="m">El proyecto vive dentro del Desarrollo</div></div></div>
+    <div class="s"><span class="k r">INF ↓ · CAMBIO ↑</span><div class="b"><div class="x">Influencia de interesados y riesgo: <b>altos al inicio</b>. Costo del cambio: <b>sube</b> con el tiempo</div><div class="m">Cambia temprano, que es barato</div></div></div>
+    <div class="s"><span class="k a">CAPM → PMP</span><div class="b"><div class="x"><b>CAPM</b> (entrada: secundaria + 23 h) → 1–3 años de experiencia → <b>PMP</b> (título + 36 meses + 35 h; 60 PDU cada 3 años)</div><div class="m">Primero asociado, luego profesional</div></div></div>
+    <div class="s"><span class="k v">PSM · CSM · ACP</span><div class="b"><div class="x"><b>PSM</b> (Scrum.org, sin curso, no expira) · <b>CSM</b> (Scrum Alliance, curso de 2 días) · <b>PMI-ACP</b> (PMI, ágil general)</div><div class="m">PSM no caduca; CSM exige curso</div></div></div>
+    <div class="s"><span class="k c">PSPO · CSPO</span><div class="b"><div class="x"><b>P</b>rofessional / <b>C</b>ertified <b>S</b>crum <b>P</b>roduct <b>O</b>wner</div><div class="m">P = Scrum.org · C = Scrum Alliance</div></div></div>
+  </div>
+</section>
+<div class="part-label">MÓDULO 2 · GESTIÓN DE PROYECTOS TRADICIONALES</div>
+
+<!-- 1. ACTA -->
+<section id="m2-a">
+  <h2>1 · INICIACIÓN Y ACTA DE CONSTITUCIÓN (LAB 2)</h2>
+  <div class="grid">
+    <div class="s"><span class="k">IPECC</span><div class="b"><div class="x"><b>I</b>nicio · <b>P</b>lanificación · <b>E</b>jecución · <b>C</b>ontrol · <b>C</b>ierre</div><div class="m">"Ingenieros Planifican, Ejecutan, Controlan y Cierran"</div></div></div>
+    <div class="s"><span class="k">AUT + REC</span><div class="b"><div class="x"><b>Aut</b>oriza formalmente el proyecto + da al director autoridad para asignar <b>rec</b>ursos</div><div class="m">Se elabora en Iniciación</div></div></div>
+    <div class="s"><span class="k r">ACTA ≠ REQ</span><div class="b"><div class="x">Acta = <b>alto nivel</b> (Inicio) · requerimientos = <b>detalle</b> funcional y no funcional (Planificación)</div><div class="m">El Acta autoriza y enmarca; los requerimientos detallan</div></div></div>
+    <div class="s"><span class="k">SMART</span><div class="b"><div class="x"><b>S</b>pecific · <b>M</b>easurable · <b>A</b>chievable · <b>R</b>elevant · <b>T</b>ime-bound</div><div class="m">«Reducir en 40% el tiempo de matrícula antes del 30 de noviembre de 2026»</div></div></div>
+    <div class="s"><span class="k a">TCA-RCN</span><div class="b"><div class="x"><b>T</b>iempo · <b>C</b>osto · <b>A</b>lcance · <b>R</b>ecursos · <b>C</b>alidad · <b>N</b>ormativas</div><div class="m">Restricción = pared que ya existe</div></div></div>
+    <div class="s"><span class="k r">SUP → RIESGO</span><div class="b"><div class="x">Condición dada por cierta <b>sin confirmar</b>; si falla, <b>se convierte en riesgo</b></div><div class="m">Supuesto = apuesta</div></div></div>
+    <div class="s"><span class="k c">GSIM</span><div class="b"><div class="x"><b>G</b>estionar de cerca (alto·alto) · <b>S</b>atisfechos (alto poder) · <b>I</b>nformados (alto interés) · <b>M</b>onitorear (bajo·bajo)</div><div class="m">"Gente Siempre Informada Mejora"</div></div></div>
+    <div class="s"><span class="k v">3 · 5 · 4 · 3</span><div class="b"><div class="x"><b>3</b> objetivos SMART · <b>5</b> interesados · <b>4</b> restricciones · <b>3</b> supuestos</div><div class="m">Respaldo: biblioteca UTP, B/. 12,000, 4 meses</div></div></div>
+  </div>
+</section>
+
+<!-- 2. EDT -->
+<section id="m2-e">
+  <h2>2 · ALCANCE Y EDT/WBS (LAB 3)</h2>
+  <div class="grid">
+    <div class="s"><span class="k">EDT / WBS</span><div class="b"><div class="x"><b>E</b>structura de <b>D</b>esglose del <b>T</b>rabajo · <b>W</b>ork <b>B</b>reakdown <b>S</b>tructure</div><div class="m">Descompone el alcance del PROYECTO, no solo del producto</div></div></div>
+    <div class="s"><span class="k c">PROD ≠ PROY</span><div class="b"><div class="x">Producto = ¿qué hace el sistema? · Proyecto = ¿qué trabajo hay que hacer para construirlo?</div><div class="m">Por eso la EDT tiene rama de Gestión y de Pruebas</div></div></div>
+    <div class="s"><span class="k r">SCOPE CREEP</span><div class="b"><div class="x">Crecimiento silencioso del alcance; se previene con <b>exclusiones</b> y control de cambios</div><div class="m">«Ya que estamos, ¿le podrías agregar…?»</div></div></div>
+    <div class="s"><span class="k">P·E·S·PT</span><div class="b"><div class="x"><b>P</b>royecto → <b>E</b>ntregables → <b>S</b>ub-entregables → <b>P</b>aquetes de <b>T</b>rabajo</div><div class="m">El paquete se estima y se asigna a un responsable</div></div></div>
+    <div class="s"><span class="k">100%</span><div class="b"><div class="x">La EDT incluye <b>todo</b> el trabajo, ni más ni menos</div><div class="m">«Si completo los hijos, ¿el padre queda terminado?»</div></div></div>
+    <div class="s"><span class="k a">8/80</span><div class="b"><div class="x">Paquetes de entre <b>8 y 80 horas</b> (1 a 10 días)</div><div class="m">Menos = microgestión · más = incontrolable</div></div></div>
+    <div class="s"><span class="k v">1.4.2</span><div class="b"><div class="x">Tres segmentos → <b>nivel 3</b>; da trazabilidad presupuesto → paquete → actividad → responsable</div><div class="m">Sustantivos en la EDT, verbos en las actividades</div></div></div>
+    <div class="s"><span class="k c">GADDPD</span><div class="b"><div class="x"><b>G</b>estión · <b>A</b>nálisis · <b>D</b>iseño · <b>D</b>esarrollo · <b>P</b>ruebas · <b>D</b>espliegue</div><div class="m">"Gente Analítica Diseña, Desarrolla, Prueba y Despliega"</div></div></div>
+    <div class="s"><span class="k r">PAQ ≠ ACT</span><div class="b"><div class="x">Paquete = <b>sustantivo</b>, EDT, costo · actividad = <b>verbo</b>, cronograma, duración (2–5 por paquete)</div><div class="m">1.4.2 Módulo de inscripción → A7, A8, A9</div></div></div>
+    <div class="s"><span class="k r">HITO = 0</span><div class="b"><div class="x">Entregable = verificable con duración (barra) · hito = <b>duración cero</b> (rombo ◆)</div><div class="m">El hito es el instante en que un trabajo terminó</div></div></div>
+    <div class="s"><span class="k v">3 · 8 · 12 · 3</span><div class="b"><div class="x"><b>3</b> niveles · <b>8</b> paquetes · <b>12</b> actividades · <b>3</b> hitos</div><div class="m">Con hijos = entregable · sin hijos = paquete</div></div></div>
+  </div>
+</section>
+
+<!-- 3. CRONOGRAMA -->
+<section id="m2-c">
+  <h2>3 · RECURSOS, SECUENCIA Y DURACIONES (LAB 4)</h2>
+  <div class="grid">
+    <div class="s"><span class="k">DSRDDC</span><div class="b"><div class="x"><b>D</b>efinir · <b>S</b>ecuenciar · <b>R</b>ecursos · <b>D</b>uraciones · <b>D</b>esarrollar · <b>C</b>ontrolar</div><div class="m">El Lab 4 trabaja del 2 al 5</div></div></div>
+    <div class="s"><span class="k">HHSC</span><div class="b"><div class="x"><b>H</b>umano · <b>H</b>ardware · <b>S</b>oftware · <b>C</b>omunicación</div><div class="m">"Humanos con Hardware y Software se Comunican"</div></div></div>
+    <div class="s"><span class="k a">180 %</span><div class="b"><div class="x">Nivelación (puede alargar el proyecto) · equilibrado (solo usa holgura)</div><div class="m">El «desarrollador al 180 %»</div></div></div>
+    <div class="s"><span class="k c">PDM</span><div class="b"><div class="x">Actividad en el nodo: cajas = actividades, flechas = dependencias</div><div class="m">«¿Qué tiene que estar listo antes de que yo empiece?»</div></div></div>
+    <div class="s"><span class="k">FC·CC·FF·CF</span><div class="b"><div class="x"><b>FC</b> la más usada · <b>CC</b> manual mientras se programa · <b>FF</b> pruebas no cierran antes · <b>CF</b> rarísima</div><div class="m">1ª letra = de A · 2ª letra = de B</div></div></div>
+    <div class="s"><span class="k a">LAG + · LEAD −</span><div class="b"><div class="x">Lag = espera (FC + 3 d) · lead = solape (FC − 2 d), riesgo de retrabajo</div><div class="m">Ajustes finos sobre una dependencia</div></div></div>
+    <div class="s"><span class="k v">O·D·E·I</span><div class="b"><div class="x"><b>O</b>bligatoria (dura) · <b>D</b>iscrecional (blanda, se gana tiempo) · <b>E</b>xterna · <b>I</b>nterna</div><div class="m">¿Es obligatoria o solo costumbre?</div></div></div>
+    <div class="s"><span class="k">APET</span><div class="b"><div class="x"><b>A</b>nalogía · <b>P</b>aramétrica · <b>E</b>xpertos · <b>T</b>res valores</div><div class="m">"Anotar Para Estimar Tiempos"</div></div></div>
+    <div class="s"><span class="k r">(O+4M+P)/6</span><div class="b"><div class="x"><b>O</b>ptimista · <b>M</b>ás probable · <b>P</b>esimista → 4, 6, 14 = <b>7 días</b></div><div class="m">El pesimista empuja la estimación hacia arriba</div></div></div>
+    <div class="s"><span class="k c">ESF ≠ DUR</span><div class="b"><div class="x">Esfuerzo = horas-persona (costo) · duración = calendario (Gantt)</div><div class="m">40 h entre 2 personas ≈ 3 días</div></div></div>
+    <div class="s"><span class="k a">PARKINSON</span><div class="b"><div class="x">El trabajo se <b>expande</b> hasta llenar el tiempo disponible (1955)</div><div class="m">Solución: reserva explícita · cadena crítica de Goldratt</div></div></div>
+  </div>
+</section>
+
+<!-- 4. RUTA CRÍTICA -->
+<section id="m2-p">
+  <h2>4 · GANTT, RUTA CRÍTICA Y COMPRESIÓN (LAB 4)</h2>
+  <div class="grid">
+    <div class="s"><span class="k">GANTT 1910</span><div class="b"><div class="x">Barras en el tiempo, hitos ◆; <b>no</b> muestra dependencias ni carga</div><div class="m">Henry Gantt · aprobado = línea base</div></div></div>
+    <div class="s"><span class="k">CPM</span><div class="b"><div class="x"><b>C</b>ritical <b>P</b>ath <b>M</b>ethod: camino más largo, holgura cero, duración mínima</div><div class="m">Dos pasadas sobre el diagrama de red</div></div></div>
+    <div class="s"><span class="k a">→ MAX ← MIN</span><div class="b"><div class="x">Adelante: IT = <b>mayor</b> FT previo · atrás: FT tardío = <b>menor</b> IT tardío siguiente</div><div class="m">Adelante crece, atrás se achica</div></div></div>
+    <div class="s"><span class="k r">IT − IT</span><div class="b"><div class="x">Inicio <b>tardío</b> − inicio <b>temprano</b> (= fin tardío − fin temprano)</div><div class="m">Libre ≤ total</div></div></div>
+    <div class="s"><span class="k">ABDEF = 28</span><div class="b"><div class="x"><b>A</b> 5 → <b>B</b> 6 → <b>D</b> 10 → <b>E</b> 5 → <b>F</b> 2 = 28 días</div><div class="m">ACDEF = 26 · C tiene 2 días de holgura</div></div></div>
+    <div class="s"><span class="k a">CRASH = $</span><div class="b"><div class="x">Agregar recursos a actividades críticas · cuesta <b>dinero</b></div><div class="m">Ley de Brooks: más gente en proyecto atrasado lo atrasa más</div></div></div>
+    <div class="s"><span class="k r">FAST = RIESGO</span><div class="b"><div class="x">Solapar actividades en secuencia · cuesta <b>riesgo</b> de retrabajo</div><div class="m">Solo con dependencias discrecionales</div></div></div>
+  </div>
+</section>
+
+<!-- 5. RACI -->
+<section id="m2-r">
+  <h2>5 · MATRIZ RACI</h2>
+  <div class="grid">
+    <div class="s"><span class="k">RACI</span><div class="b"><div class="x"><b>R</b>esponsible (ejecuta) · <b>A</b>ccountable (aprueba, uno) · <b>C</b>onsulted (antes) · <b>I</b>nformed (después)</div><div class="m">PMBOK: RAM, Responsibility Assignment Matrix</div></div></div>
+    <div class="s"><span class="k r">1 A · ≥1 R</span><div class="b"><div class="x">Exactamente <b>una A</b> por fila · al menos <b>una R</b> · roles, no nombres · pocas C</div><div class="m">"A es el Alcalde; R son los Remadores"</div></div></div>
+    <div class="s"><span class="k c">C · I</span><div class="b"><div class="x">C = doble vía, puede cambiar la decisión · I = una vía, no la cambia</div><div class="m">Diferencia de momento, no de importancia</div></div></div>
+    <div class="s"><span class="k v">RASCI · DACI</span><div class="b"><div class="x"><b>RASCI</b> Support · <b>RACI-VS</b> Verifies, Signs · <b>DACI</b> Driver, Approver, Contributors, Informed</div><div class="m">DACI es para decisiones</div></div></div>
+  </div>
+</section>
+
+<!-- 6. COSTOS -->
+<section id="m2-k">
+  <h2>6 · COSTOS Y PRESUPUESTO</h2>
+  <div class="grid">
+    <div class="s"><span class="k">C·C·A·LB</span><div class="b"><div class="x"><b>C</b>antidades → <b>C</b>ostos → <b>A</b>gregar → <b>L</b>ínea <b>B</b>ase</div><div class="m">Moneda: balboas (B/.)</div></div></div>
+    <div class="s"><span class="k c">CAPEX / OPEX</span><div class="b"><div class="x">CAPEX = inversión que queda como activo · OPEX = gasto recurrente de operación</div><div class="m">La nube mueve CAPEX a OPEX</div></div></div>
+    <div class="s"><span class="k a">APAT</span><div class="b"><div class="x"><b>A</b>náloga · <b>P</b>aramétrica · <b>A</b>scendente · <b>T</b>res valores</div><div class="m">Ascendente = la más precisa (Lab 5)</div></div></div>
+    <div class="s"><span class="k r">ROM</span><div class="b"><div class="x">Orden de magnitud: <b>−25 % a +75 %</b> · definitiva: <b>−5 % a +10 %</b></div><div class="m">El presupuesto va después del cronograma</div></div></div>
+    <div class="s"><span class="k">+32 %</span><div class="b"><div class="x">Salario + cargas y prestaciones ≈ 32 % → Dev B/.1,800 → <b>B/.14/h</b></div><div class="m">CSS 12.25 · educ. 1.5 · riesgos 1.05 · décimo 8.33 · vacaciones 9.09</div></div></div>
+    <div class="s"><span class="k v">VME</span><div class="b"><div class="x"><b>V</b>alor <b>M</b>onetario <b>E</b>sperado = probabilidad × impacto en dinero</div><div class="m">360 + 240 + 100 = B/.700</div></div></div>
+    <div class="s"><span class="k a">70 · 77 · 81</span><div class="b"><div class="x">Actividades <b>7,068</b> + 700 = línea base <b>7,768</b> + 388 = presupuesto <b>8,156</b></div><div class="m">Contingencia dentro · gestión fuera de la línea base</div></div></div>
+  </div>
+</section>
+
+<!-- 7. RIESGOS -->
+<section id="m2-g">
+  <h2>7 · GESTIÓN DE RIESGOS</h2>
+  <div class="grid">
+    <div class="s"><span class="k">INC + EF</span><div class="b"><div class="x"><b>Inc</b>ierto (aún no ocurre) + <b>ef</b>ecto sobre un objetivo</div><div class="m">Riesgo materializado = problema</div></div></div>
+    <div class="s"><span class="k c">TGOE</span><div class="b"><div class="x"><b>T</b>écnicos · <b>G</b>estión · <b>O</b>rganizacionales · <b>E</b>xternos</div><div class="m">"Todo Gran Objetivo Está en riesgo"</div></div></div>
+    <div class="s"><span class="k a">C → E → C</span><div class="b"><div class="x"><b>C</b>ausa → <b>E</b>vento (puede) → <b>C</b>onsecuencia</div><div class="m">Sin «puede» = problema o causa</div></div></div>
+    <div class="s"><span class="k r">P × I</span><div class="b"><div class="x">Bajo <b>1–6</b> · medio <b>8–12</b> · alto <b>15–25</b></div><div class="m">R1 saturación = 4 × 5 = 20</div></div></div>
+    <div class="s"><span class="k">EMTAE</span><div class="b"><div class="x"><b>E</b>vitar · <b>M</b>itigar · <b>T</b>ransferir · <b>A</b>ceptar · <b>E</b>scalar</div><div class="m">"El Mal Tiempo Afecta Envíos"</div></div></div>
+    <div class="s"><span class="k v">EMCA</span><div class="b"><div class="x"><b>E</b>xplotar · <b>M</b>ejorar · <b>C</b>ompartir · <b>A</b>ceptar/escalar</div><div class="m">Explotar NO es para amenazas</div></div></div>
+    <div class="s"><span class="k c">TRIGGER</span><div class="b"><div class="x">Señal de que el riesgo está por ocurrir; el <b>dueño</b> activa el plan</div><div class="m">R2: semana 1 sin credenciales de la pasarela</div></div></div>
+  </div>
+</section>
+
+<!-- 8. CALIDAD -->
+<section id="m2-q">
+  <h2>8 · CALIDAD Y CIERRE</h2>
+  <div class="grid">
+    <div class="s"><span class="k r">CAL ≠ GRADO</span><div class="b"><div class="x">Calidad = cumple requisitos · grado = cantidad de funciones</div><div class="m">Grado alto + calidad baja = siempre un problema</div></div></div>
+    <div class="s"><span class="k">QA · QC</span><div class="b"><div class="x"><b>QA</b> aseguramiento: proceso, previene · <b>QC</b> control: producto, detecta</div><div class="m">La calidad se planifica, no se inspecciona al final</div></div></div>
+    <div class="s"><span class="k a">×1 → ×100</span><div class="b"><div class="x">Requisitos ×1 · diseño ×5 · desarrollo ×10 · pruebas ×20 · producción ×100</div><div class="m">Prevenir es más barato que corregir</div></div></div>
+    <div class="s"><span class="k c">80/20</span><div class="b"><div class="x">Pocas causas concentran la mayoría: Formularios, Pagos y Horarios = 36 de 45</div><div class="m">Corrige primero ahí</div></div></div>
+    <div class="s"><span class="k v">6M</span><div class="b"><div class="x"><b>M</b>ano de obra · <b>M</b>étodos · <b>M</b>áquinas · <b>M</b>ateriales · <b>M</b>edición · <b>M</b>edio ambiente</div><div class="m">Busca la causa raíz, no el síntoma</div></div></div>
+    <div class="s"><span class="k">25010</span><div class="b"><div class="x">ISO/IEC <b>25010</b> software · ISO 9001 gestión · ISO 21500/21502 proyectos · Ley 81 de 2019 datos</div><div class="m">Elige según el tipo de proyecto</div></div></div>
+    <div class="s"><span class="k a">MVP</span><div class="b"><div class="x"><b>M</b>inimum <b>V</b>iable <b>P</b>roduct: entregar lo esencial primero</div><div class="m">Mejor opción que aceptar sin cambiar nada</div></div></div>
+  </div>
+</section>
+
+<div class="part-label">MÓDULO 2 · REPASO FINAL</div>
+
+<!-- NÚMEROS -->
+<section id="m2-n">
+  <h2>NÚMEROS CLAVE</h2>
+  <div class="nums">
+    <div class="n"><div class="v">5</div><div class="t">grupos de proceso</div></div>
+    <div class="n"><div class="v">13</div><div class="t">apartados de la plantilla del Acta</div></div>
+    <div class="n"><div class="v">8/80</div><div class="t">horas por paquete de trabajo</div></div>
+    <div class="n"><div class="v">6</div><div class="t">procesos de Gestión del Cronograma</div></div>
+    <div class="n"><div class="v">28</div><div class="t">días del Portal (ruta crítica)</div></div>
+    <div class="n"><div class="v">2</div><div class="t">días de holgura de C</div></div>
+    <div class="n"><div class="v">≈32 %</div><div class="t">cargas sobre el salario</div></div>
+    <div class="n"><div class="v">8,156</div><div class="t">presupuesto del Portal (B/.)</div></div>
+    <div class="n"><div class="v">7</div><div class="t">procesos de Gestión de Riesgos</div></div>
+    <div class="n"><div class="v">20</div><div class="t">P × I del riesgo R1</div></div>
+    <div class="n"><div class="v">3</div><div class="t">procesos de calidad</div></div>
+    <div class="n"><div class="v">7</div><div class="t">herramientas básicas de calidad</div></div>
+  </div>
+</section>
+
+<!-- NO CONFUNDIR -->
+<section id="m2-x">
+  <h2>NO CONFUNDIR</h2>
+  <div class="grid">
+    <div class="vs"><div class="l"><b>Acta</b><span>alto nivel, Inicio</span></div><div class="o">vs</div><div class="r"><b>Requerimientos</b><span>detalle, Planificación</span></div></div>
+    <div class="vs"><div class="l"><b>Restricción</b><span>límite real</span></div><div class="o">vs</div><div class="r"><b>Supuesto</b><span>dado por cierto sin confirmar</span></div></div>
+    <div class="vs"><div class="l"><b>Alcance del producto</b><span>qué hace el sistema</span></div><div class="o">vs</div><div class="r"><b>Alcance del proyecto</b><span>trabajo para construirlo</span></div></div>
+    <div class="vs"><div class="l"><b>Paquete</b><span>sustantivo, en la EDT</span></div><div class="o">vs</div><div class="r"><b>Actividad</b><span>verbo, en el cronograma</span></div></div>
+    <div class="vs"><div class="l"><b>Entregable</b><span>tiene duración</span></div><div class="o">vs</div><div class="r"><b>Hito</b><span>duración cero</span></div></div>
+    <div class="vs"><div class="l"><b>Esfuerzo</b><span>horas-persona</span></div><div class="o">vs</div><div class="r"><b>Duración</b><span>tiempo de calendario</span></div></div>
+    <div class="vs"><div class="l"><b>Holgura total</b><span>no mueve el fin del proyecto</span></div><div class="o">vs</div><div class="r"><b>Holgura libre</b><span>no mueve la siguiente</span></div></div>
+    <div class="vs"><div class="l"><b>Crashing</b><span>recursos, cuesta dinero</span></div><div class="o">vs</div><div class="r"><b>Fast tracking</b><span>solapar, cuesta riesgo</span></div></div>
+    <div class="vs"><div class="l"><b>Consultado (C)</b><span>antes, doble vía</span></div><div class="o">vs</div><div class="r"><b>Informado (I)</b><span>después, una vía</span></div></div>
+    <div class="vs"><div class="l"><b>Contingencia</b><span>riesgos conocidos, dentro de la LB</span></div><div class="o">vs</div><div class="r"><b>Gestión</b><span>imprevistos, fuera de la LB</span></div></div>
+    <div class="vs"><div class="l"><b>Riesgo</b><span>puede ocurrir</span></div><div class="o">vs</div><div class="r"><b>Problema</b><span>ya ocurrió</span></div></div>
+    <div class="vs"><div class="l"><b>QA</b><span>proceso, previene</span></div><div class="o">vs</div><div class="r"><b>QC</b><span>producto, detecta</span></div></div>
+  </div>
+</section>
+
+<footer>Gerencia de Proyectos Informáticos · Parcial 2 · generado solo a partir del Módulo 2 y los Labs 2–4 · <a href="index.html" style="color:var(--cyan)">← Índice</a></footer>
+<div class="part-label">MÓDULO 3 · GESTIÓN DE PROYECTOS ÁGILES</div>
+
+<section id="m3-ag">
+  <h2>1 · ¿QUÉ ES LA GESTIÓN ÁGIL?</h2>
+  <div class="grid">
+    <div class="s"><span class="k">I + I</span><div class="b"><div class="x">Enfoque <b>I</b>terativo e <b>I</b>ncremental que entrega valor temprano y continuo, respondiendo al cambio en lugar de seguir un plan rígido</div><div class="m">Dos «I»: vuelve (itera) y suma (incrementa)</div></div></div>
+    <div class="s"><span class="k">OACV</span><div class="b"><div class="x"><b>O</b>rigen 2001 (17 profesionales firman el Manifiesto) · <b>A</b>daptativo (responde al cambio) · <b>C</b>olaborativo (equipos autoorganizados) · <b>V</b>alor temprano (entregas frecuentes)</div><div class="m">«Otra Agilidad Con Valor»</div></div></div>
+    <div class="s"><span class="k a">2001 · 17</span><div class="b"><div class="x">Año del <b>Manifiesto Ágil</b> · <b>17</b> profesionales lo firman</div><div class="m">En 2001 eran 17</div></div></div>
+  </div>
+</section>
+
+<section id="m3-man">
+  <h2>2 · LOS 4 VALORES DEL MANIFIESTO ÁGIL</h2>
+  <div class="grid">
+    <div class="s"><span class="k">ISCR</span><div class="b"><div class="x"><b>I</b>ndividuos e interacciones · <b>S</b>oftware funcionando · <b>C</b>olaboración con el cliente · <b>R</b>espuesta ante el cambio</div><div class="m">«Individuos Siempre Colaboran Rápido»</div></div></div>
+    <div class="s"><span class="k c">PDNP</span><div class="b"><div class="x"><b>P</b>rocesos y herramientas · <b>D</b>ocumentación extensiva · <b>N</b>egociación contractual · seguir un <b>P</b>lan</div><div class="m">«Papeles De Ningún Provecho» (se valoran, pero menos)</div></div></div>
+    <div class="s"><span class="k a">4 + 12</span><div class="b"><div class="x"><b>4</b> valores y <b>12</b> principios: valor temprano · bienvenido el cambio · entregas frecuentes · sostenibilidad · mejora continua</div><div class="m">4 para valorar, 12 para guiar</div></div></div>
+  </div>
+</section>
+
+<section id="m3-ci">
+  <h2>3 · CICLO DE VIDA ITERATIVO E INCREMENTAL</h2>
+  <div class="grid">
+    <div class="s"><span class="k">BSIR</span><div class="b"><div class="x"><b>B</b>acklog → <b>S</b>print → <b>I</b>ncremento → <b>R</b>etro ↻ (cada iteración da un incremento potencialmente entregable)</div><div class="m">«Bien Sale Iterando y Repitiendo»</div></div></div>
+    <div class="s"><span class="k a">8·15·4·3</span><div class="b"><div class="x">Sprint Planning hasta <b>8 h</b> (Sprint de 1 mes) · Daily <b>15 min</b> · Sprint Review hasta <b>4 h</b> · Retrospectiva hasta <b>3 h</b></div><div class="m">«Planeo 8, hablo 15, muestro 4, mejoro 3»</div></div></div>
+    <div class="s"><span class="k a">1–4 S</span><div class="b"><div class="x">Un <b>S</b>print dura de <b>1 a 4 semanas</b> y se repite; todo evento tiene <b>time-box</b> (duración máxima fija)</div><div class="m">Un Sprint cabe en un mes</div></div></div>
+  </div>
+</section>
+
+<section id="m3-sc">
+  <h2>4 · MARCO DE TRABAJO SCRUM</h2>
+  <div class="grid">
+    <div class="s"><span class="k">TIA</span><div class="b"><div class="x"><b>T</b>ransparencia · <b>I</b>nspección · <b>A</b>daptación</div><div class="m">Los pilares de Scrum son tu «TIA»</div></div></div>
+    <div class="s"><span class="k v">PO · SM · ED</span><div class="b"><div class="x"><b>P</b>roduct <b>O</b>wner: maximiza el valor y prioriza el Product Backlog · <b>S</b>crum <b>M</b>aster: facilita y elimina impedimentos · <b>E</b>quipo de <b>D</b>esarrollo: autoorganizado, construye el incremento</div><div class="m">PO = el qué · SM = el cómo del proceso · Equipo = lo construye</div></div></div>
+    <div class="s"><span class="k v">PB · SB · I</span><div class="b"><div class="x"><b>P</b>roduct <b>B</b>acklog: lista ordenada de todo el producto · <b>S</b>print <b>B</b>acklog: ítems del Sprint más el plan · <b>I</b>ncremento: ítems que cumplen la DoD</div><div class="m">Del todo (producto) a lo del Sprint y a lo terminado</div></div></div>
+    <div class="s"><span class="k a">3-3-4</span><div class="b"><div class="x"><b>3</b> roles · <b>3</b> artefactos · <b>4</b> eventos: Sprint Planning · Daily Scrum · Sprint Review · Retrospective</div><div class="m">Scrum se cuenta 3-3-4</div></div></div>
+  </div>
+</section>
+
+<section id="m3-xk">
+  <h2>5 · OTRAS METODOLOGÍAS: XP Y KANBAN</h2>
+  <div class="grid">
+    <div class="s"><span class="k">PTIR</span><div class="b"><div class="x">Foco en la excelencia técnica: <b>P</b>areja (pair programming) · <b>T</b>DD · <b>I</b>ntegración continua · <b>R</b>efactorización</div><div class="m">«Programadores Técnicos Impecables y Rigurosos»</div></div></div>
+    <div class="s"><span class="k">FTLC</span><div class="b"><div class="x"><b>F</b>lujo continuo (sin sprints fijos) · <b>T</b>ablero visual con columnas · <b>L</b>ímite WIP · tiempo de <b>C</b>iclo optimizado</div><div class="m">«Fluye Tranquilo, Limita y Corre»</div></div></div>
+    <div class="s"><span class="k a">WIP ≤ 2</span><div class="b"><div class="x"><b>W</b>ork <b>I</b>n <b>P</b>rogress: en el tablero de ejemplo «En progreso» admite máx <b>2</b>; si lo supera, el contador se pone rojo</div><div class="m">No empieces demasiadas cosas a la vez</div></div></div>
+  </div>
+</section>
+
+<div class="part-label">MÓDULO 3 · HERRAMIENTAS</div>
+
+<section id="m3-he">
+  <h2>6 · HERRAMIENTAS PARA PROYECTOS ÁGILES</h2>
+  <div class="grid">
+    <div class="s"><span class="k">JTAMCNGM</span><div class="b"><div class="x"><b>J</b>ira · <b>T</b>rello · <b>A</b>sana · <b>M</b>onday.com · <b>C</b>lickUp · <b>N</b>otion · <b>G</b>itHub Projects · <b>M</b>iro</div><div class="m">«Juan Trabaja Así: Muchas Cosas, Nada Grande, Mucho»</div></div></div>
+    <div class="s"><span class="k c">T ≠ J</span><div class="b"><div class="x"><b>T</b>rello por su sencillez · <b>J</b>ira por ser el estándar profesional (gratis hasta 10 personas)</div><div class="m">Trello para empezar, Jira para trabajar como pro</div></div></div>
+  </div>
+</section>
+
+<div class="part-label">MÓDULO 3 · SÍNTESIS Y PRÁCTICA</div>
+
+<section id="m3-tv">
+  <h2>7 · TRADICIONAL VS. ÁGIL</h2>
+  <div class="grid">
+    <div class="s"><span class="k">AECD</span><div class="b"><div class="x"><b>A</b>lcance (fijo / flexible) · <b>E</b>ntrega (al final / incremental) · <b>C</b>ambios (costosos / bienvenidos) · <b>D</b>ocumentación (extensa / mínima suficiente)</div><div class="m">«Así Es Cada Diferencia»</div></div></div>
+    <div class="s"><span class="k c">ER</span><div class="b"><div class="x">El enfoque se elige según la <b>E</b>stabilidad de los <b>R</b>equisitos</div><div class="m">Requisitos estables, tradicional; cambiantes, ágil</div></div></div>
+  </div>
+</section>
+
+<section id="m3-ej">
+  <h2>8 · EL PROYECTO EN MODO ÁGIL</h2>
+  <div class="grid">
+    <div class="s"><span class="k">CQP</span><div class="b"><div class="x"><b>C</b>omo [quién] · <b>Q</b>uiero [qué] · <b>P</b>ara [para qué]. Ej.: Como estudiante quiero matricularme en línea para evitar filas</div><div class="m">Quién, qué y para qué</div></div></div>
+    <div class="s"><span class="k c">R > I</span><div class="b"><div class="x">Muestra el trabajo restante del Sprint. Si la línea <b>R</b>eal va por encima de la <b>I</b>deal, el equipo va <b>atrasado</b></div><div class="m">Real arriba = más trabajo pendiente del debido</div></div></div>
+    <div class="s"><span class="k">RPAD</span><div class="b"><div class="x">Código <b>R</b>evisado por un compañero · <b>P</b>ruebas pasan · funciona en el <b>A</b>mbiente de prueba · <b>D</b>ocumentación mínima actualizada</div><div class="m">«Real, Probada, Activa y Documentada»</div></div></div>
+  </div>
+</section>
+
+<section id="m3-ca">
+  <h2>9 · LO ÁGIL EN LA PRÁCTICA</h2>
+  <div class="grid">
+    <div class="s"><span class="k">SHCT</span><div class="b"><div class="x"><b>S</b>potify (squads, tribes, chapters) · <b>H</b>ealthcare.gov (rescate) · <b>C</b>HAOS (datos) · Agile <b>T</b>eatral (cargo cult)</div><div class="m">«Sin Hacer Copias Tontas»</div></div></div>
+    <div class="s"><span class="k c">S · H</span><div class="b"><div class="x"><b>S</b>potify: lo ágil se adapta, no es receta para copiar · <b>H</b>ealthcare.gov: iteraciones cortas reducen el riesgo</div><div class="m">Adapta y entrega en partes</div></div></div>
+    <div class="s"><span class="k c">C · T</span><div class="b"><div class="x"><b>C</b>HAOS: ágil con mayor tasa de éxito, sobre todo en proyectos grandes (feedback temprano) · <b>T</b>eatral: los valores importan más que las ceremonias</div><div class="m">Feedback sí, teatro no</div></div></div>
+  </div>
+</section>
+
+<section id="m3-si">
+  <h2>10 · SIMULADOR: DENTRO DE UN SPRINT</h2>
+  <div class="grid">
+    <div class="s"><span class="k">VCMP</span><div class="b"><div class="x"><b>V</b>alor · <b>C</b>alidad · <b>M</b>oral del equipo · <b>P</b>redictibilidad</div><div class="m">«Vamos Con Mucha Paciencia»</div></div></div>
+    <div class="s"><span class="k a">EDR</span><div class="b"><div class="x">Historia urgente: <b>E</b>spera al próximo Sprint · lo no terminado se <b>D</b>evuelve al backlog · Daily de 40 min se <b>R</b>eenfoca a 15 min</div><div class="m">Espera · Devuelve · Reenfoca</div></div></div>
+  </div>
+</section>
+
+<section id="m3-pl">
+  <h2>11 · PLANTILLAS ÁGILES</h2>
+  <div class="grid">
+    <div class="s"><span class="k">HPES</span><div class="b"><div class="x">Hoja «Backlog» con <b>H</b>istorias de usuario · <b>P</b>rioridad · <b>E</b>stimación · <b>S</b>print</div><div class="m">«Historias Para El Sprint»</div></div></div>
+    <div class="s"><span class="k v">Acta</span><div class="b"><div class="x">Word · útil también en proyectos ágiles para <b>enmarcar</b> el proyecto</div><div class="m">Ágil también necesita un marco</div></div></div>
+  </div>
+</section>
+
+<div class="part-label">MÓDULO 3 · REFERENCIA</div>
+
+<section id="m3-gl">
+  <h2>12 · GLOSARIO DE SIGLAS Y TÉRMINOS ÁGILES</h2>
+  <div class="grid">
+    <div class="s"><span class="k">DoD</span><div class="b"><div class="x"><b>D</b>efinition <b>o</b>f <b>D</b>one: Definición de Hecho, criterios para considerar terminado un ítem</div><div class="m">Hecho es hecho, no «casi listo»</div></div></div>
+    <div class="s"><span class="k">TDD · CI</span><div class="b"><div class="x"><b>T</b>est-<b>D</b>riven <b>D</b>evelopment: la prueba antes que el código · <b>C</b>ontinuous <b>I</b>ntegration: fusionar y probar el código con frecuencia</div><div class="m">Primero la prueba; luego integra seguido</div></div></div>
+    <div class="s"><span class="k">MVP</span><div class="b"><div class="x"><b>M</b>inimum <b>V</b>iable <b>P</b>roduct: la versión más simple que ya aporta valor</div><div class="m">Lo mínimo que ya sirve</div></div></div>
+    <div class="s"><span class="k c">P ≠ C</span><div class="b"><div class="x"><b>P</b>SM / <b>P</b>SPO = Professional (Scrum.org) · <b>C</b>SM / <b>C</b>SPO = Certified (Scrum Alliance) · PMI-ACP = certificación ágil del PMI</div><div class="m">P de Professional · C de Certified</div></div></div>
+  </div>
+</section>
+
+<section id="m3-n">
+  <h2>NÚMEROS CLAVE</h2>
+  <div class="grid">
+    <div class="n"><div class="v">2001</div><div class="t">año del Manifiesto Ágil</div></div>
+    <div class="n"><div class="v">17</div><div class="t">profesionales lo firman</div></div>
+    <div class="n"><div class="v">4</div><div class="t">valores del Manifiesto</div></div>
+    <div class="n"><div class="v">12</div><div class="t">principios del Manifiesto</div></div>
+    <div class="n"><div class="v">1–4</div><div class="t">semanas dura un Sprint</div></div>
+    <div class="n"><div class="v">8 h</div><div class="t">Sprint Planning (Sprint de 1 mes)</div></div>
+    <div class="n"><div class="v">15 min</div><div class="t">Daily Scrum</div></div>
+    <div class="n"><div class="v">4 h</div><div class="t">Sprint Review</div></div>
+    <div class="n"><div class="v">3 h</div><div class="t">Retrospectiva</div></div>
+    <div class="n"><div class="v">3</div><div class="t">pilares · roles · artefactos de Scrum</div></div>
+    <div class="n"><div class="v">2</div><div class="t">WIP máx en «En progreso» del ejemplo</div></div>
+    <div class="n"><div class="v">10</div><div class="t">personas gratis en Jira</div></div>
+    <div class="n"><div class="v">8</div><div class="t">herramientas del módulo</div></div>
+    <div class="n"><div class="v">3</div><div class="t">historias de usuario del Portal</div></div>
+    <div class="n"><div class="v">4</div><div class="t">criterios de la DoD</div></div>
+    <div class="n"><div class="v">3</div><div class="t">escenarios del simulador</div></div>
+  </div>
+</section>
+
+<section id="m3-v">
+  <h2>NO CONFUNDIR</h2>
+  <div class="grid">
+    <div class="vs"><div class="l"><b>Review</b><span>muestra el producto</span></div><div class="o">vs</div><div class="r"><b>Retro</b><span>mejora la forma de trabajar</span></div></div>
+    <div class="vs"><div class="l"><b>Product Owner</b><span>prioriza, maximiza el valor</span></div><div class="o">vs</div><div class="r"><b>Scrum Master</b><span>facilita, quita impedimentos</span></div></div>
+    <div class="vs"><div class="l"><b>Product Backlog</b><span>todo el producto</span></div><div class="o">vs</div><div class="r"><b>Sprint Backlog</b><span>ítems del Sprint + plan</span></div></div>
+    <div class="vs"><div class="l"><b>XP</b><span>prácticas técnicas</span></div><div class="o">vs</div><div class="r"><b>Kanban</b><span>optimiza el flujo</span></div></div>
+    <div class="vs"><div class="l"><b>Scrum</b><span>Sprints de 1–4 semanas</span></div><div class="o">vs</div><div class="r"><b>Kanban</b><span>flujo continuo, sin sprints</span></div></div>
+    <div class="vs"><div class="l"><b>Valores (4)</b><span>lo que se valora</span></div><div class="o">vs</div><div class="r"><b>Principios (12)</b><span>lo que guía</span></div></div>
+    <div class="vs"><div class="l"><b>Tradicional</b><span>alcance fijo, entrega al final</span></div><div class="o">vs</div><div class="r"><b>Ágil</b><span>alcance flexible, incremental</span></div></div>
+    <div class="vs"><div class="l"><b>Daily</b><span>sincronizar al equipo</span></div><div class="o">vs</div><div class="r"><b>Reporte</b><span>informe al jefe (no es)</span></div></div>
+    <div class="vs"><div class="l"><b>PSM / PSPO</b><span>Scrum.org</span></div><div class="o">vs</div><div class="r"><b>CSM / CSPO</b><span>Scrum Alliance</span></div></div>
+    <div class="vs"><div class="l"><b>Real > ideal</b><span>atrasado</span></div><div class="o">vs</div><div class="r"><b>Real < ideal</b><span>adelantado</span></div></div>
+  </div>
+</section>
+
+<footer>Gerencia de Proyectos Informáticos · Parcial 3 · generado solo a partir de Mod3_ProyectosAgiles.html · <a href="index.html" style="color:var(--cyan)">← Índice</a></footer>
+<div class="part-label">INTEGRADOR · MÓDULOS 1 + 2 + 3</div>
+
+<section id="int">
+  <h2>EL MISMO CONCEPTO EN LOS TRES MÓDULOS</h2>
+  <div class="grid">
+    <div class="s"><span class="k">DEEC</span><div class="b"><div class="x"><b>D</b>efine · <b>E</b>xplica/compara · <b>E</b>jemplo (Portal + un número) · <b>C</b>ierra con consecuencia</div><div class="m">«De Examen En Calma»</div></div></div>
+    <div class="s"><span class="k a">28 · 7,768 · 20</span><div class="b"><div class="x"><b>28</b> días (ruta crítica) · <b>B/.7,768</b> línea base (B/.8,156 presupuesto) · riesgo R1 P×I = <b>20</b></div><div class="m">Un número convierte una respuesta vaga en una precisa</div></div></div>
+    <div class="s"><span class="k c">LB ↔ BD</span><div class="b"><div class="x"><b>L</b>ínea <b>B</b>ase + Gantt (tradicional) ↔ <b>B</b>urn<b>d</b>own + tablero (ágil)</div><div class="m">Plan vs. real · ideal vs. real</div></div></div>
+    <div class="s"><span class="k v">AF ↔ DoD</span><div class="b"><div class="x"><b>A</b>ceptación <b>F</b>ormal en el cierre ↔ <b>D</b>efinición <b>o</b>f <b>D</b>one en cada incremento</div><div class="m">Una vez al final vs. en cada sprint</div></div></div>
+    <div class="s"><span class="k">LA ↔ RETRO</span><div class="b"><div class="x"><b>L</b>ecciones <b>A</b>prendidas (cierre, para el próximo proyecto) ↔ <b>Retro</b>spectiva (cada sprint)</div><div class="m">Al final vs. todo el tiempo</div></div></div>
+    <div class="s"><span class="k r">A FIJO ↔ T·C FIJOS</span><div class="b"><div class="x">Tradicional: <b>alcance fijo</b>, se estiman tiempo y costo · Ágil: <b>tiempo y costo fijos</b>, se estima el alcance</div><div class="m">Lo fijo y lo estimado se invierten</div></div></div>
+    <div class="s"><span class="k a">×1 → ×100</span><div class="b"><div class="x">Corregir en requisitos ×1 · en producción ×<b>100</b> (M2) · la curva sube con el tiempo (M1) · ágil lo reduce con entregas cortas (M3)</div><div class="m">El argumento estrella para comparar enfoques</div></div></div>
+    <div class="s"><span class="k c">PO + SM + E = PM</span><div class="b"><div class="x">Scrum <b>no</b> tiene PM: el <b>PO</b> decide qué, el <b>equipo</b> el cómo y el <b>SM</b> facilita</div><div class="m">Las tareas del PM se reparten</div></div></div>
+  </div>
+</section>
+</main>
+
+<button class="top" id="top" aria-label="Volver arriba">↑</button>
+<script>
+(function(){
+  "use strict";
+  var body = document.body, btn = document.getElementById("practice"), hint = document.getElementById("hint");
+  function setQuiz(on){
+    body.classList.toggle("quiz", on);
+    btn.classList.toggle("on", on);
+    btn.textContent = on ? "👀 Mostrar todo" : "🙈 Modo práctica";
+    hint.innerHTML = on ? "Toca cada tarjeta para revelar su significado." : "Toca <b>Modo práctica</b> para ocultar los significados y adivinarlos.";
+    document.querySelectorAll(".show").forEach(function(el){ el.classList.remove("show"); });
+    try{ localStorage.setItem("gpi_sem_siglas_quiz", on ? "1" : "0"); }catch(e){}
+  }
+  btn.addEventListener("click", function(){ setQuiz(!body.classList.contains("quiz")); });
+  document.querySelector("main").addEventListener("click", function(e){
+    if(!body.classList.contains("quiz")) return;
+    var c = e.target.closest(".s, .vs, .n"); if(c) c.classList.toggle("show");
+  });
+  try{ if(localStorage.getItem("gpi_sem_siglas_quiz") === "1") setQuiz(true); }catch(e){}
+
+  var top = document.getElementById("top");
+  top.addEventListener("click", function(){ window.scrollTo({top:0, behavior:"smooth"}); });
+  window.addEventListener("scroll", function(){ top.style.display = window.scrollY > 500 ? "block" : "none"; }, {passive:true});
+})();
+</script>
+
+<script>
+/* En modo práctica, las siglas también se revelan con el teclado */
+(function(){
+  document.querySelectorAll(".s").forEach(function(el){
+    el.setAttribute("tabindex","0");
+    el.addEventListener("keydown", function(e){ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); el.click(); } });
+  });
+})();
+</script>
+</body>
+</html>
