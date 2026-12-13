@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Práctica de Cálculos · Semestral GPI</title>
+<style>
+:root{
+  --bg:#0a1410;--surface:#101f19;--surface-2:#152720;--line:#1f3a2e;--line-soft:#16281f;
+  --text:#e9f3ec;--text-dim:#a9c2b6;--text-faint:#6f8c7e;
+  --accent:#4ade80;--accent-dim:#1f5233;--cyan:#5ecbe8;--cyan-dim:#173842;
+  --amber:#f5b942;--amber-dim:#4a3510;--red:#f38080;--red-dim:#4a1f1f;--violet:#c9a6f0;--violet-dim:#2e2144;
+  --mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",Menlo,monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --r:14px;
+}
+*,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--sans);background:var(--bg);color:var(--text);line-height:1.55;font-size:15.5px;overflow-x:hidden}
+a{color:var(--cyan)}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px 90px}
+header.top{padding:22px 0 8px}
+.back{display:inline-block;color:var(--text-dim);text-decoration:none;font-size:.85rem;margin-bottom:10px}
+.kicker{font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;color:var(--accent);text-transform:uppercase}
+h1{font-size:1.7rem;margin:.2rem 0 .4rem;line-height:1.2}
+.lead{color:var(--text-dim);margin:0 0 6px}
+nav.chips{position:sticky;top:0;z-index:5;background:rgba(10,20,16,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);margin:0 -16px;padding:8px 16px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+nav.chips::-webkit-scrollbar{display:none}
+nav.chips a{flex:0 0 auto;font-size:.78rem;text-decoration:none;color:var(--text-dim);border:1px solid var(--line);border-radius:999px;padding:5px 11px;white-space:nowrap}
+section.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin:16px 0;scroll-margin-top:56px}
+section.card h2{font-size:1.18rem;margin:0 0 4px;line-height:1.3}
+.num{font-family:var(--mono);color:var(--text-faint);font-size:.75rem;margin-right:6px}
+.sub{color:var(--text-dim);font-size:.9rem;margin:0 0 10px}
+p{margin:.5rem 0}
+.formula{background:var(--cyan-dim);border-left:3px solid var(--cyan);border-radius:10px;padding:10px 12px;font-size:.9rem;margin:8px 0}
+.formula code{font-family:var(--mono);font-size:.86rem;color:var(--text)}
+.trap{background:var(--red-dim);border-left:3px solid var(--red);border-radius:10px;padding:10px 12px;font-size:.88rem;margin:10px 0 0}
+.trap b:first-child{display:block;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:2px}
+.prob{background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:12px;margin:10px 0;font-size:.95rem}
+.prob .big{font-family:var(--mono);color:var(--amber);font-weight:700}
+.q{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:8px 0}
+.q label{flex:1 1 220px;font-size:.92rem}
+.q .in{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+input.n,select.n{width:120px;max-width:100%;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px 9px;font-family:var(--mono);font-size:16px}
+input.n:focus,select.n:focus{outline:2px solid var(--accent-dim);border-color:var(--accent)}
+input.n.good,select.n.good{border-color:var(--accent);background:#0f2a1c}
+input.n.bad,select.n.bad{border-color:var(--red);background:#2a1414}
+.mark{font-size:1rem;min-width:1.2em}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+button{font:inherit;font-size:.9rem;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);color:var(--text);padding:9px 14px;cursor:pointer;min-height:42px}
+button.pri{background:var(--accent);color:#0a1410;border-color:var(--accent);font-weight:700}
+button:active{transform:translateY(1px)}
+.sol{display:none;margin-top:12px;background:var(--bg);border:1px dashed var(--line);border-radius:10px;padding:12px;font-size:.9rem}
+.sol.show{display:block}
+.sol ol{margin:4px 0;padding-left:20px}
+.sol li{margin:3px 0}
+.res{margin-top:10px;font-size:.9rem;font-weight:600}
+.res.good{color:var(--accent)}.res.bad{color:var(--red)}
+.score{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:8px;margin:12px 0}
+.score div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:.78rem;color:var(--text-dim)}
+.score b{display:block;font-family:var(--mono);font-size:1rem;color:var(--text)}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.hint{font-size:.72rem;color:var(--text-faint);text-align:right;margin:2px 0 0}
+table{border-collapse:collapse;width:100%;font-size:.84rem}
+th,td{border:1px solid var(--line);padding:5px 6px;text-align:center;vertical-align:middle}
+th{background:var(--surface-2);color:var(--text-dim);font-weight:600}
+table.cpm{min-width:600px}
+table.cpm input.n{width:58px;padding:6px 4px;text-align:center}
+table.cpm td.crit{background:#123322}
+svg{display:block;width:100%;height:auto}
+svg text{font-family:var(--sans);fill:var(--text)}
+.fig{background:var(--bg);border:1px solid var(--line-soft);border-radius:12px;padding:8px;margin:10px 0}
+.steps{counter-reset:s;list-style:none;padding:0;margin:8px 0}
+.steps li{counter-increment:s;position:relative;padding:6px 0 6px 34px;font-size:.9rem}
+.steps li::before{content:counter(s);position:absolute;left:0;top:5px;width:24px;height:24px;border-radius:50%;background:var(--accent-dim);color:var(--accent);font-family:var(--mono);font-size:.78rem;display:flex;align-items:center;justify-content:center}
+footer{color:var(--text-faint);font-size:.8rem;text-align:center;margin-top:30px}
+@media(max-width:400px){h1{font-size:1.45rem}section.card{padding:13px}input.n,select.n{width:104px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a class="back" href="index.html">← Semestral GPI</a>
+  <div class="kicker">Módulo 2 · Práctica con números</div>
+  <h1>Práctica de Cálculos</h1>
+  <p class="lead">Los cálculos son los puntos más seguros del examen si los practicas. Cada ejercicio se genera <b>al azar</b>: resuélvelo en papel, escribe el resultado, comprueba y mira la solución paso a paso. Pide uno nuevo hasta que te salgan tres seguidos sin error.</p>
+</header>
+<nav class="chips" aria-label="Ejercicios">
+  <a href="#cpm">1 · Ruta crítica</a>
+  <a href="#pert">2 · PERT</a>
+  <a href="#tarifa">3 · Tarifa cargada</a>
+  <a href="#costo">4 · Costo de actividad</a>
+  <a href="#presu">5 · VME y presupuesto</a>
+  <a href="#riesgo">6 · Nivel de riesgo</a>
+</nav>
+
+<div class="score" id="score"></div>
+
+<!-- 1 CPM -->
+<section class="card" id="cpm">
+  <h2><span class="num">01</span>Ruta crítica: pasada hacia adelante y hacia atrás</h2>
+  <p class="sub">Igual que el ejemplo del Módulo 2 (A→B→D→E→F = 28 días). Se empieza en el día 0.</p>
+  <div class="formula">
+    <b>Hacia adelante:</b> <code>IT = mayor TT de las predecesoras</code> · <code>TT = IT + duración</code><br>
+    <b>Hacia atrás:</b> <code>TT tardío = menor IT tardío de las sucesoras</code> · <code>IT tardío = TT tardío − duración</code><br>
+    <b>Holgura total:</b> <code>IT tardío − IT</code> · <b>Ruta crítica:</b> las de holgura 0 = el camino más largo.
+  </div>
+  <div class="fig" id="cpmFig"></div>
+  <div class="scroll"><table class="cpm" id="cpmTable"></table></div>
+  <p class="hint">Desliza la tabla →</p>
+  <div class="q"><label>Duración del proyecto (días)</label><span class="in"><input class="n" id="cpmDur" inputmode="numeric"><span class="mark"></span></span></div>
+  <div class="q"><label>Ruta crítica (letras en orden, ej. <code>A-B-D</code>)</label><span class="in"><input class="n" id="cpmPath" autocapitalize="characters" style="width:150px"><span class="mark"></span></span></div>
+  <div class="q"><label id="cpmDelayLab">Si una actividad se retrasa…</label><span class="in"><input class="n" id="cpmDelay" inputmode="numeric"><span class="mark"></span></span></div>
+  <div class="btns"><button class="pri" data-check="cpm">Comprobar</button><button data-sol="cpm">Ver solución</button><button data-new="cpm">Nuevo ejercicio</button></div>
+  <div class="res" id="cpmRes"></div>
+  <div class="sol" id="cpmSol"></div>
+  <div class="trap"><b>⚠️ Trampas típicas</b>Hacia adelante se toma el <b>mayor</b>; hacia atrás, el <b>menor</b>. Si la duración del proyecto no coincide con el camino más largo, hay un error. Un retraso <b>menor o igual</b> a la holgura no mueve la fecha final; lo que pasa de la holgura sí la mueve.</div>
+</section>
+
+<!-- 2 PERT -->
+<section class="card" id="pert">
+  <h2><span class="num">02</span>Estimación de tres valores (PERT)</h2>
+  <p class="sub">Sirve igual para tiempo (cronograma) que para dinero (presupuesto).</p>
+  <div class="formula"><code>tₑ = (O + 4M + P) ÷ 6</code> · O = optimista · M = más probable · P = pesimista</div>
+  <div class="prob" id="pertProb"></div>
+  <div class="q"><label id="pertLab">Estimación PERT</label><span class="in"><input class="n" id="pertA" inputmode="decimal"><span class="mark"></span></span></div>
+  <div class="q"><label>¿La estimación queda por encima o por debajo de M?</label><span class="in"><select class="n" id="pertB"><option value="">—</option><option>Encima</option><option>Debajo</option><option>Igual</option></select><span class="mark"></span></span></div>
+  <div class="btns"><button class="pri" data-check="pert">Comprobar</button><button data-sol="pert">Ver solución</button><button data-new="pert">Nuevo ejercicio</button></div>
+  <div class="res" id="pertRes"></div>
+  <div class="sol" id="pertSol"></div>
+  <div class="trap"><b>⚠️ Trampa</b>No es el promedio simple (O+M+P)÷3: M pesa <b>4 veces</b> y se divide entre <b>6</b>. Si P está más lejos de M que O, la estimación sube por encima de M: así PERT ya incorpora el escenario pesimista.</div>
+</section>
+
+<!-- 3 Tarifa -->
+<section class="card" id="tarifa">
+  <h2><span class="num">03</span>De salario mensual a tarifa cargada</h2>
+  <p class="sub">El error más común es presupuestar con el salario «pelado».</p>
+  <div class="formula"><code>Costo mensual = salario × 1.32</code> (≈ 32 % de cargas: CSS 12.25 % + seguro educativo 1.50 % + riesgos prof. ≈1.05 % + décimo 8.33 % + vacaciones 9.09 %)<br><code>Horas al mes = 40 × 52 ÷ 12 ≈ 173</code> · <code>Tarifa cargada = costo mensual ÷ 173</code></div>
+  <div class="prob" id="tarProb"></div>
+  <div class="q"><label>Costo mensual para la empresa (B/.)</label><span class="in"><input class="n" id="tarA" inputmode="decimal"><span class="mark"></span></span></div>
+  <div class="q"><label>Tarifa cargada por hora (B/., 1 decimal)</label><span class="in"><input class="n" id="tarB" inputmode="decimal"><span class="mark"></span></span></div>
+  <div class="q"><label>Tarifa con el salario «pelado» (error típico, B/./h)</label><span class="in"><input class="n" id="tarC" inputmode="decimal"><span class="mark"></span></span></div>
+  <div class="btns"><button class="pri" data-check="tar">Comprobar</button><button data-sol="tar">Ver solución</button><button data-new="tar">Nuevo ejercicio</button></div>
+  <div class="res" id="tarRes"></div>
+  <div class="sol" id="tarSol"></div>
+</section>
+
+<!-- 4 Costo -->
+<section class="card" id="costo">
+  <h2><span class="num">04</span>Esfuerzo, duración y costo de una actividad</h2>
+  <p class="sub">El costo sale del <b>esfuerzo</b> (horas-persona), no de la duración.</p>
+  <div class="formula"><code>Esfuerzo (h) = personas × días × 8 h</code> · <code>Costo personal = esfuerzo × tarifa cargada</code> · <code>Costo actividad = personal + costos no de personal</code></div>
+  <div class="prob" id="cosProb"></div>
+  <div class="q"><label>Duración en el Gantt (días)</label><span class="in"><input class="n" id="cosA" inputmode="numeric"><span class="mark"></span></span></div>
+  <div class="q"><label>Esfuerzo (horas-persona)</label><span class="in"><input class="n" id="cosB" inputmode="numeric"><span class="mark"></span></span></div>
+  <div class="q"><label>Costo total de la actividad (B/.)</label><span class="in"><input class="n" id="cosC" inputmode="decimal"><span class="mark"></span></span></div>
+  <div class="btns"><button class="pri" data-check="cos">Comprobar</button><button data-sol="cos">Ver solución</button><button data-new="cos">Nuevo ejercicio</button></div>
+  <div class="res" id="cosRes"></div>
+  <div class="sol" id="cosSol"></div>
+  <div class="trap"><b>⚠️ Trampa</b>En el ejemplo del material, D dura 10 días pero cuesta 160 horas: 2 desarrolladores × 10 días × 8 h. En el Gantt va la <b>duración</b>; en el presupuesto, el <b>esfuerzo</b>.</div>
+</section>
+
+<!-- 5 Presupuesto -->
+<section class="card" id="presu">
+  <h2><span class="num">05</span>VME, línea base y presupuesto (capa por capa)</h2>
+  <p class="sub">Como el Portal de matrícula: 7,068 → +700 = 7,768 → +388 = 8,156.</p>
+  <div class="formula"><code>VME = probabilidad × impacto</code> · <code>Contingencia = Σ VME</code><br><code>Línea base = costos de actividades + contingencia</code><br><code>Reserva de gestión = 5 % de la línea base</code> · <code>Presupuesto = línea base + reserva de gestión</code></div>
+  <div class="prob" id="preProb"></div>
+  <div class="q"><label>Reserva de contingencia (B/.)</label><span class="in"><input class="n" id="preA" inputmode="decimal"><span class="mark"></span></span></div>
+  <div class="q"><label>Línea base de costos (B/.)</label><span class="in"><input class="n" id="preB" inputmode="decimal"><span class="mark"></span></span></div>
+  <div class="q"><label>Reserva de gestión (B/., redondeo a la unidad)</label><span class="in"><input class="n" id="preC" inputmode="decimal"><span class="mark"></span></span></div>
+  <div class="q"><label>Presupuesto del proyecto (B/.)</label><span class="in"><input class="n" id="preD" inputmode="decimal"><span class="mark"></span></span></div>
+  <div class="q"><label>¿Hasta qué monto administra el director sin pedir permiso?</label><span class="in"><select class="n" id="preE" style="width:170px"><option value="">—</option><option value="act">Costos de actividades</option><option value="lb">Línea base</option><option value="pr">Presupuesto total</option></select><span class="mark"></span></span></div>
+  <div class="btns"><button class="pri" data-check="pre">Comprobar</button><button data-sol="pre">Ver solución</button><button data-new="pre">Nuevo ejercicio</button></div>
+  <div class="res" id="preRes"></div>
+  <div class="sol" id="preSol"></div>
+  <div class="trap"><b>⚠️ Trampas</b>La contingencia cubre riesgos <b>conocidos</b> y está dentro de la línea base; la reserva de gestión cubre <b>imprevistos</b> y queda fuera: para tocarla, el director la pide al patrocinador. El 5 % se calcula sobre la <b>línea base</b>, no sobre los costos de actividades.</div>
+</section>
+
+<!-- 6 Riesgo -->
+<section class="card" id="riesgo">
+  <h2><span class="num">06</span>Nivel de riesgo (P × I) y respuesta</h2>
+  <p class="sub">Escalas 1–5. Bajo 1–6 (verde) · Medio 8–12 (amarillo) · Alto 15–25 (rojo).</p>
+  <div class="prob" id="rieProb"></div>
+  <div class="q"><label>Puntaje P × I</label><span class="in"><input class="n" id="rieA" inputmode="numeric"><span class="mark"></span></span></div>
+  <div class="q"><label>Nivel</label><span class="in"><select class="n" id="rieB"><option value="">—</option><option>Bajo</option><option>Medio</option><option>Alto</option></select><span class="mark"></span></span></div>
+  <div class="q"><label id="rieLabC">Estrategia de la respuesta descrita</label><span class="in"><select class="n" id="rieC" style="width:150px"><option value="">—</option><option>Evitar</option><option>Mitigar</option><option>Transferir</option><option>Aceptar</option><option>Escalar</option></select><span class="mark"></span></span></div>
+  <div class="btns"><button class="pri" data-check="rie">Comprobar</button><button data-sol="rie">Ver solución</button><button data-new="rie">Nuevo ejercicio</button></div>
+  <div class="res" id="rieRes"></div>
+  <div class="sol" id="rieSol"></div>
+  <div class="trap"><b>⚠️ Trampas</b>Si el riesgo afecta varios objetivos, se toma el <b>impacto mayor</b>. Riesgo ≠ problema: el riesgo aún no ocurre; el problema (incidencia) ya ocurrió.</div>
+</section>
+
+<section class="card">
+  <h2>Cómo usar esta página antes del examen</h2>
+  <ol class="steps">
+    <li>Haz cada ejercicio <b>en papel primero</b>, como en el examen; la página solo comprueba.</li>
+    <li>Si fallas, abre la solución y repite el <b>mismo tipo</b> con «Nuevo ejercicio» hasta tener 3 aciertos seguidos.</li>
+    <li>La ruta crítica es el cálculo más largo: practícalo al menos 5 veces y cronométrate (meta: menos de 6 minutos).</li>
+    <li>Después vuelve a la <a href="mapa.html">Mapa Visual</a> para ver los mismos cálculos dibujados, y al <a href="parcial.html">Simulacro</a>.</li>
+  </ol>
+</section>
+
+<footer>GPI 8469 · Examen Semestral · Los ejercicios usan las fórmulas y convenciones del Módulo 2.</footer>
+</div>
+
+<script>
+(function(){
+var KEY='gpi_sem_calc_v1';
+var NAMES={cpm:'Ruta crítica',pert:'PERT',tar:'Tarifa',cos:'Costo',pre:'Presupuesto',rie:'Riesgo'};
+var st={};
+try{st=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){st={};}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}}
+function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1));}
+function pick(arr){return arr[Math.floor(Math.random()*arr.length)];}
+function $(id){return document.getElementById(id);}
+function money(x){return 'B/.'+Number(x).toLocaleString('en-US',{minimumFractionDigits:(Math.round(x)===x?0:2),maximumFractionDigits:2});}
+function num(v){if(v==null)return NaN;v=String(v).trim().replace(/B\/\.?/i,'').replace(/\s/g,'');
+  if(/^\d{1,3}(,\d{3})+(\.\d+)?$/.test(v))v=v.replace(/,/g,'');else v=v.replace(',','.');
+  return v===''?NaN:Number(v);}
+function mark(el,ok){el.classList.remove('good','bad');el.classList.add(ok?'good':'bad');
+  var m=el.parentNode.querySelector('.mark');if(m)m.textContent=ok?'✅':'❌';}
+function clearMarks(sec){Array.prototype.forEach.call(sec.querySelectorAll('.n'),function(el){el.classList.remove('good','bad');el.value='';});
+  Array.prototype.forEach.call(sec.querySelectorAll('.mark'),function(m){m.textContent='';});}
+function near(v,t,tol){return !isNaN(v)&&Math.abs(v-t)<=tol;}
+function renderScore(){var h='';for(var k in NAMES){var s=st[k]||{ok:0,n:0,streak:0};
+  h+='<div>'+NAMES[k]+'<b>'+s.ok+'/'+s.n+'</b>'+(s.streak>=3?'🔥 '+s.streak+' seguidos':(s.streak?s.streak+' seguido'+(s.streak>1?'s':''):'&nbsp;'))+'</div>';}
+  $('score').innerHTML=h;}
+function record(k,ok){var s=st[k]||{ok:0,n:0,streak:0};s.n++;if(ok){s.ok++;s.streak++;}else s.streak=0;st[k]=s;save();renderScore();}
+function result(k,ok,partial){var r=$(k+'Res');r.className='res '+(ok?'good':'bad');
+  r.textContent=ok?'✅ ¡Todo correcto! Pide uno nuevo para afianzar.':'❌ Hay '+partial+' respuesta'+(partial>1?'s':'')+' por revisar. Corrige o abre la solución.';}
+var checked={};
+
+/* ---------- 1 CPM ---------- */
+var C={};
+function genCPM(){
+  var tries=0;
+  while(true){tries++;
+    var n=rnd(6,7),L='ABCDEFG'.slice(0,n).split(''),acts=[];
+    for(var i=0;i<n;i++){var p=[];
+      if(i>0){var c1=rnd(Math.max(0,i-3),i-1);p.push(c1);
+        if(i>=2&&Math.random()<.5){var c2=rnd(0,i-1);if(p.indexOf(c2)<0)p.push(c2);}}
+      p.sort();acts.push({id:L[i],d:rnd(2,9),p:p,s:[]});}
+    acts.forEach(function(a,i){a.p.forEach(function(j){acts[j].s.push(i);});});
+    acts.forEach(function(a){a.es=a.p.length?Math.max.apply(null,a.p.map(function(j){return acts[j].ef;})):0;a.ef=a.es+a.d;});
+    var D=Math.max.apply(null,acts.map(function(a){return a.ef;}));
+    for(var k=n-1;k>=0;k--){var a=acts[k];a.lf=a.s.length?Math.min.apply(null,a.s.map(function(j){return acts[j].ls;})):D;a.ls=a.lf-a.d;a.h=a.ls-a.es;}
+    var sinks=acts.filter(function(a){return !a.s.length;}).length;
+    var crit=acts.filter(function(a){return a.h===0;});
+    var nonc=acts.filter(function(a){return a.h>0;});
+    // una sola ruta crítica (las críticas forman una cadena), al menos 2 no críticas, máx 2 finales
+    var chain=true;for(var q=1;q<crit.length;q++){var prev=acts.indexOf(crit[q-1]),cur=acts.indexOf(crit[q]);if(crit[q].p.indexOf(prev)<0)chain=false;}
+    if(chain&&crit[0]===acts[0]&&!crit[crit.length-1].s.length&&nonc.length>=2&&sinks<=2||tries>400){
+      C={acts:acts,D:D,crit:crit.map(function(a){return a.id;}).join('-')};break;}
+  }
+  var nc=pick(C.acts.filter(function(a){return a.h>0;}));
+  var useCrit=Math.random()<.3, tgt=useCrit?pick(C.acts.filter(function(a){return a.h===0;})):nc;
+  var delay=useCrit?rnd(1,4):(Math.random()<.5?tgt.h:tgt.h+rnd(1,3));
+  if(!useCrit&&Math.random()<.3)delay=Math.max(1,tgt.h-1);
+  C.q={a:tgt,k:delay,ans:C.D+Math.max(0,delay-tgt.h)};
+  $('cpmDelayLab').innerHTML='Si <b>'+tgt.id+'</b> se retrasa <b>'+delay+'</b> día'+(delay>1?'s':'')+', ¿cuánto dura el proyecto?';
+  drawCPM(false);
+  var t='<tr><th>Act.</th><th>Dur.</th><th>Pred.</th><th>IT (ES)</th><th>TT (EF)</th><th>IT tard. (LS)</th><th>TT tard. (LF)</th><th>Holgura</th></tr>';
+  C.acts.forEach(function(a,i){t+='<tr><td><b>'+a.id+'</b></td><td>'+a.d+'</td><td>'+(a.p.length?a.p.map(function(j){return C.acts[j].id;}).join(', '):'—')+'</td>';
+    ['es','ef','ls','lf','h'].forEach(function(f){t+='<td><input class="n" inputmode="numeric" data-i="'+i+'" data-f="'+f+'" aria-label="'+f+' de '+a.id+'"></td>';});t+='</tr>';});
+  $('cpmTable').innerHTML=t;
+  clearMarks($('cpm'));$('cpmRes').textContent='';$('cpmSol').classList.remove('show');checked.cpm=false;
+}
+function drawCPM(showSol){
+  var acts=C.acts,lev=[];
+  acts.forEach(function(a,i){lev[i]=a.p.length?Math.max.apply(null,a.p.map(function(j){return lev[j];}))+1:0;});
+  var maxL=Math.max.apply(null,lev),cols=[];for(var l=0;l<=maxL;l++)cols.push([]);
+  acts.forEach(function(a,i){cols[lev[i]].push(i);});
+  var maxR=Math.max.apply(null,cols.map(function(c){return c.length;}));
+  var bw=64,bh=50,gx=34,gy=18,W=(maxL+1)*bw+maxL*gx+20,H=maxR*bh+(maxR-1)*gy+20+(acts.some(function(a,i){return a.p.some(function(j){return lev[i]-lev[j]>1;});})?56:0),pos=[];
+  cols.forEach(function(c,l){var pad=(H-(maxR*bh+(maxR-1)*gy+20))/2;var off=pad+(H-2*pad-(c.length*bh+(c.length-1)*gy))/2;c.forEach(function(i,r){pos[i]={x:10+l*(bw+gx),y:off+r*(bh+gy)};});});
+  var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Red de actividades"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6f8c7e"/></marker><marker id="ahc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4ade80"/></marker></defs>';
+  acts.forEach(function(a,i){a.p.forEach(function(j){var A=pos[j],B=pos[i];var cr=showSol&&a.h===0&&acts[j].h===0&&acts[j].ef===a.es;
+    var x1=A.x+bw,y1=A.y+bh/2,x2=B.x-2,y2=B.y+bh/2,span=lev[i]-lev[j],d;
+    if(span>1){var up=(y1+y2)/2<H/2+1?-1:1,cy=(up<0?Math.min(y1,y2)-bh/2-14:Math.max(y1,y2)+bh/2+14);x1=A.x+bw/2;y1=up<0?A.y:A.y+bh;x2=B.x+bw/2;y2=up<0?B.y-2:B.y+bh+2;
+      d='M'+x1+','+y1+' C'+x1+','+cy+' '+x2+','+cy+' '+x2+','+y2;}
+    else d='M'+x1+','+y1+' L'+x2+','+y2;
+    s+='<path d="'+d+'" fill="none" stroke="'+(cr?'#4ade80':'#6f8c7e')+'" stroke-width="'+(cr?2.5:1.5)+'" marker-end="url(#'+(cr?'ahc':'ah')+')"/>';});});
+  acts.forEach(function(a,i){var P=pos[i],cr=showSol&&a.h===0;
+    s+='<rect x="'+P.x+'" y="'+P.y+'" width="'+bw+'" height="'+bh+'" rx="8" fill="'+(cr?'#1f5233':'#152720')+'" stroke="'+(cr?'#4ade80':(showSol?'#f5b942':'#1f3a2e'))+'" stroke-width="1.5"/>';
+    s+='<text x="'+(P.x+bw/2)+'" y="'+(P.y+21)+'" text-anchor="middle" font-size="16" font-weight="700">'+a.id+'</text>';
+    s+='<text x="'+(P.x+bw/2)+'" y="'+(P.y+39)+'" text-anchor="middle" font-size="11" style="fill:#a9c2b6">'+(showSol?a.es+'→'+a.ef+' · h'+a.h:a.d+' días')+'</text>';});
+  s+='</svg>';
+  $('cpmFig').innerHTML='<div class="scroll">'+s.replace('<svg ','<svg style="min-width:'+Math.round(W*1.15)+'px;max-width:'+Math.round(W*1.5)+'px;margin:0 auto" ')+'</div><p class="hint" style="text-align:left">'+(showSol?'Verde = ruta crítica (holgura 0). Ámbar = tiene holgura. Cada caja: IT→TT · holgura.':'Cada caja: actividad y duración. Las flechas son dependencias fin-inicio (las curvas saltan columnas). Desliza si no cabe →')+'</p>';
+}
+function checkCPM(){var bad=0,ins=$('cpmTable').querySelectorAll('input');
+  Array.prototype.forEach.call(ins,function(el){var a=C.acts[+el.dataset.i],ok=num(el.value)===a[el.dataset.f];mark(el,ok);if(!ok)bad++;});
+  var okD=num($('cpmDur').value)===C.D;mark($('cpmDur'),okD);if(!okD)bad++;
+  var pth=$('cpmPath').value.toUpperCase().replace(/[^A-G]/g,'').split('').join('-');var okP=pth===C.crit;mark($('cpmPath'),okP);if(!okP)bad++;
+  var okQ=num($('cpmDelay').value)===C.q.ans;mark($('cpmDelay'),okQ);if(!okQ)bad++;
+  return bad;}
+function solCPM(){drawCPM(true);var a=C.acts,h='<b>Pasada hacia adelante</b><ol>';
+  a.forEach(function(x){h+='<li><b>'+x.id+'</b>: IT = '+(x.p.length?(x.p.length>1?'mayor de ('+x.p.map(function(j){return a[j].id+' '+a[j].ef;}).join(', ')+') = ':'TT de '+a[x.p[0]].id+' = ')+x.es:'0 (inicio)')+'; TT = '+x.es+' + '+x.d+' = <b>'+x.ef+'</b></li>';});
+  h+='</ol><b>Duración del proyecto</b> = mayor TT = <b>'+C.D+' días</b>.<br><br><b>Pasada hacia atrás</b><ol>';
+  for(var i=a.length-1;i>=0;i--){var x=a[i];h+='<li><b>'+x.id+'</b>: TT tardío = '+(x.s.length?(x.s.length>1?'menor de ('+x.s.map(function(j){return a[j].id+' '+a[j].ls;}).join(', ')+') = ':'IT tardío de '+a[x.s[0]].id+' = ')+x.lf:C.D+' (fin del proyecto)')+'; IT tardío = '+x.lf+' − '+x.d+' = <b>'+x.ls+'</b>; holgura = '+x.ls+' − '+x.es+' = <b>'+x.h+'</b></li>';}
+  h+='</ol><b>Ruta crítica:</b> '+C.crit+' (holgura 0) = '+C.crit.split('-').map(function(id){return a['ABCDEFG'.indexOf(id)].d;}).join(' + ')+' = '+C.D+' días.<br><br>';
+  var q=C.q;h+='<b>Retraso:</b> '+q.a.id+' tiene holgura '+q.a.h+'. Se retrasa '+q.k+' → '+(q.k<=q.a.h?'no pasa de su holgura, la fecha final no cambia: <b>'+q.ans+' días</b>.':'se pasa '+(q.k-q.a.h)+' día'+(q.k-q.a.h>1?'s':'')+' de su holgura → '+C.D+' + '+(q.k-q.a.h)+' = <b>'+q.ans+' días</b>.');
+  // llenar tabla
+  Array.prototype.forEach.call($('cpmTable').querySelectorAll('tr'),function(tr,r){if(r>0&&a[r-1].h===0)Array.prototype.forEach.call(tr.children,function(td){td.classList.add('crit');});});
+  $('cpmSol').innerHTML=h;}
+
+/* ---------- 2 PERT ---------- */
+var P={};
+function genPERT(){var money_=Math.random()<.4;
+  if(money_){var M=rnd(3,12)*50,O=M-rnd(1,4)*50,Pp=M+rnd(0,8)*50;if(O<50)O=50;P={u:'B/.',O:O,M:M,P:Pp,t:'el costo de una licencia de software'};}
+  else{var M2=rnd(3,12),O2=Math.max(1,M2-rnd(1,3)),P2=M2+rnd(0,8);P={u:'días',O:O2,M:M2,P:P2,t:'la duración de la actividad «Pruebas de integración»'};}
+  P.ans=(P.O+4*P.M+P.P)/6;P.side=Math.abs(P.ans-P.M)<1e-9?'Igual':(P.ans>P.M?'Encima':'Debajo');
+  var f=function(v){return P.u==='B/.'?money(v):v+' días';};
+  $('pertProb').innerHTML='Estima '+P.t+'. El equipo da: optimista <span class="big">'+f(P.O)+'</span>, más probable <span class="big">'+f(P.M)+'</span>, pesimista <span class="big">'+f(P.P)+'</span>.';
+  $('pertLab').textContent='Estimación PERT ('+(P.u==='B/.'?'B/.':'días, 1 decimal')+')';
+  clearMarks($('pert'));$('pertRes').textContent='';$('pertSol').classList.remove('show');checked.pert=false;}
+function checkPERT(){var b=0,ok=near(num($('pertA').value),P.ans,0.051+(P.u==='B/.'?0.5:0));mark($('pertA'),ok);if(!ok)b++;
+  var ok2=$('pertB').value===P.side;mark($('pertB'),ok2);if(!ok2)b++;return b;}
+function solPERT(){var s=P.O+4*P.M+P.P;
+  $('pertSol').innerHTML='<ol><li>4 × M = 4 × '+P.M+' = '+(4*P.M)+'</li><li>O + 4M + P = '+P.O+' + '+(4*P.M)+' + '+P.P+' = '+s+'</li><li>÷ 6 = <b>'+(Math.round(P.ans*100)/100)+(P.u==='B/.'?'':' días')+'</b></li><li>Comparado con M = '+P.M+': queda <b>'+P.side.toLowerCase()+'</b>'+(P.side==='Encima'?' porque el pesimista está más lejos de M que el optimista.':P.side==='Debajo'?' porque el optimista está más lejos de M que el pesimista.':'.')+'</li></ol><p>Promedio simple (incorrecto): ('+P.O+' + '+P.M+' + '+P.P+') ÷ 3 = '+(Math.round((P.O+P.M+P.P)/3*100)/100)+'.</p>';}
+
+/* ---------- 3 Tarifa ---------- */
+var T={};
+function genTAR(){var roles=[['Desarrollador',1200,2400],['Analista de QA',900,1800],['Diseñador UX',1000,2000],['Director del proyecto',2000,3200],['Técnico de soporte',700,1200]];
+  var r=pick(roles);T.s=rnd(r[1]/50,r[2]/50)*50;T.r=r[0];T.cm=Math.round(T.s*1.32*100)/100;T.t=T.cm/173;T.p=T.s/173;
+  $('tarProb').innerHTML='Un <b>'+T.r+'</b> gana <span class="big">'+money(T.s)+'</span> al mes. Calcula lo que realmente le cuesta a la empresa por hora.';
+  clearMarks($('tarifa'));$('tarRes').textContent='';$('tarSol').classList.remove('show');checked.tar=false;}
+function checkTAR(){var b=0,a=near(num($('tarA').value),T.cm,1.01);mark($('tarA'),a);if(!a)b++;
+  var c=near(num($('tarB').value),T.t,0.151);mark($('tarB'),c);if(!c)b++;
+  var d=near(num($('tarC').value),T.p,0.151);mark($('tarC'),d);if(!d)b++;return b;}
+function solTAR(){var err=Math.round((1-T.p/T.t)*100);
+  $('tarSol').innerHTML='<ol><li>Costo mensual = '+T.s+' × 1.32 = <b>'+money(T.cm)+'</b></li><li>Horas al mes = 40 × 52 ÷ 12 ≈ 173</li><li>Tarifa cargada = '+T.cm+' ÷ 173 ≈ <b>B/.'+T.t.toFixed(1)+'/h</b> (se suele redondear a B/.'+Math.round(T.t)+')</li><li>Con salario «pelado»: '+T.s+' ÷ 173 ≈ B/.'+T.p.toFixed(1)+'/h → te quedarías corto en ≈ '+err+' % en el rubro más grande del presupuesto.</li></ol>';}
+
+/* ---------- 4 Costo ---------- */
+var K={};
+function genCOS(){var acts=['Programar la pantalla de selección de materias','Integrar la pasarela de pago','Diseñar la base de datos','Ejecutar las pruebas de aceptación','Capacitar a los usuarios de secretaría'];
+  K.a=pick(acts);K.p=rnd(1,3);K.d=rnd(2,10);K.t=rnd(10,20);K.x=pick([0,0,80,120,150,200,400]);K.xn=pick(['una licencia','el alquiler de un equipo de pruebas','materiales impresos']);
+  K.e=K.p*K.d*8;K.c=K.e*K.t+K.x;
+  $('cosProb').innerHTML='Actividad: <b>'+K.a+'</b>. La hacen <span class="big">'+K.p+' persona'+(K.p>1?'s':'')+'</span> a tiempo completo durante <span class="big">'+K.d+' días</span>, con tarifa cargada de <span class="big">'+money(K.t)+'/h</span>'+(K.x?', y además requiere '+K.xn+' de <span class="big">'+money(K.x)+'</span>':'')+'.';
+  clearMarks($('costo'));$('cosRes').textContent='';$('cosSol').classList.remove('show');checked.cos=false;}
+function checkCOS(){var b=0,a=num($('cosA').value)===K.d;mark($('cosA'),a);if(!a)b++;
+  var e=num($('cosB').value)===K.e;mark($('cosB'),e);if(!e)b++;var c=near(num($('cosC').value),K.c,0.5);mark($('cosC'),c);if(!c)b++;return b;}
+function solCOS(){$('cosSol').innerHTML='<ol><li>Duración (va en el Gantt) = <b>'+K.d+' días</b>: el calendario no cambia por tener '+K.p+' persona'+(K.p>1?'s':'')+'.</li><li>Esfuerzo = '+K.p+' × '+K.d+' × 8 = <b>'+K.e+' horas-persona</b></li><li>Costo de personal = '+K.e+' × '+K.t+' = '+money(K.e*K.t)+'</li><li>'+(K.x?'Más '+K.xn+': '+money(K.e*K.t)+' + '+money(K.x)+' = ':'Sin costos no de personal: total = ')+'<b>'+money(K.c)+'</b></li></ol>';}
+
+/* ---------- 5 Presupuesto ---------- */
+var B={};
+function genPRE(){var pool=['La pasarela de pago se retrasa en la integración','Cambios de requisitos después del diseño','Un desarrollador deja el proyecto','El proveedor de la nube sube sus precios','Retraso en la entrega de los equipos','Falla de rendimiento en la semana de matrícula'];
+  pool.sort(function(){return Math.random()-.5;});B.r=[];
+  for(var i=0;i<3;i++){B.r.push({n:pool[i],p:rnd(1,5)*10,i:rnd(4,20)*100});}
+  B.act=rnd(50,140)*100+rnd(0,9)*10;B.cont=B.r.reduce(function(s,r){return s+r.p*r.i/100;},0);
+  B.lb=B.act+B.cont;B.rg=Math.round(B.lb*0.05);B.pr=B.lb+B.rg;
+  var h='Costos estimados de las actividades: <span class="big">'+money(B.act)+'</span>. Riesgos identificados:<div class="scroll" style="margin-top:8px"><table><tr><th>Riesgo</th><th>Prob.</th><th>Impacto</th></tr>';
+  B.r.forEach(function(r){h+='<tr><td style="text-align:left">'+r.n+'</td><td>'+r.p+' %</td><td>'+money(r.i)+'</td></tr>';});
+  h+='</table></div>La organización fija la reserva de gestión en el 5 %.';
+  $('preProb').innerHTML=h;clearMarks($('presu'));$('preRes').textContent='';$('preSol').classList.remove('show');checked.pre=false;}
+function checkPRE(){var b=0;[['preA',B.cont],['preB',B.lb],['preC',B.rg],['preD',B.pr]].forEach(function(x){var ok=near(num($(x[0]).value),x[1],x[0]==='preA'||x[0]==='preB'?0.01:1.01);mark($(x[0]),ok);if(!ok)b++;});
+  var e=$('preE').value==='lb';mark($('preE'),e);if(!e)b++;return b;}
+function solPRE(){var h='<ol>';B.r.forEach(function(r){h+='<li>VME «'+r.n+'» = '+(r.p/100).toFixed(2)+' × '+r.i+' = '+money(r.p*r.i/100)+'</li>';});
+  h+='<li>Contingencia = Σ VME = <b>'+money(B.cont)+'</b> ('+(B.cont/B.act*100).toFixed(1)+' % de las actividades: '+(B.cont/B.act<0.05?'por debajo de':B.cont/B.act>0.10?'por encima de':'dentro de')+' la regla práctica del 5–10 %, pero justificado riesgo por riesgo)</li>';
+  h+='<li>Línea base = '+money(B.act)+' + '+money(B.cont)+' = <b>'+money(B.lb)+'</b></li>';
+  h+='<li>Reserva de gestión = 5 % × '+money(B.lb)+' = '+(B.lb*0.05).toFixed(2)+' ≈ <b>'+money(B.rg)+'</b></li>';
+  h+='<li>Presupuesto = '+money(B.lb)+' + '+money(B.rg)+' = <b>'+money(B.pr)+'</b></li>';
+  h+='<li>El director administra hasta la <b>línea base</b> ('+money(B.lb)+'); la reserva de gestión la pide al patrocinador.</li></ol>';
+  var w=function(v){return (v/B.pr*100).toFixed(1)+'%';};
+  h+='<div style="display:flex;height:30px;border-radius:8px;overflow:hidden;border:1px solid var(--line);font-size:.7rem;font-weight:700;color:#0a1410"><div style="width:'+w(B.act)+';background:#5ecbe8;display:flex;align-items:center;justify-content:center">Actividades</div><div style="width:'+w(B.cont)+';background:#f5b942;display:flex;align-items:center;justify-content:center" title="Contingencia">C</div><div style="width:'+w(B.rg)+';background:#c9a6f0;display:flex;align-items:center;justify-content:center" title="Reserva de gestión">G</div></div><p class="hint" style="text-align:left">Azul = actividades · ámbar (C) = contingencia → hasta aquí la línea base · violeta (G) = reserva de gestión.</p>';
+  $('preSol').innerHTML=h;}
+
+/* ---------- 6 Riesgo ---------- */
+var R={};
+var RESP=[['Se contrata un seguro contra el robo de los equipos del laboratorio.','Transferir','Se pasa el impacto económico a un tercero (la aseguradora).'],
+ ['Se hacen pruebas de carga con 500 usuarios y escalado automático para reducir la probabilidad de caídas.','Mitigar','Se reduce la probabilidad o el impacto, sin eliminar el riesgo.'],
+ ['Se elimina la integración con el sistema antiguo y se usa una API estándar, de modo que el riesgo deja de existir.','Evitar','Se cambia el plan para eliminar la causa del riesgo.'],
+ ['El impacto es bajo; se deja registrado y se atenderá si ocurre.','Aceptar','No se actúa por adelantado; se asume (activa o pasivamente).'],
+ ['Podría cambiar la normativa nacional de pagos electrónicos; el director lo informa a la Rectoría para que lo gestione.','Escalar','Está fuera de la autoridad del proyecto; se pasa a quien sí puede responder.'],
+ ['Se contrata a un proveedor externo con penalidad por retraso para el desarrollo de la app móvil.','Transferir','Se traslada el riesgo (y su costo) a un tercero mediante contrato.'],
+ ['Se capacita a un segundo desarrollador en el módulo de pagos por si el principal deja el proyecto.','Mitigar','Se reduce el impacto si el riesgo ocurre.']];
+function genRIE(){R.p=rnd(1,5);R.ia=rnd(1,5);R.ib=rnd(1,5);R.i=Math.max(R.ia,R.ib);R.s=R.p*R.i;R.n=R.s<=6?'Bajo':(R.s<=12?'Medio':'Alto');R.r=pick(RESP);
+  $('rieProb').innerHTML='Un riesgo tiene probabilidad <span class="big">'+R.p+'</span>. Afecta dos objetivos: impacto en <b>tiempo</b> <span class="big">'+R.ia+'</span> e impacto en <b>costo</b> <span class="big">'+R.ib+'</span>.<br><br>Respuesta planificada: <i>«'+R.r[0]+'»</i>';
+  clearMarks($('riesgo'));$('rieRes').textContent='';$('rieSol').classList.remove('show');checked.rie=false;}
+function checkRIE(){var b=0,a=num($('rieA').value)===R.s;mark($('rieA'),a);if(!a)b++;var n=$('rieB').value===R.n;mark($('rieB'),n);if(!n)b++;
+  var c=$('rieC').value===R.r[1];mark($('rieC'),c);if(!c)b++;return b;}
+function solRIE(){$('rieSol').innerHTML='<ol><li>Impacto = el <b>mayor</b> entre tiempo ('+R.ia+') y costo ('+R.ib+') = '+R.i+'</li><li>P × I = '+R.p+' × '+R.i+' = <b>'+R.s+'</b></li><li>'+R.s+' está en '+(R.n==='Bajo'?'1–6':R.n==='Medio'?'8–12':'15–25')+' → <b>'+R.n+'</b></li><li>Estrategia: <b>'+R.r[1]+'</b>. '+R.r[2]+'</li></ol>';}
+
+var GEN={cpm:genCPM,pert:genPERT,tar:genTAR,cos:genCOS,pre:genPRE,rie:genRIE};
+var CHK={cpm:checkCPM,pert:checkPERT,tar:checkTAR,cos:checkCOS,pre:checkPRE,rie:checkRIE};
+var SOL={cpm:solCPM,pert:solPERT,tar:solTAR,cos:solCOS,pre:solPRE,rie:solRIE};
+document.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+  if(b.dataset.new){GEN[b.dataset.new]();}
+  else if(b.dataset.check){var k=b.dataset.check,bad=CHK[k]();result(k,bad===0,bad);if(!checked[k]){record(k,bad===0);checked[k]=true;}}
+  else if(b.dataset.sol){var k2=b.dataset.sol;SOL[k2]();$(k2+'Sol').classList.add('show');if(!checked[k2]){record(k2,false);checked[k2]=true;}}
+});
+for(var g in GEN)GEN[g]();
+renderScore();
+})();
+</script>
+</body>
+</html>
