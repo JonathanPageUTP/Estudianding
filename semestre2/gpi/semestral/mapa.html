@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Mapa Visual · Semestral GPI</title>
+<style>
+:root{
+  --bg:#0a1410;--surface:#101f19;--surface-2:#152720;--line:#1f3a2e;--line-soft:#16281f;
+  --text:#e9f3ec;--text-dim:#a9c2b6;--text-faint:#6f8c7e;
+  --accent:#4ade80;--accent-dim:#1f5233;--cyan:#5ecbe8;--cyan-dim:#173842;
+  --amber:#f5b942;--amber-dim:#4a3510;--red:#f38080;--red-dim:#4a1f1f;--violet:#c9a6f0;--violet-dim:#2e2144;
+  --mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",Menlo,monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --r:14px;
+}
+*,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--sans);background:var(--bg);color:var(--text);line-height:1.55;font-size:15.5px;overflow-x:hidden}
+a{color:var(--cyan)}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px 90px}
+header.top{padding:22px 0 8px}
+.back{display:inline-block;color:var(--text-dim);text-decoration:none;font-size:.85rem;margin-bottom:10px}
+.kicker{font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;color:var(--accent);text-transform:uppercase}
+h1{font-size:1.7rem;margin:.2rem 0 .4rem;line-height:1.2}
+.lead{color:var(--text-dim);margin:0 0 6px}
+nav.chips{position:sticky;top:0;z-index:5;background:rgba(10,20,16,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);margin:0 -16px;padding:8px 16px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+nav.chips::-webkit-scrollbar{display:none}
+nav.chips a{flex:0 0 auto;font-size:.78rem;text-decoration:none;color:var(--text-dim);border:1px solid var(--line);border-radius:999px;padding:5px 11px;white-space:nowrap}
+nav.chips a.m1{border-color:#2b5a6a}nav.chips a.m2{border-color:#6a5420}nav.chips a.m3{border-color:#4d3a6e}
+.unit{margin:34px 0 6px;padding:10px 14px;border-radius:10px;font-family:var(--mono);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase}
+.unit.m1{background:var(--cyan-dim);color:var(--cyan)}.unit.m2{background:var(--amber-dim);color:var(--amber)}.unit.m3{background:var(--violet-dim);color:var(--violet)}.unit.mx{background:var(--accent-dim);color:var(--accent)}
+section.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin:14px 0;scroll-margin-top:56px}
+section.card h2{font-size:1.18rem;margin:0 0 4px;line-height:1.3}
+.num{font-family:var(--mono);color:var(--text-faint);font-size:.75rem;margin-right:6px}
+.sub{color:var(--text-dim);font-size:.9rem;margin:0 0 12px}
+p{margin:.5rem 0}
+svg{display:block;width:100%;height:auto;max-width:100%}
+svg text{font-family:var(--sans);fill:var(--text)}
+.fig{background:var(--bg);border:1px solid var(--line-soft);border-radius:12px;padding:10px;margin:10px 0}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.scroll>svg,.scroll>table{min-width:540px}
+.hint{font-size:.72rem;color:var(--text-faint);text-align:right;margin:2px 0 0}
+.cap{font-size:.82rem;color:var(--text-dim);margin:6px 2px 0}
+.trap,.say,.ok{border-radius:10px;padding:10px 12px;margin:10px 0 0;font-size:.9rem}
+.trap{background:var(--red-dim);border-left:3px solid var(--red)}
+.say{background:var(--cyan-dim);border-left:3px solid var(--cyan)}
+.ok{background:var(--accent-dim);border-left:3px solid var(--accent)}
+.trap b:first-child,.say b:first-child,.ok b:first-child{display:block;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:2px}
+.grid2{display:grid;grid-template-columns:1fr;gap:10px}
+.grid3{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:700px){.grid2{grid-template-columns:1fr 1fr}.grid3{grid-template-columns:1fr 1fr 1fr}}
+.box{background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:.9rem}
+.box h3{margin:0 0 4px;font-size:.95rem}
+.tag{display:inline-block;font-family:var(--mono);font-size:.7rem;padding:1px 7px;border-radius:6px;background:var(--surface-2);border:1px solid var(--line);color:var(--text-dim)}
+table{border-collapse:collapse;width:100%;font-size:.84rem}
+th,td{border:1px solid var(--line);padding:6px 7px;text-align:left;vertical-align:top}
+th,td{overflow-wrap:break-word;hyphens:auto;-webkit-hyphens:auto}
+@media(max-width:360px){table{font-size:.76rem}th,td{padding:5px}}
+th{background:var(--surface-2);color:var(--text-dim);font-weight:600}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.flow .st{background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:7px 10px;font-size:.85rem;text-align:center;flex:1 1 120px}
+.flow .st b{display:block;font-size:.9rem}
+.flow .ar{color:var(--text-faint);flex:0 0 auto}
+@media(max-width:560px){.flow{flex-direction:column;align-items:stretch}.flow .st{flex:0 0 auto}.flow .ar{text-align:center;transform:rotate(90deg)}}
+/* barras apiladas */
+.stack{display:flex;height:34px;border-radius:8px;overflow:hidden;border:1px solid var(--line)}
+.stack div{display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700;color:#0a1410;white-space:nowrap;overflow:hidden}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.8rem;color:var(--text-dim);margin-top:8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+/* gantt */
+.gantt{display:grid;grid-template-columns:92px 1fr;gap:6px 8px;align-items:center;font-size:.8rem}
+.gantt .lab{color:var(--text-dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gantt .track{position:relative;height:22px;background:repeating-linear-gradient(90deg,var(--line-soft) 0 1px,transparent 1px calc(100%/28));border-radius:4px}
+.gantt .bar{position:absolute;top:3px;height:16px;border-radius:4px;font-size:.66rem;color:#0a1410;font-weight:700;display:flex;align-items:center;justify-content:center}
+.gantt .crit{background:var(--accent)}.gantt .ncrit{background:var(--amber)}
+.gantt .slack{position:absolute;top:10px;height:0;border-top:2px dashed var(--text-faint)}
+.gantt .mile{position:absolute;top:2px;width:14px;height:14px;background:var(--red);transform:translateX(-7px) rotate(45deg);top:4px}
+.gantt .axis{display:flex;justify-content:space-between;font-family:var(--mono);font-size:.66rem;color:var(--text-faint)}
+/* raci */
+.raci td.c{text-align:center;font-weight:800;font-family:var(--mono)}
+.R{background:#1d4a33;color:var(--accent)}.A{background:#4a1f1f;color:var(--red)}.C{background:#173842;color:var(--cyan)}.I{background:#2e2144;color:var(--violet)}
+/* heat */
+.heat{display:grid;grid-template-columns:30px repeat(5,1fr);gap:4px;font-size:.78rem;max-width:520px;margin:0 auto}
+.heat div{border-radius:6px;min-height:46px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;line-height:1.15}
+.heat .ax{color:var(--text-faint);font-family:var(--mono);min-height:auto}
+.heat .g{background:#1d4a33}.heat .y{background:#5a4512}.heat .r{background:#5e2323}
+.heat .v{font-family:var(--mono);font-size:.7rem;color:var(--text-dim)}
+.heat .rk{font-weight:800;color:#fff;font-size:.78rem}
+/* kanban */
+.kan{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.kan .col{background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:6px;min-width:0}
+.kan .col h4{margin:0 0 6px;font-size:.72rem;letter-spacing:.06em;color:var(--text-dim);text-align:center}
+.kan .col.wip{border-color:var(--amber)}
+.kan .t{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:5px;font-size:.72rem;margin-bottom:5px;overflow-wrap:anywhere}
+/* manifiesto */
+.mani{display:grid;gap:8px}
+.mani .row{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center}
+.mani .l{background:var(--accent-dim);border:1px solid var(--accent);border-radius:8px;padding:8px;font-weight:700;font-size:.86rem;text-align:center}
+.mani .rr{background:var(--surface-2);border:1px dashed var(--line);border-radius:8px;padding:8px;color:var(--text-faint);font-size:.82rem;text-align:center}
+.mani .gt{font-family:var(--mono);color:var(--accent);font-weight:800}
+.mnemo{font-family:var(--mono);font-size:1.25rem;font-weight:800;color:var(--accent);text-align:center;letter-spacing:.06em;margin:6px 0}
+.top-btn{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));background:var(--accent);color:#0a1410;border-radius:999px;width:44px;height:44px;display:flex;align-items:center;justify-content:center;text-decoration:none;font-weight:800;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+footer{color:var(--text-faint);font-size:.8rem;text-align:center;margin-top:30px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a class="back" href="index.html">← Examen Semestral</a>
+  <div class="kicker">GPI · Semestral · Módulos 1, 2 y 3</div>
+  <h1>Mapa Visual del Curso</h1>
+  <p class="lead">Todo el curso en gráficos: primero <b>mira</b> el diagrama, luego <b>tápalo</b> y redibújalo de memoria. Las cajas <span class="tag" style="color:var(--red)">⚠️ Trampa</span> marcan lo que más se confunde en el examen.</p>
+</header>
+
+<nav class="chips" aria-label="Secciones">
+  <a href="#mapa">🗺️ Curso</a>
+  <a class="m1" href="#proyecto">M1 Proyecto</a>
+  <a class="m1" href="#exito">M1 Éxito</a>
+  <a class="m1" href="#guias">M1 Guías</a>
+  <a class="m1" href="#org">M1 Estructuras</a>
+  <a class="m1" href="#fases">M1 Fases</a>
+  <a class="m1" href="#producto">M1 Producto</a>
+  <a class="m1" href="#certs">M1 Certificaciones</a>
+  <a class="m2" href="#hilo">M2 Hilo</a>
+  <a class="m2" href="#acta">M2 Acta</a>
+  <a class="m2" href="#edt">M2 EDT</a>
+  <a class="m2" href="#red">M2 Ruta crítica</a>
+  <a class="m2" href="#gantt">M2 Gantt</a>
+  <a class="m2" href="#estimar">M2 Estimar</a>
+  <a class="m2" href="#raci">M2 RACI</a>
+  <a class="m2" href="#costos">M2 Costos</a>
+  <a class="m2" href="#riesgos">M2 Riesgos</a>
+  <a class="m2" href="#calidad">M2 Calidad</a>
+  <a class="m2" href="#cierre">M2 Cierre</a>
+  <a class="m3" href="#manifiesto">M3 Manifiesto</a>
+  <a class="m3" href="#scrum">M3 Scrum</a>
+  <a class="m3" href="#burndown">M3 Burndown</a>
+  <a class="m3" href="#kanban">M3 Kanban/XP</a>
+  <a class="m3" href="#vs">Trad vs Ágil</a>
+  <a href="#integra">🔗 Integrador</a>
+</nav>
+
+<!-- ============ CURSO ============ -->
+<div class="unit mx">Panorama del examen</div>
+
+<section class="card" id="mapa">
+  <h2><span class="num">00</span>Mapa del curso: de qué viene el semestral</h2>
+  <p class="sub">El semestral es <b>acumulativo</b>: entra todo. Cada módulo responde una pregunta distinta.</p>
+  <div class="fig">
+    <svg viewBox="0 0 440 250" role="img" aria-label="Módulo 1 a Módulo 3">
+      <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#6f8c7e"/></marker></defs>
+      <rect x="8" y="14" width="128" height="150" rx="12" fill="#173842" stroke="#5ecbe8"/>
+      <text x="72" y="38" text-anchor="middle" font-size="14" font-weight="700" style="fill:#5ecbe8">MÓDULO 1</text>
+      <text x="72" y="56" text-anchor="middle" font-size="11" style="fill:#a9c2b6">Semanas 1–3</text>
+      <text x="72" y="82" text-anchor="middle" font-size="12.5">¿QUÉ es un</text>
+      <text x="72" y="98" text-anchor="middle" font-size="12.5">proyecto y</text>
+      <text x="72" y="114" text-anchor="middle" font-size="12.5">quién lo dirige?</text>
+      <text x="72" y="140" text-anchor="middle" font-size="10.5" style="fill:#a9c2b6">Fundamentos · fases</text>
+      <text x="72" y="154" text-anchor="middle" font-size="10.5" style="fill:#a9c2b6">guías · estructuras</text>
+      <rect x="156" y="14" width="128" height="150" rx="12" fill="#4a3510" stroke="#f5b942"/>
+      <text x="220" y="38" text-anchor="middle" font-size="14" font-weight="700" style="fill:#f5b942">MÓDULO 2</text>
+      <text x="220" y="56" text-anchor="middle" font-size="11" style="fill:#a9c2b6">Semanas 4–10</text>
+      <text x="220" y="82" text-anchor="middle" font-size="12.5">¿CÓMO se</text>
+      <text x="220" y="98" text-anchor="middle" font-size="12.5">planifica con</text>
+      <text x="220" y="114" text-anchor="middle" font-size="12.5">un plan fijo?</text>
+      <text x="220" y="140" text-anchor="middle" font-size="10.5" style="fill:#a9c2b6">Acta · EDT · CPM · RACI</text>
+      <text x="220" y="154" text-anchor="middle" font-size="10.5" style="fill:#a9c2b6">costos · riesgos · calidad</text>
+      <rect x="304" y="14" width="128" height="150" rx="12" fill="#2e2144" stroke="#c9a6f0"/>
+      <text x="368" y="38" text-anchor="middle" font-size="14" font-weight="700" style="fill:#c9a6f0">MÓDULO 3</text>
+      <text x="368" y="56" text-anchor="middle" font-size="11" style="fill:#a9c2b6">Semanas 11–15</text>
+      <text x="368" y="82" text-anchor="middle" font-size="12.5">¿Y si el plan</text>
+      <text x="368" y="98" text-anchor="middle" font-size="12.5">debe cambiar</text>
+      <text x="368" y="114" text-anchor="middle" font-size="12.5">todo el tiempo?</text>
+      <text x="368" y="140" text-anchor="middle" font-size="10.5" style="fill:#a9c2b6">Manifiesto · Scrum</text>
+      <text x="368" y="154" text-anchor="middle" font-size="10.5" style="fill:#a9c2b6">Kanban · XP</text>
+      <line x1="137" y1="89" x2="154" y2="89" stroke="#6f8c7e" stroke-width="2" marker-end="url(#ah)"/>
+      <line x1="285" y1="89" x2="302" y2="89" stroke="#6f8c7e" stroke-width="2" marker-end="url(#ah)"/>
+      <path d="M72 166 V196 H368 V166" fill="none" stroke="#4ade80" stroke-width="2"/>
+      <path d="M220 166 V196" stroke="#4ade80" stroke-width="2"/>
+      <rect x="120" y="204" width="200" height="38" rx="10" fill="#1f5233" stroke="#4ade80"/>
+      <text x="220" y="221" text-anchor="middle" font-size="13" font-weight="700" style="fill:#4ade80">EXAMEN SEMESTRAL · 33 %</text>
+      <text x="220" y="236" text-anchor="middle" font-size="10.5" style="fill:#e9f3ec">semana final · M1 + M2 + M3</text>
+    </svg>
+  </div>
+  <p><b>Peso en la nota final del curso</b></p>
+  <div class="stack" aria-label="Distribución de la nota">
+    <div style="flex:33;background:var(--accent)">Semestral 33</div>
+    <div style="flex:25;background:var(--cyan)">Parciales 25</div>
+    <div style="flex:25;background:var(--amber)">Labs 25</div>
+    <div style="flex:10;background:var(--violet)">Proy 10</div>
+    <div style="flex:5;background:var(--red)">5</div>
+    <div style="flex:2;background:#a9c2b6">2</div>
+  </div>
+  <div class="legend"><span><i style="background:var(--accent)"></i>Semestral 33 %</span><span><i style="background:var(--cyan)"></i>Parciales 25 %</span><span><i style="background:var(--amber)"></i>Laboratorios 25 %</span><span><i style="background:var(--violet)"></i>Proyectos 10 %</span><span><i style="background:var(--red)"></i>Participación 5 %</span><span><i style="background:#a9c2b6"></i>Portafolio 2 %</span></div>
+  <div class="say"><b>🎤 La idea que une todo</b>Los tres módulos usan el <b>mismo ejemplo</b>: el <b>Portal de matrícula en línea</b> de la FISC. En M1 es «un proyecto»; en M2 se planifica con Acta, EDT, cronograma de 28 días, RACI, B/.8,156 y 7 riesgos; en M3 se rehace con Scrum (historias, sprints, burndown). Si en una pregunta de desarrollo no sabes qué ejemplo usar, usa ese.</div>
+</section>
+
+<!-- ============ MÓDULO 1 ============ -->
+<div class="unit m1">Módulo 1 · Fundamentos</div>
+
+<section class="card" id="proyecto">
+  <h2><span class="num">01</span>¿Qué es un proyecto? + Triple restricción</h2>
+  <p class="sub">Esfuerzo <b>temporal</b> para crear un producto, servicio o resultado <b>único</b>.</p>
+  <div class="grid2">
+    <div class="fig">
+      <svg viewBox="0 0 300 200" role="img" aria-label="Cuatro características">
+        <circle cx="150" cy="100" r="40" fill="#173842" stroke="#5ecbe8"/>
+        <text x="150" y="97" text-anchor="middle" font-size="13" font-weight="700">PROYECTO</text>
+        <text x="150" y="113" text-anchor="middle" font-size="10" style="fill:#a9c2b6">4 rasgos</text>
+        <g font-size="12" font-weight="700">
+          <rect x="10" y="12" width="120" height="44" rx="10" fill="#152720" stroke="#1f3a2e"/><text x="70" y="31" text-anchor="middle">⏳ Temporal</text><text x="70" y="47" text-anchor="middle" font-size="9.5" font-weight="400" style="fill:#a9c2b6">inicio y fin definidos</text>
+          <rect x="170" y="12" width="120" height="44" rx="10" fill="#152720" stroke="#1f3a2e"/><text x="230" y="31" text-anchor="middle">💎 Único</text><text x="230" y="47" text-anchor="middle" font-size="9.5" font-weight="400" style="fill:#a9c2b6">resultado irrepetible</text>
+          <rect x="10" y="144" width="120" height="44" rx="10" fill="#152720" stroke="#1f3a2e"/><text x="70" y="163" text-anchor="middle">📈 Progresivo</text><text x="70" y="179" text-anchor="middle" font-size="9.5" font-weight="400" style="fill:#a9c2b6">se detalla por etapas</text>
+          <rect x="170" y="144" width="120" height="44" rx="10" fill="#152720" stroke="#1f3a2e"/><text x="230" y="163" text-anchor="middle">💰 Limitado</text><text x="230" y="179" text-anchor="middle" font-size="9.5" font-weight="400" style="fill:#a9c2b6">recursos finitos</text>
+        </g>
+        <g stroke="#5ecbe8" stroke-width="1.5"><line x1="118" y1="74" x2="100" y2="56"/><line x1="182" y1="74" x2="200" y2="56"/><line x1="118" y1="126" x2="100" y2="144"/><line x1="182" y1="126" x2="200" y2="144"/></g>
+      </svg>
+    </div>
+    <div class="fig">
+      <svg viewBox="0 0 300 220" role="img" aria-label="Triple restricción">
+        <polygon points="150,18 280,196 20,196" fill="#173842" stroke="#5ecbe8" stroke-width="2"/>
+        <text x="150" y="126" text-anchor="middle" font-size="14" font-weight="800" style="fill:#4ade80">CALIDAD</text>
+        <text x="150" y="142" text-anchor="middle" font-size="10" style="fill:#a9c2b6">queda en el centro</text>
+        <text x="150" y="12" text-anchor="middle" font-size="13" font-weight="700" style="fill:#5ecbe8">ALCANCE</text>
+        <text x="20" y="214" font-size="13" font-weight="700" style="fill:#f5b942">TIEMPO</text>
+        <text x="280" y="214" text-anchor="end" font-size="13" font-weight="700" style="fill:#f38080">COSTO</text>
+        <text x="150" y="164" text-anchor="middle" font-size="10.5">si mueves un lado,</text>
+        <text x="150" y="177" text-anchor="middle" font-size="10.5">se mueven los otros</text>
+      </svg>
+    </div>
+  </div>
+  <div class="trap"><b>⚠️ Trampa</b>Operación ≠ proyecto. La operación es <b>continua y repetitiva</b> (dar soporte todos los días); el proyecto <b>termina</b>. «Instalar el nuevo sistema de nómina» es proyecto; «pagar la nómina cada quincena» es operación.</div>
+  <div class="ok"><b>✅ Ejemplo de examen</b>«El cliente pide 2 módulos más sin cambiar la fecha» → aumenta el <b>alcance</b>, así que o sube el <b>costo</b> (más gente) o baja la <b>calidad</b>. Eso es la triple restricción en acción.</div>
+</section>
+
+<section class="card" id="exito">
+  <h2><span class="num">02</span>Éxito y fracaso: la balanza</h2>
+  <p class="sub">Los mismos factores explican los dos lados: si están presentes hay éxito; si faltan, fracaso.</p>
+  <div class="fig">
+    <svg viewBox="0 0 440 230" role="img" aria-label="Factores de éxito y fracaso">
+      <line x1="220" y1="40" x2="220" y2="200" stroke="#6f8c7e" stroke-width="3"/>
+      <polygon points="205,212 235,212 220,196" fill="#6f8c7e"/>
+      <line x1="30" y1="52" x2="410" y2="28" stroke="#a9c2b6" stroke-width="3"/>
+      <rect x="20" y="62" width="180" height="128" rx="10" fill="#1f5233" stroke="#4ade80"/>
+      <text x="110" y="82" text-anchor="middle" font-size="13" font-weight="800" style="fill:#4ade80">✅ ÉXITO</text>
+      <g font-size="11.5"><text x="32" y="104">• Objetivos claros (SMART)</text><text x="32" y="122">• Patrocinador comprometido</text><text x="32" y="140">• Usuarios involucrados</text><text x="32" y="158">• Planificación realista</text><text x="32" y="176">• Comunicación constante</text></g>
+      <rect x="240" y="40" width="180" height="128" rx="10" fill="#4a1f1f" stroke="#f38080"/>
+      <text x="330" y="60" text-anchor="middle" font-size="13" font-weight="800" style="fill:#f38080">❌ FRACASO</text>
+      <g font-size="11.5"><text x="252" y="82">• Requisitos cambiantes</text><text x="252" y="100">• Alcance sin control (creep)</text><text x="252" y="118">• Estimaciones optimistas</text><text x="252" y="136">• Pruebas insuficientes</text><text x="252" y="154">• Mala comunicación</text></g>
+    </svg>
+  </div>
+  <table>
+    <tr><th>Caso real</th><th>Resultado</th><th>Lección para el examen</th></tr>
+    <tr><td>Healthcare.gov (EE. UU.)</td><td style="color:var(--red)">Fracaso → rescate</td><td>Lanzamiento sin pruebas integrales; se rescató con entregas ágiles.</td></tr>
+    <tr><td>Aeropuerto de Denver</td><td style="color:var(--red)">Fracaso</td><td>Tecnología compleja + alcance cambiante + cronograma imposible.</td></tr>
+    <tr><td>FBI Virtual Case File</td><td style="color:var(--red)">Fracaso</td><td>Requisitos inestables y sin control de cambios: se canceló.</td></tr>
+    <tr><td>e-Estonia</td><td style="color:var(--accent)">Éxito</td><td>Visión de largo plazo, crecimiento por etapas e interoperabilidad.</td></tr>
+  </table>
+</section>
+
+<section class="card" id="guias">
+  <h2><span class="num">03</span>Guías internacionales y el espectro de enfoques</h2>
+  <div class="grid3">
+    <div class="box"><h3>📘 PMBOK® · PMI</h3>Buenas prácticas; la 7.ª edición se basa en <b>principios</b> y dominios de desempeño.</div>
+    <div class="box"><h3>📗 ISO 21500 / 21502</h3><b>Norma internacional</b>: directrices para dirigir y gestionar proyectos.</div>
+    <div class="box"><h3>📙 PRINCE2</h3><b>Método</b> por procesos y roles; sector público europeo (Reino Unido).</div>
+  </div>
+  <div class="fig" style="margin-top:12px">
+    <svg viewBox="0 0 440 120" role="img" aria-label="Espectro predictivo a ágil">
+      <defs><linearGradient id="sp" x1="0" x2="1"><stop offset="0" stop-color="#f5b942"/><stop offset="1" stop-color="#c9a6f0"/></linearGradient></defs>
+      <rect x="20" y="40" width="400" height="18" rx="9" fill="url(#sp)"/>
+      <text x="20" y="30" font-size="13" font-weight="700" style="fill:#f5b942">🧱 Predictivo</text>
+      <text x="220" y="30" text-anchor="middle" font-size="13" font-weight="700">🔀 Híbrido</text>
+      <text x="420" y="30" text-anchor="end" font-size="13" font-weight="700" style="fill:#c9a6f0">⚡ Ágil</text>
+      <g font-size="10.5" style="fill:#a9c2b6">
+        <text x="20" y="78">Requisitos estables</text><text x="20" y="92">plan completo al inicio</text><text x="20" y="106">(Módulo 2)</text>
+        <text x="220" y="78" text-anchor="middle">Plan general fijo</text><text x="220" y="92" text-anchor="middle">+ entregas por sprints</text>
+        <text x="420" y="78" text-anchor="end">Requisitos cambiantes</text><text x="420" y="92" text-anchor="end">plan por iteraciones</text><text x="420" y="106" text-anchor="end">(Módulo 3)</text>
+      </g>
+    </svg>
+  </div>
+  <div class="trap"><b>⚠️ Trampa</b>PMBOK es una <b>guía</b> de buenas prácticas (no una metodología obligatoria); ISO 21500 es una <b>norma</b>; PRINCE2 es un <b>método</b>. Scrum es un <b>marco</b> de trabajo, no una metodología completa.</div>
+</section>
+
+<section class="card" id="org">
+  <h2><span class="num">04</span>Estructuras organizacionales: ¿cuánto manda el PM?</h2>
+  <p class="sub">La autoridad del director <b>crece</b> de izquierda a derecha.</p>
+  <div class="fig">
+    <svg viewBox="0 0 440 230" role="img" aria-label="Autoridad del director por estructura">
+      <line x1="30" y1="190" x2="430" y2="190" stroke="#1f3a2e"/>
+      <g font-size="10.5" text-anchor="middle">
+        <rect x="40" y="168" width="60" height="22" rx="4" fill="#5ecbe8"/><text x="70" y="160" font-weight="700">Baja</text>
+        <rect x="118" y="146" width="60" height="44" rx="4" fill="#5ecbe8" opacity=".85"/><text x="148" y="138" font-weight="700">Limitada</text>
+        <rect x="196" y="116" width="60" height="74" rx="4" fill="#4ade80" opacity=".8"/><text x="226" y="108" font-weight="700">Media</text>
+        <rect x="274" y="80" width="60" height="110" rx="4" fill="#4ade80" opacity=".9"/><text x="304" y="72" font-weight="700">Alta</text>
+        <rect x="352" y="40" width="60" height="150" rx="4" fill="#4ade80"/><text x="382" y="32" font-weight="700">Total</text>
+        <text x="70" y="206">Funcional</text>
+        <text x="148" y="206">Matricial</text><text x="148" y="219" style="fill:#a9c2b6">débil</text>
+        <text x="226" y="206">Matricial</text><text x="226" y="219" style="fill:#a9c2b6">equilibrada</text>
+        <text x="304" y="206">Matricial</text><text x="304" y="219" style="fill:#a9c2b6">fuerte</text>
+        <text x="382" y="206">Proyecti-</text><text x="382" y="219">zada</text>
+      </g>
+      <text x="14" y="110" font-size="10" transform="rotate(-90 14 110)" text-anchor="middle" style="fill:#a9c2b6">autoridad del PM</text>
+    </svg>
+  </div>
+  <table>
+    <tr><th>Estructura</th><th>¿Quién manda los recursos?</th><th>El equipo reporta a…</th></tr>
+    <tr><td>🏛️ Funcional</td><td>Gerente de área (el PM solo coordina)</td><td>Su gerente funcional</td></tr>
+    <tr><td>🔀 Matricial</td><td>Compartido: débil → equilibrada → fuerte</td><td>A dos jefes (área + proyecto)</td></tr>
+    <tr><td>🎯 Proyectizada</td><td>El director del proyecto</td><td>Al PM</td></tr>
+  </table>
+  <div class="grid2" style="margin-top:10px">
+    <div class="box"><h3>🏢 PMO</h3>Oficina de Gestión de Proyectos: <b>estandariza</b> procesos, define metodología y plantillas, <b>gobierna el portafolio</b> y apoya a los directores.</div>
+    <div class="box"><h3>Ampliación PMBOK: tipos de PMO</h3><b>De apoyo</b> (control bajo: plantillas, consultoría) → <b>de control</b> (medio: exige cumplir la metodología) → <b>directiva</b> (alto: dirige los proyectos ella misma).</div>
+  </div>
+  <div class="trap"><b>⚠️ Trampa</b>En la <b>matricial</b> el problema típico es el <b>doble jefe</b>; en la <b>funcional</b>, que el PM no tiene poder; en la <b>proyectizada</b>, que al cerrar el proyecto el equipo «no tiene casa».</div>
+</section>
+
+<section class="card" id="fases">
+  <h2><span class="num">05</span>Las 5 fases y las curvas que salen en el examen</h2>
+  <div class="flow">
+    <div class="st"><b>1 · Inicio</b>Acta de Constitución</div><span class="ar">➜</span>
+    <div class="st"><b>2 · Planificación</b>EDT, cronograma, costos, riesgos</div><span class="ar">➜</span>
+    <div class="st"><b>3 · Ejecución</b>construir el producto</div><span class="ar">➜</span>
+    <div class="st"><b>5 · Cierre</b>aceptación y lecciones</div>
+  </div>
+  <p class="cap" style="text-align:center">⟲ <b>4 · Monitoreo y Control</b> corre en paralelo a todas: compara plan vs. real y corrige.</p>
+  <div class="fig">
+    <svg viewBox="0 0 440 230" role="img" aria-label="Curvas de esfuerzo, influencia y costo del cambio">
+      <line x1="40" y1="186" x2="430" y2="186" stroke="#1f3a2e"/><line x1="40" y1="20" x2="40" y2="186" stroke="#1f3a2e"/>
+      <g font-size="10.5" text-anchor="middle" style="fill:#a9c2b6"><text x="80" y="202">Inicio</text><text x="155" y="202">Planif.</text><text x="240" y="202">Ejecución</text><text x="320" y="202">Control</text><text x="395" y="202">Cierre</text></g>
+      <path d="M44 168 C110 160 140 120 190 60 C230 18 270 22 310 60 C350 100 380 160 426 172" fill="none" stroke="#4ade80" stroke-width="3"/>
+      <path d="M44 34 C160 60 300 140 426 176" fill="none" stroke="#5ecbe8" stroke-width="2.5" stroke-dasharray="6 4"/>
+      <path d="M44 178 C160 160 300 90 426 30" fill="none" stroke="#f38080" stroke-width="2.5" stroke-dasharray="2 4"/>
+      <text x="250" y="74" text-anchor="middle" font-size="11" font-weight="700" style="fill:#4ade80">esfuerzo / costo</text><text x="250" y="88" text-anchor="middle" font-size="11" font-weight="700" style="fill:#4ade80">/ personal</text>
+      <text x="60" y="28" font-size="10.5" font-weight="700" style="fill:#5ecbe8">influencia y riesgo ↓</text>
+      <text x="426" y="24" text-anchor="end" font-size="10.5" font-weight="700" style="fill:#f38080">costo del cambio ↑</text>
+      <text x="14" y="104" font-size="10" transform="rotate(-90 14 104)" text-anchor="middle" style="fill:#a9c2b6">nivel</text>
+      <text x="235" y="224" text-anchor="middle" font-size="10" style="fill:#6f8c7e">tiempo del proyecto →</text>
+    </svg>
+  </div>
+  <div class="say"><b>🎤 Cómo explicarlo en 3 frases</b>El esfuerzo es bajo al inicio, máximo en la ejecución y cae en el cierre. La capacidad de los interesados para influir y el riesgo son <b>máximos al inicio</b> y bajan con el tiempo. Cambiar algo cuesta <b>poco al inicio</b> y mucho al final: por eso se planifica antes de construir.</div>
+</section>
+
+<section class="card" id="producto">
+  <h2><span class="num">06</span>Ciclo de vida del proyecto vs. del producto</h2>
+  <p class="sub">El proyecto vive <b>dentro</b> del ciclo del producto: crea el producto (o una versión nueva) y termina; el producto sigue vivo.</p>
+  <div class="fig">
+    <svg viewBox="0 0 440 220" role="img" aria-label="Curva del ciclo de vida del producto">
+      <line x1="30" y1="170" x2="430" y2="170" stroke="#1f3a2e"/>
+      <rect x="32" y="24" width="76" height="146" fill="#173842" opacity=".7"/>
+      <rect x="250" y="24" width="56" height="146" fill="#4a3510" opacity=".55"/>
+      <path d="M32 170 C70 170 100 168 120 160 C160 140 180 90 220 60 C260 36 300 36 330 50 C370 70 400 120 428 150" fill="none" stroke="#4ade80" stroke-width="3"/>
+      <g font-size="11" text-anchor="middle" font-weight="700">
+        <text x="70" y="188">Desarrollo</text><text x="140" y="188">Introducción</text><text x="215" y="188">Crecimiento</text><text x="300" y="188">Madurez</text><text x="392" y="188">Declive/Retiro</text>
+      </g>
+      <text x="70" y="44" text-anchor="middle" font-size="11" font-weight="800" style="fill:#5ecbe8">PROYECTO 1</text>
+      <text x="70" y="58" text-anchor="middle" font-size="9.5" style="fill:#a9c2b6">crea el producto</text>
+      <text x="70" y="72" text-anchor="middle" font-size="9.5" style="fill:#a9c2b6">(5 fases)</text>
+      <text x="278" y="100" text-anchor="middle" font-size="11" font-weight="800" style="fill:#f5b942">PROYECTO 2</text>
+      <text x="278" y="114" text-anchor="middle" font-size="9.5" style="fill:#a9c2b6">versión 2.0</text>
+      <text x="236" y="212" text-anchor="middle" font-size="10" style="fill:#6f8c7e">uso / ventas del producto a lo largo de los años →</text>
+    </svg>
+  </div>
+  <table>
+    <tr><th></th><th>🛠️ Proyecto</th><th>📦 Producto</th></tr>
+    <tr><td>Duración</td><td>Temporal (meses)</td><td>Años, hasta su retiro</td></tr>
+    <tr><td>Fases</td><td>Inicio → Planif. → Ejecución → Control → Cierre</td><td>Desarrollo → Introducción → Crecimiento → Madurez → Declive</td></tr>
+    <tr><td>Termina cuando…</td><td>Se entrega y se acepta</td><td>Se retira del mercado</td></tr>
+    <tr><td>Ejemplo FISC</td><td>Construir el Portal de matrícula</td><td>El Portal usado cada semestre, con soporte y versiones</td></tr>
+  </table>
+  <div class="trap"><b>⚠️ Trampa</b>El soporte y mantenimiento después de entregar <b>no</b> son parte del proyecto: son parte del ciclo de vida del <b>producto</b> (operación). Por eso en el Portal se excluye «soporte técnico posterior al cierre».</div>
+</section>
+
+<section class="card" id="certs">
+  <h2><span class="num">07</span>Escalera de certificaciones</h2>
+  <div class="fig">
+    <svg viewBox="0 0 440 210" role="img" aria-label="Rutas de certificación">
+      <text x="10" y="22" font-size="12" font-weight="800" style="fill:#f5b942">🧱 RUTA TRADICIONAL (PMI)</text>
+      <g font-size="11" text-anchor="middle">
+        <rect x="10" y="64" width="90" height="34" rx="8" fill="#152720" stroke="#1f3a2e"/><text x="55" y="85">🎓 Estudiante</text>
+        <rect x="116" y="48" width="90" height="34" rx="8" fill="#4a3510" stroke="#f5b942"/><text x="161" y="64" font-weight="700">CAPM</text><text x="161" y="77" font-size="9" style="fill:#a9c2b6">secund. + 23 h</text>
+        <rect x="222" y="32" width="90" height="34" rx="8" fill="#152720" stroke="#1f3a2e"/><text x="267" y="53">💼 1–3 años exp.</text>
+        <rect x="328" y="16" width="102" height="34" rx="8" fill="#1f5233" stroke="#4ade80"/><text x="379" y="32" font-weight="800">PMP ⭐</text><text x="379" y="45" font-size="9" style="fill:#a9c2b6">título + 36 m + 35 h</text>
+      </g>
+      <text x="10" y="128" font-size="12" font-weight="800" style="fill:#c9a6f0">⚡ RUTA ÁGIL</text>
+      <g font-size="11" text-anchor="middle">
+        <rect x="10" y="170" width="90" height="34" rx="8" fill="#152720" stroke="#1f3a2e"/><text x="55" y="191">🎓 Estudiante</text>
+        <rect x="116" y="154" width="140" height="34" rx="8" fill="#2e2144" stroke="#c9a6f0"/><text x="186" y="170" font-weight="700">PSM I · CSM</text><text x="186" y="183" font-size="9" style="fill:#a9c2b6">Scrum.org · Scrum Alliance</text>
+        <rect x="272" y="138" width="158" height="34" rx="8" fill="#1f5233" stroke="#4ade80"/><text x="351" y="154" font-weight="800">PMI-ACP</text><text x="351" y="167" font-size="9" style="fill:#a9c2b6">21 h ágil + experiencia</text>
+      </g>
+    </svg>
+  </div>
+  <table>
+    <tr><th>Cert.</th><th>Entidad</th><th>Dato que preguntan</th></tr>
+    <tr><td>CAPM</td><td>PMI</td><td>Nivel de entrada; sin experiencia</td></tr>
+    <tr><td>PMP</td><td>PMI</td><td>La más reconocida; exige experiencia; renueva con 60 PDU cada 3 años</td></tr>
+    <tr><td>PSM I</td><td>Scrum.org</td><td>Sin curso obligatorio; <b>no expira</b></td></tr>
+    <tr><td>CSM</td><td>Scrum Alliance</td><td>Curso oficial obligatorio de 2 días</td></tr>
+    <tr><td>PRINCE2</td><td>PeopleCert / Axelos</td><td>Foundation → Practitioner; método por procesos</td></tr>
+  </table>
+</section>
+
+<!-- ============ MÓDULO 2 ============ -->
+<div class="unit m2">Módulo 2 · Proyectos tradicionales (predictivos)</div>
+
+<section class="card" id="hilo">
+  <h2><span class="num">08</span>El hilo del Módulo 2: cada documento alimenta al siguiente</h2>
+  <p class="sub">Esta cadena es la respuesta a «¿de dónde salen los datos?». Memorízala en orden.</p>
+  <div class="fig">
+    <svg viewBox="0 0 440 300" role="img" aria-label="Cadena de documentos de planificación">
+      <defs><marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#f5b942"/></marker></defs>
+      <g font-size="11.5" text-anchor="middle">
+        <rect x="10" y="10" width="130" height="50" rx="10" fill="#4a3510" stroke="#f5b942"/><text x="75" y="31" font-weight="800">📜 Acta</text><text x="75" y="47" font-size="9.5" style="fill:#a9c2b6">autoriza · alto nivel</text>
+        <rect x="155" y="10" width="130" height="50" rx="10" fill="#152720" stroke="#1f3a2e"/><text x="220" y="31" font-weight="800">🌳 EDT</text><text x="220" y="47" font-size="9.5" style="fill:#a9c2b6">alcance → paquetes</text>
+        <rect x="300" y="10" width="130" height="50" rx="10" fill="#152720" stroke="#1f3a2e"/><text x="365" y="31" font-weight="800">🔨 Actividades</text><text x="365" y="47" font-size="9.5" style="fill:#a9c2b6">2–5 por paquete</text>
+        <rect x="300" y="100" width="130" height="50" rx="10" fill="#152720" stroke="#1f3a2e"/><text x="365" y="121" font-weight="800">📊 Cronograma</text><text x="365" y="137" font-size="9.5" style="fill:#a9c2b6">red · CPM · Gantt</text>
+        <rect x="155" y="100" width="130" height="50" rx="10" fill="#152720" stroke="#1f3a2e"/><text x="220" y="121" font-weight="800">🅰️ RACI</text><text x="220" y="137" font-size="9.5" style="fill:#a9c2b6">actividades × roles</text>
+        <rect x="10" y="100" width="130" height="50" rx="10" fill="#152720" stroke="#1f3a2e"/><text x="75" y="121" font-weight="800">💰 Presupuesto</text><text x="75" y="137" font-size="9.5" style="fill:#a9c2b6">horas × tarifa</text>
+        <rect x="10" y="190" width="130" height="50" rx="10" fill="#152720" stroke="#1f3a2e"/><text x="75" y="211" font-weight="800">⚠️ Riesgos</text><text x="75" y="227" font-size="9.5" style="fill:#a9c2b6">VME → contingencia</text>
+        <rect x="155" y="190" width="130" height="50" rx="10" fill="#152720" stroke="#1f3a2e"/><text x="220" y="211" font-weight="800">✅ Calidad</text><text x="220" y="227" font-size="9.5" style="fill:#a9c2b6">métricas → aceptación</text>
+        <rect x="300" y="190" width="130" height="50" rx="10" fill="#1f5233" stroke="#4ade80"/><text x="365" y="211" font-weight="800">🏁 Cierre</text><text x="365" y="227" font-size="9.5" style="fill:#a9c2b6">aceptación · lecciones</text>
+      </g>
+      <g stroke="#f5b942" stroke-width="2" fill="none">
+        <line x1="141" y1="35" x2="153" y2="35" marker-end="url(#ah2)"/><line x1="286" y1="35" x2="298" y2="35" marker-end="url(#ah2)"/>
+        <line x1="365" y1="61" x2="365" y2="98" marker-end="url(#ah2)"/>
+        <line x1="299" y1="125" x2="287" y2="125" marker-end="url(#ah2)"/><line x1="154" y1="125" x2="142" y2="125" marker-end="url(#ah2)"/>
+        <line x1="75" y1="151" x2="75" y2="188" marker-end="url(#ah2)"/>
+        <line x1="141" y1="215" x2="153" y2="215" marker-end="url(#ah2)"/><line x1="286" y1="215" x2="298" y2="215" marker-end="url(#ah2)"/>
+      </g>
+      <text x="220" y="268" text-anchor="middle" font-size="11" style="fill:#a9c2b6">Portal de matrícula: 9 paquetes · 6 actividades A–F · 28 días</text>
+      <text x="220" y="285" text-anchor="middle" font-size="11" style="fill:#a9c2b6">B/.7,068 actividades · B/.7,768 línea base · B/.8,156 presupuesto</text>
+    </svg>
+  </div>
+  <div class="ok"><b>✅ Pregunta integradora típica</b>«¿Por qué la reserva de contingencia es B/.700?» → porque es la suma del <b>VME</b> (P × impacto) de los riesgos identificados: 360 + 240 + 100. Riesgos (M2) alimentan el presupuesto (M2).</div>
+</section>
+
+<section class="card" id="acta">
+  <h2><span class="num">09</span>Acta de Constitución vs. requerimientos vs. alcance</h2>
+  <div class="grid3">
+    <div class="box" style="border-color:var(--amber)"><h3>📜 Acta</h3><b>Autoriza</b> el proyecto y da autoridad al PM. Alto nivel: justificación, objetivos SMART, entregables e hitos generales, restricciones y supuestos, patrocinador, director, costo y tiempo preliminares. <span class="tag">Inicio</span></div>
+    <div class="box"><h3>📋 Requerimientos</h3>Detalle de lo que el producto debe hacer: <b>funcionales</b> (qué hace) y <b>no funcionales</b> (rendimiento, seguridad). <span class="tag">Planificación</span></div>
+    <div class="box"><h3>🎯 Alcance</h3>Qué <b>incluye</b> y qué <b>NO incluye</b>. Las exclusiones defienden contra el <b>scope creep</b> («ya que estamos, ¿le agregas…?»).</div>
+  </div>
+  <div class="fig" style="margin-top:12px">
+    <svg viewBox="0 0 440 150" role="img" aria-label="Frontera del alcance">
+      <rect x="12" y="12" width="416" height="126" rx="12" fill="none" stroke="#6f8c7e" stroke-dasharray="6 5"/>
+      <rect x="28" y="30" width="200" height="94" rx="10" fill="#1f5233" stroke="#4ade80"/>
+      <text x="128" y="50" text-anchor="middle" font-size="12" font-weight="800" style="fill:#4ade80">DENTRO del alcance</text>
+      <g font-size="10.5"><text x="40" y="72">✔ Inscripción de materias</text><text x="40" y="90">✔ Pago en línea</text><text x="40" y="108">✔ Capacitar 20 usuarios admin.</text></g>
+      <text x="330" y="50" text-anchor="middle" font-size="12" font-weight="800" style="fill:#f38080">FUERA (exclusiones)</text>
+      <g font-size="10.5" style="fill:#a9c2b6"><text x="246" y="72">✘ Migrar histórico anterior a 2020</text><text x="246" y="90">✘ Soporte después del cierre</text><text x="246" y="108">✘ «Pequeños extras» sin cambio</text></g>
+    </svg>
+  </div>
+  <div class="trap"><b>⚠️ Trampa</b>El Acta <b>no</b> es el documento de requerimientos. El Acta es del Inicio y es de alto nivel; los requerimientos se recopilan en Planificación. El Acta la <b>firma/emite el patrocinador</b>.</div>
+</section>
+
+<section class="card" id="edt">
+  <h2><span class="num">10</span>EDT (WBS) del Portal de matrícula</h2>
+  <p class="sub">Descompone el <b>alcance del proyecto</b> en entregables y paquetes de trabajo. Sustantivos, no verbos.</p>
+  <div class="fig scroll">
+    <svg viewBox="0 0 600 250" role="img" aria-label="Árbol EDT">
+      <g stroke="#6f8c7e" stroke-width="1.5" fill="none">
+        <path d="M300 46 V62 H50 V76 M300 62 H150 V76 M300 62 H250 V76 M300 62 H350 V76 M300 62 H450 V76 M300 62 H550 V76"/>
+        <path d="M250 112 V130 H200 V146 M250 130 H300 V146" stroke="#f5b942"/>
+        <path d="M350 112 V180 H400 V196 M350 180 H500 V196 M350 180 H300 V196" stroke="#f5b942"/>
+      </g>
+      <g font-size="11" text-anchor="middle">
+        <rect x="220" y="10" width="160" height="36" rx="8" fill="#4a3510" stroke="#f5b942"/><text x="300" y="26" font-weight="800">1 Portal de matrícula</text><text x="300" y="40" font-size="9" style="fill:#a9c2b6">nivel 1 · proyecto</text>
+        <rect x="8" y="76" width="84" height="36" rx="7" fill="#1f5233" stroke="#4ade80"/><text x="50" y="92">1.1 Gestión</text><text x="50" y="105" font-size="9" style="fill:#a9c2b6">del proyecto</text>
+        <rect x="108" y="76" width="84" height="36" rx="7" fill="#1f5233" stroke="#4ade80"/><text x="150" y="92">1.2 Análisis</text><text x="150" y="105" font-size="9" style="fill:#a9c2b6">requisitos</text>
+        <rect x="208" y="76" width="84" height="36" rx="7" fill="#152720" stroke="#f5b942"/><text x="250" y="98">1.3 Diseño</text>
+        <rect x="308" y="76" width="84" height="36" rx="7" fill="#152720" stroke="#f5b942"/><text x="350" y="98">1.4 Desarrollo</text>
+        <rect x="408" y="76" width="84" height="36" rx="7" fill="#1f5233" stroke="#4ade80"/><text x="450" y="98">1.5 Pruebas</text>
+        <rect x="508" y="76" width="84" height="36" rx="7" fill="#1f5233" stroke="#4ade80"/><text x="550" y="92">1.6 Despliegue</text><text x="550" y="105" font-size="9" style="fill:#a9c2b6">y capacitación</text>
+        <rect x="160" y="146" width="80" height="30" rx="7" fill="#1f5233" stroke="#4ade80"/><text x="200" y="165" font-size="10">1.3.1 Modelo BD</text>
+        <rect x="260" y="146" width="80" height="30" rx="7" fill="#1f5233" stroke="#4ade80"/><text x="300" y="165" font-size="10">1.3.2 Prototipo</text>
+        <rect x="256" y="196" width="88" height="30" rx="7" fill="#1f5233" stroke="#4ade80"/><text x="300" y="215" font-size="10">1.4.1 Autentic.</text>
+        <rect x="356" y="196" width="88" height="30" rx="7" fill="#1f5233" stroke="#4ade80"/><text x="400" y="215" font-size="10">1.4.2 Inscripción</text>
+        <rect x="456" y="196" width="88" height="30" rx="7" fill="#1f5233" stroke="#4ade80"/><text x="500" y="215" font-size="10">1.4.3 Horario</text>
+      </g>
+      <g font-size="10"><rect x="8" y="200" width="12" height="12" rx="2" fill="#1f5233" stroke="#4ade80"/><text x="26" y="210">paquete de trabajo (hoja)</text>
+      <rect x="8" y="222" width="12" height="12" rx="2" fill="#152720" stroke="#f5b942"/><text x="26" y="232">entregable (tiene hijos)</text></g>
+    </svg>
+  </div>
+  <p class="hint">↔ desliza el diagrama en el teléfono</p>
+  <div class="grid3">
+    <div class="box"><h3>💯 Regla del 100 %</h3>La EDT incluye <b>todo</b> el trabajo, ni más ni menos. Los hijos completan al padre.</div>
+    <div class="box"><h3>⏱️ Regla 8/80</h3>Un paquete de trabajo dura entre <b>8 y 80 horas</b> (1 a 10 días).</div>
+    <div class="box"><h3>🔢 Codificación</h3>1, 1.1, 1.1.1… da <b>trazabilidad</b>: presupuesto → paquete → actividad → responsable.</div>
+  </div>
+  <div class="fig">
+    <svg viewBox="0 0 440 120" role="img" aria-label="Paquete versus actividad versus hito">
+      <rect x="10" y="30" width="130" height="60" rx="10" fill="#1f5233" stroke="#4ade80"/>
+      <text x="75" y="54" text-anchor="middle" font-size="12" font-weight="800">📦 1.4.2</text><text x="75" y="72" text-anchor="middle" font-size="10">Módulo de inscripción</text><text x="75" y="85" text-anchor="middle" font-size="9" style="fill:#a9c2b6">resultado (sustantivo)</text>
+      <g stroke="#6f8c7e" stroke-width="1.5"><line x1="140" y1="60" x2="180" y2="20"/><line x1="140" y1="60" x2="180" y2="60"/><line x1="140" y1="60" x2="180" y2="100"/></g>
+      <g font-size="10.5"><rect x="180" y="8" width="140" height="24" rx="6" fill="#152720" stroke="#1f3a2e"/><text x="250" y="24" text-anchor="middle">🔨 Programar backend</text>
+      <rect x="180" y="48" width="140" height="24" rx="6" fill="#152720" stroke="#1f3a2e"/><text x="250" y="64" text-anchor="middle">🔨 Programar pantallas</text>
+      <rect x="180" y="88" width="140" height="24" rx="6" fill="#152720" stroke="#1f3a2e"/><text x="250" y="104" text-anchor="middle">🔨 Probar módulo</text></g>
+      <polygon points="390,46 404,60 390,74 376,60" fill="#f38080"/><text x="390" y="92" text-anchor="middle" font-size="10" font-weight="700">🚩 Hito</text><text x="390" y="106" text-anchor="middle" font-size="9" style="fill:#a9c2b6">duración 0</text>
+      <text x="250" y="2" text-anchor="middle" font-size="0">.</text>
+    </svg>
+  </div>
+  <div class="trap"><b>⚠️ Trampa</b>«Programar el login» <b>no</b> va en la EDT (es actividad con verbo); en la EDT va «Módulo de autenticación». Un <b>hito</b> tiene <b>duración cero</b>: no consume recursos, marca que algo terminó. No olvides la rama <b>1.1 Gestión del proyecto</b>.</div>
+</section>
+
+<section class="card" id="red">
+  <h2><span class="num">11</span>Diagrama de red y ruta crítica (CPM)</h2>
+  <p class="sub">Cada caja: <b>IT · duración · TT</b> arriba (pasada hacia adelante) y <b>IT tardío · holgura · TT tardío</b> abajo (pasada hacia atrás).</p>
+  <div class="fig scroll">
+    <svg viewBox="0 0 560 240" role="img" aria-label="Red del proyecto con ruta crítica">
+      <defs>
+        <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#4ade80"/></marker>
+        <marker id="aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#f5b942"/></marker>
+      </defs>
+      <g stroke-width="2.5" fill="none">
+        <path d="M94 115 C104 115 104 52 118 52" stroke="#4ade80" marker-end="url(#ag)"/>
+        <path d="M94 115 C104 115 104 178 118 178" stroke="#f5b942" marker-end="url(#aa)"/>
+        <path d="M204 52 C214 52 214 115 228 115" stroke="#4ade80" marker-end="url(#ag)"/>
+        <path d="M204 178 C214 178 214 115 228 115" stroke="#f5b942" marker-end="url(#aa)"/>
+        <line x1="314" y1="115" x2="336" y2="115" stroke="#4ade80" marker-end="url(#ag)"/>
+        <line x1="424" y1="115" x2="446" y2="115" stroke="#4ade80" marker-end="url(#ag)"/>
+      </g>
+      <g font-size="10.5" text-anchor="middle">
+        <!-- nodo: x,y top-left, w 86 h 66 -->
+        <g transform="translate(8,82)"><rect width="86" height="66" rx="8" fill="#1f5233" stroke="#4ade80" stroke-width="2"/><line x1="0" y1="20" x2="86" y2="20" stroke="#4ade80"/><line x1="0" y1="46" x2="86" y2="46" stroke="#4ade80"/><text x="14" y="14">0</text><text x="43" y="14" font-weight="700">5</text><text x="72" y="14">5</text><text x="43" y="37" font-size="12" font-weight="800">A Requisitos</text><text x="14" y="60">0</text><text x="43" y="60" style="fill:#4ade80">h 0</text><text x="72" y="60">5</text></g>
+        <g transform="translate(118,19)"><rect width="86" height="66" rx="8" fill="#1f5233" stroke="#4ade80" stroke-width="2"/><line x1="0" y1="20" x2="86" y2="20" stroke="#4ade80"/><line x1="0" y1="46" x2="86" y2="46" stroke="#4ade80"/><text x="14" y="14">5</text><text x="43" y="14" font-weight="700">6</text><text x="72" y="14">11</text><text x="43" y="37" font-size="12" font-weight="800">B Diseño</text><text x="14" y="60">5</text><text x="43" y="60" style="fill:#4ade80">h 0</text><text x="72" y="60">11</text></g>
+        <g transform="translate(118,145)"><rect width="86" height="66" rx="8" fill="#4a3510" stroke="#f5b942" stroke-width="2"/><line x1="0" y1="20" x2="86" y2="20" stroke="#f5b942"/><line x1="0" y1="46" x2="86" y2="46" stroke="#f5b942"/><text x="14" y="14">5</text><text x="43" y="14" font-weight="700">4</text><text x="72" y="14">9</text><text x="43" y="37" font-size="12" font-weight="800">C Base datos</text><text x="14" y="60">7</text><text x="43" y="60" font-weight="800" style="fill:#f5b942">h 2</text><text x="72" y="60">11</text></g>
+        <g transform="translate(228,82)"><rect width="86" height="66" rx="8" fill="#1f5233" stroke="#4ade80" stroke-width="2"/><line x1="0" y1="20" x2="86" y2="20" stroke="#4ade80"/><line x1="0" y1="46" x2="86" y2="46" stroke="#4ade80"/><text x="14" y="14">11</text><text x="43" y="14" font-weight="700">10</text><text x="72" y="14">21</text><text x="43" y="37" font-size="12" font-weight="800">D Desarrollo</text><text x="14" y="60">11</text><text x="43" y="60" style="fill:#4ade80">h 0</text><text x="72" y="60">21</text></g>
+        <g transform="translate(338,82)"><rect width="86" height="66" rx="8" fill="#1f5233" stroke="#4ade80" stroke-width="2"/><line x1="0" y1="20" x2="86" y2="20" stroke="#4ade80"/><line x1="0" y1="46" x2="86" y2="46" stroke="#4ade80"/><text x="14" y="14">21</text><text x="43" y="14" font-weight="700">5</text><text x="72" y="14">26</text><text x="43" y="37" font-size="12" font-weight="800">E Pruebas</text><text x="14" y="60">21</text><text x="43" y="60" style="fill:#4ade80">h 0</text><text x="72" y="60">26</text></g>
+        <g transform="translate(448,82)"><rect width="86" height="66" rx="8" fill="#1f5233" stroke="#4ade80" stroke-width="2"/><line x1="0" y1="20" x2="86" y2="20" stroke="#4ade80"/><line x1="0" y1="46" x2="86" y2="46" stroke="#4ade80"/><text x="14" y="14">26</text><text x="43" y="14" font-weight="700">2</text><text x="72" y="14">28</text><text x="43" y="37" font-size="12" font-weight="800">F Despliegue</text><text x="14" y="60">26</text><text x="43" y="60" style="fill:#4ade80">h 0</text><text x="72" y="60">28</text></g>
+      </g>
+      <g font-size="10"><rect x="250" y="12" width="12" height="12" rx="2" fill="#1f5233" stroke="#4ade80"/><text x="268" y="22">ruta crítica A→B→D→E→F = 28 días</text>
+      <rect x="250" y="30" width="12" height="12" rx="2" fill="#4a3510" stroke="#f5b942"/><text x="268" y="40">C tiene 2 días de holgura (A→C→D… = 26)</text></g>
+      <g font-size="9.5" style="fill:#a9c2b6"><text x="250" y="220">Leyenda de cada caja:  IT | dur | TT</text><text x="250" y="233">                       IT tardío | holgura | TT tardío</text></g>
+    </svg>
+  </div>
+  <p class="hint">↔ desliza el diagrama en el teléfono</p>
+  <div class="grid2">
+    <div class="box"><h3>➡️ Pasada hacia adelante</h3>IT = <b>el MAYOR</b> TT de las predecesoras · TT = IT + duración.<br>D espera a B (11) y C (9) → empieza en <b>11</b>.</div>
+    <div class="box"><h3>⬅️ Pasada hacia atrás</h3>TT tardío = <b>el MENOR</b> IT tardío de las sucesoras · IT tardío = TT tardío − duración.<br>C: TT tardío 11 → IT tardío 11 − 4 = <b>7</b>.</div>
+  </div>
+  <div class="mnemo">Holgura = IT tardío − IT = 7 − 5 = 2</div>
+  <div class="trap"><b>⚠️ Trampas</b>La ruta crítica es el camino <b>más largo</b> (no el más corto) y sus actividades tienen holgura <b>cero</b>. Si C se atrasa 2 días se vuelve crítica también (2 rutas críticas); si se atrasa 3, el proyecto pasa a 29 días. La ruta crítica <b>se recalcula</b> con cada cambio.</div>
+</section>
+
+<section class="card" id="gantt">
+  <h2><span class="num">12</span>El mismo proyecto en Gantt</h2>
+  <p class="sub">Eje horizontal = días (0–28). Verde = crítica · amarillo = con holgura · línea punteada = holgura · rombo = hito.</p>
+  <div class="fig">
+    <div class="gantt">
+      <div></div><div class="axis"><span>0</span><span>7</span><span>14</span><span>21</span><span>28</span></div>
+      <div class="lab">A Requisitos</div><div class="track"><div class="bar crit" style="left:0;width:17.86%">5</div><div class="mile" style="left:17.86%"></div></div>
+      <div class="lab">B Diseño</div><div class="track"><div class="bar crit" style="left:17.86%;width:21.43%">6</div></div>
+      <div class="lab">C Base datos</div><div class="track"><div class="bar ncrit" style="left:17.86%;width:14.29%">4</div><div class="slack" style="left:32.14%;width:7.14%"></div></div>
+      <div class="lab">D Desarrollo</div><div class="track"><div class="bar crit" style="left:39.29%;width:35.71%">10</div></div>
+      <div class="lab">E Pruebas</div><div class="track"><div class="bar crit" style="left:75%;width:17.86%">5</div><div class="mile" style="left:92.86%"></div></div>
+      <div class="lab">F Despliegue</div><div class="track"><div class="bar crit" style="left:92.86%;width:7.14%">2</div></div>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="box"><h3>📌 Línea base</h3>Cronograma aprobado y <b>congelado</b>: la foto contra la que se mide el avance. Si hay cambios aprobados se re-planifica, pero se compara con la línea base.</div>
+    <div class="box"><h3>🗓️ Red vs. Gantt</h3>La <b>red</b> muestra dependencias y calcula la ruta crítica; el <b>Gantt</b> muestra fechas, solapes y avance: es para presentar a los interesados. (Henry Gantt, ~1910.)</div>
+  </div>
+</section>
+
+<section class="card" id="estimar">
+  <h2><span class="num">13</span>Dependencias, estimación y compresión</h2>
+  <div class="fig">
+    <svg viewBox="0 0 440 170" role="img" aria-label="Cuatro tipos de dependencia">
+      <defs><marker id="aw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="#e9f3ec"/></marker></defs>
+      <g font-size="11">
+        <text x="10" y="16" font-weight="800" style="fill:#4ade80">FC · Fin→Comienzo</text><text x="10" y="30" font-size="9.5" style="fill:#a9c2b6">la más usada</text>
+        <rect x="10" y="38" width="70" height="14" rx="3" fill="#5ecbe8"/><rect x="120" y="58" width="70" height="14" rx="3" fill="#f5b942"/>
+        <path d="M80 45 H100 V65 H118" fill="none" stroke="#e9f3ec" marker-end="url(#aw)"/>
+        <text x="240" y="16" font-weight="800" style="fill:#4ade80">CC · Comienzo→Comienzo</text><text x="240" y="30" font-size="9.5" style="fill:#a9c2b6">manual mientras se programa</text>
+        <rect x="260" y="38" width="110" height="14" rx="3" fill="#5ecbe8"/><rect x="270" y="58" width="110" height="14" rx="3" fill="#f5b942"/>
+        <path d="M260 45 H248 V65 H268" fill="none" stroke="#e9f3ec" marker-end="url(#aw)"/>
+        <text x="10" y="104" font-weight="800" style="fill:#4ade80">FF · Fin→Fin</text><text x="10" y="118" font-size="9.5" style="fill:#a9c2b6">pruebas cierran tras desarrollo</text>
+        <rect x="10" y="128" width="120" height="14" rx="3" fill="#5ecbe8"/><rect x="60" y="148" width="80" height="14" rx="3" fill="#f5b942"/>
+        <path d="M130 135 H150 V155 H142" fill="none" stroke="#e9f3ec" marker-end="url(#aw)"/>
+        <text x="240" y="104" font-weight="800" style="fill:#4ade80">CF · Comienzo→Fin</text><text x="240" y="118" font-size="9.5" style="fill:#a9c2b6">la más rara (relevo de sistema)</text>
+        <rect x="330" y="128" width="90" height="14" rx="3" fill="#5ecbe8"/><rect x="250" y="148" width="80" height="14" rx="3" fill="#f5b942"/>
+        <path d="M330 135 H320 V146 Q320 155 330 155" fill="none" stroke="#e9f3ec" marker-end="url(#aw)"/>
+      </g>
+    </svg>
+  </div>
+  <p class="cap"><span style="color:var(--cyan)">■</span> predecesora · <span style="color:var(--amber)">■</span> sucesora. <b>Lag (+)</b> = espera obligatoria (FC + 3 d). <b>Lead (−)</b> = adelanto: acelera, pero agrega riesgo de retrabajo.</p>
+  <div class="grid2" style="margin-top:10px">
+    <div class="box"><h3>🎲 PERT (tres valores)</h3><div class="mnemo" style="font-size:1.05rem">tₑ = (O + 4M + P) ÷ 6</div>O = 4, M = 6, P = 14 → (4 + 24 + 14) ÷ 6 = <b>7 días</b>. 7 &gt; 6: el pesimista «empuja» la estimación.</div>
+    <div class="box"><h3>📐 Otras técnicas</h3><b>Análoga</b> (proyecto parecido, rápida, poco precisa) · <b>Paramétrica</b> (cantidad × rendimiento) · <b>Juicio de expertos</b> (planning poker en ágil) · <b>Ascendente</b> (la más precisa).</div>
+  </div>
+  <table style="margin-top:10px">
+    <tr><th></th><th>⚡ Intensificación (crashing)</th><th>🔀 Ejecución rápida (fast tracking)</th></tr>
+    <tr><td>Qué hace</td><td>Agrega recursos a actividades críticas</td><td>Solapa actividades que iban en secuencia</td></tr>
+    <tr><td>Cuesta</td><td><b>Dinero</b></td><td><b>Riesgo</b> de retrabajo</td></tr>
+    <tr><td>Límite</td><td>Ley de Brooks: más gente a un proyecto atrasado lo atrasa más</td><td>Solo sirve con dependencias discrecionales</td></tr>
+  </table>
+  <div class="trap"><b>⚠️ Trampas</b><b>Duración ≠ esfuerzo</b>: 40 horas-persona entre 2 personas ≈ 3 días de calendario. <b>Ley de Parkinson</b>: el trabajo se expande hasta llenar el tiempo disponible; por eso no se esconde colchón en cada actividad, se declara una <b>reserva</b> aparte. Comprimir solo sirve en la <b>ruta crítica</b>.</div>
+</section>
+
+<section class="card" id="raci">
+  <h2><span class="num">14</span>Matriz RACI del Portal</h2>
+  <div class="fig scroll">
+    <table class="raci">
+      <tr><th>Actividad</th><th>Patroc.</th><th>PM</th><th>Analista</th><th>Diseñ.</th><th>Dev</th><th>QA</th><th>Cliente</th></tr>
+      <tr><td>1.1 Gestión</td><td class="c A">A</td><td class="c R">R</td><td class="c I">I</td><td class="c I">I</td><td class="c I">I</td><td class="c I">I</td><td class="c I">I</td></tr>
+      <tr><td>A. Requisitos</td><td class="c I">I</td><td class="c A">A</td><td class="c R">R</td><td class="c C">C</td><td class="c C">C</td><td class="c I">I</td><td class="c C">C</td></tr>
+      <tr><td>B. Diseño</td><td></td><td class="c A">A</td><td class="c C">C</td><td class="c R">R</td><td class="c C">C</td><td class="c I">I</td><td class="c C">C</td></tr>
+      <tr><td>C. Base de datos</td><td></td><td class="c A">A</td><td class="c C">C</td><td></td><td class="c R">R</td><td class="c I">I</td><td class="c I">I</td></tr>
+      <tr><td>D. Desarrollo</td><td class="c I">I</td><td class="c A">A</td><td class="c C">C</td><td class="c C">C</td><td class="c R">R</td><td class="c C">C</td><td class="c I">I</td></tr>
+      <tr><td>E. Pruebas</td><td></td><td class="c A">A</td><td class="c C">C</td><td></td><td class="c C">C</td><td class="c R">R</td><td class="c R">R</td></tr>
+      <tr><td>F. Despliegue</td><td class="c I">I</td><td class="c A">A</td><td class="c I">I</td><td></td><td class="c R">R</td><td class="c C">C</td><td class="c I">I</td></tr>
+      <tr><td>Aceptar producto</td><td class="c A">A</td><td class="c R">R</td><td class="c I">I</td><td class="c I">I</td><td class="c I">I</td><td class="c C">C</td><td class="c R">R</td></tr>
+    </table>
+  </div>
+  <div class="legend"><span><i style="background:#1d4a33"></i><b style="color:var(--accent)">R</b> Responsable: hace el trabajo (puede haber varios)</span><span><i style="background:#4a1f1f"></i><b style="color:var(--red)">A</b> Aprobador: rinde cuentas, <b>uno solo</b></span><span><i style="background:#173842"></i><b style="color:var(--cyan)">C</b> Consultado: <b>antes</b>, doble vía</span><span><i style="background:#2e2144"></i><b style="color:var(--violet)">I</b> Informado: <b>después</b>, una vía</span></div>
+  <div class="mnemo">Exactamente 1 A · al menos 1 R · roles, no nombres</div>
+  <div class="trap"><b>⚠️ Trampa</b>C vs. I no es de importancia sino de <b>momento y dirección</b>: al consultado se le pregunta antes y puede cambiar la decisión; al informado se le cuenta después. Lectura <b>por columna</b>: el Dev es R en C, D y F → revisar sobreasignación. Variantes: RASCI (S = Support), DACI (decisiones).</div>
+</section>
+
+<section class="card" id="costos">
+  <h2><span class="num">15</span>Presupuesto: de las horas a los B/.8,156</h2>
+  <div class="flow">
+    <div class="st"><b>1</b>Estimar cantidades</div><span class="ar">➜</span>
+    <div class="st"><b>2</b>Estimar costos</div><span class="ar">➜</span>
+    <div class="st"><b>3</b>Agregar costos</div><span class="ar">➜</span>
+    <div class="st"><b>4</b>Línea base</div>
+  </div>
+  <div class="fig" style="margin-top:12px">
+    <svg viewBox="0 0 330 230" role="img" aria-label="Capas del presupuesto">
+      <g text-anchor="middle">
+        <rect x="10" y="74" width="130" height="140" fill="#f5b942"/>
+        <text x="75" y="140" font-size="14" font-weight="800" style="fill:#0a1410">Actividades</text><text x="75" y="158" font-size="14" font-weight="800" style="fill:#0a1410">B/.7,068</text>
+        <rect x="10" y="44" width="130" height="30" fill="#5ecbe8"/><text x="75" y="64" font-size="12" font-weight="800" style="fill:#0a1410">+ Contingencia 700</text>
+        <rect x="10" y="14" width="130" height="30" fill="#c9a6f0"/><text x="75" y="34" font-size="12" font-weight="800" style="fill:#0a1410">+ Gestión 388</text>
+      </g>
+      <g stroke="#5ecbe8" stroke-width="2" fill="none"><path d="M146 44 H156 V214 H146"/></g>
+      <g stroke="#c9a6f0" stroke-width="2" fill="none"><path d="M146 14 H176 V20"/></g>
+      <g font-size="13">
+        <text x="164" y="120" font-weight="800" style="fill:#5ecbe8">Línea base</text><text x="164" y="137">= B/.7,768</text><text x="164" y="153" font-size="11" style="fill:#a9c2b6">la administra el PM</text>
+        <text x="184" y="22" font-weight="800" style="fill:#c9a6f0">Presupuesto</text><text x="184" y="39">= B/.8,156</text><text x="184" y="55" font-size="11" style="fill:#a9c2b6">la reserva de gestión</text><text x="184" y="69" font-size="11" style="fill:#a9c2b6">la libera el patrocinador</text>
+      </g>
+      <line x1="6" y1="214" x2="146" y2="214" stroke="#6f8c7e"/>
+    </svg>
+  </div>
+  <table>
+    <tr><th></th><th>🛡️ Reserva de contingencia</th><th>🏦 Reserva de gestión</th></tr>
+    <tr><td>Para</td><td>Riesgos <b>identificados</b> («desconocidos conocidos»)</td><td>Imprevistos <b>no identificados</b> («desconocidos desconocidos»)</td></tr>
+    <tr><td>¿En la línea base?</td><td><b>Sí</b></td><td><b>No</b></td></tr>
+    <tr><td>La usa</td><td>El PM, según el plan de riesgos</td><td>Dirección / patrocinador, con control de cambios</td></tr>
+    <tr><td>Cálculo</td><td>Σ VME = 360 + 240 + 100 = <b>700</b></td><td>5 % de la línea base ≈ <b>388</b></td></tr>
+  </table>
+  <p style="margin-top:12px"><b>¿En qué se va el dinero?</b> (B/.7,068 de actividades)</p>
+  <div class="stack"><div style="flex:6148;background:var(--amber)">Personal 87 %</div><div style="flex:440;background:var(--cyan)"></div><div style="flex:400;background:var(--violet)"></div><div style="flex:80;background:var(--red)"></div></div>
+  <div class="legend"><span><i style="background:var(--amber)"></i>Personal B/.6,148</span><span><i style="background:var(--cyan)"></i>Infraestructura B/.440</span><span><i style="background:var(--violet)"></i>Pasarela B/.400</span><span><i style="background:var(--red)"></i>Capacitación B/.80</span></div>
+  <div class="grid2" style="margin-top:10px">
+    <div class="box"><h3>🧮 Tarifa cargada</h3>Salario 1,800 × 1.32 (cargas ≈ 32 %) = 2,376 al mes ÷ 173 h ≈ <b>B/.14/h</b>. Con el salario «pelado» saldría 10.4/h: error de casi ⅓.</div>
+    <div class="box"><h3>🔍 Esfuerzo, no duración</h3>D dura 10 días pero son <b>160 h</b> (2 devs × 10 d × 8 h) × 14 = <b>B/.2,240</b>. El costo sale del esfuerzo.</div>
+  </div>
+  <div class="trap"><b>⚠️ Trampa</b>Estimación <b>análoga</b> = top-down (rápida, para el Acta, ROM −25 % a +75 %); <b>ascendente</b> = bottom-up por la EDT (la más precisa). Directos vs. indirectos, fijos vs. variables, CAPEX (activo) vs. OPEX (gasto recurrente: la nube).</div>
+</section>
+
+<section class="card" id="riesgos">
+  <h2><span class="num">16</span>Riesgos: matriz de calor P × I</h2>
+  <p class="sub">Nivel = Probabilidad × Impacto. Verde 1–6 · Amarillo 8–12 · Rojo 15–25.</p>
+  <div class="fig">
+    <div class="heat" id="heat"></div>
+    <p class="cap" style="text-align:center">↑ Probabilidad · → Impacto</p>
+  </div>
+  <table>
+    <tr><th>ID</th><th>Riesgo (resumen)</th><th>P×I</th><th>Estrategia</th></tr>
+    <tr><td>R1</td><td>Servidor saturado el día de matrícula</td><td style="color:var(--red)"><b>20</b></td><td>Mitigar (pruebas de carga, escalonar)</td></tr>
+    <tr><td>R2</td><td>Se retrasan credenciales de la pasarela (ruta crítica)</td><td style="color:var(--amber)">12</td><td>Transferir + mitigar</td></tr>
+    <tr><td>R3</td><td>Secretaría no disponible para aceptación</td><td style="color:var(--amber)">12</td><td>Mitigar (agendar antes)</td></tr>
+    <tr><td>R4</td><td>Filtración de datos personales (Ley 81 de 2019)</td><td style="color:var(--amber)">10</td><td>Mitigar</td></tr>
+    <tr><td>R5</td><td>Cambios de requisitos tras el diseño</td><td style="color:var(--amber)">9</td><td>Mitigar (prototipo firmado)</td></tr>
+    <tr><td>R6</td><td>Un desarrollador deja el proyecto</td><td style="color:var(--amber)">8</td><td>Mitigar</td></tr>
+    <tr><td>R7</td><td>Sube el precio del hosting</td><td style="color:var(--accent)">4</td><td>Aceptar</td></tr>
+  </table>
+  <div class="fig">
+    <svg viewBox="0 0 440 150" role="img" aria-label="Estrategias por tipo de riesgo">
+      <rect x="8" y="8" width="208" height="134" rx="10" fill="#4a1f1f" stroke="#f38080"/>
+      <text x="112" y="28" text-anchor="middle" font-size="12.5" font-weight="800" style="fill:#f38080">➖ AMENAZAS</text>
+      <g font-size="11"><text x="20" y="50">🚫 <tspan font-weight="700">Evitar</tspan> · quitar la causa</text><text x="20" y="70">🔧 <tspan font-weight="700">Mitigar</tspan> · bajar P o I</text><text x="20" y="90">📤 <tspan font-weight="700">Transferir</tspan> · a un tercero</text><text x="20" y="110">🤷 <tspan font-weight="700">Aceptar</tspan> · pasiva / activa</text><text x="20" y="130">⬆️ <tspan font-weight="700">Escalar</tspan> · fuera de autoridad</text></g>
+      <rect x="224" y="8" width="208" height="134" rx="10" fill="#1f5233" stroke="#4ade80"/>
+      <text x="328" y="28" text-anchor="middle" font-size="12.5" font-weight="800" style="fill:#4ade80">➕ OPORTUNIDADES</text>
+      <g font-size="11"><text x="236" y="50">🎯 <tspan font-weight="700">Explotar</tspan> · que sí ocurra</text><text x="236" y="70">📈 <tspan font-weight="700">Mejorar</tspan> · subir P o beneficio</text><text x="236" y="90">🤝 <tspan font-weight="700">Compartir</tspan> · con un socio</text><text x="236" y="110">🤷 <tspan font-weight="700">Aceptar</tspan> · si llega, se toma</text><text x="236" y="130">⬆️ <tspan font-weight="700">Escalar</tspan> · a quien corresponda</text></g>
+    </svg>
+  </div>
+  <div class="flow"><div class="st">Causa<br><small>hecho de hoy</small></div><span class="ar">➜</span><div class="st">Evento incierto<br><small>«puede ocurrir…»</small></div><span class="ar">➜</span><div class="st">Consecuencia<br><small>objetivo afectado</small></div></div>
+  <div class="trap"><b>⚠️ Trampas</b><b>Riesgo</b> = aún no ocurre; <b>problema</b> = ya ocurrió (registro de incidencias). «Explotar» es para <b>oportunidades</b>, nunca para amenazas. Transferir no elimina el riesgo: pasa el <b>impacto económico</b>. <b>Residual</b> = lo que queda tras responder; <b>secundario</b> = riesgo nuevo creado por la respuesta. <b>Disparador</b> = señal de que va a ocurrir.</div>
+</section>
+
+<section class="card" id="calidad">
+  <h2><span class="num">17</span>Calidad: prevenir es más barato</h2>
+  <div class="grid2">
+    <div class="fig">
+      <svg viewBox="0 0 300 200" role="img" aria-label="Costo relativo de corregir un defecto">
+        <line x1="20" y1="166" x2="290" y2="166" stroke="#1f3a2e"/>
+        <g text-anchor="middle" font-size="10">
+          <rect x="30" y="164" width="36" height="2" fill="#4ade80"/><text x="48" y="158" font-weight="700">×1</text><text x="48" y="180">Requis.</text>
+          <rect x="82" y="157" width="36" height="9" fill="#4ade80"/><text x="100" y="151" font-weight="700">×5</text><text x="100" y="180">Diseño</text>
+          <rect x="134" y="148" width="36" height="18" fill="#f5b942"/><text x="152" y="142" font-weight="700">×10</text><text x="152" y="180">Desarr.</text>
+          <rect x="186" y="130" width="36" height="36" fill="#f5b942"/><text x="204" y="124" font-weight="700">×20</text><text x="204" y="180">Pruebas</text>
+          <rect x="238" y="20" width="36" height="146" fill="#f38080"/><text x="256" y="14" font-weight="700">×100</text><text x="256" y="180">Producc.</text>
+        </g>
+        <text x="150" y="196" text-anchor="middle" font-size="9.5" style="fill:#a9c2b6">costo de corregir el mismo defecto según dónde se detecta</text>
+      </svg>
+    </div>
+    <div class="fig">
+      <svg viewBox="0 0 300 200" role="img" aria-label="Diagrama de Pareto de defectos">
+        <line x1="24" y1="160" x2="290" y2="160" stroke="#1f3a2e"/>
+        <g fill="#5ecbe8"><rect x="30" y="52" width="34" height="108"/><rect x="72" y="94" width="34" height="66"/><rect x="114" y="118" width="34" height="42"/><rect x="156" y="136" width="34" height="24" opacity=".6"/><rect x="198" y="142" width="34" height="18" opacity=".6"/><rect x="240" y="148" width="34" height="12" opacity=".6"/></g>
+        <polyline points="47,92 89,63 131,44 173,35 215,28 257,20" fill="none" stroke="#f5b942" stroke-width="2.5"/>
+        <g fill="#f5b942"><circle cx="47" cy="92" r="3"/><circle cx="89" cy="63" r="3"/><circle cx="131" cy="44" r="4"/><circle cx="173" cy="35" r="3"/><circle cx="215" cy="28" r="3"/><circle cx="257" cy="20" r="3"/></g>
+        <line x1="24" y1="44" x2="290" y2="44" stroke="#f38080" stroke-dasharray="4 3"/><text x="286" y="40" text-anchor="end" font-size="10" style="fill:#f38080">80 %</text>
+        <g font-size="9" text-anchor="middle"><text x="47" y="173">Formul.</text><text x="89" y="173">Pagos</text><text x="131" y="173">Horarios</text><text x="173" y="173">Login</text><text x="215" y="173">Report.</text><text x="257" y="173">Otros</text></g>
+        <g font-size="10" text-anchor="middle" font-weight="800" style="fill:#0a1410"><text x="47" y="150">18</text><text x="89" y="150">11</text><text x="131" y="150">7</text></g>
+        <text x="150" y="194" text-anchor="middle" font-size="9.5" style="fill:#a9c2b6">3 de 6 causas = 36 de 45 defectos (80/20)</text>
+      </svg>
+    </div>
+  </div>
+  <table>
+    <tr><th>Proceso</th><th>Enfoque</th><th>Ejemplo</th></tr>
+    <tr><td>1. Planificar la calidad</td><td>Qué métricas y estándares</td><td>Respuesta ≤ 2 s con 500 usuarios; cobertura ≥ 70 %</td></tr>
+    <tr><td>2. Gestionar (aseguramiento, <b>QA</b>)</td><td><b>Proceso · prevenir</b></td><td>Revisiones de código, estándares</td></tr>
+    <tr><td>3. Controlar (<b>QC</b>)</td><td><b>Producto · detectar</b></td><td>Ejecutar casos de prueba, medir</td></tr>
+  </table>
+  <div class="fig">
+    <svg viewBox="0 0 440 150" role="img" aria-label="Diagrama de Ishikawa">
+      <line x1="20" y1="75" x2="350" y2="75" stroke="#e9f3ec" stroke-width="2.5"/>
+      <polygon points="350,52 430,75 350,98" fill="#4a1f1f" stroke="#f38080"/>
+      <text x="382" y="72" text-anchor="middle" font-size="10.5" font-weight="800">Pagos</text><text x="382" y="85" text-anchor="middle" font-size="10.5" font-weight="800">rechazados</text>
+      <g stroke="#a9c2b6" stroke-width="1.5"><line x1="70" y1="20" x2="110" y2="75"/><line x1="180" y1="20" x2="220" y2="75"/><line x1="290" y1="20" x2="330" y2="75"/><line x1="70" y1="130" x2="110" y2="75"/><line x1="180" y1="130" x2="220" y2="75"/><line x1="290" y1="130" x2="330" y2="75"/></g>
+      <g font-size="10.5" font-weight="700" text-anchor="middle" style="fill:#5ecbe8"><text x="70" y="14">Personas</text><text x="180" y="14">Métodos</text><text x="290" y="14">Herramientas</text><text x="70" y="146">Requisitos</text><text x="180" y="146">Entorno</text><text x="290" y="146">Datos</text></g>
+      <g font-size="9" style="fill:#a9c2b6"><text x="96" y="40">sin experiencia</text><text x="206" y="40">sin pruebas integ.</text><text x="316" y="40">SDK viejo</text><text x="96" y="114">reembolsos no def.</text><text x="206" y="114">sandbox ≠ prod.</text><text x="306" y="114">coma/punto</text></g>
+    </svg>
+  </div>
+  <div class="trap"><b>⚠️ Trampas</b><b>Calidad ≠ grado</b>: grado es cuántas funciones tiene; calidad, si lo que tiene funciona bien (bajo grado con alta calidad está bien; alta calidad nunca se negocia). QA <b>previene</b> (proceso), QC <b>detecta</b> (producto). Estándares: ISO 9001 (organización), ISO/IEC 25010 (producto software), ISO 21500 (gestión de proyectos).</div>
+</section>
+
+<section class="card" id="cierre">
+  <h2><span class="num">18</span>Comunicación, control y cierre</h2>
+  <div class="grid2">
+    <div class="box"><h3>📣 Plan de comunicaciones</h3><b>Quién</b> recibe <b>qué</b> información, <b>cuándo</b> y <b>por qué medio</b>.</div>
+    <div class="box"><h3>🎛️ Monitoreo y control</h3>Comparar <b>planificado vs. real</b> (contra la línea base) y aplicar acciones correctivas.</div>
+    <div class="box"><h3>📚 Lecciones aprendidas</h3>Aciertos y errores para proyectos futuros. Se documentan principalmente en el <b>cierre</b> (pero se recogen durante todo el proyecto).</div>
+    <div class="box"><h3>🗄️ Histórico de proyectos</h3>Activos de los procesos de la organización: plantillas, datos reales y lecciones reutilizables (alimentan la estimación análoga del próximo proyecto).</div>
+  </div>
+  <div class="fig">
+    <svg viewBox="0 0 440 170" role="img" aria-label="Canales de comunicación">
+      <text x="10" y="18" font-size="12" font-weight="800" style="fill:#5ecbe8">Ampliación PMBOK · canales = n(n − 1) ÷ 2</text>
+      <g transform="translate(70,95)"><g stroke="#5ecbe8" stroke-width="1.2"><line x1="0" y1="-44" x2="42" y2="14"/><line x1="0" y1="-44" x2="-42" y2="14"/><line x1="42" y1="14" x2="-42" y2="14"/></g><g fill="#4ade80"><circle cx="0" cy="-44" r="7"/><circle cx="42" cy="14" r="7"/><circle cx="-42" cy="14" r="7"/></g><text x="0" y="48" text-anchor="middle" font-size="11">3 personas → 3</text></g>
+      <g transform="translate(220,95)"><g stroke="#5ecbe8" stroke-width="1.2"><line x1="-36" y1="-36" x2="36" y2="-36"/><line x1="36" y1="-36" x2="36" y2="20"/><line x1="36" y1="20" x2="-36" y2="20"/><line x1="-36" y1="20" x2="-36" y2="-36"/><line x1="-36" y1="-36" x2="36" y2="20"/><line x1="36" y1="-36" x2="-36" y2="20"/></g><g fill="#4ade80"><circle cx="-36" cy="-36" r="7"/><circle cx="36" cy="-36" r="7"/><circle cx="36" cy="20" r="7"/><circle cx="-36" cy="20" r="7"/></g><text x="0" y="48" text-anchor="middle" font-size="11">4 → 6</text></g>
+      <g transform="translate(360,90)"><text x="0" y="-10" text-anchor="middle" font-size="22" font-weight="800" style="fill:#f5b942">7 → 21</text><text x="0" y="12" text-anchor="middle" font-size="10" style="fill:#a9c2b6">(equipo del Portal:</text><text x="0" y="25" text-anchor="middle" font-size="10" style="fill:#a9c2b6">7 roles de la RACI)</text></g>
+    </svg>
+  </div>
+  <div class="flow"><div class="st"><b>Verificar</b>entregables vs. criterios</div><span class="ar">➜</span><div class="st"><b>Aceptación</b>formal del cliente</div><span class="ar">➜</span><div class="st"><b>Liberar</b>recursos y contratos</div><span class="ar">➜</span><div class="st"><b>Archivar</b>lecciones e histórico</div></div>
+  <div class="say"><b>🎤 Por qué el cierre importa</b>Sin aceptación formal el proyecto «nunca termina» (el cliente sigue pidiendo cosas); sin lecciones aprendidas, el siguiente proyecto repite los mismos errores. En la RACI, «Aceptar el producto» tiene al <b>Patrocinador como A</b>.</div>
+</section>
+
+<!-- ============ MÓDULO 3 ============ -->
+<div class="unit m3">Módulo 3 · Proyectos ágiles</div>
+
+<section class="card" id="manifiesto">
+  <h2><span class="num">19</span>Manifiesto Ágil (2001): 4 valores</h2>
+  <p class="sub">17 profesionales lo firman. Se valoran los de la derecha, pero <b>más</b> los de la izquierda. Lo guían <b>12 principios</b>.</p>
+  <div class="mani">
+    <div class="row"><div class="l">🧑‍🤝‍🧑 Individuos e interacciones</div><div class="gt">&gt;</div><div class="rr">procesos y herramientas</div></div>
+    <div class="row"><div class="l">💻 Software funcionando</div><div class="gt">&gt;</div><div class="rr">documentación extensiva</div></div>
+    <div class="row"><div class="l">🤝 Colaboración con el cliente</div><div class="gt">&gt;</div><div class="rr">negociación contractual</div></div>
+    <div class="row"><div class="l">🔄 Respuesta ante el cambio</div><div class="gt">&gt;</div><div class="rr">seguir un plan</div></div>
+  </div>
+  <div class="mnemo">I · S · C · R → «ISCR»</div>
+  <div class="trap"><b>⚠️ Trampa</b>El Manifiesto <b>no</b> dice «sin documentación» ni «sin plan»: dice que se valoran <b>menos</b>. Ágil = documentación <b>mínima suficiente</b>. Y «Agile teatral» (cargo cult) = hacer los rituales sin los valores.</div>
+</section>
+
+<section class="card" id="scrum">
+  <h2><span class="num">20</span>Scrum completo: 3 roles · 3 artefactos · 5 eventos</h2>
+  <div class="fig">
+    <svg viewBox="0 0 360 430" role="img" aria-label="Ciclo de Scrum">
+      <defs><marker id="av" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#c9a6f0"/></marker></defs>
+      <text x="180" y="16" text-anchor="middle" font-size="12" font-weight="800" style="fill:#c9a6f0">ROLES</text>
+      <g text-anchor="middle">
+        <rect x="4" y="24" width="112" height="50" rx="8" fill="#152720" stroke="#1f3a2e"/><text x="60" y="44" font-size="12" font-weight="800">📌 Product Owner</text><text x="60" y="62" font-size="10.5" style="fill:#a9c2b6">valor · prioriza</text>
+        <rect x="124" y="24" width="112" height="50" rx="8" fill="#152720" stroke="#1f3a2e"/><text x="180" y="44" font-size="12" font-weight="800">🛡️ Scrum Master</text><text x="180" y="62" font-size="10.5" style="fill:#a9c2b6">facilita · impedimentos</text>
+        <rect x="244" y="24" width="112" height="50" rx="8" fill="#152720" stroke="#1f3a2e"/><text x="300" y="44" font-size="12" font-weight="800">👨‍💻 Equipo</text><text x="300" y="62" font-size="10.5" style="fill:#a9c2b6">autoorganizado</text>
+
+        <rect x="4" y="100" width="100" height="58" rx="8" fill="#152720" stroke="#c9a6f0"/><text x="54" y="124" font-size="12" font-weight="800">📚 Product</text><text x="54" y="140" font-size="12" font-weight="800">Backlog</text>
+        <rect x="130" y="100" width="100" height="58" rx="8" fill="#2e2144" stroke="#c9a6f0"/><text x="180" y="124" font-size="12" font-weight="800">📝 Planning</text><text x="180" y="142" font-size="11" style="fill:#f5b942">≤ 8 h</text>
+        <rect x="256" y="100" width="100" height="58" rx="8" fill="#152720" stroke="#c9a6f0"/><text x="306" y="124" font-size="12" font-weight="800">🗂️ Sprint</text><text x="306" y="140" font-size="12" font-weight="800">Backlog</text>
+
+        <circle cx="180" cy="242" r="56" fill="#2e2144" stroke="#c9a6f0" stroke-width="2.5"/>
+        <text x="180" y="236" font-size="15" font-weight="800">SPRINT</text><text x="180" y="254" font-size="11" style="fill:#a9c2b6">1 a 4 semanas</text><text x="180" y="269" font-size="11" style="fill:#a9c2b6">duración fija</text>
+        <path d="M228 214 C270 190 300 230 240 262" fill="none" stroke="#f5b942" stroke-width="2.5" marker-end="url(#av)"/>
+        <text x="356" y="276" text-anchor="end" font-size="12" font-weight="800" style="fill:#f5b942">☀️ Daily</text><text x="356" y="291" text-anchor="end" font-size="11" style="fill:#f5b942">15 min, cada día</text>
+
+        <rect x="4" y="330" width="100" height="58" rx="8" fill="#2e2144" stroke="#c9a6f0"/><text x="54" y="352" font-size="12" font-weight="800">🔧 Retro</text><text x="54" y="368" font-size="11" style="fill:#f5b942">≤ 3 h</text><text x="54" y="382" font-size="10.5" style="fill:#a9c2b6">el CÓMO</text>
+        <rect x="130" y="330" width="100" height="58" rx="8" fill="#2e2144" stroke="#c9a6f0"/><text x="180" y="352" font-size="12" font-weight="800">🎬 Review</text><text x="180" y="368" font-size="11" style="fill:#f5b942">≤ 4 h</text><text x="180" y="382" font-size="10.5" style="fill:#a9c2b6">el QUÉ</text>
+        <rect x="256" y="330" width="100" height="58" rx="8" fill="#1f5233" stroke="#4ade80"/><text x="306" y="354" font-size="12" font-weight="800">📦 Incremento</text><text x="306" y="372" font-size="10.5" style="fill:#a9c2b6">cumple la DoD</text>
+      </g>
+      <g stroke="#c9a6f0" stroke-width="2" fill="none">
+        <line x1="104" y1="129" x2="128" y2="129" marker-end="url(#av)"/><line x1="230" y1="129" x2="254" y2="129" marker-end="url(#av)"/>
+        <path d="M306 158 V180 Q306 196 290 200 L232 222" marker-end="url(#av)"/>
+        <path d="M222 280 L300 326" marker-end="url(#av)"/>
+        <line x1="256" y1="359" x2="232" y2="359" marker-end="url(#av)"/>
+        <line x1="130" y1="359" x2="106" y2="359" marker-end="url(#av)"/>
+        <path d="M54 330 V190 Q54 172 80 172 H160 V160" marker-end="url(#av)"/>
+      </g>
+      <text x="64" y="300" font-size="11" style="fill:#c9a6f0">↻ siguiente</text><text x="64" y="314" font-size="11" style="fill:#c9a6f0">Sprint</text>
+      <text x="180" y="414" text-anchor="middle" font-size="11" style="fill:#a9c2b6">3 artefactos: Product Backlog · Sprint Backlog · Incremento</text>
+    </svg>
+  </div>
+  <div class="mnemo">Planning 8 · Daily 15 · Review 4 · Retro 3</div>
+  <table>
+    <tr><th>Roles</th><th>Artefactos</th><th>Eventos</th></tr>
+    <tr><td>Product Owner<br>Scrum Master<br>Equipo de desarrollo</td><td>Product Backlog<br>Sprint Backlog<br>Incremento (+ DoD)</td><td>Sprint (contenedor)<br>Planning · Daily<br>Review · Retrospectiva</td></tr>
+  </table>
+  <p class="cap">Pilares: <b>transparencia, inspección y adaptación</b>.</p>
+  <div class="trap"><b>⚠️ Trampas</b>El Scrum Master <b>no</b> es el jefe ni el PM: facilita. El Daily es del equipo, <b>no</b> un reporte al jefe. La <b>Review</b> inspecciona el producto (qué) con los interesados; la <b>Retro</b>, la forma de trabajar (cómo). Prioriza el backlog el <b>PO</b>, no el SM. A mitad del Sprint, una historia urgente se <b>negocia</b> con el PO (sale otra de igual tamaño) o va al siguiente Sprint.</div>
+</section>
+
+<section class="card" id="burndown">
+  <h2><span class="num">21</span>Burndown, historias y Definición de Hecho</h2>
+  <div class="grid2">
+    <div class="fig">
+      <svg viewBox="0 0 300 210" role="img" aria-label="Gráfico burndown">
+        <line x1="34" y1="170" x2="290" y2="170" stroke="#1f3a2e"/><line x1="34" y1="14" x2="34" y2="170" stroke="#1f3a2e"/>
+        <line x1="34" y1="20" x2="284" y2="170" stroke="#6f8c7e" stroke-dasharray="6 4" stroke-width="2"/>
+        <polyline points="34,20 59,26 84,40 109,58 134,58 159,86 184,96 209,118 234,134 259,150 284,170" fill="none" stroke="#f38080" stroke-width="2.5"/>
+        <g font-size="9.5" style="fill:#a9c2b6"><text x="30" y="24" text-anchor="end">40</text><text x="30" y="98" text-anchor="end">20</text><text x="30" y="173" text-anchor="end">0</text>
+        <text x="34" y="184" text-anchor="middle">0</text><text x="159" y="184" text-anchor="middle">5</text><text x="284" y="184" text-anchor="middle">10</text></g>
+        <text x="160" y="200" text-anchor="middle" font-size="10" style="fill:#a9c2b6">días del Sprint · puntos restantes ↑</text>
+        <text x="42" y="146" font-size="10" style="fill:#a9c2b6">- - ideal</text><text x="42" y="160" font-size="10" style="fill:#f38080">— real (encima = atraso)</text>
+        <text x="118" y="46" font-size="9.5" style="fill:#f5b942">tramo plano = nada terminado</text>
+      </svg>
+    </div>
+    <div>
+      <div class="box" style="margin-bottom:8px"><h3>📝 Historia de usuario</h3><i>Como</i> estudiante <i>quiero</i> matricularme en línea <i>para</i> evitar filas.<br><span class="tag">Como &lt;rol&gt; quiero &lt;qué&gt; para &lt;beneficio&gt;</span></div>
+      <div class="box"><h3>✔ Definición de Hecho (DoD)</h3>Código revisado · pruebas pasan · funciona en ambiente de prueba · documentación mínima. Define cuándo algo está <b>realmente</b> terminado, no «casi listo».</div>
+    </div>
+  </div>
+  <div class="trap"><b>⚠️ Trampa</b>En el burndown, si la línea real va <b>por encima</b> de la ideal, el equipo va <b>atrasado</b> (le queda más trabajo del esperado). Un tramo plano = ninguna historia cumplió la DoD ese día.</div>
+</section>
+
+<section class="card" id="kanban">
+  <h2><span class="num">22</span>Kanban y XP</h2>
+  <div class="fig">
+    <div class="kan">
+      <div class="col"><h4>📋 POR HACER</h4><div class="t">Diseñar login</div><div class="t">Conectar BD</div><div class="t">Formulario matrícula</div></div>
+      <div class="col wip"><h4>🔨 EN PROGRESO<br><span style="color:var(--amber)">WIP máx 2</span></h4><div class="t">Integrar pasarela</div></div>
+      <div class="col"><h4>✅ HECHO</h4><div class="t">Levantar requisitos</div></div>
+    </div>
+    <p class="cap">Flujo <b>continuo</b> (sin sprints fijos). El <b>límite WIP</b> impide empezar demasiado a la vez y reduce el <b>tiempo de ciclo</b>: «deja de empezar, empieza a terminar».</p>
+  </div>
+  <table>
+    <tr><th></th><th>🏉 Scrum</th><th>📋 Kanban</th><th>🧪 XP</th></tr>
+    <tr><td>Ritmo</td><td>Sprints de 1–4 semanas</td><td>Flujo continuo</td><td>Iteraciones cortas</td></tr>
+    <tr><td>Roles</td><td>PO, SM, equipo</td><td>No obligatorios</td><td>Cliente en sitio, equipo</td></tr>
+    <tr><td>Clave</td><td>Time-box y eventos</td><td>Tablero + límite WIP</td><td>Excelencia técnica</td></tr>
+    <tr><td>Prácticas</td><td>Planning, Daily, Review, Retro</td><td>Visualizar, medir tiempo de ciclo</td><td>Pair programming, TDD, integración continua, refactorización</td></tr>
+  </table>
+</section>
+
+<section class="card" id="vs">
+  <h2><span class="num">23</span>Tradicional vs. Ágil: el triángulo invertido</h2>
+  <div class="fig">
+    <svg viewBox="0 0 440 210" role="img" aria-label="Triángulo invertido">
+      <text x="110" y="18" text-anchor="middle" font-size="13" font-weight="800" style="fill:#f5b942">🧱 TRADICIONAL</text>
+      <polygon points="110,34 196,164 24,164" fill="#4a3510" stroke="#f5b942" stroke-width="2"/>
+      <text x="110" y="70" text-anchor="middle" font-size="10.5" font-weight="800">FIJO</text><text x="110" y="84" text-anchor="middle" font-size="11" font-weight="800" style="fill:#5ecbe8">Alcance</text>
+      <text x="110" y="128" text-anchor="middle" font-size="10" style="fill:#a9c2b6">se ESTIMAN</text><text x="110" y="148" text-anchor="middle" font-size="11" font-weight="700">Tiempo · Costo</text>
+      <text x="330" y="18" text-anchor="middle" font-size="13" font-weight="800" style="fill:#c9a6f0">⚡ ÁGIL</text>
+      <polygon points="244,34 416,34 330,164" fill="#2e2144" stroke="#c9a6f0" stroke-width="2"/>
+      <text x="330" y="54" text-anchor="middle" font-size="10.5" font-weight="800">FIJOS</text><text x="330" y="70" text-anchor="middle" font-size="11" font-weight="700">Tiempo · Costo</text>
+      <text x="330" y="104" text-anchor="middle" font-size="10" style="fill:#a9c2b6">se ESTIMA</text><text x="330" y="120" text-anchor="middle" font-size="11" font-weight="800" style="fill:#5ecbe8">Alcance</text>
+      <text x="220" y="190" text-anchor="middle" font-size="10.5" style="fill:#a9c2b6">Tradicional: «esto es lo que se hará, ¿cuánto tarda?»</text>
+      <text x="220" y="204" text-anchor="middle" font-size="10.5" style="fill:#a9c2b6">Ágil: «tenemos 2 semanas y este equipo, ¿qué es lo más valioso?»</text>
+    </svg>
+  </div>
+  <table>
+    <tr><th></th><th>🧱 Tradicional (M2)</th><th>⚡ Ágil (M3)</th></tr>
+    <tr><td>Alcance</td><td>Fijo, plan detallado al inicio</td><td>Flexible, plan adaptativo</td></tr>
+    <tr><td>Entrega</td><td>Al final</td><td>Incremental (cada sprint)</td></tr>
+    <tr><td>Cambios</td><td>Controlados y costosos</td><td>Bienvenidos</td></tr>
+    <tr><td>Documentación</td><td>Extensa</td><td>Mínima suficiente</td></tr>
+    <tr><td>Roles</td><td>Patrocinador, PM, equipo, interesados</td><td>PO, Scrum Master, equipo</td></tr>
+    <tr><td>Avance</td><td>Gantt y línea base</td><td>Burndown y tablero</td></tr>
+    <tr><td>Calidad</td><td>Criterios de aceptación al final</td><td>DoD en cada incremento</td></tr>
+    <tr><td>Cuándo</td><td>Requisitos estables, regulado (puente, nómina)</td><td>Requisitos inciertos, innovación (app nueva)</td></tr>
+  </table>
+</section>
+
+<!-- ============ INTEGRADOR ============ -->
+<div class="unit mx">Integrador · para preguntas de desarrollo</div>
+
+<section class="card" id="integra">
+  <h2><span class="num">24</span>El mismo concepto en los tres módulos</h2>
+  <p class="sub">Las preguntas de un final suelen <b>cruzar</b> módulos. Esta tabla es tu chuleta de equivalencias.</p>
+  <div class="scroll">
+    <table>
+      <tr><th>Concepto</th><th>M1 Fundamentos</th><th>M2 Tradicional</th><th>M3 Ágil</th></tr>
+      <tr><td>¿Quién decide qué se hace?</td><td>Patrocinador / interesados</td><td>Acta + alcance + control de cambios</td><td>Product Owner con el backlog</td></tr>
+      <tr><td>¿Quién dirige?</td><td>PM (autoridad según estructura)</td><td>PM (A de cada fase en la RACI)</td><td>No hay PM: SM facilita, equipo autoorganizado</td></tr>
+      <tr><td>Planificación</td><td>Fase 2 de 5</td><td>EDT, red, Gantt, presupuesto</td><td>Sprint Planning en cada sprint</td></tr>
+      <tr><td>Medir avance</td><td>Monitoreo y control</td><td>Línea base vs. real</td><td>Burndown, tablero</td></tr>
+      <tr><td>Terminado</td><td>Cierre</td><td>Criterios de aceptación + aceptación formal</td><td>Definición de Hecho</td></tr>
+      <tr><td>Mejorar</td><td>Lecciones aprendidas</td><td>Lecciones en el cierre</td><td>Retrospectiva cada sprint</td></tr>
+      <tr><td>Incertidumbre</td><td>Riesgo máximo al inicio</td><td>Registro de riesgos, P×I, reservas</td><td>Entregas cortas reducen el riesgo</td></tr>
+      <tr><td>Cambios</td><td>Costo del cambio sube con el tiempo</td><td>Controlados, costosos</td><td>Bienvenidos (valor 4 del Manifiesto)</td></tr>
+      <tr><td>Certificación</td><td>CAPM → PMP</td><td>PMP · PRINCE2</td><td>PSM · CSM · PMI-ACP</td></tr>
+    </table>
+  </div>
+  <div class="ok"><b>✅ Plantilla para una pregunta de desarrollo (10 pts)</b>1) <b>Define</b> el concepto con las palabras del curso. 2) <b>Explica</b> cómo funciona (o compara tradicional vs. ágil). 3) <b>Ejemplo</b> con el Portal de matrícula y un número (28 días, B/.7,768, P×I = 20). 4) <b>Cierra</b> con una consecuencia o recomendación. Cuatro partes = la rúbrica completa.</div>
+  <div class="say"><b>🎤 Pregunta integradora modelo</b>«Healthcare.gov fracasó con cascada y se rescató con entregas ágiles. Explica por qué usando la curva del costo del cambio (M1), la gestión de riesgos (M2) y el Manifiesto (M3).» → Cascada descubrió los errores al final, cuando corregir cuesta ×100; no se mitigó el riesgo de integración con pruebas tempranas; el rescate priorizó <b>software funcionando</b> y <b>respuesta al cambio</b> con entregas cortas que exponen los problemas cada pocas semanas.</div>
+</section>
+
+<footer>GPI · 8469 · 1LS241 · Examen Semestral · Mapa visual de estudio</footer>
+</div>
+<a class="top-btn" href="#" aria-label="Volver arriba">↑</a>
+<script>
+(function(){
+  var risks={"4-5":"R1","3-4":"R2","4-3":"R3","2-5":"R4","3-3":"R5","2-4":"R6","2-2":"R7"};
+  var h=document.getElementById('heat');if(!h)return;var html='';
+  for(var p=5;p>=1;p--){html+='<div class="ax">'+p+'</div>';
+    for(var i=1;i<=5;i++){var v=p*i,c=v>=15?'r':(v>=8?'y':'g'),k=risks[p+'-'+i]||'';
+      html+='<div class="'+c+'"><span class="v">'+v+'</span>'+(k?'<span class="rk">'+k+'</span>':'')+'</div>';}}
+  html+='<div class="ax"></div>';for(var j=1;j<=5;j++)html+='<div class="ax">'+j+'</div>';
+  h.innerHTML=html;
+})();
+</script>
+</body>
+</html>
