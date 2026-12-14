@@ -1,1 +1,1 @@
-window.VOZ_AUDIO = {};
+window.DUDAS_AUDIO = {};
