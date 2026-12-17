@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+<title>Cheat Sheet · ET Semestral</title>
+<style>
+:root{
+  --bg:#0b0f14; --bg2:#121822; --card:#161d29; --card2:#1c2432;
+  --border:#26303f; --text:#e7edf5; --sub:#93a2b8; --accent:#22c55e;
+  --accent-d:#0f2b1d; --red:#fb7185; --red-d:#3a1620; --blue:#60a5fa; --blue-d:#122036;
+  --purple:#c084fc; --purple-d:#241a36; --gold:#facc15;
+  --shadow:0 6px 18px -6px rgba(0,0,0,.5);
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;}
+body{padding-bottom:78px;}
+h1,h2,h3,h4{margin:0;}
+.hide{display:none !important;}
+
+/* HEADER */
+header{position:sticky;top:0;z-index:50;background:linear-gradient(180deg,#0d1420,#0b0f14 95%);border-bottom:1px solid var(--border);padding:10px 14px 12px;}
+.htitle{display:flex;align-items:center;gap:8px;margin-bottom:8px;}
+.htitle .emoji{font-size:1.4rem;}
+.htitle h1{font-size:1.05rem;font-weight:800;letter-spacing:.2px;}
+.htitle .sub{font-size:.68rem;color:var(--sub);margin-top:1px;}
+.searchbox{position:relative;}
+.searchbox input{width:100%;background:var(--card);border:1px solid var(--border);color:var(--text);border-radius:12px;padding:10px 34px 10px 12px;font-size:.85rem;outline:none;}
+.searchbox input:focus{border-color:var(--accent);}
+.searchbox .sicon{position:absolute;right:10px;top:50%;transform:translateY(-50%);color:var(--sub);font-size:.9rem;pointer-events:none;}
+.searchclear{position:absolute;right:34px;top:50%;transform:translateY(-50%);color:var(--sub);background:none;border:none;font-size:1rem;display:none;padding:4px;}
+.nores{text-align:center;color:var(--sub);font-size:.85rem;padding:30px 10px;display:none;}
+
+/* QUICK INDEX CHIPS (scrollable) */
+.idxwrap{overflow-x:auto;white-space:nowrap;padding:10px 14px 4px;border-bottom:1px solid var(--border);background:var(--bg2);}
+.idxwrap::-webkit-scrollbar{display:none;}
+.idxchip{display:inline-block;background:var(--card);border:1px solid var(--border);color:var(--sub);font-size:.72rem;font-weight:600;padding:6px 12px;border-radius:20px;margin-right:6px;text-decoration:none;}
+.idxchip:active{background:var(--accent-d);color:var(--accent);border-color:var(--accent);}
+
+main{padding:12px 12px 20px;max-width:720px;margin:0 auto;}
+
+/* SECTION / ACCORDION */
+.section{margin-bottom:14px;scroll-margin-top:118px;}
+.sec-head{display:flex;align-items:center;gap:10px;background:var(--card2);border:1px solid var(--border);border-radius:14px;padding:12px 14px;cursor:pointer;}
+.sec-head .emoji{font-size:1.3rem;flex-shrink:0;}
+.sec-head .ttl{flex:1;}
+.sec-head .ttl h2{font-size:.95rem;font-weight:800;}
+.sec-head .ttl p{font-size:.68rem;color:var(--sub);margin-top:1px;}
+.sec-head .chev{color:var(--sub);transition:transform .25s;font-size:.9rem;}
+.section.open .sec-head .chev{transform:rotate(180deg);}
+.sec-body{display:none;padding:10px 2px 4px;}
+.section.open .sec-body{display:block;}
+
+/* CARDS */
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:12px 14px;margin-bottom:10px;box-shadow:var(--shadow);}
+.card h3{font-size:.86rem;font-weight:800;margin-bottom:6px;display:flex;align-items:center;gap:6px;}
+.card p, .card li{font-size:.8rem;line-height:1.42;color:#d3dbe6;}
+.card ul{margin:4px 0 0;padding-left:0;list-style:none;}
+.card li{position:relative;padding-left:14px;margin-bottom:4px;}
+.card li:before{content:"▸";position:absolute;left:0;color:var(--accent);}
+
+/* ACRONYM BADGE */
+.acro{display:inline-flex;align-items:center;gap:6px;background:var(--accent-d);border:1px solid #1f6b3f;color:var(--accent);font-weight:900;letter-spacing:1px;padding:4px 10px;border-radius:10px;font-size:.85rem;margin:2px 0 8px;}
+.mnemo{font-size:.74rem;color:#a6e6bf;background:rgba(34,197,94,.08);border-left:3px solid var(--accent);padding:6px 9px;border-radius:0 8px 8px 0;margin-top:6px;font-style:italic;}
+
+/* COLOR TOKENS */
+.c-red{color:var(--red);font-weight:700;}
+.c-green{color:var(--accent);font-weight:700;}
+.c-blue{color:var(--blue);font-weight:700;}
+.c-purple{color:var(--purple);font-weight:700;}
+.tag{display:inline-block;font-size:.6rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;padding:2px 8px;border-radius:20px;margin-bottom:6px;}
+.tag-crit{background:var(--red-d);color:var(--red);}
+.tag-gold{background:var(--accent-d);color:var(--accent);}
+.tag-term{background:var(--blue-d);color:var(--blue);}
+.tag-purple{background:var(--purple-d);color:var(--purple);}
+
+/* CHUNK GRID */
+.chunk-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px;}
+.chunk{background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:8px;text-align:center;}
+.chunk .e{font-size:1.2rem;}
+.chunk .t{font-size:.72rem;font-weight:800;margin-top:2px;}
+.chunk .d{font-size:.64rem;color:var(--sub);margin-top:2px;line-height:1.3;}
+
+/* TABLES */
+.tblwrap{overflow-x:auto;border:1px solid var(--border);border-radius:12px;margin-top:6px;}
+table{border-collapse:collapse;width:100%;min-width:0;font-size:.72rem;}
+th{background:#0f2b1d;color:var(--accent);text-align:left;padding:7px 9px;font-weight:800;white-space:nowrap;position:sticky;top:0;}
+td{padding:7px 9px;border-top:1px solid var(--border);color:#d3dbe6;vertical-align:top;}
+tr:nth-child(even) td{background:rgba(255,255,255,.02);}
+td b{color:var(--text);}
+
+/* FLOW STEPS */
+.flow{display:flex;align-items:center;flex-wrap:wrap;gap:4px;margin:8px 0;}
+.step{background:var(--accent-d);border:1px solid #1f6b3f;color:var(--accent);font-weight:800;font-size:.68rem;padding:6px 9px;border-radius:20px;white-space:nowrap;}
+.arrow{color:var(--sub);font-weight:700;}
+
+/* GLOSSARY GRID */
+.glo{display:grid;grid-template-columns:1fr;gap:8px;}
+.glo .card h3{color:var(--purple);}
+
+/* FOOTER */
+footer{max-width:720px;margin:10px auto 0;padding:14px;text-align:center;color:var(--sub);font-size:.68rem;}
+
+/* BOTTOM NAV */
+.bottomnav{position:fixed;bottom:0;left:0;right:0;background:#0d1420;border-top:1px solid var(--border);display:flex;justify-content:space-around;padding:6px 2px calc(6px + env(safe-area-inset-bottom));z-index:60;}
+.bnitem{display:flex;flex-direction:column;align-items:center;gap:1px;color:var(--sub);font-size:.55rem;font-weight:700;background:none;border:none;flex:1;padding:4px 0;}
+.bnitem .e{font-size:1.05rem;}
+.bnitem.active{color:var(--accent);}
+
+/* jump-to-top */
+.top-btn{position:fixed;right:14px;bottom:66px;background:var(--accent);color:#04240f;border:none;width:38px;height:38px;border-radius:50%;font-size:1rem;font-weight:900;box-shadow:0 4px 14px rgba(0,0,0,.5);display:none;z-index:55;}
+/* RESPONSIVE-P2 */
+body{font-size:clamp(15px, 1rem + 0.2vw, 18px);overflow-wrap:anywhere;}
+header{padding-top:calc(10px + env(safe-area-inset-top,0px));}
+.card p,.card li{max-width:70ch;}
+.sec-head{min-height:48px;}
+@media (max-width:560px){ .searchbox input{font-size:16px;} .bnitem{min-height:44px;} }
+@media (min-width:561px){
+  .section.open .sec-body{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px;align-items:start;}
+  .section.open .sec-body>.card{margin-bottom:0;}
+}
+@media (min-width:561px) and (max-width:1023px){
+  header>*{max-width:720px;margin-left:auto;margin-right:auto;}
+  .idxwrap{text-align:center;}
+}
+@media (min-width:1024px){
+  :root{--side:max(16px, calc((100vw - 1180px) / 2));}
+  body{padding-bottom:30px;}
+  .bottomnav{display:none;}
+  .top-btn{bottom:20px;}
+  header>*{max-width:860px;margin-left:calc(var(--side) + 270px);}
+  main,footer{max-width:860px;margin-left:calc(var(--side) + 270px);margin-right:auto;}
+  .idxwrap{position:fixed;left:var(--side);top:calc(var(--hh,110px) + 14px);width:250px;max-height:calc(100vh - var(--hh,110px) - 30px);overflow-y:auto;
+    white-space:normal;display:flex;flex-direction:column;gap:6px;padding:12px;border:1px solid var(--border);border-radius:14px;z-index:40;}
+  .idxwrap .idxchip{margin:0;border-radius:10px;padding:9px 12px;font-size:.8rem;}
+  .idxwrap .idxchip.on{background:var(--accent-d);color:var(--accent);border-color:var(--accent);}
+  .idxwrap.hide{display:flex !important;}
+}
+@media (hover:hover){ .idxchip:hover,.sec-head:hover{border-color:var(--accent);color:var(--text);} }
+
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important;scroll-behavior:auto !important;}
+}
+
+/* VOZ (audio/voz.js) */
+.voz-btn{background:var(--accent-d);border:1px solid #1f6b3f;color:var(--accent);border-radius:20px;font-size:.7rem;font-weight:800;padding:0 12px;min-height:36px;cursor:pointer;white-space:nowrap;flex-shrink:0;}
+.htitle .voz-btn{margin-left:auto;}
+.tts-on{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px;background:rgba(34,197,94,.08);}
+#vozPlayer{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(70px + env(safe-area-inset-bottom,0px));z-index:70;display:none;gap:6px;align-items:center;background:rgba(13,20,32,.97);border:1px solid var(--accent);border-radius:30px;padding:6px 8px;box-shadow:var(--shadow);max-width:calc(100% - 24px);}
+#vozPlayer.show{display:flex;}
+#vozPlayer .now{flex:1;min-width:0;font-size:.7rem;color:var(--accent);max-width:160px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-left:4px;}
+#vozPlayer button,#vozPlayer select{background:var(--card2);border:1px solid var(--border);color:var(--text);border-radius:20px;font-size:.8rem;font-weight:700;min-width:40px;min-height:40px;padding:0 8px;cursor:pointer;}
+@media (max-width:430px){#vozPlayer .now{display:none;}}
+@media (min-width:1024px){#vozPlayer{bottom:20px;}}
+body.voz-playing .top-btn{display:none !important;}
+.mod-label{margin:18px 0 8px;font-family:ui-monospace,Consolas,monospace;font-size:.72rem;font-weight:800;letter-spacing:.1em;color:#0a1410;background:#4ade80;border-radius:8px;padding:6px 10px;display:inline-block;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="htitle">
+    <span class="emoji">🧠</span>
+    <div>
+      <h1>Cheat Sheet · ET Semestral</h1>
+      <p class="sub">Ética Profesional y Derecho · resumen mnemotécnico</p>
+    </div>
+  </div>
+  <div class="searchbox">
+    <input id="search" type="text" placeholder="Buscar término o tema… (ej. prima, OIT, desconexión)" autocomplete="off">
+    <button class="searchclear" id="clearBtn">✕</button>
+    <span class="sicon" id="searchIcon">🔎</span>
+  </div>
+</header>
+
+<nav class="idxwrap" id="idxwrap">
+  <a class="idxchip" href="#s1">⏳ Prima</a>
+  <a class="idxchip" href="#s2">🏦 Fondo de Cesantía</a>
+  <a class="idxchip" href="#s3">⚖️ Indemnización</a>
+  <a class="idxchip" href="#s4">🌐 Globalización</a>
+  <a class="idxchip" href="#s5">💻 Teletrabajo</a>
+  <a class="idxchip" href="#s6">🗂️ Casos</a>
+  <a class="idxchip" href="#s7">🔗 Integrador</a>
+  <a class="idxchip" href="#s8">📖 Glosario</a>
+</nav>
+
+<main id="main">
+<p class="nores" id="nores">😶 Sin resultados. Prueba con otra sigla o palabra.</p>
+<p style="font-size:.78rem;color:var(--muted,#8a94a6);margin:0 0 10px;">Examen Semestral · orden según el <b>Cuestionario Examen Semestral - Ética Profesional y Derecho</b> (partes I a VI).</p>
+
+<div class="mod-label">I · PRIMA DE ANTIGÜEDAD</div>
+<section class="section open" id="s1" data-nav="⏳ Prima">
+  <div class="sec-head" onclick="toggleSec(this)">
+    <span class="emoji">⏳</span>
+    <div class="ttl"><h2>1 · Prima de antigüedad</h2><p>Preguntas 1 a 5 · fundamento · diferencias · cálculo · irrenunciable</p></div>
+    <span class="chev">▾</span>
+  </div>
+  <div class="sec-body">
+    <div class="card searchable">
+      <span class="tag tag-term">Término clave</span>
+      <h3>📌 Qué es y su fundamento</h3>
+      <p>Prestación económica laboral que reconoce la <span class="c-blue">permanencia</span> del trabajador. Fundamento: <b>principio protector</b> + <b>compensar los años de servicio</b>, sin importar la causa de terminación (salvo excepciones de ley).</p>
+      <div class="mnemo">🟢 <b>PRIMA = PERMANENCIA</b>, con principio <b>P</b>rotector.</div>
+    </div>
+    <div class="card searchable">
+      <span class="tag tag-gold">No confundir</span>
+      <h3>⚖️ Prima vs. vacaciones vs. XIII mes</h3>
+      <div class="tblwrap"><table>
+        <thead><tr><th>Prestación</th><th>Naturaleza</th></tr></thead>
+        <tbody>
+          <tr><td>Prima de antigüedad</td><td>Tiempo acumulado · exigible <b>al finalizar</b></td></tr>
+          <tr><td>Vacaciones</td><td>Descanso <b>anual</b> remunerado</td></tr>
+          <tr><td>Décimo tercer mes</td><td><b>Periódica</b> y de carácter <b>salarial</b></td></tr>
+        </tbody>
+      </table></div>
+      <div class="mnemo">🟢 Al final · cada año · periódico: <b>finalidades jurídicas distintas</b>.</div>
+    </div>
+    <div class="card searchable">
+      <span class="tag tag-crit">Pregunta 3 y 5</span>
+      <h3>🚫 No es sanción · 🔒 es irrenunciable</h3>
+      <ul>
+        <li>No surge de un <b>incumplimiento patronal</b>: es un <b>derecho adquirido</b> y una <b>obligación legal</b>.</li>
+        <li>Cláusula de <b>renuncia anticipada</b> = <b>nula</b> por contrariar el <b>orden público laboral</b>.</li>
+      </ul>
+    </div>
+    <div class="card searchable">
+      <span class="tag tag-gold">Regla de oro</span>
+      <h3>🧮 Cálculo (12 años y 8 meses · B/.850 semanales)</h3>
+      <div class="flow">
+        <span class="step">1 semana × año completo</span><span class="arrow">→</span>
+        <span class="step">+ proporcional de 8 meses</span><span class="arrow">→</span>
+        <span class="step">salario semanal vigente al terminar</span>
+      </div>
+      <p data-tts="Aplicando la regla: 12 por 850 son 10 mil 200 balboas, más 8 doceavos de 850, unos 566 balboas con 67: total aproximado 10 mil 766 balboas con 67.">Aplicando la regla: 12 × 850 = B/.10,200 + 8/12 × 850 ≈ B/.566.67 → ≈ <b>B/.10,766.67</b>.</p>
+    </div>
+  </div>
+</section>
+
+<div class="mod-label">II · FONDO DE CESANTÍA</div>
+<section class="section" id="s2" data-nav="🏦 Fondo de Cesantía">
+  <div class="sec-head" onclick="toggleSec(this)">
+    <span class="emoji">🏦</span>
+    <div class="ttl"><h2>2 · Fondo de Cesantía</h2><p>Preguntas 6 a 10 · finalidad · seguridad jurídica · incumplimiento · no es ahorro</p></div>
+    <span class="chev">▾</span>
+  </div>
+  <div class="sec-body">
+    <div class="card searchable">
+      <span class="tag tag-term">Término clave</span>
+      <h3>🎯 Finalidad</h3>
+      <p>Garantizar <b>recursos para pagar la prima de antigüedad</b> y otras obligaciones, protegiendo al trabajador frente a la <span class="c-red">insolvencia del empleador</span>.</p>
+      <div class="mnemo">🟢 Una <b>alcancía con candado</b> que llena el patrono para pagar la prima.</div>
+    </div>
+    <div class="card searchable">
+      <h3>🔐 Por qué importa</h3>
+      <div class="chunk-grid">
+        <div class="chunk"><div class="e">🔐</div><div class="t">Seguridad jurídica</div><div class="d">recursos previamente reservados para obligaciones futuras</div></div>
+        <div class="chunk"><div class="e">🏛️</div><div class="t">Trabajo digno</div><div class="d">protección patrimonial; cobro oportuno</div></div>
+        <div class="chunk"><div class="e">🚫</div><div class="t">No es ahorro</div><div class="d">obligación legal del empleador; aportes patronales</div></div>
+      </div>
+    </div>
+    <div class="card searchable">
+      <span class="tag tag-crit">Pregunta 8</span>
+      <h3>⚠️ Si no se constituye</h3>
+      <div class="acro">SRD</div>
+      <ul>
+        <li><b>S</b>anciones administrativas</li>
+        <li><b>R</b>eclamaciones laborales</li>
+        <li>Responder <b>D</b>irectamente por las prestaciones adeudadas (sin perjuicio de otras responsabilidades)</li>
+      </ul>
+      <div class="mnemo">🟢 "<b>S</b>in fondo, <b>R</b>esponde <b>D</b>irecto".</div>
+    </div>
+  </div>
+</section>
+
+<div class="mod-label">III · INDEMNIZACIÓN</div>
+<section class="section" id="s3" data-nav="⚖️ Indemnización">
+  <div class="sec-head" onclick="toggleSec(this)">
+    <span class="emoji">⚖️</span>
+    <div class="ttl"><h2>3 · Indemnización</h2><p>Preguntas 11 a 15 · resarcitoria · despidos · concurrencia · función social</p></div>
+    <span class="chev">▾</span>
+  </div>
+  <div class="sec-body">
+    <div class="card searchable">
+      <span class="tag tag-term">Término clave</span>
+      <h3>📌 Definición y naturaleza</h3>
+      <p>Compensación económica por <b>despido sin causa justificada</b> u otros supuestos de ley. Naturaleza <span class="c-blue">resarcitoria</span>: repara el perjuicio de la terminación injustificada.</p>
+      <div class="mnemo">🟢 <b>RE</b>sarcitoria = <b>RE</b>parar.</div>
+    </div>
+    <div class="card searchable">
+      <h3>⚖️ Justificado vs. injustificado</h3>
+      <div class="tblwrap"><table>
+        <thead><tr><th>Despido</th><th>Indemnización</th></tr></thead>
+        <tbody>
+          <tr><td>Justificado: causa legal atribuible al trabajador</td><td>Por regla general <b>no</b></td></tr>
+          <tr><td>Injustificado: carece de causa legal</td><td><b>Sí</b>, obliga a indemnizar</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+    <div class="card searchable">
+      <span class="tag tag-gold">Pregunta 13</span>
+      <h3>➕ ¿Se suman?</h3>
+      <p><b>Sí</b>: indemnización + vacaciones proporcionales + décimo tercer mes + prima. Cada una tiene <b>naturaleza jurídica distinta</b>; depende de las <b>circunstancias de la terminación</b>.</p>
+    </div>
+    <div class="card searchable">
+      <h3>🤝 Función social</h3>
+      <div class="acro">EDC</div>
+      <ul>
+        <li>Proteger la <b>E</b>stabilidad en el empleo</li>
+        <li><b>D</b>esincentivar despidos arbitrarios</li>
+        <li><b>C</b>ompensar la pérdida inesperada de ingresos</li>
+      </ul>
+      <div class="mnemo">🟢 "<b>E</b>l <b>D</b>espido <b>C</b>uesta". Y no es <b>enriquecimiento injustificado</b>: es compensación <b>prevista por la ley</b> frente a un perjuicio.</div>
+    </div>
+  </div>
+</section>
+
+<div class="mod-label">IV · GLOBALIZACIÓN Y DERECHO LABORAL</div>
+<section class="section" id="s4" data-nav="🌐 Globalización">
+  <div class="sec-head" onclick="toggleSec(this)">
+    <span class="emoji">🌐</span>
+    <div class="ttl"><h2>4 · Globalización y Derecho Laboral</h2><p>Preguntas 16 a 20 · modalidades · pros y contras · Estado · OIT · competitividad</p></div>
+    <span class="chev">▾</span>
+  </div>
+  <div class="sec-body">
+    <div class="card searchable">
+      <h3>🔁 Nuevas modalidades</h3>
+      <div class="acro">TTPC</div>
+      <div class="chunk-grid">
+        <div class="chunk"><div class="e">💻</div><div class="t">Teletrabajo</div><div class="d"></div></div>
+        <div class="chunk"><div class="e">🔁</div><div class="t">Tercerización</div><div class="d"></div></div>
+        <div class="chunk"><div class="e">📱</div><div class="t">Plataformas</div><div class="d">digitales</div></div>
+        <div class="chunk"><div class="e">✈️</div><div class="t">Contratación</div><div class="d">internacional</div></div>
+      </div>
+      <div class="mnemo">🟢 Exigen una <b>actualización constante de la normativa laboral</b>.</div>
+    </div>
+    <div class="card searchable">
+      <span class="tag tag-gold">Pregunta 17</span>
+      <h3>⚖️ Ventajas y desventajas</h3>
+      <ul>
+        <li><span class="c-green">Ventajas:</span> empleo internacional · transferencia tecnológica</li>
+        <li><span class="c-red">Desventajas:</span> precarización laboral · competencia entre trabajadores de distintos países</li>
+      </ul>
+      <div class="mnemo">🟢 <b>+ ET</b> (Empleo, Tecnología) · <b>− PC</b> (Precarización, Competencia).</div>
+    </div>
+    <div class="card searchable">
+      <h3>🏛️ Desafíos del Estado</h3>
+      <div class="acro">LIDN</div>
+      <ul>
+        <li>Actualizar la <b>L</b>egislación</li>
+        <li>Fortalecer la <b>I</b>nspección laboral</li>
+        <li>Garantizar trabajo <b>D</b>ecente</li>
+        <li>Regular las <b>N</b>uevas modalidades</li>
+      </ul>
+    </div>
+    <div class="card searchable">
+      <span class="tag tag-term">OIT</span>
+      <h3>🤝 Trabajo decente</h3>
+      <div class="acro">DEPD</div>
+      <p>El crecimiento económico debe ir con <b>D</b>erechos fundamentales · <b>E</b>mpleo productivo · <b>P</b>rotección social · <b>D</b>iálogo social.</p>
+    </div>
+    <div class="card searchable">
+      <span class="tag tag-crit">Pregunta 20</span>
+      <h3>📉 ¿Competitividad vs. derechos?</h3>
+      <p><b>No.</b> Se compite con <b>innovación, productividad y eficiencia</b>, respetando los derechos mínimos de la <b>Constitución, la ley y los convenios internacionales</b>.</p>
+      <div class="mnemo">🟢 <b>IPE</b> sobre <b>CLC</b>.</div>
+    </div>
+  </div>
+</section>
+
+<div class="mod-label">V · TELETRABAJO Y SU REGULACIÓN EN PANAMÁ</div>
+<section class="section" id="s5" data-nav="💻 Teletrabajo">
+  <div class="sec-head" onclick="toggleSec(this)">
+    <span class="emoji">💻</span>
+    <div class="ttl"><h2>5 · Teletrabajo en Panamá</h2><p>Preguntas 21 a 25 · definición · igualdad · obligaciones · desconexión · riesgos</p></div>
+    <span class="chev">▾</span>
+  </div>
+  <div class="sec-body">
+    <div class="card searchable">
+      <span class="tag tag-term">Término clave</span>
+      <h3>📌 Definición</h3>
+      <p>Prestación de servicios con <b>tecnologías de la información</b>, <b>fuera del centro tradicional</b>, con los <span class="c-blue">mismos derechos y obligaciones</span>.</p>
+    </div>
+    <div class="card searchable">
+      <h3>🟰 Igualdad de trato</h3>
+      <div class="acro">SSCE</div>
+      <p>Misma protección en <b>S</b>alario · <b>S</b>eguridad social · <b>C</b>apacitación · <b>E</b>stabilidad.</p>
+      <div class="mnemo">🟢 "<b>S</b>igo <b>S</b>iendo <b>C</b>olaborador <b>E</b>stable".</div>
+    </div>
+    <div class="card searchable">
+      <h3>🧰 Obligaciones del empleador</h3>
+      <div class="acro">HDSJ</div>
+      <ul>
+        <li><b>H</b>erramientas cuando corresponda</li>
+        <li>Proteger <b>D</b>atos e información</li>
+        <li><b>S</b>eguridad y salud ocupacional</li>
+        <li>Respetar <b>J</b>ornada y desconexión</li>
+      </ul>
+      <div class="mnemo">🟢 "<b>H</b>oy <b>D</b>esconecto <b>S</b>in <b>J</b>efe".</div>
+    </div>
+    <div class="card searchable">
+      <span class="tag tag-gold">Pregunta 24</span>
+      <h3>📵 Desconexión digital</h3>
+      <p>No atender comunicaciones <b>fuera de la jornada</b>. Protege el <b>descanso</b>, la <b>salud física y mental</b> y la <b>conciliación</b> laboral-familiar.</p>
+    </div>
+    <div class="card searchable">
+      <span class="tag tag-crit">Pregunta 25</span>
+      <h3>⚠️ Riesgos si no se regula</h3>
+      <div class="acro">JCADCE</div>
+      <p><b>J</b>ornada · <b>C</b>ontrol · <b>A</b>ccidentes · <b>D</b>atos · <b>C</b>onfidencialidad · <b>E</b>quipos.</p>
+      <div class="mnemo">🟢 "<b>J</b>efe, <b>C</b>uidado: <b>A</b>sí <b>D</b>esordenado <b>C</b>ualquiera se <b>E</b>nreda".</div>
+    </div>
+  </div>
+</section>
+
+<div class="mod-label">VI · ANÁLISIS DE CASOS</div>
+<section class="section" id="s6" data-nav="🗂️ Casos">
+  <div class="sec-head" onclick="toggleSec(this)">
+    <span class="emoji">🗂️</span>
+    <div class="ttl"><h2>6 · Análisis de casos</h2><p>Preguntas 26 a 30 · aplica las unidades I a V</p></div>
+    <span class="chev">▾</span>
+  </div>
+  <div class="sec-body">
+    <div class="card searchable">
+      <span class="tag tag-gold">Caso 26</span>
+      <h3>🏢 "Reestructuración" sin causa legal (15 años)</h3>
+      <div class="acro">IPVD</div>
+      <p><b>I</b>ndemnización · <b>P</b>rima · <b>V</b>acaciones proporcionales · <b>D</b>écimo tercer mes proporcional (dependiendo del caso).</p>
+    </div>
+    <div class="card searchable">
+      <span class="tag tag-gold">Caso 27</span>
+      <h3>💻 Teletrabajador con equipo personal</h3>
+      <div class="acro">AOGSM</div>
+      <p><b>A</b>cuerdos · <b>O</b>bligación de herramientas · <b>G</b>astos · <b>S</b>eguridad de la información · <b>M</b>antenimiento.</p>
+    </div>
+    <div class="card searchable">
+      <span class="tag tag-gold">Caso 28</span>
+      <h3>✈️ Traslado de operaciones</h3>
+      <p><span class="c-red">−</span> reducción de empleos o reestructuraciones · <span class="c-green">+</span> modernización, capacitación y especialización.</p>
+    </div>
+    <div class="card searchable">
+      <span class="tag tag-crit">Caso 29</span>
+      <h3>🛡️ Principio protector</h3>
+      <p>Ante <b>duda razonable</b>, la interpretación <b>más protectora</b>, siempre <b>dentro del ordenamiento jurídico</b>.</p>
+    </div>
+    <div class="card searchable">
+      <span class="tag tag-term">Caso 30</span>
+      <h3>🤖 IA, digitalización y trabajo remoto</h3>
+      <p>Transforman la organización del trabajo, crean nuevas contrataciones y riesgos inéditos.</p>
+      <div class="acro">DPAI</div>
+      <p>Condiciones <b>D</b>ignas · <b>P</b>rivacidad · <b>A</b>lgoritmos regulados · <b>I</b>nnovación sin menoscabar derechos.</p>
+    </div>
+  </div>
+</section>
+
+<div class="mod-label">INTEGRADOR</div>
+<section class="section" id="s7" data-nav="🔗 Integrador">
+  <div class="sec-head" onclick="toggleSec(this)">
+    <span class="emoji">🔗</span>
+    <div class="ttl"><h2>7 · Integrador</h2><p>Las 4 prestaciones lado a lado · ideas que se repiten</p></div>
+    <span class="chev">▾</span>
+  </div>
+  <div class="sec-body">
+    <div class="card searchable">
+      <h3>⚖️ Las 4 prestaciones</h3>
+      <div class="tblwrap"><table>
+        <thead><tr><th>Prestación</th><th>Qué es</th></tr></thead>
+        <tbody>
+          <tr><td>Prima</td><td>Derecho adquirido por la permanencia · al finalizar</td></tr>
+          <tr><td>Indemnización</td><td>Resarcitoria · despido sin causa</td></tr>
+          <tr><td>Vacaciones</td><td>Descanso anual remunerado</td></tr>
+          <tr><td>Décimo tercer mes</td><td>Periódica · salarial</td></tr>
+        </tbody>
+      </table></div>
+      <div class="mnemo">🟢 El <b>Fondo de Cesantía</b> no es una prestación: es la <b>garantía</b> de la prima.</div>
+    </div>
+    <div class="card searchable">
+      <span class="tag tag-gold">Se repite</span>
+      <h3>🧩 Ideas transversales</h3>
+      <ul>
+        <li><b>Principio protector:</b> P1 (fundamento) y P29 (interpretación).</li>
+        <li><b>Piso de derechos:</b> P5 (orden público) y P20 (derechos mínimos).</li>
+        <li><b>Trabajo digno</b> (P9, P30) ≠ <b>trabajo decente</b> de la OIT (P18, P19).</li>
+        <li><b>Actualizar la norma:</b> P16, P18 y P30.</li>
+        <li><b>Datos y privacidad:</b> P23, P25, P27 y P30.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="s8" data-nav="📖 Glosario">
+  <div class="sec-head" onclick="toggleSec(this)">
+    <span class="emoji">📖</span>
+    <div class="ttl"><h2>8 · Glosario y acrónimos</h2><p>Términos del cuestionario y acrónimos propios</p></div>
+    <span class="chev">▾</span>
+  </div>
+  <div class="sec-body">
+    <div class="card searchable"><span class="tag tag-purple">Término</span><h3>Principio protector</h3><p>Fundamento de la prima; ante duda razonable, la norma más protectora dentro del ordenamiento.</p></div>
+    <div class="card searchable"><span class="tag tag-purple">Término</span><h3>Orden público laboral</h3><p>Normas que no se pueden contrariar por contrato: hacen nula la renuncia a la prima.</p></div>
+    <div class="card searchable"><span class="tag tag-purple">Término</span><h3>Derecho adquirido</h3><p>Lo que es la prima: se gana por la duración de la relación; no es sanción.</p></div>
+    <div class="card searchable"><span class="tag tag-purple">Término</span><h3>Seguridad jurídica</h3><p>Principio que fortalece el Fondo de Cesantía con recursos reservados.</p></div>
+    <div class="card searchable"><span class="tag tag-purple">Término</span><h3>Resarcitoria</h3><p>Naturaleza de la indemnización: repara el perjuicio.</p></div>
+    <div class="card searchable"><span class="tag tag-purple">Término</span><h3>Enriquecimiento injustificado</h3><p>Lo que la indemnización no es: está prevista por la ley.</p></div>
+    <div class="card searchable"><span class="tag tag-purple">Término</span><h3>Precarización laboral</h3><p>Desventaja de la globalización.</p></div>
+    <div class="card searchable"><span class="tag tag-purple">Sigla</span><h3>OIT</h3><p>Organización Internacional del Trabajo: promueve el trabajo decente.</p></div>
+    <div class="card searchable"><span class="tag tag-purple">Término</span><h3>Desconexión digital</h3><p>Derecho a no atender comunicaciones fuera de la jornada.</p></div>
+    <div class="card searchable"><span class="tag tag-gold">Acrónimo propio</span><h3>SRD / EDC</h3><p>Consecuencias de no constituir el fondo / función social de la indemnización.</p></div>
+    <div class="card searchable"><span class="tag tag-gold">Acrónimo propio</span><h3>TTPC / LIDN / DEPD</h3><p>Modalidades de la globalización / desafíos del Estado / trabajo decente (OIT).</p></div>
+    <div class="card searchable"><span class="tag tag-gold">Acrónimo propio</span><h3>SSCE / HDSJ / JCADCE</h3><p>Igualdad de trato / obligaciones del empleador / riesgos de no regular el teletrabajo.</p></div>
+    <div class="card searchable"><span class="tag tag-gold">Acrónimo propio</span><h3>IPVD / AOGSM / DPAI</h3><p>Caso 26 / caso 27 / caso 30.</p></div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  Ética Profesional y Derecho · Examen Semestral · II Semestre 2026 — Cheat Sheet generado solo a partir del cuestionario del semestral.<br>
+  Universidad Tecnológica de Panamá · FISC
+</footer>
+
+<button class="top-btn" id="topBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<nav class="bottomnav" id="bottomnav">
+  <button class="bnitem active" data-target="s1"><span class="e">⏳</span>Prima</button>
+  <button class="bnitem" data-target="s3"><span class="e">⚖️</span>Indemn.</button>
+  <button class="bnitem" data-target="s4"><span class="e">🌐</span>Global</button>
+  <button class="bnitem" data-target="s5"><span class="e">💻</span>Teletrab.</button>
+  <button class="bnitem" data-target="s6"><span class="e">🗂️</span>Casos</button>
+</nav>
+<script>
+// ---------- Accordion ----------
+function toggleSec(headEl){
+  var sec = headEl.parentElement;
+  var wasOpen = sec.classList.contains('open');
+  // close all, then open target (accordion behaviour), unless already open -> just close it
+  document.querySelectorAll('.section').forEach(function(s){ s.classList.remove('open'); });
+  if(!wasOpen){ sec.classList.add('open'); }
+}
+
+// ---------- Bottom nav ----------
+document.querySelectorAll('.bnitem').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    var id = btn.getAttribute('data-target');
+    var sec = document.getElementById(id);
+    document.querySelectorAll('.section').forEach(function(s){ s.classList.remove('open'); });
+    sec.classList.add('open');
+    document.querySelectorAll('.bnitem').forEach(function(b){ b.classList.remove('active'); });
+    btn.classList.add('active');
+    sec.scrollIntoView({behavior:'smooth', block:'start'});
+  });
+});
+
+// index chips: open target section on click too
+document.querySelectorAll('.idxchip').forEach(function(a){
+  a.addEventListener('click', function(e){
+    var id = a.getAttribute('href').substring(1);
+    var sec = document.getElementById(id);
+    document.querySelectorAll('.section').forEach(function(s){ s.classList.remove('open'); });
+    sec.classList.add('open');
+  });
+});
+
+// ---------- Search / filter ----------
+var searchInput = document.getElementById('search');
+var clearBtn = document.getElementById('clearBtn');
+var noRes = document.getElementById('nores');
+
+function normalize(t){
+  return t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+}
+
+searchInput.addEventListener('input', function(){
+  var q = normalize(searchInput.value.trim());
+  clearBtn.style.display = q ? 'block' : 'none';
+
+  if(!q){
+    document.querySelectorAll('.section').forEach(function(s,i){ s.classList.remove('hide'); if(i===0) s.classList.add('open'); else s.classList.remove('open'); });
+    document.querySelectorAll('.card.searchable').forEach(function(c){ c.classList.remove('hide'); });
+    document.getElementById('idxwrap').classList.remove('hide');
+    noRes.style.display='none';
+    return;
+  }
+
+  document.getElementById('idxwrap').classList.add('hide');
+  var anyVisibleGlobal = false;
+
+  document.querySelectorAll('.section').forEach(function(sec){
+    var cards = sec.querySelectorAll('.card.searchable');
+    var anyVisible = false;
+    cards.forEach(function(c){
+      var txt = normalize(c.textContent);
+      if(txt.indexOf(q) !== -1){ c.classList.remove('hide'); anyVisible = true; }
+      else { c.classList.add('hide'); }
+    });
+    if(anyVisible){
+      sec.classList.remove('hide');
+      sec.classList.add('open');
+      anyVisibleGlobal = true;
+    } else {
+      sec.classList.add('hide');
+      sec.classList.remove('open');
+    }
+  });
+
+  noRes.style.display = anyVisibleGlobal ? 'none' : 'block';
+});
+
+clearBtn.addEventListener('click', function(){
+  searchInput.value = '';
+  searchInput.dispatchEvent(new Event('input'));
+  searchInput.focus();
+});
+
+// ---------- Top button + active nav on scroll ----------
+window.addEventListener('scroll', function(){
+  document.getElementById('topBtn').style.display = window.scrollY > 400 ? 'block' : 'none';
+});
+</script>
+
+<script>
+/* Accesibilidad de teclado y barra lateral (PC) */
+(function(){
+  document.querySelectorAll(".sec-head").forEach(function(h){
+    h.setAttribute("role","button"); h.setAttribute("tabindex","0");
+    h.addEventListener("keydown", function(e){ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); toggleSec(h); } });
+  });
+  var header = document.querySelector("header");
+  function hh(){ document.documentElement.style.setProperty("--hh", header.offsetHeight+"px"); }
+  hh(); window.addEventListener("resize", hh);
+  var chips = document.querySelectorAll(".idxchip"), secs = document.querySelectorAll(".section"), t;
+  window.addEventListener("scroll", function(){
+    clearTimeout(t);
+    t = setTimeout(function(){
+      var cur = null;
+      secs.forEach(function(s){ if(!s.classList.contains("hide") && s.getBoundingClientRect().top <= 160) cur = s.id; });
+      chips.forEach(function(c){ c.classList.toggle("on", c.getAttribute("href") === "#"+cur); });
+    }, 120);
+  }, {passive:true});
+})();
+</script>
+<script src="audio/resumen.js"></script>
+<script src="audio/voz.js"></script>
+<script>
+/* Lectura en voz alta: MP3 que sigue con la pantalla apagada (o voz del navegador) */
+(function(){
+  if(!window.Voz) return;
+  var secs = Array.prototype.slice.call(document.querySelectorAll("section.section"));
+  Voz.init({
+    sections: secs,
+    key: function(sec){ return sec.id; },
+    title: function(sec){ var h = sec.querySelector(".ttl h2"); return h ? h.textContent.replace(/\s+/g," ").trim() : ""; },
+    blocks: ".ttl h2, .ttl p, .card h3, .card p, .card li, .card tbody tr, .acro, .chunk, .mnemo, .flow",
+    skip: ".hide, #vozPlayer",
+    textOf: function(el){
+      if(el.classList.contains("acro")) return "Acrónimo: " + el.textContent.trim().split("").join(" ") + ".";
+      if(el.classList.contains("flow")) return Array.prototype.map.call(el.querySelectorAll(".step"), function(x){ return x.textContent; }).join(", ") + ".";
+      if(el.classList.contains("chunk")) return Array.prototype.map.call(el.querySelectorAll(".t,.d"), function(x){ return x.textContent; }).join(" ") + ".";
+      return null;
+    },
+    target: function(sec){ return sec.querySelector(".sec-head"); },
+    onOpen: function(sec){
+      document.querySelectorAll(".section").forEach(function(s){ if(s !== sec) s.classList.remove("open"); });
+      sec.classList.remove("hide"); sec.classList.add("open");
+    },
+    visible: function(sec){ return !sec.classList.contains("hide"); },
+    btnClass: "voz-btn", allTarget: document.querySelector(".htitle"),
+    rateKey: "et_final_resumen_rate", artist: "Resumen · ET Semestral"
+  });
+})();
+</script>
+</body>
+</html>

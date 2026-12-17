@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Simulacro del Semestral · Ética Profesional y Derecho</title>
+<style>
+/* ============================================================
+   TOKENS
+   ============================================================ */
+:root{
+  --bg:#0a1410;
+  --bg-grid:#0d1a15;
+  --surface:#101f19;
+  --surface-2:#152720;
+  --line:#1f3a2e;
+  --line-soft:#16281f;
+  --text:#e9f3ec;
+  --text-dim:#a9c2b6;
+  --text-faint:#6f8c7e;
+  --accent:#4ade80;
+  --accent-dim:#1f5233;
+  --cyan:#5ecbe8;
+  --cyan-dim:#173842;
+  --amber:#f5b942;
+  --amber-dim:#4a3510;
+  --red:#f38080;
+  --red-dim:#4a1f1f;
+  --violet:#c9a6f0;
+  --violet-dim:#2e2144;
+  --mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",Menlo,monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --serif:Georgia,"Times New Roman",serif;
+  --maxw:680px;
+  --radius:14px;
+  --safe-b:env(safe-area-inset-bottom,0px);
+}
+*,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;font-family:var(--sans);color:var(--text);line-height:1.5;min-height:100vh;
+  background:
+    linear-gradient(var(--bg-grid) 1px,transparent 1px) 0 0/100% 28px,
+    linear-gradient(90deg,var(--bg-grid) 1px,transparent 1px) 0 0/28px 100%,
+    var(--bg);
+}
+h1,h2,h3,p{margin:0;}
+button{font-family:inherit;cursor:pointer;}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 16px;}
+.hidden{display:none !important;}
+a{color:var(--cyan);}
+
+/* ============================================================
+   BOTONES
+   ============================================================ */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  border:1px solid var(--line);background:var(--surface);color:var(--text);
+  padding:13px 18px;border-radius:12px;font-size:.92rem;font-weight:700;text-decoration:none;
+}
+.btn:active{transform:translateY(1px);}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#06140c;}
+.btn.danger{background:var(--red-dim);border-color:#5c2a2a;color:var(--red);}
+.btn.block{width:100%;}
+.btn.sm{padding:9px 13px;font-size:.8rem;border-radius:10px;}
+
+/* ============================================================
+   PORTADA
+   ============================================================ */
+.cover{margin:22px auto 30px;}
+.paper{
+  background:var(--surface);border:1px solid var(--line);border-radius:18px;
+  padding:22px 20px;position:relative;overflow:hidden;
+}
+.paper::before{
+  content:"";position:absolute;inset:0 0 auto 0;height:4px;
+  background:linear-gradient(90deg,var(--accent),var(--cyan));
+}
+.inst{text-align:center;font-family:var(--serif);}
+.inst .u{font-size:.95rem;font-weight:700;letter-spacing:.02em;}
+.inst .f{font-size:.78rem;color:var(--text-dim);margin-top:2px;}
+.inst .c{font-size:1.02rem;margin-top:12px;font-weight:700;color:var(--accent);}
+.inst .t{font-size:1.45rem;margin-top:4px;font-weight:700;}
+.inst .p{font-size:.8rem;color:var(--text-faint);margin-top:4px;}
+.rule{border:none;border-top:1px dashed var(--line);margin:18px 0;}
+
+.fields{display:grid;grid-template-columns:1fr;gap:10px;}
+.field label{display:block;font-family:var(--mono);font-size:.66rem;color:var(--text-faint);margin-bottom:4px;letter-spacing:.03em;}
+.field input,.field select{
+  width:100%;background:var(--bg);border:1px solid var(--line);color:var(--text);
+  border-radius:10px;padding:11px 12px;font-size:16px;font-family:var(--sans);
+}
+.field input:focus,.field select:focus{outline:2px solid var(--accent);outline-offset:1px;}
+
+.sec-title{font-size:.78rem;font-family:var(--mono);color:var(--accent);letter-spacing:.04em;margin-bottom:8px;}
+ol.rules{margin:0;padding-left:20px;}
+ol.rules li{font-size:.86rem;color:var(--text-dim);margin-bottom:6px;}
+ol.rules li b{color:var(--text);}
+
+.valtable{width:100%;border-collapse:collapse;font-size:.84rem;}
+.valtable td{padding:8px 4px;border-bottom:1px solid var(--line-soft);color:var(--text-dim);}
+.valtable td:last-child{text-align:right;font-family:var(--mono);color:var(--text);white-space:nowrap;}
+.valtable tr:last-child td{border-bottom:none;font-weight:700;color:var(--text);}
+
+.resume{
+  background:var(--amber-dim);border:1px solid #5c4515;border-radius:14px;padding:14px;margin-bottom:14px;
+}
+.resume p{font-size:.86rem;color:var(--text);margin-bottom:10px;}
+.resume .row{display:flex;gap:8px;flex-wrap:wrap;}
+
+.history{margin-top:4px;}
+.hist-item{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--line-soft);font-size:.82rem;color:var(--text-dim);}
+.hist-item:last-child{border-bottom:none;}
+.hist-item b{font-family:var(--mono);color:var(--text);}
+
+/* ============================================================
+   BARRA DE EXAMEN
+   ============================================================ */
+#topbar{
+  position:sticky;top:0;z-index:50;background:rgba(10,20,16,.94);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.tb-inner{max-width:var(--maxw);margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:10px;}
+.timer{
+  font-family:var(--mono);font-weight:800;font-size:1.05rem;color:var(--accent);
+  background:var(--accent-dim);border-radius:10px;padding:7px 10px;min-width:84px;text-align:center;
+}
+.timer.warn{color:var(--amber);background:var(--amber-dim);}
+.timer.crit{color:var(--red);background:var(--red-dim);animation:pulse 1s infinite;}
+@keyframes pulse{50%{opacity:.6}}
+.tb-mid{flex:1;min-width:0;}
+.tb-label{font-size:.68rem;color:var(--text-faint);font-family:var(--mono);}
+.tb-prog{height:6px;background:var(--surface-2);border-radius:99px;overflow:hidden;margin-top:4px;}
+.tb-prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--cyan));transition:width .3s;}
+
+/* ============================================================
+   SECCIONES Y PREGUNTAS
+   ============================================================ */
+#exam main{padding:8px 16px 110px;}
+.part{margin-top:22px;}
+.part-head{
+  background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:13px 15px;margin-bottom:12px;
+}
+.part-head h2{font-size:1rem;font-family:var(--serif);}
+.part-head h2 span{float:right;font-family:var(--mono);font-size:.78rem;color:var(--accent);margin-top:3px;}
+.part-head p{font-size:.8rem;color:var(--text-dim);margin-top:4px;}
+
+.q{
+  background:var(--surface);border:1px solid var(--line);border-radius:14px;
+  padding:14px 14px 12px;margin-bottom:10px;scroll-margin-top:80px;
+}
+.q.unanswered-flag{border-color:var(--amber);}
+.q-top{display:flex;gap:10px;align-items:flex-start;}
+.q-num{
+  font-family:var(--mono);font-size:.72rem;font-weight:800;color:var(--accent);
+  border:1px solid var(--accent-dim);background:var(--accent-dim);border-radius:8px;
+  min-width:30px;height:26px;display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.q-text{font-size:.94rem;color:var(--text);flex:1;}
+.q-pts{font-family:var(--mono);font-size:.64rem;color:var(--text-faint);white-space:nowrap;margin-top:4px;}
+
+.opts{display:flex;flex-direction:column;gap:7px;margin-top:12px;}
+.opt{
+  display:flex;align-items:flex-start;gap:10px;text-align:left;
+  background:var(--bg);border:1px solid var(--line);border-radius:11px;
+  padding:11px 12px;font-size:.9rem;color:var(--text-dim);width:100%;
+}
+.opt .l{
+  font-family:var(--mono);font-weight:800;font-size:.75rem;color:var(--text-faint);
+  border:1px solid var(--line);border-radius:6px;min-width:22px;height:22px;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.opt.sel{border-color:var(--accent);background:var(--accent-dim);color:var(--text);}
+.opt.sel .l{border-color:var(--accent);color:var(--accent);}
+.vf{flex-direction:row;}
+.vf .opt{justify-content:center;font-weight:700;}
+
+.defs{list-style:none;margin:0 0 12px;padding:0;display:flex;flex-direction:column;gap:6px;}
+.defs li{
+  display:flex;gap:10px;background:var(--bg);border:1px solid var(--line-soft);border-radius:10px;
+  padding:9px 11px;font-size:.85rem;color:var(--text-dim);
+}
+.defs li b{font-family:var(--mono);color:var(--cyan);min-width:18px;}
+.match-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line-soft);}
+.match-row:last-child{border-bottom:none;}
+.match-row .term{flex:1;font-size:.9rem;color:var(--text);font-weight:600;}
+.match-row select,.ord-row select{
+  background:var(--bg);border:1px solid var(--line);color:var(--text);border-radius:9px;
+  padding:9px 8px;font-size:16px;font-family:var(--mono);min-width:74px;
+}
+.match-row select.filled,.ord-row select.filled{border-color:var(--accent);color:var(--accent);}
+.ord-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line-soft);}
+.ord-row:last-child{border-bottom:none;}
+.ord-row .item{flex:1;font-size:.88rem;color:var(--text-dim);}
+
+textarea{
+  width:100%;min-height:150px;margin-top:12px;resize:vertical;
+  background:var(--bg);border:1px solid var(--line);color:var(--text);border-radius:11px;
+  padding:11px 12px;font-size:16px;font-family:var(--sans);line-height:1.5;
+}
+textarea:focus{outline:2px solid var(--accent);outline-offset:1px;}
+.wc{font-family:var(--mono);font-size:.64rem;color:var(--text-faint);text-align:right;margin-top:4px;}
+
+.submit-zone{margin-top:22px;}
+
+/* ============================================================
+   MODAL
+   ============================================================ */
+.modal{position:fixed;inset:0;background:rgba(4,9,7,.82);z-index:200;display:flex;align-items:flex-end;justify-content:center;padding:16px;}
+.modal-box{
+  width:100%;max-width:460px;background:var(--surface);border:1px solid var(--line);border-radius:18px;
+  padding:20px 18px calc(18px + var(--safe-b));margin-bottom:max(0px,var(--safe-b));
+}
+.modal-box h3{font-size:1.05rem;margin-bottom:8px;}
+.modal-box p{font-size:.88rem;color:var(--text-dim);margin-bottom:12px;}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;}
+.chip{font-family:var(--mono);font-size:.72rem;background:var(--amber-dim);color:var(--amber);border:none;border-radius:20px;padding:5px 10px;}
+.modal-actions{display:flex;gap:8px;}
+.modal-actions .btn{flex:1;}
+@media (min-width:600px){.modal{align-items:center;}}
+
+/* ============================================================
+   AUTOEVALUACIÓN
+   ============================================================ */
+.sg{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:15px;margin-bottom:14px;}
+.sg h3{font-size:.95rem;margin-bottom:10px;}
+.sg .lbl{font-family:var(--mono);font-size:.66rem;color:var(--accent);letter-spacing:.03em;margin:12px 0 5px;}
+.sg .mine{background:var(--bg);border:1px solid var(--line-soft);border-radius:10px;padding:10px 12px;font-size:.86rem;color:var(--text-dim);white-space:pre-wrap;word-break:break-word;}
+.sg .model{background:var(--cyan-dim);border:1px solid #1f4d5c;border-radius:10px;padding:10px 12px;font-size:.86rem;color:var(--text);}
+.rub{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px dashed var(--line-soft);cursor:pointer;}
+.rub:last-child{border-bottom:none;}
+.rub input{width:20px;height:20px;accent-color:var(--accent);flex-shrink:0;margin-top:1px;}
+.rub span{flex:1;font-size:.86rem;color:var(--text-dim);}
+.rub em{font-style:normal;font-family:var(--mono);font-size:.72rem;color:var(--accent);white-space:nowrap;}
+.sg-total{text-align:right;font-family:var(--mono);font-size:.8rem;color:var(--text);margin-top:8px;}
+
+/* ============================================================
+   RESULTADOS
+   ============================================================ */
+.score-card{text-align:center;padding:26px 18px;}
+.score-big{font-size:3.4rem;font-weight:800;line-height:1;font-family:var(--mono);}
+.score-big small{font-size:1.1rem;color:var(--text-faint);}
+.grade{display:inline-block;margin-top:10px;font-family:var(--serif);font-size:1.1rem;font-weight:700;padding:5px 16px;border-radius:30px;}
+.g-A{background:var(--accent-dim);color:var(--accent);}
+.g-B{background:var(--cyan-dim);color:var(--cyan);}
+.g-C{background:var(--violet-dim);color:var(--violet);}
+.g-D{background:var(--amber-dim);color:var(--amber);}
+.g-F{background:var(--red-dim);color:var(--red);}
+.score-meta{font-size:.8rem;color:var(--text-faint);margin-top:10px;}
+.bars{margin-top:6px;}
+.bar-row{margin-bottom:12px;}
+.bar-top{display:flex;justify-content:space-between;font-size:.82rem;color:var(--text-dim);margin-bottom:4px;}
+.bar-top b{font-family:var(--mono);color:var(--text);}
+.bar{height:8px;background:var(--surface-2);border-radius:99px;overflow:hidden;}
+.bar i{display:block;height:100%;border-radius:99px;}
+
+.filters{display:flex;gap:6px;margin:6px 0 12px;overflow-x:auto;scrollbar-width:none;}
+.filters::-webkit-scrollbar{display:none;}
+.fbtn{flex-shrink:0;background:var(--surface);border:1px solid var(--line);color:var(--text-dim);padding:8px 13px;border-radius:30px;font-size:.78rem;font-weight:700;}
+.fbtn.on{background:var(--accent);border-color:var(--accent);color:#06140c;}
+
+.rv{background:var(--surface);border:1px solid var(--line);border-left-width:4px;border-radius:12px;padding:12px 13px;margin-bottom:9px;}
+.rv.ok{border-left-color:var(--accent);}
+.rv.bad{border-left-color:var(--red);}
+.rv.part{border-left-color:var(--amber);}
+.rv-top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start;}
+.rv-q{font-size:.88rem;color:var(--text);flex:1;}
+.rv-pts{font-family:var(--mono);font-size:.72rem;white-space:nowrap;}
+.rv-line{font-size:.82rem;color:var(--text-dim);margin-top:6px;}
+.rv-line b{color:var(--text);}
+.rv-exp{font-size:.8rem;color:var(--text-dim);background:var(--bg);border-radius:9px;padding:8px 10px;margin-top:8px;}
+.c-ok{color:var(--accent);}
+.c-bad{color:var(--red);}
+.c-part{color:var(--amber);}
+
+.actions{display:flex;flex-direction:column;gap:8px;margin:20px 0 40px;}
+
+footer{text-align:center;padding:10px 16px 30px;}
+footer p{font-size:.7rem;color:var(--text-faint);}
+
+@media (min-width:600px){
+  .fields{grid-template-columns:1fr 1fr;}
+  .fields .field.full{grid-column:1 / -1;}
+  .actions{flex-direction:row;}
+  .actions .btn{flex:1;}
+}
+/* ============================================================
+   MODOS, VERIFICACIÓN INMEDIATA Y RESPONSIVE
+   ============================================================ */
+body{font-size:clamp(15px, 1rem + 0.2vw, 18px);overflow-wrap:anywhere;}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.seg button{background:var(--bg);border:1px solid var(--line);color:var(--text-dim);border-radius:12px;padding:11px 10px;font-size:.86rem;font-weight:700;text-align:left;min-height:44px;}
+.seg button small{display:block;font-weight:400;font-size:.7rem;color:var(--text-faint);margin-top:2px;}
+.seg button.on{border-color:var(--accent);background:var(--accent-dim);color:var(--text);}
+.field label.switch,.switch{display:flex;gap:12px;letter-spacing:0;margin:4px 0 0;align-items:flex-start;cursor:pointer;font-family:var(--sans) !important;font-size:.9rem !important;color:var(--text) !important;}
+.switch input{position:absolute;opacity:0;width:1px;height:1px;}
+.switch .sw{flex-shrink:0;width:46px;height:26px;border-radius:99px;background:var(--surface-2);border:1px solid var(--line);position:relative;transition:background .2s;}
+.switch .sw::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:var(--text-faint);transition:transform .2s,background .2s;}
+.switch input:checked + .sw{background:var(--accent-dim);border-color:var(--accent);}
+.switch input:checked + .sw::after{transform:translateX(20px);background:var(--accent);}
+.switch input:focus-visible + .sw{outline:2px solid var(--accent);outline-offset:2px;}
+.swt small{display:block;color:var(--text-faint);font-size:.74rem;margin-top:2px;}
+.live{font-family:var(--mono);font-size:.78rem;color:var(--text-dim);white-space:nowrap;}
+.live b{color:var(--accent);}
+.opt.right{border-color:var(--accent);background:var(--accent-dim);color:var(--text);}
+.opt.wrong{border-color:#5c2a2a;background:var(--red-dim);color:var(--text);}
+.opt:disabled{cursor:default;opacity:1;}
+.q.locked{border-color:var(--line);}
+.fb{margin-top:10px;font-size:.84rem;font-weight:700;border-radius:9px;padding:8px 10px;}
+.fb.ok{background:var(--accent-dim);color:var(--accent);}
+.fb.bad{background:var(--red-dim);color:var(--red);}
+.fb.part{background:var(--amber-dim);color:var(--amber);}
+.fb b{color:var(--text);}
+.fbi{display:block;font-size:.78rem;font-weight:700;margin-top:4px;}
+.fbi.ok{color:var(--accent);} .fbi.bad{color:var(--red);}
+.lnk{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;}
+.lnk a{font-size:.78rem;font-weight:700;text-decoration:none;background:var(--cyan-dim);color:var(--cyan);border-radius:20px;padding:7px 12px;min-height:32px;display:inline-flex;align-items:center;}
+.chkbtn{margin-top:10px;}
+.vhint{display:inline-block;margin:10px 0 0 8px;font-size:.72rem;color:var(--text-faint);}
+.vtop{white-space:nowrap;background:var(--surface-2);color:var(--text-dim);}
+.vtop.on{background:var(--amber-dim);border-color:var(--amber);color:var(--amber);}
+@media (max-width:560px){ .vtop{padding:9px 9px;font-size:.72rem;} .tb-inner{gap:6px;} }
+.ovr{display:flex;align-items:center;gap:4px;font-size:.9rem;cursor:pointer;flex-shrink:0;}
+.ovr input{width:20px;height:20px;accent-color:var(--accent);}
+.blank input:disabled{opacity:.85;}
+.vtag{font-size:.66rem;color:var(--accent);font-family:var(--mono);margin-left:4px;}
+.history .lbl{font-family:var(--mono);font-size:.66rem;color:var(--accent);margin:10px 0 2px;}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+@media (hover:hover){
+  .opt:not(:disabled):hover{border-color:var(--accent);}
+  .btn:hover{filter:brightness(1.08);}
+  .lnk a:hover{background:#1f4d5c;}
+}
+@media (max-width:560px){
+  .btn,.opt,.seg button{min-height:44px;}
+  .live{font-size:.7rem;}
+  .concepts{grid-template-columns:1fr;}
+}
+@media (min-width:561px) and (max-width:1023px){
+  :root{--maxw:720px;}
+}
+@media (min-width:1024px){
+  :root{--maxw:800px;}
+  .cover{margin-top:40px;}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important;scroll-behavior:auto !important;}
+}
+
+.sg-inline .lbl{font-family:var(--mono);font-size:.66rem;color:var(--accent);letter-spacing:.03em;margin:12px 0 5px;}
+.sg-inline .model{background:var(--cyan-dim);border:1px solid #1f4d5c;border-radius:10px;padding:10px 12px;font-size:.86rem;color:var(--text);}
+.match-row .term .fbi{font-weight:700;}
+.ord-row .item .fbi{font-size:.74rem;}
+textarea[readonly]{opacity:.85;}
+@media (min-width:1024px){ .tb-inner{max-width:800px;} }
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     PORTADA
+     ============================================================ -->
+<section id="start" class="wrap cover">
+  <div id="resumeBox" class="resume hidden">
+    <p>⏸️ Tienes un intento en curso. <b id="resumeInfo"></b></p>
+    <div class="row">
+      <button class="btn primary sm" id="btnResume">Continuar intento</button>
+      <button class="btn sm" id="btnDiscard">Descartar</button>
+    </div>
+  </div>
+
+  <div class="paper">
+    <div class="inst">
+      <div class="u">UNIVERSIDAD TECNOLÓGICA DE PANAMÁ</div>
+      <div class="f">Facultad de Ingeniería de Sistemas Computacionales</div>
+      <div class="c">Ética Profesional y Derecho</div>
+      <div class="t">Examen Semestral</div>
+      <div class="p">Simulacro · Prof. Fernando Levy · II Semestre 2026 · Grupo 1LS241</div>
+    </div>
+
+    <hr class="rule">
+
+    <div class="fields">
+      <div class="field"><label>NOMBRE (OPCIONAL)</label><input id="fName" type="text" autocomplete="off" placeholder="Tu nombre"></div>
+      <div class="field"><label>CÉDULA (OPCIONAL)</label><input id="fId" type="text" autocomplete="off" placeholder="8-000-0000"></div>
+      <div class="field full"><label>TIPO</label>
+        <div class="seg" id="fType" role="group" aria-label="Tipo de simulacro">
+          <button type="button" data-m="full" class="on" aria-pressed="true">📝 Simulacro completo<small>100 pts · 5 partes</small></button>
+          <button type="button" data-m="mini" aria-pressed="false">⚡ Mini simulacro<small>10 min · 5 V/F + 5 selección</small></button>
+        </div>
+      </div>
+      <div class="field full" id="timeField"><label>DURACIÓN</label>
+        <select id="fTime">
+          <option value="60">60 minutos</option>
+          <option value="90" selected>90 minutos (recomendado)</option>
+          <option value="120">120 minutos</option>
+          <option value="150">150 minutos</option>
+          <option value="0">Sin límite de tiempo</option>
+        </select>
+      </div>
+      <div class="field full">
+        <label class="switch"><input type="checkbox" id="fVerif"><span class="sw"></span><span class="swt"><b>⚡ Respuestas instantáneas</b><small>Misma estructura del examen, pero cada respuesta se corrige en el momento: ves si acertaste, la explicación y enlaces a la guía y a las tarjetas. Apagado = examen real.</small></span></label>
+      </div>
+    </div>
+
+    <hr class="rule">
+
+    <div class="sec-title">INDICACIONES GENERALES</div>
+    <ol class="rules">
+      <li>El examen completo tiene <b>5 partes</b> y vale <b>100 puntos</b>; el mini simulacro tiene 10 preguntas y se califica sobre 100.</li>
+      <li>Cada intento genera una <b>variante distinta</b> a partir de bancos hechos solo con las <b>30 preguntas</b> del cuestionario del semestral (prima, fondo, indemnización, globalización, teletrabajo y casos).</li>
+      <li>El tiempo empieza al presionar <b>Iniciar examen</b>. Al llegar a cero, el examen se entrega solo.</li>
+      <li>La Parte V (desarrollo) son <b>2 preguntas del cuestionario oficial</b>, tal cual: la <b>autoevalúas</b> con la respuesta del cuestionario y una rúbrica de palabras clave.</li>
+      <li>Con <b>⚡ respuestas instantáneas</b> cada respuesta queda bloqueada después de corregirse. Puedes activarlas o apagarlas durante el examen con el botón ⚡ de arriba.</li>
+      <li>Tus respuestas se guardan en este dispositivo: si recargas la página, puedes continuar.</li>
+    </ol>
+
+    <hr class="rule">
+
+    <div class="sec-title">DISTRIBUCIÓN DE PUNTOS</div>
+    <table class="valtable" id="valFull">
+      <tr><td>I. Verdadero o falso (10 × 2)</td><td>20 pts</td></tr>
+      <tr><td>II. Selección múltiple (15 × 2)</td><td>30 pts</td></tr>
+      <tr><td>III. Pareo (8 × 2.5)</td><td>20 pts</td></tr>
+      <tr><td>IV. Ordenamiento (2 × 5)</td><td>10 pts</td></tr>
+      <tr><td>V. Desarrollo (2 × 10)</td><td>20 pts</td></tr>
+      <tr><td>Total</td><td>100 pts</td></tr>
+    </table>
+    <table class="valtable hidden" id="valMini">
+      <tr><td>I. Verdadero o falso (5 × 2)</td><td>10 pts</td></tr>
+      <tr><td>II. Selección múltiple (5 × 2)</td><td>10 pts</td></tr>
+      <tr><td>Nota proporcional</td><td>/100</td></tr>
+    </table>
+
+    <hr class="rule">
+    <button class="btn primary block" id="btnStart">✍️ Iniciar examen</button>
+  </div>
+
+  <div class="paper" id="histBox" style="margin-top:14px;display:none;">
+    <div class="sec-title">INTENTOS ANTERIORES</div>
+    <div class="history" id="histList"></div>
+  </div>
+
+  <p style="text-align:center;margin-top:16px;"><a href="index.html">← Volver al índice del semestral</a></p>
+</section>
+
+<!-- ============================================================
+     EXAMEN
+     ============================================================ -->
+<section id="exam" class="hidden">
+  <div id="topbar">
+    <div class="tb-inner">
+      <div class="timer" id="timer">--:--</div>
+      <div class="tb-mid">
+        <div class="tb-label" id="tbLabel">0 de 0 respondidas</div>
+        <div class="tb-prog"><i id="tbProg"></i></div>
+      </div>
+      <div class="live hidden" id="live" aria-live="polite"></div>
+      <button class="btn sm vtop" id="btnVerifTop" type="button" aria-pressed="false">⚡ Instantáneas</button>
+      <button class="btn primary sm" id="btnSubmitTop">Entregar</button>
+    </div>
+  </div>
+  <main class="wrap" id="examBody"></main>
+</section>
+
+<!-- ============================================================
+     AUTOEVALUACIÓN (PARTE V)
+     ============================================================ -->
+<section id="selfgrade" class="wrap hidden" style="padding:22px 16px 40px;">
+  <div class="paper" style="margin-bottom:14px;">
+    <div class="sec-title">PARTE V · AUTOEVALUACIÓN</div>
+    <p style="font-size:.88rem;color:var(--text-dim);">Compara tu respuesta con la respuesta modelo y marca con honestidad los puntos que <b style="color:var(--text)">sí incluiste</b>. Cada criterio suma los puntos indicados.</p>
+  </div>
+  <div id="sgBody"></div>
+  <button class="btn primary block" id="btnFinish">📊 Ver calificación final</button>
+</section>
+
+<!-- ============================================================
+     RESULTADOS
+     ============================================================ -->
+<section id="results" class="wrap hidden" style="padding:22px 16px 0;">
+  <div class="paper score-card">
+    <div class="sec-title" id="rsWho">RESULTADO</div>
+    <div class="score-big" id="rsScore">0<small>/100</small></div>
+    <div class="grade" id="rsGrade">F</div>
+    <div class="score-meta" id="rsMeta"></div>
+  </div>
+
+  <div class="paper" style="margin-top:14px;">
+    <div class="sec-title">PUNTAJE POR PARTE</div>
+    <div class="bars" id="rsBars"></div>
+  </div>
+
+  <div style="margin-top:20px;">
+    <div class="sec-title">REVISIÓN DETALLADA</div>
+    <div class="filters" id="rsFilters">
+      <button class="fbtn on" data-f="all">Todas</button>
+      <button class="fbtn" data-f="bad">❌ Incorrectas</button>
+      <button class="fbtn" data-f="part">⚠️ Parciales</button>
+      <button class="fbtn" data-f="ok">✅ Correctas</button>
+    </div>
+    <div id="rsReview"></div>
+  </div>
+
+  <div class="actions">
+    <button class="btn primary" id="btnRetry">🔄 Nuevo intento (otra variante)</button>
+    <a class="btn" href="guia.html">📘 Repasar en la guía</a>
+    <a class="btn" href="index.html">← Índice del semestral</a>
+  </div>
+</section>
+
+<!-- MODAL -->
+<div class="modal hidden" id="modal">
+  <div class="modal-box">
+    <h3 id="mTitle">¿Entregar examen?</h3>
+    <p id="mText"></p>
+    <div class="chips" id="mChips"></div>
+    <div class="modal-actions">
+      <button class="btn" id="mCancel">Seguir respondiendo</button>
+      <button class="btn primary" id="mOk">Entregar</button>
+    </div>
+  </div>
+</div>
+
+<footer><p>Simulacro generado solo a partir del PDF del Examen Semestral (Cuestionario · 30 preguntas) · UTP · FISC · uso académico.</p></footer>
+
+<script>
+(function(){
+  "use strict";
+  /* ============================================================
+     BANCO DE PREGUNTAS — Examen Semestral · Ética Profesional y Derecho
+     Fuente única: Cuestionario Examen Semestral - Etica Profesional y Derecho.pdf (30 preguntas)
+     ============================================================ */
+  var VF = [
+    {s:"La prima de antigüedad reconoce la permanencia del trabajador al servicio de un empleador.", a:true, e:"Es la definición de la P1.", cat:"Prima de antigüedad"},
+    {s:"La prima de antigüedad solo se paga cuando el despido es injustificado.", a:false, e:"Se reconoce <b>independientemente de la causa de terminación</b>, salvo las excepciones de ley. La que depende del despido injustificado es la <b>indemnización</b>.", cat:"Prima de antigüedad"},
+    {s:"La prima de antigüedad es exigible únicamente al finalizar la relación laboral.", a:true, e:"P2: remunera el tiempo acumulado y solo se hace exigible al terminar.", cat:"Prima de antigüedad"},
+    {s:"La prima de antigüedad es una sanción que se impone al empleador.", a:false, e:"P3: no surge de un incumplimiento; es un <b>derecho adquirido</b> y una obligación legal.", cat:"Prima de antigüedad"},
+    {s:"La prima corresponde a una semana de salario por cada año completo de servicio, más la parte proporcional de la fracción.", a:true, e:"P4: una semana por año completo + proporcional de los meses adicionales.", cat:"Prima de antigüedad"},
+    {s:"Para calcular la prima se usa el salario que el trabajador tenía al ser contratado.", a:false, e:"Se usa el <b>salario semanal vigente al momento de la terminación</b> del contrato.", cat:"Prima de antigüedad"},
+    {s:"Una cláusula en la que el trabajador renuncia anticipadamente a la prima es válida si la firmó voluntariamente.", a:false, e:"P5: es <b>nula</b> por contrariar normas de <b>orden público laboral</b>; la prima es irrenunciable.", cat:"Prima de antigüedad"},
+    {s:"El décimo tercer mes es una prestación periódica de carácter salarial.", a:true, e:"P2: así lo distingue el cuestionario de la prima y las vacaciones.", cat:"Prima de antigüedad"},
+    {s:"El Fondo de Cesantía protege al trabajador frente al riesgo de insolvencia del empleador.", a:true, e:"P6: garantiza recursos para la prima y otras obligaciones.", cat:"Fondo de Cesantía"},
+    {s:"El Fondo de Cesantía es un ahorro voluntario que se descuenta del salario del trabajador.", a:false, e:"P10: es una <b>obligación legal del empleador</b> con <b>aportes patronales</b>; no sale del salario.", cat:"Fondo de Cesantía"},
+    {s:"El Fondo de Cesantía fortalece la seguridad jurídica porque reserva recursos para obligaciones futuras.", a:true, e:"P7: reduce el riesgo de incumplimiento.", cat:"Fondo de Cesantía"},
+    {s:"Si el empleador no constituye el fondo, solo puede recibir una amonestación verbal.", a:false, e:"P8: sanciones administrativas, reclamaciones laborales y responder directamente por lo adeudado.", cat:"Fondo de Cesantía"},
+    {s:"El Fondo de Cesantía hace efectivo el derecho constitucional al trabajo digno.", a:true, e:"P9: es un mecanismo de protección patrimonial.", cat:"Fondo de Cesantía"},
+    {s:"La naturaleza jurídica de la indemnización es resarcitoria.", a:true, e:"P11: busca reparar el perjuicio de la terminación injustificada.", cat:"Indemnización"},
+    {s:"Por regla general, el despido justificado genera indemnización.", a:false, e:"P12: por regla general <b>no</b>; la genera el despido <b>injustificado</b>.", cat:"Indemnización"},
+    {s:"Un trabajador puede recibir a la vez indemnización, vacaciones proporcionales, décimo tercer mes y prima de antigüedad.", a:true, e:"P13: cada prestación tiene una naturaleza jurídica distinta.", cat:"Indemnización"},
+    {s:"La indemnización constituye un enriquecimiento injustificado del trabajador.", a:false, e:"P15: es una <b>compensación prevista por la ley</b> frente al perjuicio del despido sin causa.", cat:"Indemnización"},
+    {s:"Una función social de la indemnización es desincentivar los despidos arbitrarios.", a:true, e:"P14: estabilidad, desincentivo y compensación.", cat:"Indemnización"},
+    {s:"La globalización impulsó el teletrabajo, la tercerización, las plataformas digitales y la contratación internacional.", a:true, e:"P16, y exige actualizar constantemente la normativa laboral.", cat:"Globalización"},
+    {s:"La precarización laboral es una ventaja de la globalización para los trabajadores.", a:false, e:"P17: es una <b>desventaja</b>; las ventajas son empleo internacional y transferencia tecnológica.", cat:"Globalización"},
+    {s:"La competitividad económica puede justificar la reducción de los derechos laborales mínimos.", a:false, e:"P20: no; se alcanza con innovación, productividad y eficiencia.", cat:"Globalización"},
+    {s:"El trabajo decente es un principio promovido por la OIT.", a:true, e:"P19: derechos fundamentales, empleo productivo, protección social y diálogo social.", cat:"Globalización"},
+    {s:"Fortalecer la inspección laboral es uno de los desafíos del Estado panameño ante la globalización.", a:true, e:"P18: legislación, inspección, trabajo decente y nuevas modalidades.", cat:"Globalización"},
+    {s:"El teletrabajador mantiene los mismos derechos y obligaciones laborales que el trabajador presencial.", a:true, e:"P21 y P22: igualdad de trato.", cat:"Teletrabajo"},
+    {s:"El derecho a la desconexión digital obliga al trabajador a responder mensajes fuera de su jornada.", a:false, e:"P24: le permite <b>no atender</b> comunicaciones fuera de su jornada.", cat:"Teletrabajo"},
+    {s:"Respetar la jornada laboral es una obligación del empleador en el teletrabajo.", a:true, e:"P23: junto con herramientas, datos y seguridad y salud ocupacional.", cat:"Teletrabajo"},
+    {s:"La falta de regulación interna del teletrabajo puede generar conflictos sobre accidentes laborales y confidencialidad.", a:true, e:"P25: jornada, control, accidentes, datos, confidencialidad y equipos.", cat:"Teletrabajo"},
+    {s:"Ante dudas razonables, debe preferirse la interpretación que otorgue mayor protección al trabajador.", a:true, e:"P29: principio protector, dentro de los límites del ordenamiento jurídico.", cat:"Análisis de casos"},
+    {s:"El principio protector permite aplicar cualquier interpretación favorable al trabajador, aunque esté fuera del ordenamiento jurídico.", a:false, e:"P29: siempre <b>dentro de los límites establecidos por el ordenamiento jurídico</b>.", cat:"Análisis de casos"},
+    {s:"El traslado de operaciones al extranjero solo tiene implicaciones negativas para los trabajadores panameños.", a:false, e:"P28: también puede impulsar la modernización, capacitación y especialización.", cat:"Análisis de casos"},
+    {s:"Según el cuestionario, la legislación debe regular el uso de algoritmos.", a:true, e:"P30: además de condiciones dignas, privacidad e innovación sin menoscabar derechos.", cat:"Análisis de casos"}
+  ];
+
+  var MC = [
+    {q:"El fundamento de la prima de antigüedad radica en:", o:["El principio protector y la necesidad de compensar los años de servicio","La sanción por incumplimiento patronal","El ahorro voluntario del trabajador","La competitividad de la empresa"], e:"P1.", cat:"Prima de antigüedad"},
+    {q:"La prima de antigüedad se diferencia de las vacaciones porque:", o:["Remunera el tiempo acumulado y solo es exigible al finalizar la relación","Es un período anual de descanso remunerado","Es una prestación periódica de carácter salarial","Se paga cada año junto al salario"], e:"P2: las vacaciones son descanso anual; el décimo tercer mes es periódico y salarial.", cat:"Prima de antigüedad"},
+    {q:"La prima de antigüedad no es una sanción porque:", o:["Es un derecho adquirido por la duración de la relación laboral","El empleador siempre incumple","La paga el Estado","Depende de que el despido sea injustificado"], e:"P3.", cat:"Prima de antigüedad"},
+    {q:"Para 12 años y 8 meses con B/.850 semanales, la prima se determina con:", o:["Una semana de salario por año completo más la proporción de los 8 meses","Un mes de salario por cada año","Una semana de salario por cada mes trabajado","El salario del primer año multiplicado por 12"], e:"P4: con el salario semanal vigente al terminar.", cat:"Prima de antigüedad"},
+    {q:"Una cláusula de renuncia anticipada a la prima de antigüedad es:", o:["Nula, por contrariar normas de orden público laboral","Válida si la firma el trabajador","Válida solo en contratos por tiempo definido","Anulable solo si la denuncia el Ministerio"], e:"P5: la prima es irrenunciable.", cat:"Prima de antigüedad"},
+    {q:"La finalidad del Fondo de Cesantía es:", o:["Garantizar recursos para la prima de antigüedad y otras obligaciones laborales","Financiar las vacaciones anuales","Servir de ahorro voluntario del trabajador","Pagar las sanciones del empleador"], e:"P6: protege frente a la insolvencia del empleador.", cat:"Fondo de Cesantía"},
+    {q:"Los recursos del Fondo de Cesantía provienen de:", o:["Aportes patronales","Descuentos al salario del trabajador","El presupuesto del Estado","Las multas laborales"], e:"P10: es una obligación legal impuesta al empleador.", cat:"Fondo de Cesantía"},
+    {q:"El Fondo de Cesantía fortalece el principio de:", o:["Seguridad jurídica","Libre contratación","Competitividad","Autonomía de la voluntad"], e:"P7: recursos previamente reservados para obligaciones futuras.", cat:"Fondo de Cesantía"},
+    {q:"¿Cuál NO es una consecuencia de incumplir con la constitución del Fondo de Cesantía?", o:["Quedar exento de pagar la prima de antigüedad","Sanciones administrativas","Reclamaciones laborales","Responder directamente por las prestaciones adeudadas"], e:"P8: al contrario, debe responder directamente por lo adeudado.", cat:"Fondo de Cesantía"},
+    {q:"El Fondo de Cesantía es, frente a la protección constitucional del trabajo:", o:["Un mecanismo de protección patrimonial que hace efectivo el trabajo digno","Una sanción contra el empleador","Un beneficio opcional de la empresa","Un impuesto laboral"], e:"P9: y el cobro oportuno de las prestaciones.", cat:"Fondo de Cesantía"},
+    {q:"La naturaleza jurídica de la indemnización laboral es:", o:["Resarcitoria","Sancionatoria","Salarial periódica","De ahorro"], e:"P11: busca reparar el perjuicio del despido injustificado.", cat:"Indemnización"},
+    {q:"El despido injustificado se caracteriza porque:", o:["Carece de causa legal y obliga a indemnizar","Existe una causa legal atribuible al trabajador","No genera ninguna prestación","Solo genera vacaciones proporcionales"], e:"P12.", cat:"Indemnización"},
+    {q:"Que concurran indemnización, prima, vacaciones y décimo tercer mes depende de:", o:["Las circunstancias de la terminación del contrato","La voluntad del empleador","El tamaño de la empresa","La edad del trabajador"], e:"P13: cada prestación tiene naturaleza distinta.", cat:"Indemnización"},
+    {q:"¿Cuál NO es una función social de la indemnización según el cuestionario?", o:["Aumentar la competitividad de la empresa","Proteger la estabilidad en el empleo","Desincentivar despidos arbitrarios","Compensar la pérdida inesperada de ingresos"], e:"P14: estabilidad, desincentivo y compensación.", cat:"Indemnización"},
+    {q:"La indemnización no es enriquecimiento injustificado porque:", o:["Es una compensación prevista por la ley frente al perjuicio del despido sin causa","El trabajador la pide voluntariamente","Es un regalo del empleador","Solo se paga una vez en la vida"], e:"P15.", cat:"Indemnización"},
+    {q:"¿Cuál de estas modalidades NO menciona el cuestionario como impulsada por la globalización?", o:["Trabajo a destajo en fábricas locales","Teletrabajo","Tercerización","Plataformas digitales"], e:"P16: teletrabajo, tercerización, plataformas digitales y contratación internacional.", cat:"Globalización"},
+    {q:"Una ventaja de la globalización para los trabajadores es:", o:["La transferencia tecnológica","La precarización laboral","El aumento de la competencia entre países","La reducción de derechos mínimos"], e:"P17: la otra ventaja es el mayor acceso a empleo internacional.", cat:"Globalización"},
+    {q:"¿Cuál es un desafío del Estado panameño ante la globalización?", o:["Fortalecer la inspección laboral","Eliminar el Fondo de Cesantía","Reducir la prima de antigüedad","Prohibir el teletrabajo"], e:"P18: legislación, inspección, trabajo decente y nuevas modalidades.", cat:"Globalización"},
+    {q:"Según la OIT, el crecimiento económico debe ir acompañado de:", o:["Derechos fundamentales, empleo productivo, protección social y diálogo social","Menores salarios y mayor productividad","Desregulación y tercerización","Contratación internacional obligatoria"], e:"P19: principio de trabajo decente.", cat:"Globalización"},
+    {q:"La competitividad económica debe alcanzarse mediante:", o:["Innovación, productividad y eficiencia","Reducción de derechos laborales","Eliminación de prestaciones","Despidos masivos"], e:"P20: respetando los derechos mínimos de la Constitución, la ley y los convenios.", cat:"Globalización"},
+    {q:"El teletrabajo se define como una modalidad de prestación de servicios realizada:", o:["Mediante tecnologías de la información fuera del centro tradicional de trabajo","Únicamente desde otro país","Sin derechos laborales","Solo por trabajadores independientes"], e:"P21: manteniendo los mismos derechos y obligaciones.", cat:"Teletrabajo"},
+    {q:"La igualdad de trato del teletrabajador incluye la misma protección en:", o:["Salario, seguridad social, capacitación y estabilidad","Solo salario","Solo seguridad social","Ninguna, porque trabaja desde casa"], e:"P22.", cat:"Teletrabajo"},
+    {q:"¿Cuál NO es una obligación del empleador en el teletrabajo?", o:["Exigir respuestas fuera de la jornada","Proteger los datos e información","Garantizar seguridad y salud ocupacional","Proporcionar herramientas cuando corresponda"], e:"P23: debe respetar la jornada y el derecho a la desconexión.", cat:"Teletrabajo"},
+    {q:"La desconexión digital protege:", o:["El descanso, la salud física y mental y la conciliación laboral-familiar","La productividad de la empresa","La confidencialidad de los datos","El control del empleador sobre la jornada"], e:"P24.", cat:"Teletrabajo"},
+    {q:"Un riesgo de no regular internamente el teletrabajo es:", o:["Conflictos sobre la responsabilidad por el uso de equipos tecnológicos","El aumento de la prima de antigüedad","La desaparición del Fondo de Cesantía","La pérdida de la nacionalidad del trabajador"], e:"P25: jornada, control, accidentes, datos, confidencialidad y equipos.", cat:"Teletrabajo"},
+    {q:"Despiden a un trabajador con 15 años por \"reestructuración\" sin demostrar causa legal. Podría corresponderle:", o:["Indemnización, prima, vacaciones y décimo tercer mes proporcionales","Solo la prima de antigüedad","Nada, porque hubo reestructuración","Solo vacaciones proporcionales"], e:"P26: dependiendo del caso, más las demás prestaciones de la legislación.", cat:"Análisis de casos"},
+    {q:"En el caso del teletrabajador que usa su equipo personal, ¿qué aspecto NO menciona el cuestionario?", o:["La antigüedad del equipo","Los acuerdos entre las partes","El reconocimiento de gastos asociados","La seguridad de la información"], e:"P27: acuerdos, obligación de herramientas, gastos, seguridad de la información y mantenimiento.", cat:"Análisis de casos"},
+    {q:"Si una multinacional traslada operaciones por menores costos laborales, una implicación positiva es:", o:["Impulsar la modernización, capacitación y especialización de la fuerza laboral","Aumentar automáticamente los salarios","Eliminar la competencia","Reducir los derechos laborales"], e:"P28: la negativa es la reducción de empleos o reestructuraciones.", cat:"Análisis de casos"},
+    {q:"El principio protector, aplicado a la prima y la indemnización, indica que ante dudas razonables:", o:["Se prefiere la interpretación más protectora, dentro del ordenamiento jurídico","Se prefiere la interpretación del empleador","Se aplica la norma más reciente","Decide el trabajador sin límites"], e:"P29.", cat:"Análisis de casos"},
+    {q:"Según la P30, ¿qué debe asegurar la legislación ante la inteligencia artificial?", o:["Que la innovación tecnológica no menoscabe los derechos fundamentales","Que se prohíba el trabajo remoto","Que los algoritmos reemplacen la inspección laboral","Que se reduzcan las prestaciones"], e:"P30: condiciones dignas, privacidad y regulación de algoritmos.", cat:"Análisis de casos"}
+  ];
+
+  var PAREO = [
+    {title:"Prestaciones y conceptos (Unidades I a III)", cat:"Comparación de prestaciones", pairs:[
+      ["Prima de antigüedad","Reconoce la permanencia; exigible al finalizar la relación"],
+      ["Vacaciones","Período anual de descanso remunerado"],
+      ["Décimo tercer mes","Prestación periódica de carácter salarial"],
+      ["Fondo de Cesantía","Aportes patronales que garantizan el pago de la prima"],
+      ["Indemnización","Compensación por despido sin causa justificada"],
+      ["Despido justificado","Causa legal atribuible al trabajador"],
+      ["Orden público laboral","Hace nula la renuncia anticipada a la prima"],
+      ["Naturaleza resarcitoria","Busca reparar el perjuicio de la terminación injustificada"]],
+      extra:["Ahorro voluntario descontado del salario","Sanción por incumplimiento patronal"]},
+    {title:"Globalización y teletrabajo (Unidades IV y V)", cat:"Teletrabajo", pairs:[
+      ["Tercerización","Modalidad impulsada por la globalización"],
+      ["Precarización laboral","Desventaja de la globalización"],
+      ["Transferencia tecnológica","Ventaja de la globalización"],
+      ["OIT","Promueve el principio de trabajo decente"],
+      ["Competitividad","Se alcanza con innovación, productividad y eficiencia"],
+      ["Teletrabajo","Servicios con TI fuera del centro tradicional"],
+      ["Igualdad de trato","Misma protección salarial, social, de capacitación y estabilidad"],
+      ["Desconexión digital","No atender comunicaciones fuera de la jornada"]],
+      extra:["Reducción de derechos mínimos","Período anual de descanso remunerado"]},
+    {title:"Preguntas del cuestionario y su idea clave", cat:"Análisis de casos", pairs:[
+      ["P5 · Irrenunciable","Cláusula en contrario es nula"],
+      ["P8 · Sin fondo","Sanciones, reclamaciones y responder directamente"],
+      ["P13 · Concurrencia","Cada prestación tiene naturaleza distinta"],
+      ["P18 · Estado","Legislación, inspección, trabajo decente y nuevas modalidades"],
+      ["P25 · Sin regulación","Jornada, control, accidentes, datos, confidencialidad y equipos"],
+      ["P26 · Reestructuración sin causa","Indemnización, prima, vacaciones y XIII mes proporcionales"],
+      ["P29 · Principio protector","Ante la duda, la norma más protectora"],
+      ["P30 · Inteligencia artificial","Privacidad, algoritmos y condiciones dignas"]],
+      extra:["Reconoce la permanencia del trabajador","Mayor acceso a empleo internacional"]}
+  ];
+
+  var ORD = [
+    {q:"Ordena las 6 partes del Cuestionario del Examen Semestral.", items:["Prima de antigüedad","Fondo de Cesantía","Indemnización","Globalización y Derecho Laboral","Teletrabajo y su regulación en Panamá","Análisis de casos"], cat:"Análisis de casos"},
+    {q:"Ordena los pasos para determinar la prima de antigüedad (P4).", items:["Contar los años completos de servicio","Asignar una semana de salario por cada año completo","Calcular la parte proporcional de los meses adicionales","Sumar ambos montos con el salario semanal vigente al terminar"], cat:"Prima de antigüedad"},
+    {q:"Ordena cómo funciona el Fondo de Cesantía como garantía de la prima.", items:["El empleador hace aportes patronales al fondo","Los recursos quedan previamente reservados","Termina la relación laboral","La prima se paga aunque el empleador sea insolvente"], cat:"Fondo de Cesantía"},
+    {q:"Ordena el razonamiento del caso 26 (despido por reestructuración).", items:["La empresa despide alegando reestructuración","No logra demostrar una causa legal","El despido se considera injustificado","Corresponde indemnización, además de prima y prestaciones proporcionales"], cat:"Análisis de casos"}
+  ];
+
+  var DES = [
+    {q:"P1 · Explique el fundamento jurídico de la prima de antigüedad dentro del Derecho Laboral panameño.", cat:"Prima de antigüedad", model:"La prima de antigüedad constituye una prestación económica de carácter laboral que reconoce la <b>permanencia</b> del trabajador al servicio de un empleador. Su fundamento radica en el <b>principio protector</b> del Derecho Laboral y en la necesidad de <b>compensar los años de servicio</b> prestados, <b>independientemente de la causa de terminación</b> de la relación laboral, salvo las excepciones previstas por la ley.", rubric:[["Prestación económica que reconoce la permanencia",3],["Principio protector",3],["Compensar los años de servicio",2],["Independiente de la causa de terminación (salvo excepciones)",2]]},
+    {q:"P2 · Analice la diferencia jurídica entre la prima de antigüedad y las prestaciones derivadas de vacaciones y décimo tercer mes.", cat:"Prima de antigüedad", model:"La prima de antigüedad remunera el <b>tiempo acumulado de servicio</b> y únicamente se hace exigible <b>al finalizar</b> la relación laboral. Las vacaciones constituyen un <b>período anual de descanso remunerado</b>, mientras que el décimo tercer mes es una <b>prestación periódica de carácter salarial</b>. Cada una responde a <b>finalidades jurídicas distintas</b>.", rubric:[["Prima: tiempo acumulado, exigible al finalizar",4],["Vacaciones: descanso anual remunerado",2],["Décimo tercer mes: periódica y salarial",2],["Finalidades jurídicas distintas",2]]},
+    {q:"P3 · ¿Por qué la prima de antigüedad no puede considerarse una sanción para el empleador?", cat:"Prima de antigüedad", model:"Porque no surge como consecuencia de un <b>incumplimiento patronal</b>, sino como un <b>derecho adquirido</b> por el trabajador debido a la duración de la relación laboral. Su pago es una <b>obligación legal</b> y no una penalización.", rubric:[["No surge de un incumplimiento patronal",3],["Es un derecho adquirido por la duración de la relación",4],["Es una obligación legal, no una penalización",3]]},
+    {q:"P4 · Un trabajador laboró 12 años y 8 meses con un salario semanal de B/.850. Explique cómo se determina la prima de antigüedad.", cat:"Prima de antigüedad", model:"Corresponde <b>una semana de salario por cada año completo</b> de servicio, más la <b>parte proporcional</b> correspondiente a los ocho meses adicionales. El cálculo se realiza con base en el <b>salario semanal vigente al momento de la terminación</b> del contrato. (Aplicando la regla: 12 × B/.850 = B/.10,200 + 8/12 × B/.850 ≈ B/.566.67 → ≈ B/.10,766.67.)", rubric:[["Una semana de salario por año completo",4],["Parte proporcional de los 8 meses",3],["Salario semanal vigente al terminar",3]]},
+    {q:"P5 · Analice si la prima de antigüedad constituye un derecho irrenunciable y explique las consecuencias de una cláusula contractual que disponga lo contrario.", cat:"Prima de antigüedad", model:"Sí. Es un <b>derecho irrenunciable</b>. Cualquier cláusula contractual mediante la cual el trabajador <b>renuncie anticipadamente</b> a este derecho es <b>nula</b> por contrariar normas de <b>orden público laboral</b>.", rubric:[["Afirma que es irrenunciable",3],["La cláusula de renuncia anticipada es nula",4],["Por contrariar el orden público laboral",3]]},
+    {q:"P6 · Explique la finalidad económica y jurídica del Fondo de Cesantía.", cat:"Fondo de Cesantía", model:"Tiene como finalidad <b>garantizar la disponibilidad de recursos</b> destinados al pago de la <b>prima de antigüedad</b> y otras obligaciones laborales, protegiendo al trabajador frente al riesgo de <b>insolvencia del empleador</b>.", rubric:[["Garantizar la disponibilidad de recursos",3],["Para pagar la prima de antigüedad y otras obligaciones",4],["Protege frente a la insolvencia del empleador",3]]},
+    {q:"P7 · ¿Por qué el Fondo de Cesantía fortalece el principio de seguridad jurídica en las relaciones laborales?", cat:"Fondo de Cesantía", model:"Porque asegura que existan <b>recursos previamente reservados</b> para cumplir <b>obligaciones laborales futuras</b>, reduciendo el <b>riesgo de incumplimiento</b>.", rubric:[["Recursos previamente reservados",4],["Para obligaciones laborales futuras",3],["Reduce el riesgo de incumplimiento",3]]},
+    {q:"P8 · ¿Qué consecuencias podría enfrentar un empleador que incumpla con la constitución del Fondo de Cesantía?", cat:"Fondo de Cesantía", model:"Puede ser objeto de <b>sanciones administrativas</b>, <b>reclamaciones laborales</b> y la obligación de <b>responder directamente</b> por las prestaciones adeudadas, sin perjuicio de <b>otras responsabilidades legales</b>.", rubric:[["Sanciones administrativas",3],["Reclamaciones laborales",3],["Responder directamente por lo adeudado",3],["Sin perjuicio de otras responsabilidades",1]]},
+    {q:"P9 · Analice la relación entre el Fondo de Cesantía y la protección constitucional del trabajo.", cat:"Fondo de Cesantía", model:"El fondo constituye un <b>mecanismo de protección patrimonial</b> que hace efectivo el <b>derecho constitucional al trabajo digno</b> y al <b>cobro oportuno</b> de las prestaciones laborales.", rubric:[["Mecanismo de protección patrimonial",4],["Hace efectivo el derecho constitucional al trabajo digno",3],["Cobro oportuno de las prestaciones",3]]},
+    {q:"P10 · Explique por qué el Fondo de Cesantía no constituye un ahorro voluntario del trabajador.", cat:"Fondo de Cesantía", model:"Porque es una <b>obligación legal impuesta al empleador</b>. Los recursos <b>no provienen del salario</b> del trabajador, sino de <b>aportes patronales</b> destinados exclusivamente a garantizar prestaciones laborales.", rubric:[["Obligación legal impuesta al empleador",4],["No proviene del salario del trabajador",3],["Aportes patronales para garantizar prestaciones",3]]},
+    {q:"P11 · Defina la indemnización laboral y explique su naturaleza jurídica.", cat:"Indemnización", model:"Es una <b>compensación económica</b> derivada del <b>despido sin causa justificada</b> o de otros supuestos previstos en la ley. Su naturaleza jurídica es <b>resarcitoria</b>, pues busca <b>reparar el perjuicio</b> ocasionado por la terminación injustificada del vínculo laboral.", rubric:[["Compensación económica",2],["Por despido sin causa justificada u otros supuestos de ley",3],["Naturaleza resarcitoria",3],["Repara el perjuicio de la terminación injustificada",2]]},
+    {q:"P12 · Explique la diferencia entre despido justificado y despido injustificado en relación con la indemnización.", cat:"Indemnización", model:"El despido justificado ocurre cuando existe una <b>causa legal atribuible al trabajador</b> y, por regla general, <b>no genera indemnización</b>. El despido injustificado <b>carece de causa legal</b> y <b>obliga al empleador a indemnizar</b> al trabajador.", rubric:[["Justificado: causa legal atribuible al trabajador",3],["Justificado: por regla general no indemniza",2],["Injustificado: carece de causa legal",3],["Injustificado: obliga a indemnizar",2]]},
+    {q:"P13 · ¿Puede un trabajador recibir simultáneamente indemnización, vacaciones proporcionales, décimo tercer mes y prima de antigüedad? Justifique.", cat:"Indemnización", model:"<b>Sí.</b> Cada prestación tiene una <b>naturaleza jurídica distinta</b> y protege <b>derechos diferentes</b>. La concurrencia de estas prestaciones depende de las <b>circunstancias de la terminación</b> del contrato.", rubric:[["Responde que sí",2],["Cada prestación tiene naturaleza jurídica distinta",4],["Protegen derechos diferentes",2],["Depende de las circunstancias de la terminación",2]]},
+    {q:"P14 · Analice la función social de la indemnización dentro del Derecho Laboral.", cat:"Indemnización", model:"Busca proteger la <b>estabilidad en el empleo</b>, <b>desincentivar despidos arbitrarios</b> y <b>compensar</b> al trabajador por la pérdida inesperada de su fuente de ingresos.", rubric:[["Proteger la estabilidad en el empleo",4],["Desincentivar despidos arbitrarios",3],["Compensar la pérdida inesperada de ingresos",3]]},
+    {q:"P15 · ¿Por qué la indemnización no constituye un enriquecimiento injustificado del trabajador?", cat:"Indemnización", model:"Porque representa una <b>compensación prevista por la ley</b> frente al <b>perjuicio económico</b> ocasionado por el <b>despido sin causa justificada</b>.", rubric:[["Compensación prevista por la ley",4],["Frente a un perjuicio económico",3],["Ocasionado por el despido sin causa justificada",3]]},
+    {q:"P16 · Explique cómo la globalización ha modificado las relaciones laborales tradicionales.", cat:"Globalización", model:"Ha impulsado modalidades como el <b>teletrabajo</b>, la <b>tercerización</b>, el trabajo mediante <b>plataformas digitales</b> y la <b>contratación internacional</b>, exigiendo una <b>actualización constante de la normativa laboral</b>.", rubric:[["Teletrabajo y tercerización",3],["Plataformas digitales y contratación internacional",3],["Exige actualización constante de la normativa",4]]},
+    {q:"P17 · Analice dos ventajas y dos desventajas de la globalización para los trabajadores.", cat:"Globalización", model:"<b>Ventajas:</b> mayor acceso a <b>empleo internacional</b> y <b>transferencia tecnológica</b>. <b>Desventajas:</b> <b>precarización laboral</b> y aumento de la <b>competencia</b> entre trabajadores de distintos países.", rubric:[["Ventaja: empleo internacional",2.5],["Ventaja: transferencia tecnológica",2.5],["Desventaja: precarización laboral",2.5],["Desventaja: competencia entre trabajadores de distintos países",2.5]]},
+    {q:"P18 · ¿Qué desafíos enfrenta el Estado panameño para proteger los derechos laborales en un mercado globalizado?", cat:"Globalización", model:"<b>Actualizar la legislación</b>, <b>fortalecer la inspección laboral</b>, garantizar condiciones de <b>trabajo decente</b> y <b>regular las nuevas modalidades</b> de empleo.", rubric:[["Actualizar la legislación",2.5],["Fortalecer la inspección laboral",2.5],["Garantizar trabajo decente",2.5],["Regular las nuevas modalidades de empleo",2.5]]},
+    {q:"P19 · Explique la relación entre la globalización y el principio de trabajo decente promovido por la OIT.", cat:"Globalización", model:"La globalización exige que el <b>crecimiento económico</b> vaya acompañado del respeto a <b>derechos fundamentales</b>, <b>empleo productivo</b>, <b>protección social</b> y <b>diálogo social</b>, conforme a los principios de la <b>OIT</b>.", rubric:[["El crecimiento económico debe ir acompañado de derechos",2],["Derechos fundamentales y empleo productivo",3],["Protección social y diálogo social",3],["Conforme a los principios de la OIT",2]]},
+    {q:"P20 · Analice si la competitividad económica puede justificar la reducción de derechos laborales.", cat:"Globalización", model:"<b>No.</b> La competitividad debe alcanzarse mediante <b>innovación, productividad y eficiencia</b>, respetando siempre los <b>derechos mínimos</b> reconocidos por la <b>Constitución, la ley y los convenios internacionales</b>.", rubric:[["Responde que no",2],["Innovación, productividad y eficiencia",4],["Respeto a los derechos mínimos (Constitución, ley y convenios)",4]]},
+    {q:"P21 · Defina el teletrabajo y explique sus principales características jurídicas.", cat:"Teletrabajo", model:"Es una modalidad de prestación de servicios realizada mediante <b>tecnologías de la información</b> <b>fuera del centro tradicional de trabajo</b>, manteniendo los <b>mismos derechos y obligaciones</b> laborales.", rubric:[["Prestación de servicios mediante tecnologías de la información",3],["Fuera del centro tradicional de trabajo",3],["Mantiene los mismos derechos y obligaciones",4]]},
+    {q:"P22 · Explique el principio de igualdad de trato entre trabajadores presenciales y teletrabajadores.", cat:"Teletrabajo", model:"El teletrabajador debe recibir la <b>misma protección</b> en materia <b>salarial</b>, <b>seguridad social</b>, <b>capacitación</b>, <b>estabilidad</b> y demás derechos laborales que un trabajador presencial.", rubric:[["Misma protección que el presencial",2],["Salario y seguridad social",4],["Capacitación y estabilidad",4]]},
+    {q:"P23 · Analice las principales obligaciones del empleador en materia de teletrabajo.", cat:"Teletrabajo", model:"Proporcionar <b>herramientas</b> cuando corresponda, proteger los <b>datos e información</b>, garantizar condiciones de <b>seguridad y salud ocupacional</b> y respetar la <b>jornada laboral</b> y el <b>derecho a la desconexión</b>.", rubric:[["Herramientas cuando corresponda",2.5],["Proteger datos e información",2.5],["Seguridad y salud ocupacional",2.5],["Jornada y derecho a la desconexión",2.5]]},
+    {q:"P24 · Explique la importancia del derecho a la desconexión digital.", cat:"Teletrabajo", model:"Permite al trabajador <b>no atender comunicaciones o requerimientos laborales fuera de su jornada</b>, protegiendo el <b>descanso</b>, la <b>salud física y mental</b> y la <b>conciliación</b> entre la vida laboral y familiar.", rubric:[["No atender comunicaciones fuera de la jornada",4],["Protege el descanso",2],["Protege la salud física y mental",2],["Conciliación vida laboral y familiar",2]]},
+    {q:"P25 · ¿Qué riesgos jurídicos pueden derivarse de la falta de regulación interna del teletrabajo en una empresa?", cat:"Teletrabajo", model:"Conflictos sobre <b>jornada</b>, <b>control del trabajo</b>, <b>accidentes laborales</b>, <b>protección de datos</b>, <b>confidencialidad</b> y responsabilidades por el uso de <b>equipos tecnológicos</b>.", rubric:[["Jornada y control del trabajo",3],["Accidentes laborales",2],["Protección de datos y confidencialidad",3],["Uso de equipos tecnológicos",2]]},
+    {q:"P26 · Una empresa despide a un trabajador con quince años de servicio alegando \"reestructuración empresarial\", pero no logra demostrar una causa legal. ¿Qué prestaciones podrían corresponderle?", cat:"Análisis de casos", model:"Dependiendo del caso, podría tener derecho a <b>indemnización por despido injustificado</b>, <b>prima de antigüedad</b>, <b>vacaciones proporcionales</b>, <b>décimo tercer mes proporcional</b> y demás prestaciones reconocidas por la legislación.", rubric:[["Indemnización por despido injustificado",3],["Prima de antigüedad",3],["Vacaciones proporcionales",2],["Décimo tercer mes proporcional",2]]},
+    {q:"P27 · Un teletrabajador utiliza un equipo personal porque el empleador nunca le suministró herramientas. ¿Qué aspectos jurídicos deberían analizarse?", cat:"Análisis de casos", model:"La existencia de <b>acuerdos</b> entre las partes, la <b>obligación del empleador de proporcionar herramientas</b>, el <b>reconocimiento de gastos</b> asociados, la <b>seguridad de la información</b> y la responsabilidad sobre el <b>mantenimiento</b> de los equipos.", rubric:[["Acuerdos entre las partes",2],["Obligación de proporcionar herramientas",2],["Reconocimiento de gastos",2],["Seguridad de la información",2],["Mantenimiento de los equipos",2]]},
+    {q:"P28 · Una multinacional traslada parte de sus operaciones a otro país por menores costos laborales. Analice dos implicaciones para los trabajadores panameños.", cat:"Análisis de casos", model:"Puede producir <b>reducción de empleos o reestructuraciones</b>, pero también impulsar la <b>modernización, capacitación y especialización</b> de la fuerza laboral para mantener la <b>competitividad</b>.", rubric:[["Reducción de empleos o reestructuraciones",5],["Modernización, capacitación y especialización para la competitividad",5]]},
+    {q:"P29 · Explique cómo el principio protector influye en la interpretación de las normas sobre prima de antigüedad e indemnización.", cat:"Análisis de casos", model:"Ante <b>dudas razonables</b> en la interpretación de la norma, debe preferirse aquella que otorgue <b>mayor protección al trabajador</b>, siempre <b>dentro de los límites establecidos por el ordenamiento jurídico</b>.", rubric:[["Ante dudas razonables",3],["Preferir la interpretación más protectora",4],["Dentro de los límites del ordenamiento jurídico",3]]},
+    {q:"P30 · Explique por qué el Derecho Laboral debe evolucionar frente a la inteligencia artificial, la digitalización y el trabajo remoto.", cat:"Análisis de casos", model:"Porque las nuevas tecnologías transforman la <b>organización del trabajo</b>, crean <b>nuevas formas de contratación</b> y generan <b>riesgos inéditos</b> para los derechos laborales. La legislación debe adaptarse para garantizar <b>condiciones de trabajo dignas</b>, proteger la <b>privacidad</b>, regular el uso de <b>algoritmos</b> y asegurar que la <b>innovación</b> tecnológica no menoscabe los derechos fundamentales.", rubric:[["Transforman la organización del trabajo y la contratación",3],["Generan riesgos inéditos",2],["Condiciones dignas y privacidad",3],["Algoritmos e innovación sin menoscabar derechos",2]]}
+  ];
+
+  /* ============================================================
+     UTILIDADES
+     ============================================================ */
+  var STORE = "et_final_parcial_sim_v1";
+  var HIST = "et_final_parcial_hist_v1";
+  var MINIH = "et_final_parcial_mini_v1";
+  var VERIF = "et_final_parcial_verif_v1";
+  var LET = "ABCDEFGHIJ";
+  var GUIA = {}; VF.concat(MC,PAREO,ORD,DES).forEach(function(q){ if(q.cat) GUIA[q.cat] = "t-"+slug(q.cat); });
+  var $ = function(id){ return document.getElementById(id); };
+
+  function shuffle(a){ a = a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+  function range(n){ var r=[]; for(var i=0;i<n;i++) r.push(i); return r; }
+  function pick(n, k){ return shuffle(range(n)).slice(0,k); }
+  function esc(s){ return String(s).replace(/[&<>"']/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+  function fmt(sec){ sec=Math.max(0,Math.round(sec)); var m=Math.floor(sec/60), s=sec%60; return (m<10?"0":"")+m+":"+(s<10?"0":"")+s; }
+  function r1(x){ return Math.round(x*10)/10; }
+  function load(k){ try{ var v=localStorage.getItem(k); return v?JSON.parse(v):null; }catch(e){ return null; } }
+  function save(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+  function del(k){ try{ localStorage.removeItem(k); }catch(e){} }
+  function norm(s){ return String(s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9ñ ]+/g," ").replace(/\s+/g," ").trim(); }
+  function slug(c){ return norm(c).replace(/ /g,"-"); }
+  function links(cat){
+    if(!cat || !GUIA[cat]) return "";
+    return '<div class="lnk"><a href="guia.html#'+GUIA[cat]+'">📘 Ver en la guía</a><a href="flash.html#cat-'+slug(cat)+'">🃏 Tarjetas del tema</a></div>';
+  }
+  function show(id){
+    ["start","exam","selfgrade","results"].forEach(function(s){ $(s).classList.toggle("hidden", s!==id); });
+    window.scrollTo({top:0, left:0, behavior:"instant"});
+  }
+
+  /* ============================================================
+     ESTADO
+     ============================================================ */
+  var st = null, tick = null, mode = "full";
+
+  /* Reparte las preguntas entre los temas del cuestionario (ronda por tema, al azar) */
+  function spread(bank, n){
+    var by = {}, cats = [];
+    shuffle(range(bank.length)).forEach(function(i){ var c = bank[i].cat || "-"; if(!by[c]){ by[c] = []; cats.push(c); } by[c].push(i); });
+    cats = shuffle(cats);
+    var out = [];
+    while(out.length < n){
+      var any = false;
+      cats.forEach(function(c){ if(out.length < n && by[c].length){ out.push(by[c].shift()); any = true; } });
+      if(!any) break;
+    }
+    return shuffle(out);
+  }
+  function newAttempt(){
+    var mini = mode === "mini";
+    var pset = Math.floor(Math.random()*PAREO.length), P = PAREO[pset];
+    var verif = $("fVerif").checked;
+    st = {
+      phase:"exam", mode:mode, verif:verif, everVerif:verif,
+      name:$("fName").value.trim(), cid:$("fId").value.trim(),
+      minutes: mini ? 10 : parseInt($("fTime").value,10),
+      startAt:Date.now(), endAt:0,
+      vf: mini ? spread(VF, 5) : spread(VF, 10),
+      mc:(mini ? spread(MC, 5) : spread(MC, 15)).map(function(i){ return {i:i, o:shuffle(range(MC[i].o.length))}; }),
+      pareo: mini ? null : {set:pset, terms:shuffle(range(P.pairs.length)), defs:shuffle(range(P.pairs.length + P.extra.length))},
+      ord: mini ? [] : pick(ORD.length, 2).map(function(i){ return {i:i, o:shuffle(range(ORD[i].items.length))}; }),
+      des: mini ? [] : spread(DES, 2),
+      ans:{vf:{}, mc:{}, pareo:{}, ord:{}, des:{}},
+      self:{}, chk:{}, log:[], submittedAt:0
+    };
+    if(st.minutes>0) st.endAt = st.startAt + st.minutes*60000;
+    save(VERIF, verif);
+    persist();
+  }
+  function persist(){ save(STORE, st); }
+  function verify(key, ok){ if(st.chk[key]) return; st.chk[key] = true; st.log.push(!!ok); }
+  function replace(id, html){ var el = $(id); if(el) el.outerHTML = html; }
+
+  /* ============================================================
+     RENDER DEL EXAMEN
+     ============================================================ */
+  function offs(){
+    var a = st.vf.length, b = a + st.mc.length, c = b + (st.pareo ? st.pareo.terms.length : 0), d = c + st.ord.length;
+    return {mc:a, pa:b, ord:c, des:d};
+  }
+  function part(t, pts, desc){
+    return '<div class="part"><div class="part-head"><h2>'+t+'<span>'+pts+'</span></h2><p>'+desc+'</p></div></div>';
+  }
+  function words(s){ s=(s||"").trim(); return s ? s.split(/\s+/).length : 0; }
+  function fb(ok, right, exp, cat){
+    return '<div class="fb '+(ok?"ok":"bad")+'">'+(ok?"✅ Correcto":"❌ Incorrecto"+(right?" · Correcta: <b>"+right+"</b>":""))+'</div>'+
+           (exp?'<div class="rv-exp">💡 '+exp+'</div>':'')+(ok?"":links(cat));
+  }
+
+  function vfHTML(k){
+    var Q = VF[st.vf[k]], v = st.ans.vf[k], done = !!st.chk["vf-"+k];
+    function cls(val){ var c = "opt"; if(v===val) c += " sel"; if(done){ if(Q.a===val) c += " right"; else if(v===val) c += " wrong"; } return c; }
+    return '<div class="q'+(done?" locked":"")+'" id="q-vf-'+k+'"><div class="q-top"><span class="q-num">'+(k+1)+'</span><div class="q-text">'+Q.s+'</div></div>'+
+      '<div class="opts vf">'+
+      '<button class="'+cls(true)+'" data-t="vf" data-k="'+k+'" data-v="1"'+(done?" disabled":"")+'>Verdadero</button>'+
+      '<button class="'+cls(false)+'" data-t="vf" data-k="'+k+'" data-v="0"'+(done?" disabled":"")+'>Falso</button>'+
+      '</div>'+(done?fb(v===Q.a, Q.a?"Verdadero":"Falso", Q.e, Q.cat):"")+'</div>';
+  }
+  function mcHTML(k){
+    var m = st.mc[k], Q = MC[m.i], v = st.ans.mc[k], done = !!st.chk["mc-"+k];
+    var h = '<div class="q'+(done?" locked":"")+'" id="q-mc-'+k+'"><div class="q-top"><span class="q-num">'+(offs().mc+k+1)+'</span><div class="q-text">'+Q.q+'</div></div><div class="opts">';
+    m.o.forEach(function(oi,pos){
+      var c = "opt"; if(v===oi) c += " sel"; if(done){ if(oi===0) c += " right"; else if(v===oi) c += " wrong"; }
+      h += '<button class="'+c+'" data-t="mc" data-k="'+k+'" data-v="'+oi+'"'+(done?" disabled":"")+'><span class="l">'+LET[pos].toLowerCase()+'</span><span>'+Q.o[oi]+'</span></button>';
+    });
+    return h + '</div>'+(done?fb(v===0, Q.o[0], Q.e, Q.cat):"")+'</div>';
+  }
+  function pareoAll(){ var P = PAREO[st.pareo.set]; return P.pairs.map(function(p){ return p[1]; }).concat(P.extra); }
+  function paRowHTML(k){
+    var P = PAREO[st.pareo.set], ti = st.pareo.terms[k], v = st.ans.pareo[k], done = !!st.chk["pa-"+k];
+    var h = '<div class="match-row'+(done?" locked":"")+'" id="q-pa-'+k+'"><span class="q-num">'+(offs().pa+k+1)+'</span><span class="term">'+P.pairs[ti][0]+
+      (done ? '<span class="fbi '+(v===ti?"ok":"bad")+'">'+(v===ti?"✅ Correcto":"❌ Correcta: "+P.pairs[ti][1])+'</span>' : '')+'</span>'+
+      '<select data-t="pareo" data-k="'+k+'" class="'+(v!=null?"filled":"")+'"'+(done?" disabled":"")+' aria-label="Letra para '+esc(P.pairs[ti][0])+'"><option value="">—</option>';
+    st.pareo.defs.forEach(function(di,pos){ h += '<option value="'+di+'"'+(v===di?" selected":"")+'>'+LET[pos]+'</option>'; });
+    return h + '</select></div>';
+  }
+  function ordGood(k){ var o = st.ord[k], Q = ORD[o.i], v = st.ans.ord[k] || {}, g = 0; Q.items.forEach(function(_,ii){ if(v[ii]===ii+1) g++; }); return g; }
+  function ordHTML(k){
+    var o = st.ord[k], Q = ORD[o.i], N = Q.items.length, v = st.ans.ord[k] || {}, done = !!st.chk["ord-"+k];
+    var h = '<div class="q'+(done?" locked":"")+'" id="q-ord-'+k+'"><div class="q-top"><span class="q-num">'+(offs().ord+k+1)+'</span><div class="q-text">'+Q.q+'</div></div><div style="margin-top:8px;">';
+    o.o.forEach(function(ii){
+      h += '<div class="ord-row"><span class="item">'+Q.items[ii]+(done?'<span class="fbi '+(v[ii]===ii+1?"ok":"bad")+'">'+(v[ii]===ii+1?"✅ posición correcta":"❌ va en la posición "+(ii+1))+'</span>':'')+'</span>'+
+           '<select data-t="ord" data-k="'+k+'" data-i="'+ii+'" class="'+(v[ii]!=null?"filled":"")+'"'+(done?" disabled":"")+' aria-label="Posición"><option value="">#</option>';
+      for(var p=1;p<=N;p++) h += '<option value="'+p+'"'+(v[ii]===p?" selected":"")+'>'+p+'</option>';
+      h += '</select></div>';
+    });
+    h += '</div>';
+    if(done){
+      var g = ordGood(k);
+      h += '<div class="fb '+(g===N?"ok":g===0?"bad":"part")+'">'+(g===N?"✅ Orden correcto":"Posiciones correctas: <b>"+g+" de "+N+"</b>")+'</div>'+
+           '<div class="rv-exp">💡 Orden correcto: '+Q.items.map(function(it,ii){ return "<b>"+(ii+1)+".</b> "+it; }).join(" · ")+'</div>'+(g===N?"":links(Q.cat));
+    } else if(st.verif){
+      h += '<button class="btn sm chkbtn" type="button" data-ordchk="'+k+'">✅ Verificar orden</button>';
+    }
+    return h + '</div>';
+  }
+  function rubricHTML(k, disabled){
+    var D = DES[st.des[k]], sel = st.self[k] || [], h = '';
+    D.rubric.forEach(function(r,ri){
+      h += '<label class="rub"><input type="checkbox" data-k="'+k+'" data-r="'+ri+'"'+(sel[ri]?" checked":"")+(disabled?" disabled":"")+'><span>'+r[0]+'</span><em>+'+r[1]+'</em></label>';
+    });
+    return h;
+  }
+  function desHTML(k){
+    var D = DES[st.des[k]], v = st.ans.des[k] || "", done = !!st.chk["des-"+k];
+    var h = '<div class="q'+(done?" locked":"")+'" id="q-des-'+k+'"><div class="q-top"><span class="q-num">'+(offs().des+k+1)+'</span><div class="q-text">'+D.q+'</div></div>'+
+      '<textarea data-t="des" data-k="'+k+'" placeholder="Escribe tu respuesta aquí…"'+(done?" readonly":"")+'>'+esc(v)+'</textarea>'+
+      '<div class="wc" id="wc-'+k+'">'+words(v)+' palabras</div>';
+    if(done){
+      h += '<div class="sg-inline"><div class="lbl">RESPUESTA MODELO</div><div class="model">'+D.model+'</div>'+
+           '<div class="lbl">RÚBRICA · MARCA LO QUE SÍ INCLUISTE</div><div class="rubwrap" data-sgk="'+k+'">'+rubricHTML(k, !v.trim())+'</div>'+
+           '<div class="sg-total" id="sgi-'+k+'">'+desPts(k)+' / 10 pts</div></div>';
+    } else if(st.verif){
+      h += '<button class="btn sm chkbtn" type="button" data-deschk="'+k+'">👀 Ya respondí, ver respuesta</button>';
+    }
+    return h + '</div>';
+  }
+
+  function renderExam(){
+    var h = "", mini = st.mode === "mini";
+    h += '<div class="paper" style="margin-top:16px;"><div class="inst"><div class="c" style="margin-top:0">'+(mini?"⚡ Mini simulacro":"Examen Semestral")+' · Ética Profesional</div>'+
+         '<div class="p">'+(st.name?esc(st.name):"Estudiante")+(st.cid?" · "+esc(st.cid):"")+' · '+(st.minutes?st.minutes+" min":"sin límite")+' · '+(mini?"nota sobre 100":"100 pts")+(st.verif?" · ⚡ respuestas instantáneas":"")+'</div></div></div>';
+
+    h += part("I. Verdadero o falso", mini?"10 pts":"20 pts", "Selecciona V si el enunciado es verdadero o F si es falso. Valor: 2 puntos c/u.");
+    st.vf.forEach(function(_,k){ h += vfHTML(k); });
+
+    h += part("II. Selección múltiple", mini?"10 pts":"30 pts", "Selecciona la única respuesta correcta. Valor: 2 puntos c/u.");
+    st.mc.forEach(function(_,k){ h += mcHTML(k); });
+
+    if(!mini){
+      var P = PAREO[st.pareo.set], all = pareoAll();
+      h += part("III. Pareo · "+P.title, "20 pts", "Escribe la letra de la definición que corresponde a cada concepto. Sobran 2 definiciones. Valor: 2.5 puntos c/u.");
+      h += '<div class="q" id="q-pareo"><ul class="defs">';
+      st.pareo.defs.forEach(function(di,pos){ h += '<li><b>'+LET[pos]+'</b><span>'+all[di]+'</span></li>'; });
+      h += '</ul>';
+      st.pareo.terms.forEach(function(_,k){ h += paRowHTML(k); });
+      h += '</div>';
+
+      h += part("IV. Ordenamiento", "10 pts", "Asigna a cada elemento su posición correcta (1 = primero). Valor: 5 puntos c/u, proporcional a las posiciones correctas.");
+      st.ord.forEach(function(_,k){ h += ordHTML(k); });
+
+      h += part("V. Desarrollo", "20 pts", "Responde con tus propias palabras. Se autoevalúa con rúbrica"+(st.verif?" (con ⚡, al tocar «Ya respondí»)":" al entregar")+". Valor: 10 puntos c/u.");
+      st.des.forEach(function(_,k){ h += desHTML(k); });
+    }
+
+    h += '<div class="submit-zone"><button class="btn primary block" id="btnSubmitBottom">📤 Entregar examen</button></div>';
+    $("examBody").innerHTML = h;
+    $("btnSubmitBottom").addEventListener("click", askSubmit);
+    updateProgress(); updateLive(); syncVerifTop();
+  }
+
+  // Delegación de eventos en el examen
+  $("examBody").addEventListener("click", function(e){
+    var oc = e.target.closest("[data-ordchk]");
+    if(oc){
+      var k = +oc.getAttribute("data-ordchk");
+      verify("ord-"+k, ordGood(k)===ORD[st.ord[k].i].items.length);
+      replace("q-ord-"+k, ordHTML(k)); persist(); updateProgress(); updateLive(); return;
+    }
+    var dc = e.target.closest("[data-deschk]");
+    if(dc){
+      var kd = +dc.getAttribute("data-deschk");
+      st.chk["des-"+kd] = true;
+      replace("q-des-"+kd, desHTML(kd)); persist(); updateProgress(); updateLive(); return;
+    }
+    var b = e.target.closest(".opt"); if(!b || b.disabled) return;
+    var t = b.getAttribute("data-t"), kk = +b.getAttribute("data-k"), v = +b.getAttribute("data-v");
+    if(t==="vf"){
+      st.ans.vf[kk] = (v===1);
+      if(st.verif){ verify("vf-"+kk, st.ans.vf[kk]===VF[st.vf[kk]].a); replace("q-vf-"+kk, vfHTML(kk)); }
+    }
+    if(t==="mc"){
+      st.ans.mc[kk] = v;
+      if(st.verif){ verify("mc-"+kk, v===0); replace("q-mc-"+kk, mcHTML(kk)); }
+    }
+    if(!st.verif){
+      Array.prototype.forEach.call(b.parentElement.children, function(x){ x.classList.toggle("sel", x===b); });
+      b.closest(".q").classList.remove("unanswered-flag");
+    }
+    persist(); updateProgress(); updateLive();
+  });
+  $("examBody").addEventListener("change", function(e){
+    var s = e.target;
+    if(s.type==="checkbox"){
+      var ck = +s.getAttribute("data-k"), r = +s.getAttribute("data-r");
+      st.self[ck] = st.self[ck] || []; st.self[ck][r] = s.checked;
+      var tot = $("sgi-"+ck); if(tot) tot.textContent = desPts(ck)+" / 10 pts";
+      persist(); updateLive(); return;
+    }
+    if(s.tagName!=="SELECT") return;
+    var t = s.getAttribute("data-t"), k = +s.getAttribute("data-k"), val = s.value===""?null:+s.value;
+    if(t==="pareo"){
+      if(val==null) delete st.ans.pareo[k]; else st.ans.pareo[k]=val;
+      if(st.verif && val!=null){ verify("pa-"+k, val===st.pareo.terms[k]); replace("q-pa-"+k, paRowHTML(k)); }
+      else s.classList.toggle("filled", val!=null);
+      var qp = $("q-pareo"); if(qp) qp.classList.remove("unanswered-flag");
+    }
+    if(t==="ord"){
+      var i = +s.getAttribute("data-i");
+      st.ans.ord[k] = st.ans.ord[k] || {};
+      if(val==null) delete st.ans.ord[k][i]; else st.ans.ord[k][i]=val;
+      s.classList.toggle("filled", val!=null);
+      var q = s.closest(".q"); if(q) q.classList.remove("unanswered-flag");
+    }
+    persist(); updateProgress(); updateLive();
+  });
+  var typing;
+  $("examBody").addEventListener("input", function(e){
+    var t = e.target; if(t.tagName!=="TEXTAREA") return;
+    var k = +t.getAttribute("data-k");
+    st.ans.des[k] = t.value;
+    $("wc-"+k).textContent = words(t.value)+" palabras";
+    t.closest(".q").classList.remove("unanswered-flag");
+    clearTimeout(typing); typing = setTimeout(function(){ persist(); updateProgress(); }, 400);
+  });
+
+  /* ---------- ⚡ instantáneas durante el examen ---------- */
+  function syncVerifTop(){
+    var b = $("btnVerifTop"); if(!b || !st) return;
+    b.classList.toggle("on", !!st.verif);
+    b.setAttribute("aria-pressed", st.verif ? "true" : "false");
+    b.title = st.verif ? "Respuestas instantáneas: activadas" : "Respuestas instantáneas: desactivadas";
+  }
+  $("btnVerifTop").addEventListener("click", function(){
+    st.verif = !st.verif;
+    st.everVerif = st.everVerif || st.verif;
+    save(VERIF, st.verif);
+    persist(); renderExam();
+  });
+
+  /* ---------- marcador en vivo ---------- */
+  function liveScore(){
+    var got = 0, max = 0;
+    st.vf.forEach(function(i,k){ if(st.chk["vf-"+k]){ max += 2; if(st.ans.vf[k]===VF[i].a) got += 2; } });
+    st.mc.forEach(function(_,k){ if(st.chk["mc-"+k]){ max += 2; if(st.ans.mc[k]===0) got += 2; } });
+    if(st.pareo) st.pareo.terms.forEach(function(ti,k){ if(st.chk["pa-"+k]){ max += 2.5; if(st.ans.pareo[k]===ti) got += 2.5; } });
+    st.ord.forEach(function(o,k){ if(st.chk["ord-"+k]){ max += 5; got += 5*ordGood(k)/ORD[o.i].items.length; } });
+    st.des.forEach(function(_,k){ if(st.chk["des-"+k]){ max += 10; got += desPts(k); } });
+    var streak = 0;
+    for(var i=st.log.length-1;i>=0 && st.log[i];i--) streak++;
+    return {got:r1(got), max:r1(max), streak:streak};
+  }
+  function updateLive(){
+    var el = $("live");
+    if(!st || !st.verif){ el.classList.add("hidden"); return; }
+    var L = liveScore();
+    el.classList.remove("hidden");
+    el.innerHTML = '<b>'+L.got+'</b>/'+L.max+' pts'+(L.streak>1?' · 🔥 '+L.streak:'');
+  }
+
+  /* ---------- progreso / pendientes ---------- */
+  function pending(){
+    var list = [], A = st.ans, o = offs();
+    st.vf.forEach(function(_,k){ if(A.vf[k]==null) list.push({n:k+1,id:"q-vf-"+k}); });
+    st.mc.forEach(function(_,k){ if(A.mc[k]==null) list.push({n:o.mc+k+1,id:"q-mc-"+k}); });
+    if(st.pareo) st.pareo.terms.forEach(function(_,k){ if(A.pareo[k]==null) list.push({n:o.pa+k+1,id:"q-pa-"+k}); });
+    st.ord.forEach(function(q,k){ var v=A.ord[k]||{}; if(Object.keys(v).length<ORD[q.i].items.length) list.push({n:o.ord+k+1,id:"q-ord-"+k}); });
+    st.des.forEach(function(_,k){ if(!(A.des[k]||"").trim()) list.push({n:o.des+k+1,id:"q-des-"+k}); });
+    return {list:list, total:o.des+st.des.length};
+  }
+  function updateProgress(){
+    var p = pending(), done = p.total - p.list.length;
+    $("tbLabel").textContent = done+" de "+p.total+" respondidas";
+    $("tbProg").style.width = (p.total?done/p.total*100:0)+"%";
+  }
+
+  /* ---------- temporizador ---------- */
+  function startTimer(){
+    clearInterval(tick);
+    var el = $("timer");
+    function upd(){
+      if(!st || st.phase!=="exam"){ clearInterval(tick); return; }
+      if(!st.endAt){ el.textContent = fmt((Date.now()-st.startAt)/1000); el.className="timer"; return; }
+      var left = (st.endAt - Date.now())/1000;
+      el.textContent = fmt(left);
+      el.className = "timer" + (left<=60?" crit":left<=600?" warn":"");
+      if(left<=0){ clearInterval(tick); submit(true); }
+    }
+    upd(); tick = setInterval(upd, 1000);
+  }
+
+  /* ---------- entrega ---------- */
+  function askSubmit(){
+    var p = pending();
+    $("mTitle").textContent = "¿Entregar examen?";
+    if(p.list.length){
+      $("mText").textContent = "Tienes "+p.list.length+" pregunta(s) sin responder. Toca un número para ir a ella.";
+      $("mChips").innerHTML = p.list.map(function(x){ return '<button class="chip" data-id="'+x.id+'">#'+x.n+'</button>'; }).join("");
+    } else {
+      $("mText").textContent = "Respondiste todas las preguntas. Una vez entregado no podrás modificar tus respuestas.";
+      $("mChips").innerHTML = "";
+    }
+    $("modal").classList.remove("hidden");
+  }
+  $("mChips").addEventListener("click", function(e){
+    var c = e.target.closest(".chip"); if(!c) return;
+    $("modal").classList.add("hidden");
+    var el = $(c.getAttribute("data-id"));
+    if(el){ el.classList.add("unanswered-flag"); el.scrollIntoView({behavior:"smooth",block:"center"}); }
+  });
+  $("mCancel").addEventListener("click", function(){ $("modal").classList.add("hidden"); });
+  $("mOk").addEventListener("click", function(){ $("modal").classList.add("hidden"); submit(false); });
+  $("btnSubmitTop").addEventListener("click", askSubmit);
+
+  function submit(auto){
+    clearInterval(tick);
+    st.submittedAt = Date.now();
+    st.autoSubmitted = !!auto;
+    if(st.des.length){
+      st.phase = "selfgrade"; persist();
+      renderSelfGrade(); show("selfgrade");
+    } else {
+      st.phase = "results"; persist();
+      renderResults(true); show("results");
+    }
+  }
+
+  /* ============================================================
+     AUTOEVALUACIÓN (PARTE V)
+     ============================================================ */
+  function renderSelfGrade(){
+    var h = "";
+    if(st.autoSubmitted) h += '<div class="resume"><p>⏰ Se acabó el tiempo: el examen se entregó automáticamente.</p></div>';
+    st.des.forEach(function(di,k){
+      var D = DES[di], mine = (st.ans.des[k]||"").trim();
+      h += '<div class="sg"><h3>Pregunta de desarrollo '+(k+1)+'</h3><div style="font-size:.88rem;color:var(--text-dim)">'+D.q+'</div>'+
+           '<div class="lbl">TU RESPUESTA</div><div class="mine">'+(mine?esc(mine):'<i>Sin respuesta.</i>')+'</div>'+
+           '<div class="lbl">RESPUESTA MODELO</div><div class="model">'+D.model+'</div>'+
+           '<div class="lbl">RÚBRICA · MARCA LO QUE SÍ INCLUISTE</div>'+rubricHTML(k, !mine)+
+           '<div class="sg-total" id="sgt-'+k+'"></div></div>';
+    });
+    $("sgBody").innerHTML = h;
+    st.des.forEach(function(_,k){ updSg(k); });
+  }
+  $("sgBody").addEventListener("change", function(e){
+    var c = e.target; if(c.type!=="checkbox") return;
+    var k = +c.getAttribute("data-k"), r = +c.getAttribute("data-r");
+    st.self[k] = st.self[k] || [];
+    st.self[k][r] = c.checked;
+    updSg(k); persist();
+  });
+  function desPts(k){
+    var D = DES[st.des[k]], sel = st.self[k] || [], t = 0;
+    if(!(st.ans.des[k]||"").trim()) return 0;
+    D.rubric.forEach(function(r,ri){ if(sel[ri]) t += r[1]; });
+    return r1(t);
+  }
+  function updSg(k){ $("sgt-"+k).textContent = desPts(k)+" / 10 pts"; }
+  $("btnFinish").addEventListener("click", function(){
+    st.phase = "results"; persist();
+    renderResults(true); show("results");
+  });
+
+  /* ============================================================
+     CALIFICACIÓN Y RESULTADOS
+     ============================================================ */
+  function grade(){
+    var A = st.ans, rv = [], o = offs();
+    var parts = {I:0, II:0, III:0, IV:0, V:0};
+    st.vf.forEach(function(i,k){
+      var Q = VF[i], v = A.vf[k], ok = v===Q.a, pts = ok?2:0; parts.I += pts;
+      rv.push({n:k+1, cls:ok?"ok":"bad", pts:pts, max:2, q:Q.s, cat:Q.cat,
+        lines:["Tu respuesta: <b>"+(v==null?"—":v?"Verdadero":"Falso")+"</b>", ok?"":"Correcta: <b class='c-ok'>"+(Q.a?"Verdadero":"Falso")+"</b>"], exp:Q.e});
+    });
+    st.mc.forEach(function(m,k){
+      var Q = MC[m.i], v = A.mc[k], ok = v===0, pts = ok?2:0; parts.II += pts;
+      rv.push({n:o.mc+k+1, cls:ok?"ok":"bad", pts:pts, max:2, q:Q.q, cat:Q.cat,
+        lines:["Tu respuesta: <b>"+(v==null?"—":Q.o[v])+"</b>", ok?"":"Correcta: <b class='c-ok'>"+Q.o[0]+"</b>"], exp:Q.e});
+    });
+    if(st.pareo){
+      var P = PAREO[st.pareo.set], all = pareoAll();
+      st.pareo.terms.forEach(function(ti,k){
+        var v = A.pareo[k], ok = v===ti, pts = ok?2.5:0; parts.III += pts;
+        rv.push({n:o.pa+k+1, cls:ok?"ok":"bad", pts:pts, max:2.5, q:"Pareo: <b>"+P.pairs[ti][0]+"</b>", cat:P.cat,
+          lines:["Tu respuesta: <b>"+(v==null?"—":all[v])+"</b>", ok?"":"Correcta: <b class='c-ok'>"+P.pairs[ti][1]+"</b>"], exp:""});
+      });
+    }
+    st.ord.forEach(function(q,k){
+      var Q = ORD[q.i], N = Q.items.length, v = A.ord[k] || {}, good = ordGood(k);
+      var pts = r1(5*good/N); parts.IV += pts;
+      var mine = Q.items.map(function(it,ii){ return {it:it, p:v[ii]}; }).filter(function(x){ return x.p!=null; }).sort(function(a,b){ return a.p-b.p; }).map(function(x){ return x.p+". "+x.it; });
+      rv.push({n:o.ord+k+1, cls:good===N?"ok":good===0?"bad":"part", pts:pts, max:5, q:Q.q, cat:Q.cat,
+        lines:["Posiciones correctas: <b>"+good+" de "+N+"</b>", "Tu orden: "+(mine.length?mine.join(" · "):"—")],
+        exp:"Orden correcto: "+Q.items.map(function(it,ii){ return "<b>"+(ii+1)+".</b> "+it; }).join(" · ")});
+    });
+    st.des.forEach(function(di,k){
+      var pts = desPts(k); parts.V += pts;
+      rv.push({n:o.des+k+1, cls:pts>=10?"ok":pts===0?"bad":"part", pts:pts, max:10, q:DES[di].q, cat:DES[di].cat,
+        lines:["Autoevaluación con rúbrica"], exp:DES[di].model});
+    });
+    Object.keys(parts).forEach(function(p){ parts[p] = r1(parts[p]); });
+    var raw = r1(parts.I+parts.II+parts.III+parts.IV+parts.V);
+    var total = st.mode==="mini" ? Math.round(raw/20*100) : raw;
+    return {total:total, raw:raw, parts:parts, rv:rv};
+  }
+
+  function letter(s){ return s>=91?"A":s>=81?"B":s>=71?"C":s>=61?"D":"F"; }
+  var MSG = {A:"¡Excelente! Dominas el material.", B:"Muy bien. Repasa los detalles que fallaste.", C:"Bien, pero hay temas por reforzar.", D:"Aprobado por poco: repasa la guía.", F:"Necesitas repasar el material antes del parcial."};
+
+  function renderResults(addHist){
+    var g = grade(), L = letter(g.total), mini = st.mode==="mini";
+    $("rsWho").textContent = (st.name ? st.name.toUpperCase()+" · " : "") + (mini?"MINI SIMULACRO":"RESULTADO") + (st.everVerif?" · ✅ CON VERIFICACIÓN":"");
+    $("rsScore").innerHTML = g.total+"<small>/100</small>";
+    $("rsGrade").className = "grade g-"+L;
+    $("rsGrade").textContent = "Nota "+L;
+    var used = ((st.submittedAt||Date.now()) - st.startAt)/1000;
+    $("rsMeta").textContent = MSG[L]+(mini?" · "+g.raw+" de 20 pts":"")+" · Tiempo utilizado: "+fmt(used)+(st.minutes?" de "+st.minutes+":00":"")+(st.autoSubmitted?" · entregado por tiempo":"");
+
+    var defs = mini ? [["I. Verdadero o falso","I",10],["II. Selección múltiple","II",10]]
+                    : [["I. Verdadero o falso","I",20],["II. Selección múltiple","II",30],["III. Pareo","III",20],["IV. Ordenamiento","IV",10],["V. Desarrollo","V",20]];
+    $("rsBars").innerHTML = defs.map(function(d){
+      var v = g.parts[d[1]], pct = v/d[2]*100;
+      var col = pct>=81?"var(--accent)":pct>=61?"var(--amber)":"var(--red)";
+      return '<div class="bar-row"><div class="bar-top"><span>'+d[0]+'</span><b>'+v+' / '+d[2]+'</b></div><div class="bar"><i style="width:'+pct+'%;background:'+col+'"></i></div></div>';
+    }).join("");
+
+    renderReview(g.rv, "all");
+    $("rsFilters").onclick = function(e){
+      var b = e.target.closest(".fbtn"); if(!b) return;
+      Array.prototype.forEach.call(this.children, function(x){ x.classList.toggle("on", x===b); });
+      renderReview(g.rv, b.getAttribute("data-f"));
+    };
+
+    if(addHist && !st.saved){
+      var key = mini ? MINIH : HIST, h = load(key) || [];
+      h.unshift({d:Date.now(), s:g.total, g:L, v:!!st.everVerif});
+      save(key, h.slice(0,8));
+      st.saved = true; persist();
+    }
+  }
+
+  function renderReview(rv, f){
+    var list = rv.filter(function(r){ return f==="all" || r.cls===f; });
+    $("rsReview").innerHTML = list.length ? list.map(function(r){
+      var c = r.cls==="ok"?"c-ok":r.cls==="bad"?"c-bad":"c-part";
+      var icon = r.cls==="ok"?"✅":r.cls==="bad"?"❌":"⚠️";
+      return '<div class="rv '+r.cls+'"><div class="rv-top"><div class="rv-q"><b>'+r.n+'.</b> '+r.q+'</div><div class="rv-pts '+c+'">'+icon+' '+r.pts+'/'+r.max+'</div></div>'+
+        r.lines.filter(Boolean).map(function(l){ return '<div class="rv-line">'+l+'</div>'; }).join("")+
+        (r.exp?'<div class="rv-exp">💡 '+r.exp+'</div>':'')+(r.cls!=="ok"?links(r.cat):"")+'</div>';
+    }).join("") : '<p style="font-size:.86rem;color:var(--text-faint);padding:10px 0;">No hay preguntas en este filtro.</p>';
+  }
+
+  /* ============================================================
+     PORTADA: tipo, reanudar e historial
+     ============================================================ */
+  function setMode(m){
+    mode = m;
+    Array.prototype.forEach.call(document.querySelectorAll("#fType button"), function(b){
+      var on = b.getAttribute("data-m")===m;
+      b.classList.toggle("on", on); b.setAttribute("aria-pressed", on?"true":"false");
+    });
+    $("timeField").classList.toggle("hidden", m==="mini");
+    $("valFull").classList.toggle("hidden", m==="mini");
+    $("valMini").classList.toggle("hidden", m!=="mini");
+  }
+  $("fType").addEventListener("click", function(e){ var b = e.target.closest("button"); if(b) setMode(b.getAttribute("data-m")); });
+  $("fVerif").addEventListener("change", function(){ save(VERIF, this.checked); });
+
+  function histHTML(list){
+    return list.map(function(x){
+      var d = new Date(x.d);
+      return '<div class="hist-item"><span>'+d.toLocaleDateString("es-PA")+' · '+d.toLocaleTimeString("es-PA",{hour:"2-digit",minute:"2-digit"})+(x.v?' <span class="vtag">✅ con verificación</span>':'')+'</span><span><b>'+x.s+'</b> · <span class="grade g-'+x.g+'" style="margin:0;padding:2px 9px;font-size:.75rem;">'+x.g+'</span></span></div>';
+    }).join("");
+  }
+  function renderStart(){
+    var saved = load(STORE);
+    if(saved && saved.phase && saved.phase!=="results"){
+      var info;
+      if(saved.phase==="exam") info = (saved.mode==="mini"?"Mini simulacro. ":"Simulacro completo. ")+(saved.endAt ? (saved.endAt>Date.now() ? "Quedan "+fmt((saved.endAt-Date.now())/1000)+"." : "El tiempo ya terminó; se entregará al continuar.") : "Sin límite de tiempo.");
+      else info = "Falta autoevaluar la Parte V.";
+      $("resumeInfo").textContent = info;
+      $("resumeBox").classList.remove("hidden");
+    } else {
+      $("resumeBox").classList.add("hidden");
+    }
+    var h = load(HIST) || [], m = load(MINIH) || [];
+    $("histBox").style.display = (h.length || m.length) ? "block" : "none";
+    $("histList").innerHTML = (h.length?'<div class="lbl">📝 SIMULACRO COMPLETO</div>'+histHTML(h):"")+(m.length?'<div class="lbl">⚡ MINI SIMULACRO</div>'+histHTML(m):"");
+    $("fVerif").checked = load(VERIF)===true;
+  }
+
+  function enter(){
+    renderExam(); show("exam");
+    if(st.endAt && st.endAt<=Date.now()) submit(true); else startTimer();
+  }
+  $("btnStart").addEventListener("click", function(){ newAttempt(); enter(); });
+  $("btnResume").addEventListener("click", function(){
+    st = load(STORE); if(!st) return renderStart();
+    st.chk = st.chk || {}; st.log = st.log || []; st.mode = st.mode || "full";
+    if(st.phase==="exam") enter();
+    else if(st.phase==="selfgrade"){ renderSelfGrade(); show("selfgrade"); }
+  });
+  $("btnDiscard").addEventListener("click", function(){ del(STORE); renderStart(); });
+  $("btnRetry").addEventListener("click", function(){ del(STORE); st = null; renderStart(); show("start"); });
+
+  window.addEventListener("beforeunload", function(e){
+    if(st && st.phase==="exam"){ persist(); e.preventDefault(); e.returnValue = ""; }
+  });
+
+  setMode("full");
+  renderStart();
+})();
+</script>
+</body>
+</html>

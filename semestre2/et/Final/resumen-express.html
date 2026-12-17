@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+<title>Resumen Express · ET Semestral</title>
+<style>
+:root{
+  --bg:#0a1410; --surface:#101f19; --surface-2:#152720; --line:#1f3a2e; --line-soft:#16281f;
+  --text:#e9f3ec; --dim:#a9c2b6; --faint:#6f8c7e;
+  --accent:#4ade80; --accent-dim:#1f5233; --cyan:#5ecbe8; --cyan-dim:#173842;
+  --amber:#f5b942; --amber-dim:#4a3510; --red:#f38080; --red-dim:#4a1f1f;
+  --mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",Menlo,monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html{scroll-behavior:smooth;}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.45;padding-bottom:40px;}
+h1,h2,h3,p{margin:0;}
+
+/* HEADER */
+header{position:sticky;top:0;z-index:20;background:rgba(10,20,16,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);}
+.hd{max-width:760px;margin:0 auto;padding:10px 16px 8px;display:flex;align-items:center;gap:10px;}
+.hd h1{font-size:1.05rem;flex:1;}
+.hd h1 em{font-style:normal;color:var(--accent);}
+.tgl{border:1px solid var(--line);background:var(--surface);color:var(--dim);border-radius:30px;padding:8px 12px;font-size:.74rem;font-weight:700;font-family:inherit;cursor:pointer;white-space:nowrap;}
+nav.chips{max-width:760px;margin:0 auto;display:flex;gap:6px;overflow-x:auto;padding:0 16px 10px;scrollbar-width:none;}
+nav.chips::-webkit-scrollbar{display:none;}
+nav.chips a{flex-shrink:0;text-decoration:none;font-size:.72rem;font-weight:700;color:var(--dim);background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:6px 11px;}
+
+main{max-width:760px;margin:0 auto;padding:4px 16px 0;}
+.hint{font-size:.74rem;color:var(--faint);margin:12px 0 0;text-align:center;}
+.part-label{margin:26px 0 8px;font-family:var(--mono);font-size:.68rem;font-weight:800;letter-spacing:.08em;color:#06140c;background:var(--accent);border-radius:8px;padding:6px 10px;display:inline-block;}
+
+/* SECCIONES PLEGABLES */
+details{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin-top:9px;scroll-margin-top:100px;overflow:hidden;}
+summary{list-style:none;cursor:pointer;padding:12px 14px;display:flex;align-items:center;gap:10px;}
+summary::-webkit-details-marker{display:none;}
+summary .n{font-family:var(--mono);font-size:.7rem;font-weight:800;color:var(--accent);background:var(--accent-dim);border-radius:7px;min-width:28px;height:24px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+summary h2{font-size:.92rem;flex:1;line-height:1.3;}
+summary .chev{color:var(--faint);font-size:.8rem;transition:transform .2s;}
+details[open] summary .chev{transform:rotate(180deg);}
+.body{padding:0 14px 13px;border-top:1px dashed var(--line-soft);}
+
+ul{margin:10px 0 0;padding:0;list-style:none;}
+li{position:relative;padding:3px 0 3px 15px;font-size:.85rem;color:var(--dim);}
+li::before{content:"▸";position:absolute;left:0;top:3px;color:var(--accent);font-size:.8rem;}
+li b{color:var(--text);}
+.tag{font-family:var(--mono);font-size:.68rem;font-weight:800;color:var(--accent);background:var(--accent-dim);border-radius:6px;padding:1px 6px;margin-left:2px;white-space:nowrap;}
+.tag.c{color:var(--cyan);background:var(--cyan-dim);}
+.tag.a{color:var(--amber);background:var(--amber-dim);}
+h3{font-size:.72rem;font-family:var(--mono);letter-spacing:.05em;color:var(--cyan);margin:13px 0 0;}
+.key{margin-top:10px;font-size:.8rem;color:var(--text);background:var(--amber-dim);border:1px solid #5c4515;border-radius:10px;padding:8px 10px;}
+.key b{color:var(--amber);}
+
+table{width:100%;border-collapse:collapse;margin-top:10px;font-size:.78rem;}
+th{text-align:left;font-family:var(--mono);font-size:.66rem;color:var(--accent);padding:6px 6px;border-bottom:1px solid var(--line);font-weight:800;}
+td{padding:6px 6px;border-bottom:1px solid var(--line-soft);color:var(--dim);vertical-align:top;}
+td:first-child{color:var(--text);font-weight:600;}
+tr:last-child td{border-bottom:none;}
+
+.glo{display:grid;grid-template-columns:1fr;gap:0;margin-top:8px;}
+.glo div{display:flex;gap:8px;padding:5px 0;border-bottom:1px solid var(--line-soft);font-size:.8rem;color:var(--dim);}
+.glo div:last-child{border-bottom:none;}
+.glo b{color:var(--cyan);min-width:118px;flex-shrink:0;font-weight:700;}
+@media (min-width:620px){ .glo{grid-template-columns:1fr 1fr;column-gap:16px;} }
+
+.top{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));width:42px;height:42px;border-radius:50%;border:none;background:var(--accent);color:#06140c;font-size:1rem;font-weight:900;display:none;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.5);}
+footer{text-align:center;font-size:.68rem;color:var(--faint);margin-top:26px;padding:0 16px;}
+
+/* ============================================================
+   KIT DE ESTUDIO: modos 🏢/🚌, continuar, pausas, 🔊 escuchar
+   ============================================================ */
+.kit-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px;}
+.kit-seg{display:inline-flex;border:1px solid var(--line);border-radius:30px;overflow:hidden;background:var(--surface);}
+.kit-seg button{background:none;border:none;color:var(--text-dim,var(--dim));font:700 .74rem var(--sans);padding:8px 12px;cursor:pointer;min-height:36px;}
+.kit-seg button[aria-pressed="true"]{background:var(--accent);color:#06140c;}
+.kit-btn{background:var(--surface);border:1px solid var(--line);color:var(--text);border-radius:30px;font:700 .74rem var(--sans);padding:8px 12px;cursor:pointer;min-height:36px;white-space:nowrap;}
+.kit-btn.on{border-color:var(--amber);color:var(--amber);}
+.kit-note{display:flex;align-items:center;gap:8px;font-size:.74rem;color:var(--text-dim,var(--dim));margin-top:6px;}
+.kit-note[hidden]{display:none;}
+.kit-note button{background:none;border:none;color:var(--text-faint,var(--faint));cursor:pointer;font-size:.9rem;padding:4px 6px;min-width:32px;min-height:32px;}
+html:not([data-mode="transit"]) .kit-transit-only{display:none !important;}
+html:not([data-mode="office"]) .kit-office-only{display:none !important;}
+.pausa{display:none;margin:16px 0;padding:9px 12px;border:1px dashed var(--amber);border-radius:10px;font-size:.78rem;font-weight:700;color:var(--amber);background:var(--amber-dim);scroll-margin-top:140px;}
+html[data-mode="transit"] .pausa{display:block;}
+.kit-fold>.kit-foldbtn{display:none;}
+html[data-mode="transit"] .kit-fold>.kit-foldbtn{display:inline-flex;margin:10px 0 0;}
+html[data-mode="transit"] .kit-fold:not(.open)>.tblwrap{display:none;}
+.kit-tts{background:var(--cyan-dim);border:1px solid #1f4d5c;color:var(--cyan);border-radius:20px;font:700 .7rem var(--sans);padding:6px 10px;cursor:pointer;white-space:nowrap;flex-shrink:0;min-height:32px;margin-left:auto;}
+.tts-on{outline:2px solid var(--cyan);outline-offset:3px;border-radius:6px;background:rgba(94,203,232,.08);}
+#kitPlayer{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:170;display:none;gap:6px;align-items:center;background:rgba(16,31,25,.97);border:1px solid #1f4d5c;border-radius:30px;padding:6px 8px;box-shadow:0 8px 24px -6px rgba(0,0,0,.6);max-width:calc(100% - 32px);}
+#kitPlayer.show{display:flex;}
+#kitPlayer button,#kitPlayer select{background:var(--surface-2);border:1px solid var(--line);color:var(--text);border-radius:20px;font:700 .78rem var(--sans);padding:7px 11px;cursor:pointer;min-height:36px;}
+@media (max-width:430px){#kitPlayer .now{display:none;}}
+#kitPlayer .now{flex:1;min-width:0;font-size:.7rem;color:var(--cyan);max-width:140px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+#kitToast{position:fixed;left:50%;top:calc(16px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:300;background:var(--amber-dim);border:1px solid var(--amber);color:var(--text);border-radius:14px;padding:12px 16px;font-size:.86rem;display:none;max-width:calc(100% - 32px);}
+#kitToast.show{display:block;}
+/* bloques de aprendizaje activo */
+.active{border:1px solid var(--line);border-radius:12px;padding:12px 13px;margin:14px 0;background:var(--surface);}
+.active.pre{border-color:#1f4d5c;background:var(--cyan-dim);}
+.active.why{border-color:#5c4515;}
+.active.rec{border-color:#453262;}
+.alabel{font-family:var(--mono);font-size:.68rem;font-weight:800;letter-spacing:.04em;margin-bottom:6px;color:var(--cyan);}
+.active.why .alabel{color:var(--amber);}
+.active.rec .alabel{color:var(--violet,#c9a6f0);}
+.alabel small{font-family:var(--sans);font-weight:400;letter-spacing:0;color:var(--text-dim,var(--dim));}
+.aqt{font-size:.88rem;color:var(--text);margin:4px 0 8px;}
+details.aq{border-top:1px dashed var(--line-soft);padding:7px 0;}
+details.aq:first-of-type{border-top:none;}
+details.aq>summary{cursor:pointer;font-size:.86rem;color:var(--text);list-style:none;display:flex;gap:8px;align-items:flex-start;min-height:28px;}
+details.aq>summary::-webkit-details-marker{display:none;}
+details.aq>summary::before{content:"▸";color:var(--text-faint,var(--faint));transition:transform .15s;}
+details.aq[open]>summary::before{transform:rotate(90deg);}
+details.aq>summary .see{margin-left:auto;font-size:.68rem;color:var(--text-faint,var(--faint));font-family:var(--mono);white-space:nowrap;}
+.aa{font-size:.84rem;color:var(--text-dim,var(--dim));margin:6px 0 2px 16px;padding:8px 10px;background:var(--bg);border-radius:8px;}
+.aa b{color:var(--text);}
+textarea.note{width:100%;min-height:90px;margin:6px 0 4px;resize:vertical;background:var(--bg);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:10px 11px;font:16px/1.45 var(--sans);}
+html:not([data-mode="office"]) textarea.note{display:none;}
+.kit-plan{list-style:none;padding:0;margin:10px 0 0;}
+.kit-plan li{display:flex;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line-soft);font-size:.86rem;color:var(--text-dim,var(--dim));}
+.kit-plan li::before{display:none;}
+.kit-plan li b{color:var(--accent);font-family:var(--mono);min-width:92px;flex-shrink:0;}
+.kit-frase{border:1px dashed var(--accent);border-radius:10px;padding:10px 12px;font-size:.9rem;color:var(--text);background:var(--accent-dim);outline:none;}
+.kit-frase:focus{border-style:solid;}
+.kit-date{background:var(--bg);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:9px 10px;font-size:16px;color-scheme:dark;}
+button:focus-visible,a:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,[contenteditable]:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+@media (hover:hover){
+  .kit-btn:hover,.kit-seg button:hover,.kit-tts:hover{filter:brightness(1.15);}
+}
+@media (max-width:560px){
+  .kit-bar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;}
+  .kit-bar::-webkit-scrollbar{display:none;}
+  .kit-bar>*{flex-shrink:0;}
+  .kit-tts{padding:6px 9px;}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important;scroll-behavior:auto !important;}
+}
+
+/* ---------- RESPONSIVE ---------- */
+:root{--text-dim:var(--dim);--text-faint:var(--faint);}
+body{font-size:clamp(15px, 1rem + 0.2vw, 18px);overflow-wrap:anywhere;}
+.hd2{max-width:760px;margin:0 auto;padding:0 16px 10px;}
+.hd2 .kit-bar{margin-top:0;}
+summary .kit-tts{margin-left:0;}
+li,.key{max-width:70ch;}
+table{display:block;overflow-x:auto;}
+@media (max-width:560px){ .tgl{min-height:44px;} summary{min-height:48px;} }
+@media (min-width:561px) and (max-width:1023px){
+  .hd,nav.chips,.hd2,main{max-width:720px;}
+}
+@media (min-width:1024px){
+  .hd,nav.chips,.hd2,main{max-width:1160px;}
+  main{columns:2;column-gap:16px;}
+  main>.hint,main>.part-label{column-span:all;}
+  main>details{break-inside:avoid;display:block;}
+  #kitPlayer{bottom:calc(16px + env(safe-area-inset-bottom,0px));}
+}
+@media (hover:hover){ nav.chips a:hover,.tgl:hover{border-color:var(--accent);color:var(--text);} }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hd">
+    <h1>Resumen <em>express</em></h1>
+    <button class="tgl" id="tgl">Plegar todo</button>
+  </div>
+  <nav class="chips">
+    <a href="#s1">Prima</a><a href="#s2">Fondo de Cesantía</a><a href="#s3">Indemnización</a><a href="#s4">Globalización</a><a href="#s5">Teletrabajo</a><a href="#s6">Casos</a><a href="#s7">Integrador</a>
+  </nav>
+  <div class="hd2"></div>
+</header>
+
+<main>
+<p class="hint">Todo el <b>Cuestionario Examen Semestral - Ética Profesional y Derecho</b>, en su orden (partes I a VI, 30 preguntas), lo más corto posible. Toca un título para plegarlo. En 🚌 Transporte las secciones empiezan plegadas y ▶ Continuar te lleva a donde quedaste.</p>
+
+<div class="part-label">I · PRIMA DE ANTIGÜEDAD · P1–P5</div>
+<details open id="s1"><summary><span class="n">1</span><h2>Prima de antigüedad</h2><span class="chev">▾</span></summary><div class="body">
+  <ul>
+    <li><b>P1 Qué es:</b> prestación económica que reconoce la <b>permanencia</b>. Fundamento: <b>principio protector</b> + compensar los <b>años de servicio</b>, sin importar la causa de terminación (salvo excepciones de ley).</li>
+    <li><b>P2 Diferencias:</b> prima = tiempo acumulado, exigible <b>al finalizar</b> · vacaciones = descanso <b>anual</b> remunerado · XIII mes = <b>periódica salarial</b>. Finalidades distintas.</li>
+    <li><b>P3 No es sanción:</b> no nace de un incumplimiento; es un <b>derecho adquirido</b> y una <b>obligación legal</b>.</li>
+    <li><b>P4 Cálculo:</b> <b>1 semana × año completo</b> + proporcional de los meses, con el <b>salario semanal vigente al terminar</b>.</li>
+    <li><b>P5 Irrenunciable:</b> la cláusula de renuncia anticipada es <b>nula</b> (orden público laboral).</li>
+  </ul>
+  <div class="key" data-tts="Ejemplo: 12 años y 8 meses con 850 balboas semanales da unos 10 mil 766 balboas con 67.">🧮 12 años y 8 meses × B/.850: 12 × 850 + 8/12 × 850 ≈ <b>B/.10,766.67</b>.</div>
+</div></details>
+
+<div class="part-label">II · FONDO DE CESANTÍA · P6–P10</div>
+<details open id="s2"><summary><span class="n">2</span><h2>Fondo de Cesantía</h2><span class="chev">▾</span></summary><div class="body">
+  <ul>
+    <li><b>P6 Finalidad:</b> garantizar recursos para la <b>prima</b> y otras obligaciones; protege ante la <b>insolvencia del empleador</b>.</li>
+    <li><b>P7 Seguridad jurídica:</b> recursos <b>previamente reservados</b> para obligaciones futuras → menos riesgo de incumplimiento.</li>
+    <li><b>P8 Si no se constituye:</b> <b>sanciones</b> administrativas · <b>reclamaciones</b> laborales · responder <b>directamente</b> <span class="tag">SRD</span>.</li>
+    <li><b>P9 Constitución:</b> protección patrimonial que hace efectivo el <b>trabajo digno</b> y el cobro oportuno.</li>
+    <li><b>P10 No es ahorro:</b> obligación legal del empleador; <b>aportes patronales</b>, no del salario.</li>
+  </ul>
+</div></details>
+
+<div class="part-label">III · INDEMNIZACIÓN · P11–P15</div>
+<details open id="s3"><summary><span class="n">3</span><h2>Indemnización</h2><span class="chev">▾</span></summary><div class="body">
+  <ul>
+    <li><b>P11 Qué es:</b> compensación por <b>despido sin causa justificada</b> u otros supuestos; naturaleza <b>resarcitoria</b> (repara el perjuicio).</li>
+    <li><b>P12 Despidos:</b> justificado = causa legal atribuible al trabajador → por regla general <b>no</b> indemniza · injustificado = sin causa legal → <b>sí</b>.</li>
+    <li><b>P13 Concurrencia:</b> <b>sí</b> se suman indemnización, vacaciones, XIII mes y prima: naturalezas distintas; depende de la terminación.</li>
+    <li><b>P14 Función social:</b> <b>estabilidad</b> · <b>desincentivar</b> despidos arbitrarios · <b>compensar</b> ingresos <span class="tag">EDC</span>.</li>
+    <li><b>P15 No es enriquecimiento injustificado:</b> compensación <b>prevista por la ley</b> frente al perjuicio.</li>
+  </ul>
+</div></details>
+
+<div class="part-label">IV · GLOBALIZACIÓN Y DERECHO LABORAL · P16–P20</div>
+<details open id="s4"><summary><span class="n">4</span><h2>Globalización y Derecho Laboral</h2><span class="chev">▾</span></summary><div class="body">
+  <ul>
+    <li><b>P16 Cambios:</b> teletrabajo · tercerización · plataformas digitales · contratación internacional <span class="tag">TTPC</span> → actualizar la normativa.</li>
+    <li><b>P17 Pros:</b> empleo internacional · transferencia tecnológica. <b>Contras:</b> precarización · competencia entre países.</li>
+    <li><b>P18 Estado:</b> legislación · inspección · trabajo decente · nuevas modalidades <span class="tag">LIDN</span>.</li>
+    <li><b>P19 OIT:</b> crecimiento con derechos fundamentales · empleo productivo · protección social · diálogo social <span class="tag">DEPD</span>.</li>
+    <li><b>P20 Competitividad:</b> <b>no</b> justifica reducir derechos; innovación, productividad, eficiencia; respetar Constitución, ley y convenios.</li>
+  </ul>
+</div></details>
+
+<div class="part-label">V · TELETRABAJO Y SU REGULACIÓN EN PANAMÁ · P21–P25</div>
+<details open id="s5"><summary><span class="n">5</span><h2>Teletrabajo</h2><span class="chev">▾</span></summary><div class="body">
+  <ul>
+    <li><b>P21 Qué es:</b> servicios con <b>TI</b>, <b>fuera del centro tradicional</b>, con los <b>mismos derechos y obligaciones</b>.</li>
+    <li><b>P22 Igualdad de trato:</b> salario · seguridad social · capacitación · estabilidad <span class="tag">SSCE</span>.</li>
+    <li><b>P23 Empleador:</b> herramientas · datos · seguridad y salud · jornada y desconexión <span class="tag">HDSJ</span>.</li>
+    <li><b>P24 Desconexión:</b> no atender fuera de la jornada; protege descanso, salud física y mental, conciliación.</li>
+    <li><b>P25 Sin regulación:</b> jornada · control · accidentes · datos · confidencialidad · equipos <span class="tag">JCADCE</span>.</li>
+  </ul>
+</div></details>
+
+<div class="part-label">VI · ANÁLISIS DE CASOS · P26–P30</div>
+<details open id="s6"><summary><span class="n">6</span><h2>Análisis de casos</h2><span class="chev">▾</span></summary><div class="body">
+  <ul>
+    <li><b>P26 Reestructuración sin causa:</b> indemnización · prima · vacaciones y XIII mes proporcionales <span class="tag">IPVD</span>.</li>
+    <li><b>P27 Equipo personal:</b> acuerdos · obligación de herramientas · gastos · seguridad de la información · mantenimiento <span class="tag">AOGSM</span>.</li>
+    <li><b>P28 Traslado de operaciones:</b> menos empleos o reestructuraciones, pero modernización, capacitación y especialización.</li>
+    <li><b>P29 Principio protector:</b> ante duda razonable, la interpretación más protectora, dentro del ordenamiento.</li>
+    <li><b>P30 IA y trabajo remoto:</b> cambian organización, contratación y riesgos → condiciones dignas · privacidad · algoritmos · innovación sin menoscabar derechos <span class="tag">DPAI</span>.</li>
+  </ul>
+</div></details>
+
+<div class="part-label">INTEGRADOR</div>
+<details open id="s7"><summary><span class="n">7</span><h2>Prestaciones y principios</h2><span class="chev">▾</span></summary><div class="body">
+  <table>
+    <tr><th>Prestación</th><th>Naturaleza</th></tr>
+    <tr><td>Prima</td><td>Derecho adquirido · al finalizar</td></tr>
+    <tr><td>Indemnización</td><td>Resarcitoria · despido sin causa</td></tr>
+    <tr><td>Vacaciones</td><td>Descanso anual</td></tr>
+    <tr><td>Décimo tercer mes</td><td>Periódica salarial</td></tr>
+  </table>
+  <ul>
+    <li><b>Fondo de Cesantía</b> = garantía de la prima, no otra prestación.</li>
+    <li><b>Principio protector:</b> P1 y P29 · <b>piso de derechos:</b> P5 y P20 · <b>trabajo digno</b> (P9, P30) ≠ <b>decente</b> (OIT, P18, P19).</li>
+  </ul>
+  <div class="key">🎯 <b>Lo más preguntable:</b> prima vs. vacaciones vs. XIII mes · por qué la prima es irrenunciable · finalidad del fondo · resarcitoria · listas LIDN, DEPD, HDSJ, JCADCE · casos 26 y 27.</div>
+</div></details>
+
+<footer>Ética Profesional y Derecho · Examen Semestral · resumen del cuestionario del semestral · <a href="index.html" style="color:var(--cyan)">← Índice</a></footer>
+</main>
+
+<button class="top" id="top" aria-label="Volver arriba">↑</button>
+
+<script>
+(function(){
+  "use strict";
+  var all = document.querySelectorAll("details"), tgl = document.getElementById("tgl");
+  function label(){
+    var anyOpen = Array.prototype.some.call(all, function(d){ return d.open; });
+    tgl.textContent = anyOpen ? "Plegar todo" : "Abrir todo";
+  }
+  tgl.addEventListener("click", function(){
+    var open = tgl.textContent === "Abrir todo";
+    all.forEach(function(d){ d.open = open; });
+    label();
+  });
+  all.forEach(function(d){ d.addEventListener("toggle", label); });
+  // Al tocar un chip, abrir esa sección
+  document.querySelectorAll("nav.chips a").forEach(function(a){
+    a.addEventListener("click", function(){
+      var d = document.querySelector(a.getAttribute("href"));
+      if(d){ d.open = true; label(); }
+    });
+  });
+  var top = document.getElementById("top");
+  top.addEventListener("click", function(){ window.scrollTo({top:0, behavior:"smooth"}); });
+  window.addEventListener("scroll", function(){ top.style.display = window.scrollY > 500 ? "block" : "none"; }, {passive:true});
+})();
+</script>
+
+<script src="audio/resumen-express.js"></script>
+<script src="audio/voz.js"></script>
+<script>
+/* Configuración del kit para el resumen express */
+window.KIT_CFG = {
+  prefix:"et_final", posKey:"et_final_express_pos_v1",
+  sections:"main > details", header:".hd2",
+  chunk:false, foldTables:false,
+  ttsBlocks:"summary h2, h3, li, .key, tr, .glo > div, p",
+  ttsTarget:function(sec){ return sec.querySelector("summary"); },
+  titleOf:function(sec){ var t = sec.querySelector("summary h2"); return t ? t.textContent : ""; },
+  onMode:function(m){
+    document.querySelectorAll("main > details").forEach(function(d){ d.open = (m === "office"); });
+  }
+};
+</script>
+<script>
+/* ============================================================
+   KIT DE ESTUDIO · modos Oficina/Transporte, continuar donde quedé,
+   pausas seguras, temporizador de pausas y lectura en voz alta
+   ============================================================ */
+(function(){
+  "use strict";
+  var CFG = window.KIT_CFG;
+  function load(k){ try{ var v = localStorage.getItem(k); return v ? JSON.parse(v) : null; }catch(e){ return null; } }
+  function save(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+  var root = document.documentElement;
+  var sections = Array.prototype.slice.call(document.querySelectorAll(CFG.sections));
+
+  /* ---------- barra de modo ---------- */
+  var bar = document.createElement("div");
+  bar.className = "kit-bar";
+  bar.innerHTML =
+    '<div class="kit-seg" role="group" aria-label="Modo de estudio">'+
+      '<button type="button" data-mode="office" aria-pressed="false">🏢 Oficina</button>'+
+      '<button type="button" data-mode="transit" aria-pressed="false">🚌 Transporte</button>'+
+    '</div>'+
+    '<button type="button" class="kit-btn kit-transit-only" id="kitCont">▶ Continuar donde quedé</button>'+
+    '<button type="button" class="kit-btn kit-office-only" id="kitPomo" title="Sugiere una pausa a los 25 minutos">⏱ Pomodoro 25 min</button>';
+  var note = document.createElement("div");
+  note.className = "kit-note";
+  note.innerHTML = '<span id="kitNoteTxt"></span><button type="button" aria-label="Ocultar aviso">✕</button>';
+  var host = document.querySelector(CFG.header);
+  host.appendChild(bar); host.appendChild(note);
+  note.querySelector("button").addEventListener("click", function(){ note.hidden = true; });
+
+  var NOTES = {
+    transit:"🚌 Activa No Molestar · música instrumental o silencio, nada con letra.",
+    office:"🏢 Teléfono fuera de la vista y notificaciones en silencio."
+  };
+  function setMode(m, persist){
+    root.setAttribute("data-mode", m);
+    Array.prototype.forEach.call(bar.querySelectorAll(".kit-seg button"), function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-mode")===m ? "true" : "false"); });
+    document.getElementById("kitNoteTxt").textContent = NOTES[m];
+    note.hidden = false;
+    if(persist) save(CFG.prefix+"_modo_v1", m);
+    if(CFG.onMode) CFG.onMode(m);
+    if(m !== "office") stopPomo();
+  }
+  bar.querySelector(".kit-seg").addEventListener("click", function(e){
+    var b = e.target.closest("button[data-mode]"); if(b) setMode(b.getAttribute("data-mode"), true);
+  });
+
+  /* ---------- pausas seguras (bloques de ~5–7 min) ---------- */
+  var checkpoints = [];
+  sections.forEach(function(sec){
+    sec.setAttribute("data-ck", sec.id);
+    checkpoints.push(sec);
+    if(!CFG.chunk) return;
+    var words = 0, n = 0;
+    var kids = Array.prototype.slice.call(CFG.chunkRoot ? sec.querySelector(CFG.chunkRoot).children : sec.children);
+    var total = kids.reduce(function(t,k){ return t + (k.textContent.trim().split(/\s+/).length); }, 0);
+    var seen = 0;
+    kids.forEach(function(k){
+      if(k.matches(".topic-head")) return;
+      var w = k.textContent.trim().split(/\s+/).length;
+      words += w; seen += w;
+      if(words >= 450 && total - seen >= 120){
+        n++;
+        var p = document.createElement("div");
+        p.className = "pausa"; p.id = sec.id+"-p"+n; p.setAttribute("data-ck", p.id);
+        p.textContent = "🚏 Pausa segura: si llegas a tu parada, retoma aquí";
+        k.parentNode.insertBefore(p, k.nextSibling);
+        checkpoints.push(p);
+        words = 0;
+      }
+    });
+  });
+  checkpoints.sort(function(a,b){ return a.compareDocumentPosition(b) & 4 ? -1 : 1; });
+
+  var POS = CFG.posKey;
+  var saveTimer;
+  function trackPos(){
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(function(){
+      var cur = null;
+      for(var i=0;i<checkpoints.length;i++){
+        var el = checkpoints[i];
+        if(el.offsetParent === null && !el.matches(CFG.sections)) continue;   // pausa oculta
+        if(el.getBoundingClientRect().top <= 160) cur = el; else break;
+      }
+      if(cur) save(POS, cur.id);
+    }, 250);
+  }
+  window.addEventListener("scroll", trackPos, {passive:true});
+  document.getElementById("kitCont").addEventListener("click", function(){
+    var id = load(POS), el = id && document.getElementById(id);
+    if(!el){ toast("Aún no hay una posición guardada: empieza a leer y se guardará sola."); return; }
+    var d = el.closest("details"); if(d) d.open = true;
+    if(el.tagName === "DETAILS") el.open = true;
+    el.scrollIntoView({behavior:"smooth", block:"start"});
+  });
+
+  /* ---------- tablas grandes plegadas en Transporte ---------- */
+  if(CFG.foldTables){
+    Array.prototype.forEach.call(document.querySelectorAll(CFG.foldTables), function(w){
+      var rows = w.querySelectorAll("tbody tr").length;
+      if(rows <= 5) return;
+      var f = document.createElement("div"); f.className = "kit-fold";
+      w.parentNode.insertBefore(f, w);
+      var b = document.createElement("button"); b.type = "button"; b.className = "kit-btn kit-foldbtn";
+      b.textContent = "📋 Ver tabla ("+rows+" filas)";
+      b.addEventListener("click", function(){ f.classList.toggle("open"); b.textContent = (f.classList.contains("open")?"🙈 Ocultar tabla":"📋 Ver tabla ("+rows+" filas)"); });
+      f.appendChild(b); f.appendChild(w);
+    });
+  }
+
+  /* ---------- notas escritas (Oficina) ---------- */
+  var NK = CFG.prefix+"_notas_v1", notes = load(NK) || {};
+  Array.prototype.forEach.call(document.querySelectorAll("textarea[data-note]"), function(t){
+    t.value = notes[t.getAttribute("data-note")] || "";
+    t.addEventListener("input", function(){ notes[t.getAttribute("data-note")] = t.value; save(NK, notes); });
+  });
+
+  /* ---------- toast + pomodoro ---------- */
+  var toastEl = document.createElement("div"); toastEl.id = "kitToast"; toastEl.setAttribute("role","status"); document.body.appendChild(toastEl);
+  var toastT;
+  function toast(msg){ toastEl.textContent = msg; toastEl.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(function(){ toastEl.classList.remove("show"); }, 6000); }
+  var pomoEnd = 0, pomoT = null, pomoBtn = document.getElementById("kitPomo");
+  function fmt(s){ s = Math.max(0, Math.round(s)); var m = Math.floor(s/60), x = s%60; return m+":"+(x<10?"0":"")+x; }
+  function stopPomo(){ clearInterval(pomoT); pomoT = null; pomoEnd = 0; pomoBtn.classList.remove("on"); pomoBtn.textContent = "⏱ Pomodoro 25 min"; }
+  pomoBtn.addEventListener("click", function(){
+    if(pomoT){ stopPomo(); return; }
+    pomoEnd = Date.now() + 25*60000;
+    pomoBtn.classList.add("on");
+    pomoT = setInterval(function(){
+      var left = (pomoEnd - Date.now())/1000;
+      pomoBtn.textContent = "⏱ "+fmt(left)+" · detener";
+      if(left <= 0){ stopPomo(); toast("☕ Llevas 25 minutos: toma una pausa de 5 minutos. Luego responde las preguntas 🧠 del último tema."); try{ navigator.vibrate && navigator.vibrate(300); }catch(e){} }
+    }, 1000);
+  });
+
+  /* ---------- lectura en voz alta (audio/voz.js: MP3 con pantalla apagada o voz del navegador) ---------- */
+  if(window.Voz){
+    Voz.init({
+      sections: sections,
+      key: function(sec){ return sec.id; },
+      title: CFG.titleOf,
+      blocks: CFG.ttsBlocks,
+      skip: ".active,.kit-bar,.pausa,#kitPlayer,.kit-foldbtn",
+      target: CFG.ttsTarget,
+      onOpen: function(sec){ if(sec.tagName === "DETAILS") sec.open = true; },
+      playerId: "kitPlayer", btnClass: "kit-tts", allClass: "kit-btn", allTarget: bar, allBefore: bar.children[1] || null,
+      rateKey: CFG.prefix+"_tts_rate_v1", artist: "Resumen express · ET Semestral"
+    });
+  }
+
+  /* ---------- modo inicial ---------- */
+  var m = load(CFG.prefix+"_modo_v1");
+  if(m !== "office" && m !== "transit") m = window.matchMedia("(max-width:560px)").matches ? "transit" : "office";
+  setMode(m, false);
+})();
+</script>
+</body>
+</html>

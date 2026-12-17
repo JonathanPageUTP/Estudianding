@@ -1,0 +1,1790 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+<title>Guía de Estudio · Semestral ET</title>
+<style>
+/* ============================================================
+   TOKENS
+   ============================================================ */
+:root{
+  --bg:#0a1410;
+  --bg-grid:#0d1a15;
+  --surface:#101f19;
+  --surface-2:#152720;
+  --line:#1f3a2e;
+  --line-soft:#16281f;
+  --text:#e9f3ec;
+  --text-dim:#a9c2b6;
+  --text-faint:#6f8c7e;
+  --accent:#4ade80;
+  --accent-dim:#1f5233;
+  --cyan:#5ecbe8;
+  --cyan-dim:#173842;
+  --amber:#f5b942;
+  --amber-dim:#4a3510;
+  --red:#f38080;
+  --red-dim:#4a1f1f;
+  --violet:#c9a6f0;
+  --violet-dim:#2e2144;
+  --mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",Menlo,monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --maxw:460px;
+  --radius:14px;
+}
+*,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:var(--sans);
+  background:
+    linear-gradient(var(--bg-grid) 1px,transparent 1px) 0 0/100% 28px,
+    linear-gradient(90deg,var(--bg-grid) 1px,transparent 1px) 0 0/28px 100%,
+    var(--bg);
+  color:var(--text);
+  line-height:1.55;
+  padding-bottom:92px;
+  min-height:100vh;
+}
+::selection{background:var(--accent-dim);color:var(--accent);}
+a{color:var(--cyan);}
+h1,h2,h3,h4{font-family:var(--sans);margin:0;}
+p{margin:0;}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 16px;}
+img,svg{max-width:100%;}
+
+/* ============================================================
+   PROGRESS BAR
+   ============================================================ */
+#progress{
+  position:fixed;top:0;left:0;height:3px;width:0%;
+  background:linear-gradient(90deg,var(--accent),var(--cyan));
+  z-index:100;transition:width .1s linear;
+}
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(10,20,16,.92);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+  padding-top:3px;
+}
+.header-inner{
+  max-width:var(--maxw);margin:0 auto;padding:12px 16px 10px;
+}
+.eyebrow{
+  font-family:var(--mono);font-size:.68rem;color:var(--accent);
+  letter-spacing:.03em;
+}
+.htitle{font-size:1.18rem;font-weight:700;margin-top:2px;color:var(--text);}
+.hsub{font-size:.76rem;color:var(--text-faint);margin-top:2px;}
+
+.searchbox{
+  margin-top:10px;position:relative;
+}
+.searchbox input{
+  width:100%;padding:10px 38px 10px 14px;
+  background:var(--surface);border:1px solid var(--line);
+  border-radius:10px;color:var(--text);font-size:.92rem;
+  font-family:var(--sans);
+}
+.searchbox input:focus{outline:2px solid var(--accent);outline-offset:1px;}
+.searchbox input::placeholder{color:var(--text-faint);}
+.searchbox .sico{
+  position:absolute;right:12px;top:50%;transform:translateY(-50%);
+  color:var(--text-faint);pointer-events:none;font-size:.95rem;
+}
+#searchcount{
+  font-family:var(--mono);font-size:.68rem;color:var(--text-faint);
+  margin-top:6px;min-height:14px;
+}
+#searchcount b{color:var(--accent);}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero{
+  padding:26px 16px 18px;max-width:var(--maxw);margin:0 auto;
+  border-bottom:1px dashed var(--line);
+}
+.hero .tag{
+  display:inline-block;font-family:var(--mono);font-size:.68rem;
+  color:var(--accent);border:1px solid var(--accent-dim);
+  background:var(--accent-dim);padding:3px 9px;border-radius:20px;
+}
+.hero h1{font-size:1.55rem;line-height:1.28;margin-top:12px;color:var(--text);}
+.hero p{font-size:.87rem;color:var(--text-dim);margin-top:8px;}
+.hero .meta{
+  margin-top:14px;font-family:var(--mono);font-size:.68rem;color:var(--text-faint);
+  display:flex;flex-wrap:wrap;gap:10px;
+}
+
+/* ============================================================
+   MAIN / SECTIONS
+   ============================================================ */
+main{max-width:var(--maxw);margin:0 auto;padding:6px 16px 0;}
+section.topic{
+  padding:26px 0;border-bottom:1px solid var(--line-soft);
+  scroll-margin-top:130px;
+}
+section.topic:last-child{border-bottom:none;}
+.topic-head{display:flex;align-items:flex-start;gap:10px;margin-bottom:14px;}
+.topic-num{
+  font-family:var(--mono);font-size:.72rem;color:var(--accent);
+  border:1px solid var(--accent-dim);border-radius:8px;
+  min-width:30px;height:30px;display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;background:var(--accent-dim);
+}
+.topic-title{font-size:1.15rem;font-weight:700;color:var(--text);}
+.topic-kicker{font-family:var(--mono);font-size:.66rem;color:var(--text-faint);margin-top:2px;letter-spacing:.02em;}
+
+h3.sub{font-size:.98rem;font-weight:700;color:var(--text);margin:18px 0 10px;}
+h3.sub:first-child{margin-top:0;}
+
+p.body{font-size:.89rem;color:var(--text-dim);margin-bottom:10px;}
+p.body b, li b, td b{color:var(--text);}
+ul.plain{padding-left:0;margin:8px 0;}
+ul.plain li{
+  list-style:none;font-size:.87rem;color:var(--text-dim);
+  padding:6px 0 6px 20px;position:relative;
+}
+ul.plain li::before{
+  content:"—";position:absolute;left:0;color:var(--accent);
+}
+
+/* ============================================================
+   CALLOUT BOXES
+   ============================================================ */
+.box{
+  border-radius:var(--radius);padding:14px 15px;margin:14px 0;
+  border:1px solid;font-size:.85rem;
+}
+.box .blabel{
+  font-family:var(--mono);font-size:.66rem;font-weight:700;
+  letter-spacing:.04em;margin-bottom:6px;display:flex;align-items:center;gap:6px;
+}
+.box p{color:var(--text-dim);font-size:.85rem;}
+.box p+p{margin-top:6px;}
+
+.box.critico{background:var(--red-dim);border-color:#5c2a2a;}
+.box.critico .blabel{color:var(--red);}
+.box.termino{background:var(--cyan-dim);border-color:#1f4d5c;}
+.box.termino .blabel{color:var(--cyan);}
+.box.error{background:var(--amber-dim);border-color:#5c4515;}
+.box.error .blabel{color:var(--amber);}
+.box.mnemo{background:var(--violet-dim);border-color:#453262;}
+.box.mnemo .blabel{color:var(--violet);}
+.box.analogia{background:var(--accent-dim);border-color:#265c3a;}
+.box.analogia .blabel{color:var(--accent);}
+
+.mnemo-word{
+  font-family:var(--mono);font-weight:800;font-size:1.05rem;
+  color:var(--violet);letter-spacing:.04em;margin:2px 0 8px;
+}
+
+/* ============================================================
+   TABLES (scroll horizontal en móvil)
+   ============================================================ */
+.tblwrap{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:12px;}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:.78rem;}
+thead th{
+  background:var(--surface-2);color:var(--accent);text-align:left;
+  padding:9px 10px;font-family:var(--mono);font-weight:700;font-size:.7rem;
+  border-bottom:1px solid var(--line);white-space:nowrap;position:sticky;top:0;
+}
+tbody td{padding:9px 10px;border-bottom:1px solid var(--line-soft);color:var(--text-dim);vertical-align:top;}
+tbody tr:last-child td{border-bottom:none;}
+tbody tr:nth-child(even){background:rgba(255,255,255,.015);}
+
+/* ============================================================
+   ACCORDION
+   ============================================================ */
+.acc{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:10px 0;background:var(--surface);}
+.acc-item + .acc-item{border-top:1px solid var(--line-soft);}
+.acc-btn{
+  width:100%;background:none;border:none;color:var(--text);
+  padding:13px 14px;display:flex;justify-content:space-between;align-items:center;
+  gap:10px;text-align:left;font-size:.87rem;font-weight:600;font-family:var(--sans);
+  cursor:pointer;
+}
+.acc-btn .tagpill{
+  font-family:var(--mono);font-size:.62rem;font-weight:700;padding:2px 8px;border-radius:20px;
+  white-space:nowrap;
+}
+.tagpill.ok{background:var(--accent-dim);color:var(--accent);}
+.tagpill.bad{background:var(--red-dim);color:var(--red);}
+.acc-btn .chev{color:var(--text-faint);transition:transform .2s;flex-shrink:0;font-size:.8rem;}
+.acc-item.open .acc-btn .chev{transform:rotate(180deg);}
+.acc-panel{max-height:0;overflow:hidden;transition:max-height .25s ease;}
+.acc-item.open .acc-panel{max-height:600px;}
+.acc-panel-inner{padding:0 14px 14px;font-size:.82rem;color:var(--text-dim);border-top:1px dashed var(--line-soft);padding-top:10px;}
+.acc-panel-inner p+p{margin-top:6px;}
+
+/* ============================================================
+   CARDS / GRIDS
+   ============================================================ */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0;}
+.grid1{display:grid;grid-template-columns:1fr;gap:8px;margin:12px 0;}
+.card{
+  background:var(--surface);border:1px solid var(--line);border-radius:12px;
+  padding:12px 13px;
+}
+.card .cico{font-size:1.3rem;margin-bottom:4px;}
+.card .ctitle{font-weight:700;font-size:.83rem;color:var(--text);}
+.card .cdesc{font-size:.76rem;color:var(--text-dim);margin-top:3px;}
+
+.card-wide{
+  background:var(--surface);border:1px solid var(--line);border-radius:12px;
+  padding:14px 15px;margin:10px 0;
+}
+.card-wide .ctop{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;}
+.card-wide .cname{font-weight:800;color:var(--text);font-size:.98rem;}
+.card-wide .csub{font-family:var(--mono);font-size:.68rem;color:var(--accent);margin-bottom:6px;}
+.card-wide .ccost{font-size:1rem;font-weight:800;color:var(--accent);margin:4px 0;}
+.card-wide .cfield{font-size:.78rem;color:var(--text-dim);margin-top:3px;}
+.card-wide .cfield b{color:var(--text);}
+.pill{
+  font-family:var(--mono);font-size:.62rem;font-weight:700;padding:3px 9px;border-radius:20px;
+}
+.pill.green{background:var(--accent-dim);color:var(--accent);}
+.pill.amber{background:var(--amber-dim);color:var(--amber);}
+.pill.cyan{background:var(--cyan-dim);color:var(--cyan);}
+.pill.red{background:var(--red-dim);color:var(--red);}
+
+/* ============================================================
+   TRIPLE RESTRICCIÓN TRIANGLE (SVG puro, sin dependencia)
+   ============================================================ */
+.tri-wrap{display:flex;justify-content:center;margin:14px 0;}
+
+/* ============================================================
+   STEP FLOW
+   ============================================================ */
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;margin:14px 0;}
+.flow .step{
+  display:flex;flex-direction:column;align-items:center;gap:4px;width:72px;
+}
+.flow .circ{
+  width:34px;height:34px;border-radius:50%;background:var(--accent-dim);
+  border:1px solid var(--accent);color:var(--accent);font-weight:800;font-size:.85rem;
+  display:flex;align-items:center;justify-content:center;font-family:var(--mono);
+}
+.flow .steplabel{font-size:.66rem;text-align:center;color:var(--text-dim);line-height:1.2;}
+.flow .arrow{color:var(--text-faint);font-size:1rem;}
+
+/* ============================================================
+   GLOSSARY GRID
+   ============================================================ */
+.glo{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0;}
+.glo-item{
+  background:var(--surface);border:1px solid var(--line);border-radius:10px;
+  padding:10px 11px;cursor:pointer;
+}
+.glo-item .gs{font-family:var(--mono);font-weight:800;color:var(--cyan);font-size:.82rem;}
+.glo-item .gn{font-size:.68rem;color:var(--text-faint);margin-top:2px;line-height:1.25;}
+.glo-item .gm{
+  font-size:.74rem;color:var(--text-dim);margin-top:6px;
+  display:none;border-top:1px dashed var(--line-soft);padding-top:6px;
+}
+.glo-item.open .gm{display:block;}
+.glo-item .gtoggle{font-size:.62rem;color:var(--accent);margin-top:5px;font-family:var(--mono);}
+
+/* ============================================================
+   ROUTE / PATH
+   ============================================================ */
+.route{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;margin:10px 0;}
+.route-label{font-family:var(--mono);font-size:.68rem;font-weight:700;letter-spacing:.03em;margin-bottom:8px;}
+.route-row{display:flex;flex-wrap:wrap;align-items:center;gap:5px;}
+.rpill{font-family:var(--mono);font-size:.68rem;padding:4px 9px;border-radius:20px;background:var(--surface-2);color:var(--text-dim);white-space:nowrap;}
+.rpill.hi{background:var(--accent-dim);color:var(--accent);font-weight:700;}
+.rarrow{color:var(--text-faint);font-size:.8rem;}
+
+blockquote.q{
+  border-left:3px solid var(--accent);background:var(--surface);
+  border-radius:0 10px 10px 0;padding:12px 15px;margin:14px 0;
+  font-size:.85rem;font-style:italic;color:var(--text-dim);
+}
+
+/* ============================================================
+   MAPA MENTAL FINAL
+   ============================================================ */
+.mm-center{
+  background:linear-gradient(135deg,var(--accent-dim),var(--surface-2));
+  border:1px solid var(--accent);color:var(--accent);
+  border-radius:50%;width:120px;height:120px;margin:0 auto 16px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  font-weight:800;font-size:.8rem;
+}
+.mm-branches{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.mm-branch{
+  border-radius:10px;padding:10px;font-size:.72rem;font-weight:700;text-align:center;
+  border:1px solid var(--line);
+}
+
+/* ============================================================
+   TOC OVERLAY
+   ============================================================ */
+#tocOverlay{
+  position:fixed;inset:0;background:rgba(6,12,9,.97);z-index:200;
+  display:none;overflow-y:auto;padding:20px 16px 100px;
+}
+#tocOverlay.open{display:block;}
+.toc-head{display:flex;justify-content:space-between;align-items:center;max-width:var(--maxw);margin:0 auto 18px;}
+.toc-head h2{font-size:1.05rem;color:var(--text);}
+#tocClose{
+  background:var(--surface);border:1px solid var(--line);color:var(--text);
+  width:36px;height:36px;border-radius:50%;font-size:1rem;cursor:pointer;
+}
+.toc-list{max-width:var(--maxw);margin:0 auto;display:flex;flex-direction:column;gap:6px;}
+.toc-list a{
+  display:flex;align-items:center;gap:10px;text-decoration:none;
+  padding:13px 14px;border-radius:10px;background:var(--surface);
+  border:1px solid var(--line);color:var(--text);font-size:.87rem;font-weight:600;
+}
+.toc-list a .tn{
+  font-family:var(--mono);font-size:.68rem;color:var(--accent);
+  border:1px solid var(--accent-dim);border-radius:6px;min-width:24px;height:24px;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.toc-list a:active{background:var(--surface-2);}
+
+/* ============================================================
+   BOTTOM NAV
+   ============================================================ */
+#bottomnav{
+  position:fixed;bottom:0;left:0;right:0;z-index:150;
+  display:flex;justify-content:center;
+  padding:10px 16px calc(10px + env(safe-area-inset-bottom));
+  pointer-events:none;
+}
+.navpill{
+  pointer-events:auto;
+  display:flex;gap:4px;background:rgba(16,31,25,.94);backdrop-filter:blur(10px);
+  border:1px solid var(--line);border-radius:30px;padding:6px;
+  box-shadow:0 8px 24px -6px rgba(0,0,0,.5);
+}
+.navbtn{
+  background:none;border:none;color:var(--text-dim);font-family:var(--sans);
+  font-size:.72rem;font-weight:600;padding:9px 16px;border-radius:24px;
+  display:flex;align-items:center;gap:6px;cursor:pointer;
+}
+.navbtn.primary{background:var(--accent);color:#0a1410;}
+.navbtn .nico{font-size:.95rem;}
+
+/* ============================================================
+   SEARCH HIGHLIGHT / FILTER STATES
+   ============================================================ */
+mark.hit{background:var(--amber);color:#241a04;padding:0 2px;border-radius:3px;}
+.topic.hidden-by-search{display:none;}
+.acc-item.hidden-by-search{display:none;}
+.glo-item.hidden-by-search{display:none;}
+.card-wide.hidden-by-search{display:none;}
+
+footer{
+  max-width:var(--maxw);margin:0 auto;padding:30px 16px 20px;
+  border-top:1px dashed var(--line);text-align:center;
+}
+footer p{font-size:.72rem;color:var(--text-faint);}
+footer p+p{margin-top:4px;}
+
+@media (min-width:480px){
+  .glo{grid-template-columns:1fr 1fr 1fr;}
+}
+
+/* ============================================================
+   MOBILE LAYOUT (teléfonos ≤ 560px, ej. S25 Ultra ~412px)
+   ============================================================ */
+.acc-item.open .acc-panel{max-height:1600px;}
+.tblwrap table.fit{min-width:0;}
+header{transition:box-shadow .2s;}
+.header-inner .eyebrow,.header-inner .hsub{transition:opacity .2s;}
+@media (max-width:560px){
+  /* header compacto: menos alto y aún más al hacer scroll */
+  .header-inner{padding:8px 16px 8px;}
+  .hsub{display:none;}
+  .htitle{font-size:1.05rem;}
+  .searchbox{margin-top:8px;}
+  .searchbox input{padding:9px 38px 9px 12px;font-size:16px;}
+  #searchcount{margin-top:4px;min-height:0;}
+  #searchcount:empty{display:none;}
+  header.compact .eyebrow{display:none;}
+  header.compact .kit-note{display:none;}
+  header.compact{box-shadow:0 6px 16px -8px rgba(0,0,0,.6);}
+  section.topic{scroll-margin-top:118px;padding:22px 0;}
+
+  .hero{padding:20px 16px 16px;}
+  .hero h1{font-size:1.32rem;}
+  .topic-title{font-size:1.06rem;line-height:1.3;}
+  .topic-kicker{line-height:1.35;}
+
+  /* flujos de pasos → línea de tiempo vertical */
+  .flow{flex-direction:column;align-items:stretch;gap:0;margin:14px 0 16px;position:relative;}
+  .flow .arrow{display:none;}
+  .flow .step{flex-direction:row;width:auto;gap:12px;align-items:center;padding:5px 0;position:relative;}
+  .flow .step:not(:last-of-type)::after{
+    content:"";position:absolute;left:14px;top:34px;bottom:-6px;width:2px;background:var(--accent-dim);
+  }
+  .flow .circ{width:30px;height:30px;font-size:.8rem;flex-shrink:0;position:relative;z-index:1;background:var(--surface-2);}
+  .flow .steplabel{font-size:.85rem;text-align:left;color:var(--text);line-height:1.3;}
+  .flow .steplabel br{display:none;}
+  .flow .steplabel span{margin-left:6px;}
+
+  /* tablas de 3+ columnas → tarjetas apiladas */
+  .tblwrap.stackwrap{overflow:visible;border:none;border-radius:0;}
+  table.stack{min-width:0;font-size:.82rem;}
+  table.stack thead{display:none;}
+  table.stack, table.stack tbody, table.stack tr, table.stack td{display:block;width:100%;}
+  table.stack tr{
+    background:var(--surface)!important;border:1px solid var(--line);border-radius:12px;
+    padding:10px 13px;margin-bottom:8px;
+  }
+  table.stack td{border:none;padding:3px 0;}
+  table.stack td:first-child{font-size:.9rem;color:var(--text);padding-bottom:5px;margin-bottom:3px;border-bottom:1px dashed var(--line-soft);}
+  table.stack td:not(:first-child)::before{
+    content:attr(data-label);display:block;font-family:var(--mono);font-size:.64rem;
+    color:var(--accent);letter-spacing:.03em;margin-bottom:1px;
+  }
+  table.stack td:empty{display:none;}
+  table.stack.codefirst td:first-child{display:inline-block;width:auto;border:none;margin:0 8px 0 0;padding:0;font-family:var(--mono);color:var(--accent);}
+  table.stack.codefirst td:nth-child(2){display:inline;width:auto;font-weight:700;color:var(--text);}
+  table.stack.codefirst td:nth-child(2)::before{display:none;}
+  table.stack.codefirst td:nth-child(3){margin-top:4px;}
+  table.stack.codefirst td:nth-child(3)::before{display:none;}
+  table.fit{font-size:.8rem;}
+  table.fit thead th{white-space:normal;}
+
+  /* tarjetas: una columna cuando el texto es largo */
+  .grid2.wide{grid-template-columns:1fr;}
+  .card .ctitle{line-height:1.3;}
+  .box{padding:12px 13px;}
+  .mnemo-word{font-size:.95rem;word-break:break-word;}
+  .mm-branches{gap:6px;}
+  .glo-item .gs{word-break:break-word;}
+  .route-row{gap:6px;}
+  footer{padding-bottom:30px;}
+}
+
+/* ============================================================
+   KIT DE ESTUDIO: modos 🏢/🚌, continuar, pausas, 🔊 escuchar
+   ============================================================ */
+.kit-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px;}
+.kit-seg{display:inline-flex;border:1px solid var(--line);border-radius:30px;overflow:hidden;background:var(--surface);}
+.kit-seg button{background:none;border:none;color:var(--text-dim,var(--dim));font:700 .74rem var(--sans);padding:8px 12px;cursor:pointer;min-height:36px;}
+.kit-seg button[aria-pressed="true"]{background:var(--accent);color:#06140c;}
+.kit-btn{background:var(--surface);border:1px solid var(--line);color:var(--text);border-radius:30px;font:700 .74rem var(--sans);padding:8px 12px;cursor:pointer;min-height:36px;white-space:nowrap;}
+.kit-btn.on{border-color:var(--amber);color:var(--amber);}
+.kit-note{display:flex;align-items:center;gap:8px;font-size:.74rem;color:var(--text-dim,var(--dim));margin-top:6px;}
+.kit-note[hidden]{display:none;}
+.kit-note button{background:none;border:none;color:var(--text-faint,var(--faint));cursor:pointer;font-size:.9rem;padding:4px 6px;min-width:32px;min-height:32px;}
+html:not([data-mode="transit"]) .kit-transit-only{display:none !important;}
+html:not([data-mode="office"]) .kit-office-only{display:none !important;}
+.pausa{display:none;margin:16px 0;padding:9px 12px;border:1px dashed var(--amber);border-radius:10px;font-size:.78rem;font-weight:700;color:var(--amber);background:var(--amber-dim);scroll-margin-top:140px;}
+html[data-mode="transit"] .pausa{display:block;}
+.kit-fold>.kit-foldbtn{display:none;}
+html[data-mode="transit"] .kit-fold>.kit-foldbtn{display:inline-flex;margin:10px 0 0;}
+html[data-mode="transit"] .kit-fold:not(.open)>.tblwrap{display:none;}
+.kit-tts{background:var(--cyan-dim);border:1px solid #1f4d5c;color:var(--cyan);border-radius:20px;font:700 .7rem var(--sans);padding:6px 10px;cursor:pointer;white-space:nowrap;flex-shrink:0;min-height:32px;margin-left:auto;}
+.tts-on{outline:2px solid var(--cyan);outline-offset:3px;border-radius:6px;background:rgba(94,203,232,.08);}
+#kitPlayer{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:170;display:none;gap:6px;align-items:center;background:rgba(16,31,25,.97);border:1px solid #1f4d5c;border-radius:30px;padding:6px 8px;box-shadow:0 8px 24px -6px rgba(0,0,0,.6);max-width:calc(100% - 32px);}
+#kitPlayer.show{display:flex;}
+@media (max-width:430px){#kitPlayer .now{display:none;}}
+#kitPlayer button,#kitPlayer select{background:var(--surface-2);border:1px solid var(--line);color:var(--text);border-radius:20px;font:700 .78rem var(--sans);padding:7px 11px;cursor:pointer;min-height:36px;}
+#kitPlayer .now{flex:1;min-width:0;font-size:.7rem;color:var(--cyan);max-width:140px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+#kitToast{position:fixed;left:50%;top:calc(16px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:300;background:var(--amber-dim);border:1px solid var(--amber);color:var(--text);border-radius:14px;padding:12px 16px;font-size:.86rem;display:none;max-width:calc(100% - 32px);}
+#kitToast.show{display:block;}
+/* bloques de aprendizaje activo */
+.active{border:1px solid var(--line);border-radius:12px;padding:12px 13px;margin:14px 0;background:var(--surface);}
+.active.pre{border-color:#1f4d5c;background:var(--cyan-dim);}
+.active.why{border-color:#5c4515;}
+.active.rec{border-color:#453262;}
+.alabel{font-family:var(--mono);font-size:.68rem;font-weight:800;letter-spacing:.04em;margin-bottom:6px;color:var(--cyan);}
+.active.why .alabel{color:var(--amber);}
+.active.rec .alabel{color:var(--violet,#c9a6f0);}
+.alabel small{font-family:var(--sans);font-weight:400;letter-spacing:0;color:var(--text-dim,var(--dim));}
+.aqt{font-size:.88rem;color:var(--text);margin:4px 0 8px;}
+details.aq{border-top:1px dashed var(--line-soft);padding:7px 0;}
+details.aq:first-of-type{border-top:none;}
+details.aq>summary{cursor:pointer;font-size:.86rem;color:var(--text);list-style:none;display:flex;gap:8px;align-items:flex-start;min-height:28px;}
+details.aq>summary::-webkit-details-marker{display:none;}
+details.aq>summary::before{content:"▸";color:var(--text-faint,var(--faint));transition:transform .15s;}
+details.aq[open]>summary::before{transform:rotate(90deg);}
+details.aq>summary .see{margin-left:auto;font-size:.68rem;color:var(--text-faint,var(--faint));font-family:var(--mono);white-space:nowrap;}
+.aa{font-size:.84rem;color:var(--text-dim,var(--dim));margin:6px 0 2px 16px;padding:8px 10px;background:var(--bg);border-radius:8px;}
+.aa b{color:var(--text);}
+textarea.note{width:100%;min-height:90px;margin:6px 0 4px;resize:vertical;background:var(--bg);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:10px 11px;font:16px/1.45 var(--sans);}
+html:not([data-mode="office"]) textarea.note{display:none;}
+.kit-plan{list-style:none;padding:0;margin:10px 0 0;}
+.kit-plan li{display:flex;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line-soft);font-size:.86rem;color:var(--text-dim,var(--dim));}
+.kit-plan li::before{display:none;}
+.kit-plan li b{color:var(--accent);font-family:var(--mono);min-width:92px;flex-shrink:0;}
+.kit-frase{border:1px dashed var(--accent);border-radius:10px;padding:10px 12px;font-size:.9rem;color:var(--text);background:var(--accent-dim);outline:none;}
+.kit-frase:focus{border-style:solid;}
+.kit-date{background:var(--bg);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:9px 10px;font-size:16px;color-scheme:dark;}
+button:focus-visible,a:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,[contenteditable]:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+@media (hover:hover){
+  .kit-btn:hover,.kit-seg button:hover,.kit-tts:hover{filter:brightness(1.15);}
+}
+@media (max-width:560px){
+  .kit-bar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;}
+  .kit-bar::-webkit-scrollbar{display:none;}
+  .kit-bar>*{flex-shrink:0;}
+  .kit-tts{padding:6px 9px;}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important;scroll-behavior:auto !important;}
+}
+
+/* ============================================================
+   RESPONSIVE: tablet y PC (índice lateral)
+   ============================================================ */
+body{font-size:clamp(15px, 1rem + 0.2vw, 18px);overflow-wrap:anywhere;}
+img,svg{height:auto;}
+p.body,.box p,blockquote.q{max-width:70ch;}
+#kitSide{display:none;}
+@media (min-width:561px) and (max-width:1023px){
+  :root{--maxw:720px;}
+  .grid1{grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+@media (min-width:1024px){
+  :root{--maxw:820px;--side:max(16px, calc((100vw - 1180px) / 2));}
+  body{padding-bottom:40px;}
+  #bottomnav{display:none;}
+  #kitPlayer{bottom:calc(16px + env(safe-area-inset-bottom,0px));}
+  .header-inner,.hero,main,footer{margin-left:calc(var(--side) + 290px);margin-right:auto;}
+  .grid1{grid-template-columns:repeat(auto-fit,minmax(280px,1fr));}
+  .grid2{grid-template-columns:repeat(auto-fit,minmax(240px,1fr));}
+  #kitSide{display:block;position:fixed;left:var(--side);top:calc(var(--hh,150px) + 12px);bottom:16px;width:270px;overflow-y:auto;
+    background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px;scrollbar-width:thin;z-index:40;}
+  #kitSide .sh{font-family:var(--mono);font-size:.68rem;color:var(--accent);padding:4px 6px 8px;letter-spacing:.04em;}
+  #kitSide a{display:flex;gap:8px;align-items:center;text-decoration:none;color:var(--text-dim);font-size:.8rem;padding:7px 8px;border-radius:8px;line-height:1.25;}
+  #kitSide a .tn{font-family:var(--mono);font-size:.64rem;color:var(--accent);min-width:22px;}
+  #kitSide a.on{background:var(--accent-dim);color:var(--text);}
+}
+@media (min-width:1024px) and (hover:hover){ #kitSide a:hover{background:var(--surface-2);color:var(--text);} }
+@media (hover:hover){ .navbtn:hover,.acc-btn:hover{filter:brightness(1.15);} .toc-list a:hover{border-color:var(--accent);} }
+.unit-label{max-width:1100px;margin:22px auto 4px;padding:0 16px;font-family:var(--mono);font-size:.72rem;font-weight:800;letter-spacing:.12em;color:var(--amber);}
+.rpill{white-space:normal;max-width:100%;}
+.cat-anchor{display:block;height:0;}
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+
+<header>
+  <div class="header-inner">
+    <div class="eyebrow">ET · Ética Profesional y Derecho · Examen Semestral</div>
+    <div class="htitle">Guía de Estudio — Semestral</div>
+    <div class="hsub">Prima de antigüedad · Fondo de Cesantía · Indemnización · Globalización · Teletrabajo · Casos</div>
+    <div class="searchbox">
+      <input type="text" id="searchInput" placeholder="Buscar un tema, término o pregunta…" autocomplete="off">
+      <span class="sico">🔎</span>
+    </div>
+    <div id="searchcount"></div>
+  </div>
+</header>
+
+<div class="hero">
+  <span class="tag">Aprendizaje activo · 🏢 Oficina / 🚌 Transporte</span>
+  <h1>Todo el material del Examen Semestral, organizado para memorizar rápido</h1>
+  <p>Esta guía reorganiza las <b>30 preguntas</b> del <b>Cuestionario Examen Semestral - Ética Profesional y Derecho</b> en su mismo orden (partes I a VI), con mnemotecnias, tablas, cajas de énfasis y las <b>palabras clave</b> que no pueden faltar en cada respuesta escrita. Al final hay un tema <b>integrador</b> que compara las prestaciones, porque el semestral mezcla temas. Cada tema empieza con preguntas 🎯 y termina con 🤔 y 🧠: intenta responder antes de abrir las respuestas. Elige arriba el modo 🏢 Oficina o 🚌 Transporte y usa 🔊 Escuchar para oír una sección.</p>
+  <div class="meta">
+    <span>👨‍🏫 Prof. Fernando Levy</span>
+    <span>🏛️ FISC · UTP · 1LS241</span>
+    <span>📘 Orden según el cuestionario del semestral</span>
+  </div>
+</div>
+
+<main id="main">
+<div class="unit-label">ANTES DE EMPEZAR · EL EXAMEN SEMESTRAL</div>
+
+<section class="topic" id="t-semestral" data-title="Cómo es el examen semestral">
+  <div class="topic-head">
+    <span class="topic-num">00</span>
+    <div>
+      <div class="topic-title">Cómo es el examen semestral</div>
+      <div class="topic-kicker">Cuestionario de 30 preguntas · 6 partes · respuestas de desarrollo</div>
+    </div>
+  </div>
+
+  <div class="active pre"><div class="alabel">🎯 ANTES DE LEER · <small>Intenta responder aunque no sepas</small></div>
+    <details class="aq"><summary>¿Cuántas preguntas y cuántas partes tiene el cuestionario del semestral?</summary><div class="aa"><b>30 preguntas</b> en <b>6 partes</b> (5 preguntas por parte).</div></details>
+    <details class="aq"><summary>¿Cuál es la última parte del cuestionario?</summary><div class="aa"><b>VI. Análisis de casos</b>: aplica todo lo anterior a situaciones concretas.</div></details>
+  </div>
+
+  <p class="body">El material del semestral es el <b>Cuestionario Examen Semestral · Ética Profesional y Derecho</b> (Prof. Fernando Levy · grupo 1LS241 · II Semestre 2026). Trae <b>30 preguntas con su respuesta</b>, todas del <b>Derecho Laboral panameño</b>, en este orden:</p>
+  <div class="grid2">
+    <div class="card"><div class="cico">⏳</div><div class="ctitle">I. Prima de antigüedad</div><div class="cdesc">Preguntas 1 a 5</div></div>
+    <div class="card"><div class="cico">🏦</div><div class="ctitle">II. Fondo de Cesantía</div><div class="cdesc">Preguntas 6 a 10</div></div>
+    <div class="card"><div class="cico">⚖️</div><div class="ctitle">III. Indemnización</div><div class="cdesc">Preguntas 11 a 15</div></div>
+    <div class="card"><div class="cico">🌐</div><div class="ctitle">IV. Globalización y Derecho Laboral</div><div class="cdesc">Preguntas 16 a 20</div></div>
+    <div class="card"><div class="cico">💻</div><div class="ctitle">V. Teletrabajo en Panamá</div><div class="cdesc">Preguntas 21 a 25</div></div>
+    <div class="card"><div class="cico">🗂️</div><div class="ctitle">VI. Análisis de casos</div><div class="cdesc">Preguntas 26 a 30</div></div>
+  </div>
+
+  <div class="box critico">
+    <div class="blabel">⚠️ LO QUE CAMBIA EN UN FINAL</div>
+    <p>Las preguntas piden <b>explicar, analizar, justificar y diferenciar</b>, no solo definir. En el examen se responde por escrito, así que no basta con reconocer la respuesta: hay que poder <b>escribirla</b> con las palabras clave del cuestionario. Cada tema de esta guía trae las 5 preguntas oficiales con su respuesta y las <b>palabras clave que no pueden faltar</b>.</p>
+    <p>Además, la Parte VI y varias preguntas mezclan temas (prima + indemnización + vacaciones + décimo tercer mes). Por eso la guía cierra con un tema <b>integrador</b> que compara las prestaciones.</p>
+  </div>
+
+  <div class="box mnemo">
+    <div class="blabel">🧠 MNEMOTECNIA · ORDEN DEL CUESTIONARIO</div>
+    <div class="mnemo-word">PRIMA → FONDO → INDEMNIZA → MUNDO → CASA → CASOS</div>
+    <p>Primero lo que se te <b>paga</b> por los años (prima), luego el <b>fondo</b> que la garantiza, después lo que se paga si te <b>despiden mal</b> (indemnización); luego el <b>mundo</b> cambia (globalización), se trabaja desde <b>casa</b> (teletrabajo) y al final se aplica todo en los <b>casos</b>.</p>
+  </div>
+
+  <div class="box analogia">
+    <div class="blabel">✍️ CÓMO ESCRIBIR UNA RESPUESTA DE DESARROLLO</div>
+    <p><b>1. Qué es</b> (definición o idea central) → <b>2. Por qué</b> (fundamento: principio protector, orden público, finalidad) → <b>3. Qué pasa</b> (consecuencia jurídica o ejemplo). Las respuestas del cuestionario siguen casi siempre ese patrón.</p>
+  </div>
+
+  <div class="active why"><div class="alabel">🤔 ¿POR QUÉ?</div><p class="aqt">¿Por qué conviene estudiar primero la prima de antigüedad antes que el Fondo de Cesantía?</p><textarea class="note" data-note="t-semestral-why" placeholder="Explícalo con tus palabras antes de ver la respuesta…" aria-label="Tu explicación"></textarea><details class="aq"><summary>Ver respuesta</summary><div class="aa">Porque la finalidad del Fondo de Cesantía es <b>garantizar los recursos para pagar la prima de antigüedad</b> y otras obligaciones laborales: si no sabes qué es la prima, no entiendes para qué existe el fondo.</div></details></div>
+  <div class="active rec"><div class="alabel">🧠 RECUERDA SIN MIRAR</div>
+    <details class="aq"><summary>Nombra las 6 partes del cuestionario en orden.</summary><div class="aa">Prima de antigüedad · Fondo de Cesantía · Indemnización · Globalización y Derecho Laboral · Teletrabajo y su regulación en Panamá · Análisis de casos.</div></details>
+    <details class="aq"><summary>¿Qué tres pasos sigue una buena respuesta de desarrollo?</summary><div class="aa"><b>Qué es</b> → <b>por qué</b> (fundamento) → <b>qué pasa</b> (consecuencia o ejemplo).</div></details>
+    <details class="aq"><summary>¿De qué rama del derecho son las 30 preguntas?</summary><div class="aa">Del <b>Derecho Laboral panameño</b>.</div></details>
+  </div>
+</section>
+
+<div class="unit-label">UNIDAD I · PRIMA DE ANTIGÜEDAD · PREGUNTAS 1–5</div>
+<section class="topic" id="t-prima-de-antiguedad" data-title="Prima de antigüedad">
+  <div class="topic-head">
+    <span class="topic-num">01</span>
+    <div>
+      <div class="topic-title">Prima de antigüedad</div>
+      <div class="topic-kicker">Fundamento · diferencia con vacaciones y décimo tercer mes · cálculo · irrenunciable</div>
+    </div>
+  </div>
+
+  <div class="active pre"><div class="alabel">🎯 ANTES DE LEER · <small>Intenta responder aunque no sepas</small></div>
+    <details class="aq"><summary>¿Qué reconoce la prima de antigüedad?</summary><div class="aa">La <b>permanencia</b> del trabajador al servicio de un empleador.</div></details>
+    <details class="aq"><summary>¿Cuánto corresponde por cada año completo de servicio?</summary><div class="aa"><b>Una semana de salario</b> por cada año completo, más la parte proporcional de la fracción.</div></details>
+    <details class="aq"><summary>¿Es una sanción para el empleador?</summary><div class="aa"><b>No</b>: es un derecho adquirido por la duración de la relación laboral.</div></details>
+  </div>
+
+  <h3 class="sub">📌 Qué es y en qué se fundamenta</h3>
+  <blockquote class="q">La prima de antigüedad constituye una prestación económica de carácter laboral que reconoce la permanencia del trabajador al servicio de un empleador.</blockquote>
+  <div class="grid1">
+    <div class="card"><div class="cico">🛡️</div><div class="ctitle">Fundamento 1: el principio protector</div><div class="cdesc">Su fundamento radica en el <b>principio protector del Derecho Laboral</b>.</div></div>
+    <div class="card"><div class="cico">⏳</div><div class="ctitle">Fundamento 2: compensar los años</div><div class="cdesc">Y en la necesidad de <b>compensar los años de servicio prestados</b>, <b>independientemente de la causa de terminación</b>, salvo las excepciones previstas por la ley.</div></div>
+  </div>
+  <div class="box mnemo">
+    <div class="blabel">🧠 MNEMOTECNIA</div>
+    <div class="mnemo-word">PRIMA = PERMANENCIA</div>
+    <p>Las dos empiezan con <b>P</b>: la <b>P</b>rima premia la <b>P</b>ermanencia y se apoya en el principio <b>P</b>rotector. Se paga <b>sin importar cómo termina</b> la relación (salvo excepciones de ley).</p>
+  </div>
+
+  <h3 class="sub">⚖️ Prima vs. vacaciones vs. décimo tercer mes</h3>
+  <div class="tblwrap"><table>
+    <thead><tr><th>Prestación</th><th>Qué es</th><th>Cuándo</th></tr></thead>
+    <tbody>
+      <tr><td><b>Prima de antigüedad</b></td><td>Remunera el <b>tiempo acumulado de servicio</b></td><td>Solo es exigible <b>al finalizar</b> la relación laboral</td></tr>
+      <tr><td><b>Vacaciones</b></td><td>Período anual de <b>descanso remunerado</b></td><td>Cada año</td></tr>
+      <tr><td><b>Décimo tercer mes</b></td><td>Prestación <b>periódica de carácter salarial</b></td><td>Periódica</td></tr>
+    </tbody>
+  </table></div>
+  <p class="body">Cada una responde a <b>finalidades jurídicas distintas</b>.</p>
+  <div class="box error">
+    <div class="blabel">🚫 NO CONFUNDIR</div>
+    <p>La <b>prima</b> se cobra <b>al final</b>; las <b>vacaciones</b> son <b>descanso anual</b>; el <b>décimo tercer mes</b> es <b>salarial y periódico</b>. Si en el examen dices que la prima "se paga cada año", está mal.</p>
+  </div>
+
+  <h3 class="sub">🚫 ¿Es una sanción? No</h3>
+  <p class="body">No surge como consecuencia de un <b>incumplimiento patronal</b>, sino como un <b>derecho adquirido</b> por el trabajador debido a la duración de la relación laboral. Su pago es una <b>obligación legal</b> y no una penalización.</p>
+
+  <h3 class="sub">🧮 Cómo se calcula (pregunta 4)</h3>
+  <p class="body">Caso del cuestionario: <b>12 años y 8 meses</b> con salario semanal de <b>B/.850</b>.</p>
+  <div class="flow">
+    <div class="step"><div class="circ">1</div><div class="steplabel">1 semana de salario<br><span>por cada año completo</span></div></div>
+    <div class="step"><div class="circ">2</div><div class="steplabel">+ parte proporcional<br><span>de los 8 meses</span></div></div>
+    <div class="step"><div class="circ">3</div><div class="steplabel">Con el salario semanal<br><span>vigente al terminar</span></div></div>
+  </div>
+  <div class="box analogia">
+    <div class="blabel">🔢 APLICANDO LA REGLA DEL CUESTIONARIO</div>
+    <p data-tts="Doce años completos por 850 balboas son 10 mil 200 balboas. Los 8 meses son 8 doceavos de semana, unos 566 balboas con 67. Total aproximado: 10 mil 766 balboas con 67.">12 años completos × B/.850 = <b>B/.10,200</b> · 8 meses = 8/12 de semana ≈ <b>B/.566.67</b> · total ≈ <b>B/.10,766.67</b>.</p>
+    <p>El cuestionario pide <b>explicar cómo se determina</b>: lo esencial es decir "una semana por año completo + proporcional de la fracción, con el salario semanal vigente al terminar el contrato".</p>
+  </div>
+
+  <h3 class="sub">🔒 Derecho irrenunciable</h3>
+  <p class="body">Sí, es un <b>derecho irrenunciable</b>. Cualquier cláusula mediante la cual el trabajador <b>renuncie anticipadamente</b> a este derecho es <b>nula</b> por contrariar <b>normas de orden público laboral</b>.</p>
+  <div class="box critico">
+    <div class="blabel">⚠️ PUNTO CRÍTICO</div>
+    <p>La consecuencia jurídica de la cláusula de renuncia es la <b>nulidad</b>, y la razón es el <b>orden público laboral</b>. Ese par (nula + orden público) es lo que se califica.</p>
+  </div>
+
+  <h3 class="sub">📝 Las 5 preguntas del cuestionario</h3>
+  <div class="acc">
+    <div class="acc-item"><button class="acc-btn" type="button">P1 · Fundamento jurídico de la prima de antigüedad<span class="chev">▾</span></button><div class="acc-panel"><div class="acc-panel-inner"><p>Prestación económica de carácter laboral que reconoce la permanencia del trabajador al servicio de un empleador. Su fundamento radica en el <b>principio protector</b> del Derecho Laboral y en la necesidad de <b>compensar los años de servicio</b>, independientemente de la causa de terminación, salvo las excepciones de ley.</p><p><b>Palabras clave:</b> prestación económica · permanencia · principio protector · años de servicio · cualquier causa de terminación.</p></div></div></div>
+    <div class="acc-item"><button class="acc-btn" type="button">P2 · Prima vs. vacaciones y décimo tercer mes<span class="chev">▾</span></button><div class="acc-panel"><div class="acc-panel-inner"><p>La prima remunera el <b>tiempo acumulado</b> y solo es exigible <b>al finalizar</b> la relación. Las vacaciones son un <b>período anual de descanso remunerado</b>; el décimo tercer mes es una <b>prestación periódica de carácter salarial</b>. Cada una responde a finalidades jurídicas distintas.</p><p><b>Palabras clave:</b> tiempo acumulado · al finalizar · descanso anual · periódica salarial · finalidades distintas.</p></div></div></div>
+    <div class="acc-item"><button class="acc-btn" type="button">P3 · ¿Por qué no es una sanción para el empleador?<span class="chev">▾</span></button><div class="acc-panel"><div class="acc-panel-inner"><p>Porque no surge de un <b>incumplimiento patronal</b>, sino como un <b>derecho adquirido</b> por la duración de la relación laboral. Su pago es una <b>obligación legal</b> y no una penalización.</p><p><b>Palabras clave:</b> no hay incumplimiento · derecho adquirido · obligación legal.</p></div></div></div>
+    <div class="acc-item"><button class="acc-btn" type="button">P4 · Cálculo: 12 años y 8 meses, B/.850 semanales<span class="chev">▾</span></button><div class="acc-panel"><div class="acc-panel-inner"><p>Corresponde <b>una semana de salario por cada año completo</b>, más la <b>parte proporcional</b> de los ocho meses adicionales, con base en el <b>salario semanal vigente al momento de la terminación</b>.</p><p><b>Palabras clave:</b> 1 semana × año · proporcional · salario vigente al terminar.</p></div></div></div>
+    <div class="acc-item"><button class="acc-btn" type="button">P5 · ¿Es irrenunciable? Cláusula en contrario<span class="chev">▾</span></button><div class="acc-panel"><div class="acc-panel-inner"><p>Sí. Es un <b>derecho irrenunciable</b>. La cláusula de renuncia anticipada es <b>nula</b> por contrariar normas de <b>orden público laboral</b>.</p><p><b>Palabras clave:</b> irrenunciable · renuncia anticipada · nula · orden público laboral.</p></div></div></div>
+  </div>
+
+  <div class="active why"><div class="alabel">🤔 ¿POR QUÉ?</div><p class="aqt">¿Por qué la prima de antigüedad se paga "independientemente de la causa de terminación" y, en cambio, la indemnización no?</p><textarea class="note" data-note="t-prima-why" placeholder="Explícalo con tus palabras antes de ver la respuesta…" aria-label="Tu explicación"></textarea><details class="aq"><summary>Ver respuesta</summary><div class="aa">Porque la prima <b>compensa los años de servicio</b> (es un derecho adquirido por la permanencia), mientras que la indemnización es <b>resarcitoria</b>: repara el perjuicio de un <b>despido sin causa justificada</b>. Si el despido es justificado, por regla general no hay indemnización, pero los años trabajados siguen ahí.</div></details></div>
+  <div class="active rec"><div class="alabel">🧠 RECUERDA SIN MIRAR</div>
+    <details class="aq"><summary>¿Cuándo se hace exigible la prima de antigüedad?</summary><div class="aa">Únicamente <b>al finalizar la relación laboral</b>.</div></details>
+    <details class="aq"><summary>¿Qué salario se usa para calcularla?</summary><div class="aa">El <b>salario semanal vigente al momento de la terminación</b> del contrato.</div></details>
+    <details class="aq"><summary>¿Qué le pasa a una cláusula en la que el trabajador renuncia a la prima?</summary><div class="aa">Es <b>nula</b> por contrariar normas de <b>orden público laboral</b>.</div></details>
+  </div>
+</section>
+
+<div class="unit-label">UNIDAD II · FONDO DE CESANTÍA · PREGUNTAS 6–10</div>
+<section class="topic" id="t-fondo-de-cesantia" data-title="Fondo de Cesantía">
+  <div class="topic-head">
+    <span class="topic-num">02</span>
+    <div>
+      <div class="topic-title">Fondo de Cesantía</div>
+      <div class="topic-kicker">Finalidad · seguridad jurídica · incumplimiento · protección constitucional · no es ahorro voluntario</div>
+    </div>
+  </div>
+
+  <div class="active pre"><div class="alabel">🎯 ANTES DE LEER · <small>Intenta responder aunque no sepas</small></div>
+    <details class="aq"><summary>¿De quién salen los aportes al Fondo de Cesantía?</summary><div class="aa">Del <b>empleador</b> (aportes patronales); no salen del salario del trabajador.</div></details>
+    <details class="aq"><summary>¿Frente a qué riesgo protege al trabajador?</summary><div class="aa">Frente al riesgo de <b>insolvencia del empleador</b>.</div></details>
+  </div>
+
+  <h3 class="sub">🎯 Finalidad económica y jurídica</h3>
+  <blockquote class="q">Tiene como finalidad garantizar la disponibilidad de recursos destinados al pago de la prima de antigüedad y otras obligaciones laborales, protegiendo al trabajador frente al riesgo de insolvencia del empleador.</blockquote>
+  <div class="box analogia">
+    <div class="blabel">💡 ANALOGÍA</div>
+    <p>Es como una <b>alcancía con candado</b> que llena el patrono desde el primer día: cuando termine la relación, la plata de la prima ya está ahí, aunque la empresa quiebre.</p>
+  </div>
+
+  <div class="grid1">
+    <div class="card"><div class="cico">🔐</div><div class="ctitle">Seguridad jurídica</div><div class="cdesc">Asegura que existan <b>recursos previamente reservados</b> para obligaciones laborales <b>futuras</b>, reduciendo el riesgo de incumplimiento.</div></div>
+    <div class="card"><div class="cico">🏛️</div><div class="ctitle">Protección constitucional</div><div class="cdesc">Es un <b>mecanismo de protección patrimonial</b> que hace efectivo el <b>derecho constitucional al trabajo digno</b> y al <b>cobro oportuno</b> de las prestaciones.</div></div>
+    <div class="card"><div class="cico">🚫</div><div class="ctitle">No es ahorro voluntario</div><div class="cdesc">Es una <b>obligación legal impuesta al empleador</b>. Los recursos no salen del salario del trabajador, sino de <b>aportes patronales</b> destinados exclusivamente a garantizar prestaciones.</div></div>
+  </div>
+
+  <h3 class="sub">⚠️ Si el empleador no constituye el fondo</h3>
+  <div class="flow">
+    <div class="step"><div class="circ">S</div><div class="steplabel">Sanciones<br><span>administrativas</span></div></div>
+    <div class="step"><div class="circ">R</div><div class="steplabel">Reclamaciones<br><span>laborales</span></div></div>
+    <div class="step"><div class="circ">D</div><div class="steplabel">Responder directamente<br><span>por lo adeudado</span></div></div>
+  </div>
+  <p class="body">…sin perjuicio de <b>otras responsabilidades legales</b>.</p>
+  <div class="box mnemo">
+    <div class="blabel">🧠 MNEMOTECNIA</div>
+    <div class="mnemo-word">S · R · D</div>
+    <p>"<b>S</b>in fondo, <b>R</b>esponde <b>D</b>irecto": <b>S</b>anciones administrativas · <b>R</b>eclamaciones laborales · responder <b>D</b>irectamente por las prestaciones adeudadas.</p>
+  </div>
+  <div class="box error">
+    <div class="blabel">🚫 NO CONFUNDIR</div>
+    <p>El Fondo de Cesantía <b>no</b> es un ahorro del trabajador ni se descuenta de su salario. Es <b>dinero del patrono</b>, obligatorio por ley.</p>
+  </div>
+
+  <h3 class="sub">📝 Las 5 preguntas del cuestionario</h3>
+  <div class="acc">
+    <div class="acc-item"><button class="acc-btn" type="button">P6 · Finalidad económica y jurídica<span class="chev">▾</span></button><div class="acc-panel"><div class="acc-panel-inner"><p>Garantizar la <b>disponibilidad de recursos</b> para pagar la <b>prima de antigüedad</b> y otras obligaciones laborales, protegiendo al trabajador frente al riesgo de <b>insolvencia del empleador</b>.</p><p><b>Palabras clave:</b> garantizar recursos · prima de antigüedad · insolvencia del empleador.</p></div></div></div>
+    <div class="acc-item"><button class="acc-btn" type="button">P7 · ¿Por qué fortalece la seguridad jurídica?<span class="chev">▾</span></button><div class="acc-panel"><div class="acc-panel-inner"><p>Porque asegura que existan <b>recursos previamente reservados</b> para cumplir obligaciones laborales <b>futuras</b>, reduciendo el <b>riesgo de incumplimiento</b>.</p><p><b>Palabras clave:</b> previamente reservados · futuras · riesgo de incumplimiento.</p></div></div></div>
+    <div class="acc-item"><button class="acc-btn" type="button">P8 · Consecuencias de no constituirlo<span class="chev">▾</span></button><div class="acc-panel"><div class="acc-panel-inner"><p><b>Sanciones administrativas</b>, <b>reclamaciones laborales</b> y la obligación de <b>responder directamente</b> por las prestaciones adeudadas, sin perjuicio de otras responsabilidades legales.</p><p><b>Palabras clave:</b> S · R · D · otras responsabilidades.</p></div></div></div>
+    <div class="acc-item"><button class="acc-btn" type="button">P9 · Relación con la protección constitucional del trabajo<span class="chev">▾</span></button><div class="acc-panel"><div class="acc-panel-inner"><p>El fondo es un <b>mecanismo de protección patrimonial</b> que hace efectivo el <b>derecho constitucional al trabajo digno</b> y al <b>cobro oportuno</b> de las prestaciones laborales.</p><p><b>Palabras clave:</b> protección patrimonial · trabajo digno · cobro oportuno.</p></div></div></div>
+    <div class="acc-item"><button class="acc-btn" type="button">P10 · ¿Por qué no es un ahorro voluntario?<span class="chev">▾</span></button><div class="acc-panel"><div class="acc-panel-inner"><p>Porque es una <b>obligación legal impuesta al empleador</b>. Los recursos no provienen del salario del trabajador, sino de <b>aportes patronales</b> destinados exclusivamente a garantizar prestaciones laborales.</p><p><b>Palabras clave:</b> obligación legal · empleador · aportes patronales · no del salario.</p></div></div></div>
+  </div>
+
+  <div class="active why"><div class="alabel">🤔 ¿POR QUÉ?</div><p class="aqt">¿Cómo se conecta el Fondo de Cesantía con la prima de antigüedad de la unidad anterior?</p><textarea class="note" data-note="t-fondo-why" placeholder="Explícalo con tus palabras antes de ver la respuesta…" aria-label="Tu explicación"></textarea><details class="aq"><summary>Ver respuesta</summary><div class="aa">La prima solo es exigible <b>al finalizar</b> la relación, quizá muchos años después. El fondo guarda desde antes los <b>recursos para pagarla</b>, para que el trabajador cobre aunque el empleador caiga en <b>insolvencia</b>. La prima es el derecho; el fondo es la <b>garantía</b> de que se pueda cobrar.</div></details></div>
+  <div class="active rec"><div class="alabel">🧠 RECUERDA SIN MIRAR</div>
+    <details class="aq"><summary>¿Qué derecho constitucional hace efectivo el fondo?</summary><div class="aa">El derecho al <b>trabajo digno</b> y al <b>cobro oportuno</b> de las prestaciones.</div></details>
+    <details class="aq"><summary>Tres consecuencias de no constituir el fondo (S·R·D).</summary><div class="aa"><b>Sanciones</b> administrativas · <b>reclamaciones</b> laborales · responder <b>directamente</b> por lo adeudado.</div></details>
+    <details class="aq"><summary>¿A qué principio fortalece el fondo, según la pregunta 7?</summary><div class="aa">Al principio de <b>seguridad jurídica</b> en las relaciones laborales.</div></details>
+  </div>
+</section>
+
+<div class="unit-label">UNIDAD III · INDEMNIZACIÓN · PREGUNTAS 11–15</div>
+<section class="topic" id="t-indemnizacion" data-title="Indemnización">
+  <div class="topic-head">
+    <span class="topic-num">03</span>
+    <div>
+      <div class="topic-title">Indemnización laboral</div>
+      <div class="topic-kicker">Definición · naturaleza resarcitoria · despido justificado vs. injustificado · concurrencia · función social</div>
+    </div>
+  </div>
+
+  <div class="active pre"><div class="alabel">🎯 ANTES DE LEER · <small>Intenta responder aunque no sepas</small></div>
+    <details class="aq"><summary>¿Cuál es la naturaleza jurídica de la indemnización?</summary><div class="aa"><b>Resarcitoria</b>: busca reparar el perjuicio.</div></details>
+    <details class="aq"><summary>¿Un despido justificado genera indemnización?</summary><div class="aa">Por <b>regla general, no</b>.</div></details>
+    <details class="aq"><summary>¿Se puede cobrar indemnización y prima de antigüedad a la vez?</summary><div class="aa"><b>Sí</b>: cada prestación tiene una naturaleza jurídica distinta.</div></details>
+  </div>
+
+  <h3 class="sub">📌 Definición y naturaleza</h3>
+  <blockquote class="q">Es una compensación económica derivada del despido sin causa justificada o de otros supuestos previstos en la ley. Su naturaleza jurídica es resarcitoria, pues busca reparar el perjuicio ocasionado por la terminación injustificada del vínculo laboral.</blockquote>
+  <div class="box mnemo">
+    <div class="blabel">🧠 MNEMOTECNIA</div>
+    <div class="mnemo-word">INDEMNIZAR = REPARAR</div>
+    <p><b>Re</b>sarcitoria = <b>Re</b>parar. Si rompes algo sin razón (despido sin causa), lo <b>re</b>paras.</p>
+  </div>
+
+  <h3 class="sub">⚖️ Despido justificado vs. injustificado</h3>
+  <div class="tblwrap"><table>
+    <thead><tr><th>Despido</th><th>Causa</th><th>¿Indemnización?</th></tr></thead>
+    <tbody>
+      <tr><td><b>Justificado</b></td><td>Existe una <b>causa legal atribuible al trabajador</b></td><td>Por regla general, <b>no</b></td></tr>
+      <tr><td><b>Injustificado</b></td><td><b>Carece de causa legal</b></td><td><b>Sí</b>: obliga al empleador a indemnizar</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 class="sub">➕ ¿Se suman las prestaciones?</h3>
+  <p class="body"><b>Sí.</b> Un trabajador puede recibir a la vez <b>indemnización, vacaciones proporcionales, décimo tercer mes y prima de antigüedad</b>, porque cada prestación tiene una <b>naturaleza jurídica distinta</b> y protege derechos diferentes. La concurrencia depende de las <b>circunstancias de la terminación</b> del contrato.</p>
+
+  <div class="grid1">
+    <div class="card"><div class="cico">🤝</div><div class="ctitle">Función social (3)</div><div class="cdesc">Proteger la <b>estabilidad en el empleo</b> · <b>desincentivar despidos arbitrarios</b> · <b>compensar</b> al trabajador por la pérdida inesperada de su fuente de ingresos.</div></div>
+    <div class="card"><div class="cico">🚫</div><div class="ctitle">No es enriquecimiento injustificado</div><div class="cdesc">Representa una <b>compensación prevista por la ley</b> frente al <b>perjuicio económico</b> ocasionado por el despido sin causa justificada.</div></div>
+  </div>
+  <div class="box mnemo">
+    <div class="blabel">🧠 MNEMOTECNIA · FUNCIÓN SOCIAL</div>
+    <div class="mnemo-word">E · D · C</div>
+    <p>"<b>E</b>l <b>D</b>espido <b>C</b>uesta": <b>E</b>stabilidad en el empleo · <b>D</b>esincentivar despidos arbitrarios · <b>C</b>ompensar la pérdida de ingresos.</p>
+  </div>
+  <div class="box error">
+    <div class="blabel">🚫 NO CONFUNDIR</div>
+    <p><b>Resarcitoria</b> (repara un perjuicio) ≠ <b>sanción</b>. Y no es <b>enriquecimiento injustificado</b> porque la causa del pago es la <b>ley</b> y el <b>perjuicio</b> del despido sin causa.</p>
+  </div>
+
+  <h3 class="sub">📝 Las 5 preguntas del cuestionario</h3>
+  <div class="acc">
+    <div class="acc-item"><button class="acc-btn" type="button">P11 · Definición y naturaleza jurídica<span class="chev">▾</span></button><div class="acc-panel"><div class="acc-panel-inner"><p><b>Compensación económica</b> derivada del <b>despido sin causa justificada</b> o de otros supuestos de ley. Naturaleza <b>resarcitoria</b>: repara el perjuicio de la terminación injustificada del vínculo laboral.</p><p><b>Palabras clave:</b> compensación económica · despido sin causa · resarcitoria · reparar el perjuicio.</p></div></div></div>
+    <div class="acc-item"><button class="acc-btn" type="button">P12 · Despido justificado vs. injustificado<span class="chev">▾</span></button><div class="acc-panel"><div class="acc-panel-inner"><p>Justificado: hay <b>causa legal atribuible al trabajador</b> y, por regla general, <b>no genera indemnización</b>. Injustificado: <b>carece de causa legal</b> y <b>obliga a indemnizar</b>.</p><p><b>Palabras clave:</b> causa legal atribuible al trabajador · regla general · carece de causa · obliga a indemnizar.</p></div></div></div>
+    <div class="acc-item"><button class="acc-btn" type="button">P13 · ¿Indemnización + vacaciones + XIII mes + prima a la vez?<span class="chev">▾</span></button><div class="acc-panel"><div class="acc-panel-inner"><p><b>Sí.</b> Cada prestación tiene una <b>naturaleza jurídica distinta</b> y protege derechos diferentes. La concurrencia depende de las <b>circunstancias de la terminación</b>.</p><p><b>Palabras clave:</b> sí · naturaleza distinta · derechos diferentes · circunstancias de la terminación.</p></div></div></div>
+    <div class="acc-item"><button class="acc-btn" type="button">P14 · Función social de la indemnización<span class="chev">▾</span></button><div class="acc-panel"><div class="acc-panel-inner"><p>Proteger la <b>estabilidad en el empleo</b>, <b>desincentivar despidos arbitrarios</b> y <b>compensar</b> al trabajador por la pérdida inesperada de su fuente de ingresos.</p><p><b>Palabras clave:</b> estabilidad · desincentivar · compensar.</p></div></div></div>
+    <div class="acc-item"><button class="acc-btn" type="button">P15 · ¿Por qué no es enriquecimiento injustificado?<span class="chev">▾</span></button><div class="acc-panel"><div class="acc-panel-inner"><p>Porque es una <b>compensación prevista por la ley</b> frente al <b>perjuicio económico</b> del despido sin causa justificada.</p><p><b>Palabras clave:</b> prevista por la ley · perjuicio económico · despido sin causa.</p></div></div></div>
+  </div>
+
+  <div class="active why"><div class="alabel">🤔 ¿POR QUÉ?</div><p class="aqt">¿Por qué la indemnización ayuda a la "estabilidad en el empleo" si se paga cuando el empleo ya terminó?</p><textarea class="note" data-note="t-indem-why" placeholder="Explícalo con tus palabras antes de ver la respuesta…" aria-label="Tu explicación"></textarea><details class="aq"><summary>Ver respuesta</summary><div class="aa">Porque despedir sin causa le <b>cuesta</b> al empleador: eso <b>desincentiva los despidos arbitrarios</b> y, por tanto, protege la estabilidad de quienes siguen trabajando. Y a quien ya fue despedido le <b>compensa</b> la pérdida inesperada de su fuente de ingresos.</div></details></div>
+  <div class="active rec"><div class="alabel">🧠 RECUERDA SIN MIRAR</div>
+    <details class="aq"><summary>¿De qué deriva la indemnización?</summary><div class="aa">Del <b>despido sin causa justificada</b> o de otros supuestos previstos en la ley.</div></details>
+    <details class="aq"><summary>La función social, en 3 verbos (E·D·C).</summary><div class="aa">Proteger la <b>estabilidad</b> · <b>desincentivar</b> despidos arbitrarios · <b>compensar</b> la pérdida de ingresos.</div></details>
+    <details class="aq"><summary>¿De qué depende que concurran varias prestaciones?</summary><div class="aa">De las <b>circunstancias de la terminación</b> del contrato.</div></details>
+  </div>
+</section>
+
+<div class="unit-label">UNIDAD IV · GLOBALIZACIÓN Y DERECHO LABORAL · PREGUNTAS 16–20</div>
+<section class="topic" id="t-globalizacion" data-title="Globalización y Derecho Laboral">
+  <div class="topic-head">
+    <span class="topic-num">04</span>
+    <div>
+      <div class="topic-title">Globalización y Derecho Laboral</div>
+      <div class="topic-kicker">Nuevas modalidades · ventajas y desventajas · desafíos del Estado · trabajo decente (OIT) · competitividad</div>
+    </div>
+  </div>
+
+  <div class="active pre"><div class="alabel">🎯 ANTES DE LEER · <small>Intenta responder aunque no sepas</small></div>
+    <details class="aq"><summary>Nombra dos modalidades de trabajo impulsadas por la globalización.</summary><div class="aa">Cualquiera de: <b>teletrabajo</b>, <b>tercerización</b>, <b>plataformas digitales</b>, <b>contratación internacional</b>.</div></details>
+    <details class="aq"><summary>¿Puede la competitividad justificar reducir derechos laborales?</summary><div class="aa"><b>No.</b></div></details>
+  </div>
+
+  <h3 class="sub">🌐 Cómo cambió las relaciones laborales</h3>
+  <p class="body">La globalización ha impulsado nuevas modalidades, exigiendo una <b>actualización constante de la normativa laboral</b>:</p>
+  <div class="grid2">
+    <div class="card"><div class="cico">💻</div><div class="ctitle">Teletrabajo</div></div>
+    <div class="card"><div class="cico">🔁</div><div class="ctitle">Tercerización</div></div>
+    <div class="card"><div class="cico">📱</div><div class="ctitle">Plataformas digitales</div></div>
+    <div class="card"><div class="cico">✈️</div><div class="ctitle">Contratación internacional</div></div>
+  </div>
+  <div class="box mnemo">
+    <div class="blabel">🧠 MNEMOTECNIA</div>
+    <div class="mnemo-word">T · T · P · C</div>
+    <p>"<b>T</b>odo <b>T</b>rabajo <b>P</b>asa a ser <b>C</b>lobal": <b>T</b>eletrabajo · <b>T</b>ercerización · <b>P</b>lataformas digitales · <b>C</b>ontratación internacional.</p>
+  </div>
+
+  <h3 class="sub">⚖️ Ventajas y desventajas para los trabajadores</h3>
+  <div class="tblwrap"><table>
+    <thead><tr><th>Ventajas</th><th>Desventajas</th></tr></thead>
+    <tbody>
+      <tr><td>Mayor acceso a <b>empleo internacional</b></td><td><b>Precarización</b> laboral</td></tr>
+      <tr><td><b>Transferencia tecnológica</b></td><td>Aumento de la <b>competencia</b> entre trabajadores de distintos países</td></tr>
+    </tbody>
+  </table></div>
+  <div class="box mnemo">
+    <div class="blabel">🧠 MNEMOTECNIA</div>
+    <div class="mnemo-word">+ ET · − PC</div>
+    <p>Lo bueno es <b>E</b>mpleo internacional y <b>T</b>ecnología ("ET llama a casa con trabajo"); lo malo es <b>P</b>recarización y <b>C</b>ompetencia.</p>
+  </div>
+
+  <h3 class="sub">🏛️ Desafíos del Estado panameño</h3>
+  <div class="flow">
+    <div class="step"><div class="circ">L</div><div class="steplabel">Actualizar la<br><span>legislación</span></div></div>
+    <div class="step"><div class="circ">I</div><div class="steplabel">Fortalecer la<br><span>inspección laboral</span></div></div>
+    <div class="step"><div class="circ">D</div><div class="steplabel">Garantizar trabajo<br><span>decente</span></div></div>
+    <div class="step"><div class="circ">N</div><div class="steplabel">Regular las nuevas<br><span>modalidades</span></div></div>
+  </div>
+  <div class="box mnemo">
+    <div class="blabel">🧠 MNEMOTECNIA</div>
+    <div class="mnemo-word">L · I · D · N</div>
+    <p>"El Estado <b>LIDiNa</b> con la globalización": <b>L</b>egislación · <b>I</b>nspección · trabajo <b>D</b>ecente · <b>N</b>uevas modalidades.</p>
+  </div>
+
+  <h3 class="sub">🤝 Globalización y trabajo decente (OIT)</h3>
+  <p class="body">La globalización exige que el <b>crecimiento económico</b> vaya acompañado de:</p>
+  <div class="grid2">
+    <div class="card"><div class="cico">📜</div><div class="ctitle">Derechos fundamentales</div><div class="cdesc">respeto a los derechos</div></div>
+    <div class="card"><div class="cico">🏭</div><div class="ctitle">Empleo productivo</div></div>
+    <div class="card"><div class="cico">🛡️</div><div class="ctitle">Protección social</div></div>
+    <div class="card"><div class="cico">💬</div><div class="ctitle">Diálogo social</div></div>
+  </div>
+  <p class="body">…conforme a los principios de la <b>OIT</b> (Organización Internacional del Trabajo).</p>
+  <div class="box mnemo">
+    <div class="blabel">🧠 MNEMOTECNIA</div>
+    <div class="mnemo-word">D · E · P · D</div>
+    <p>"<b>D</b>ecente <b>E</b>s <b>P</b>oder <b>D</b>ialogar": <b>D</b>erechos fundamentales · <b>E</b>mpleo productivo · <b>P</b>rotección social · <b>D</b>iálogo social.</p>
+  </div>
+
+  <h3 class="sub">📉 ¿La competitividad justifica reducir derechos?</h3>
+  <p class="body"><b>No.</b> La competitividad debe alcanzarse mediante <b>innovación, productividad y eficiencia</b>, respetando siempre los <b>derechos mínimos</b> reconocidos por la <b>Constitución, la ley y los convenios internacionales</b>.</p>
+  <div class="box mnemo">
+    <div class="blabel">🧠 MNEMOTECNIA</div>
+    <div class="mnemo-word">IPE sobre CLC</div>
+    <p>Se compite con <b>I</b>nnovación, <b>P</b>roductividad y <b>E</b>ficiencia, nunca por debajo de la <b>C</b>onstitución, la <b>L</b>ey y los <b>C</b>onvenios.</p>
+  </div>
+
+  <h3 class="sub">📝 Las 5 preguntas del cuestionario</h3>
+  <div class="acc">
+    <div class="acc-item"><button class="acc-btn" type="button">P16 · Cómo modificó las relaciones laborales<span class="chev">▾</span></button><div class="acc-panel"><div class="acc-panel-inner"><p>Ha impulsado el <b>teletrabajo</b>, la <b>tercerización</b>, el trabajo mediante <b>plataformas digitales</b> y la <b>contratación internacional</b>, exigiendo una <b>actualización constante de la normativa laboral</b>.</p><p><b>Palabras clave:</b> TTPC · actualización constante de la normativa.</p></div></div></div>
+    <div class="acc-item"><button class="acc-btn" type="button">P17 · Dos ventajas y dos desventajas<span class="chev">▾</span></button><div class="acc-panel"><div class="acc-panel-inner"><p>Ventajas: mayor acceso a <b>empleo internacional</b> y <b>transferencia tecnológica</b>. Desventajas: <b>precarización laboral</b> y aumento de la <b>competencia</b> entre trabajadores de distintos países.</p><p><b>Palabras clave:</b> empleo internacional · tecnología · precarización · competencia.</p></div></div></div>
+    <div class="acc-item"><button class="acc-btn" type="button">P18 · Desafíos del Estado panameño<span class="chev">▾</span></button><div class="acc-panel"><div class="acc-panel-inner"><p>Actualizar la <b>legislación</b>, fortalecer la <b>inspección laboral</b>, garantizar condiciones de <b>trabajo decente</b> y regular las <b>nuevas modalidades</b> de empleo.</p><p><b>Palabras clave:</b> L · I · D · N.</p></div></div></div>
+    <div class="acc-item"><button class="acc-btn" type="button">P19 · Globalización y trabajo decente (OIT)<span class="chev">▾</span></button><div class="acc-panel"><div class="acc-panel-inner"><p>Exige que el <b>crecimiento económico</b> vaya acompañado del respeto a <b>derechos fundamentales</b>, <b>empleo productivo</b>, <b>protección social</b> y <b>diálogo social</b>, conforme a los principios de la <b>OIT</b>.</p><p><b>Palabras clave:</b> crecimiento económico + D · E · P · D · OIT.</p></div></div></div>
+    <div class="acc-item"><button class="acc-btn" type="button">P20 · ¿Competitividad vs. derechos laborales?<span class="chev">▾</span></button><div class="acc-panel"><div class="acc-panel-inner"><p><b>No.</b> La competitividad se alcanza con <b>innovación, productividad y eficiencia</b>, respetando siempre los <b>derechos mínimos</b> de la <b>Constitución, la ley y los convenios internacionales</b>.</p><p><b>Palabras clave:</b> no · IPE · derechos mínimos · CLC.</p></div></div></div>
+  </div>
+
+  <div class="active why"><div class="alabel">🤔 ¿POR QUÉ?</div><p class="aqt">¿Por qué "regular las nuevas modalidades de empleo" (P18) se conecta con la unidad de teletrabajo?</p><textarea class="note" data-note="t-glob-why" placeholder="Explícalo con tus palabras antes de ver la respuesta…" aria-label="Tu explicación"></textarea><details class="aq"><summary>Ver respuesta</summary><div class="aa">Porque el <b>teletrabajo</b> es una de las modalidades que impulsó la globalización (P16). Si no se regula, aparecen los riesgos de la P25: conflictos de jornada, control, accidentes, datos, confidencialidad y equipos. Regularlo garantiza que el teletrabajador tenga los <b>mismos derechos</b> que el presencial.</div></details></div>
+  <div class="active rec"><div class="alabel">🧠 RECUERDA SIN MIRAR</div>
+    <details class="aq"><summary>Los 4 desafíos del Estado (LIDN).</summary><div class="aa"><b>L</b>egislación actualizada · <b>I</b>nspección laboral fortalecida · trabajo <b>D</b>ecente · regular <b>N</b>uevas modalidades.</div></details>
+    <details class="aq"><summary>Los 4 elementos del trabajo decente según la OIT (DEPD).</summary><div class="aa"><b>D</b>erechos fundamentales · <b>E</b>mpleo productivo · <b>P</b>rotección social · <b>D</b>iálogo social.</div></details>
+    <details class="aq"><summary>¿Con qué tres medios se debe alcanzar la competitividad?</summary><div class="aa"><b>Innovación</b>, <b>productividad</b> y <b>eficiencia</b>.</div></details>
+  </div>
+</section>
+
+<div class="unit-label">UNIDAD V · TELETRABAJO Y SU REGULACIÓN EN PANAMÁ · PREGUNTAS 21–25</div>
+<section class="topic" id="t-teletrabajo" data-title="Teletrabajo en Panamá">
+  <div class="topic-head">
+    <span class="topic-num">05</span>
+    <div>
+      <div class="topic-title">Teletrabajo y su regulación en Panamá</div>
+      <div class="topic-kicker">Definición · igualdad de trato · obligaciones del empleador · desconexión digital · riesgos</div>
+    </div>
+  </div>
+
+  <div class="active pre"><div class="alabel">🎯 ANTES DE LEER · <small>Intenta responder aunque no sepas</small></div>
+    <details class="aq"><summary>¿El teletrabajador tiene menos derechos que el presencial?</summary><div class="aa"><b>No</b>: mantiene los mismos derechos y obligaciones (igualdad de trato).</div></details>
+    <details class="aq"><summary>¿Qué permite el derecho a la desconexión digital?</summary><div class="aa">No atender comunicaciones o requerimientos laborales <b>fuera de su jornada</b>.</div></details>
+  </div>
+
+  <h3 class="sub">📌 Definición</h3>
+  <blockquote class="q">Es una modalidad de prestación de servicios realizada mediante tecnologías de la información fuera del centro tradicional de trabajo, manteniendo los mismos derechos y obligaciones laborales.</blockquote>
+  <div class="grid2">
+    <div class="card"><div class="cico">💻</div><div class="ctitle">Con TI</div><div class="cdesc">mediante tecnologías de la información</div></div>
+    <div class="card"><div class="cico">🏠</div><div class="ctitle">Fuera del centro</div><div class="cdesc">fuera del centro tradicional de trabajo</div></div>
+    <div class="card"><div class="cico">⚖️</div><div class="ctitle">Mismos derechos</div><div class="cdesc">y mismas obligaciones laborales</div></div>
+  </div>
+
+  <h3 class="sub">🟰 Igualdad de trato</h3>
+  <p class="body">El teletrabajador debe recibir la <b>misma protección</b> que un trabajador presencial en materia <b>salarial</b>, <b>seguridad social</b>, <b>capacitación</b>, <b>estabilidad</b> y demás derechos laborales.</p>
+  <div class="box mnemo">
+    <div class="blabel">🧠 MNEMOTECNIA</div>
+    <div class="mnemo-word">S · S · C · E</div>
+    <p>"<b>S</b>igo <b>S</b>iendo <b>C</b>olaborador <b>E</b>stable": <b>S</b>alario · <b>S</b>eguridad social · <b>C</b>apacitación · <b>E</b>stabilidad.</p>
+  </div>
+
+  <h3 class="sub">🧰 Obligaciones del empleador</h3>
+  <div class="grid1">
+    <div class="card"><div class="cico">🛠️</div><div class="ctitle">Herramientas</div><div class="cdesc">Proporcionar herramientas <b>cuando corresponda</b>.</div></div>
+    <div class="card"><div class="cico">🔐</div><div class="ctitle">Datos</div><div class="cdesc">Proteger los <b>datos e información</b>.</div></div>
+    <div class="card"><div class="cico">🩺</div><div class="ctitle">Seguridad y salud</div><div class="cdesc">Garantizar condiciones de <b>seguridad y salud ocupacional</b>.</div></div>
+    <div class="card"><div class="cico">⏰</div><div class="ctitle">Jornada y desconexión</div><div class="cdesc">Respetar la <b>jornada laboral</b> y el <b>derecho a la desconexión</b>.</div></div>
+  </div>
+  <div class="box mnemo">
+    <div class="blabel">🧠 MNEMOTECNIA</div>
+    <div class="mnemo-word">H · D · S · J</div>
+    <p>"<b>H</b>oy <b>D</b>esconecto <b>S</b>in <b>J</b>efe": <b>H</b>erramientas · <b>D</b>atos · <b>S</b>eguridad y salud · <b>J</b>ornada y desconexión.</p>
+  </div>
+
+  <h3 class="sub">📵 Derecho a la desconexión digital</h3>
+  <p class="body">Permite al trabajador <b>no atender comunicaciones o requerimientos laborales fuera de su jornada</b>, protegiendo:</p>
+  <div class="flow">
+    <div class="step"><div class="circ">1</div><div class="steplabel">El descanso</div></div>
+    <div class="step"><div class="circ">2</div><div class="steplabel">La salud física<br><span>y mental</span></div></div>
+    <div class="step"><div class="circ">3</div><div class="steplabel">La conciliación<br><span>vida laboral y familiar</span></div></div>
+  </div>
+
+  <h3 class="sub">⚠️ Riesgos de no regularlo internamente</h3>
+  <div class="grid2">
+    <div class="card"><div class="ctitle">⏰ Jornada</div><div class="cdesc">conflictos sobre la jornada</div></div>
+    <div class="card"><div class="ctitle">👀 Control</div><div class="cdesc">control del trabajo</div></div>
+    <div class="card"><div class="ctitle">🩹 Accidentes</div><div class="cdesc">accidentes laborales</div></div>
+    <div class="card"><div class="ctitle">🔐 Datos</div><div class="cdesc">protección de datos</div></div>
+    <div class="card"><div class="ctitle">🤐 Confidencialidad</div><div class="cdesc">de la información</div></div>
+    <div class="card"><div class="ctitle">💻 Equipos</div><div class="cdesc">responsabilidades por el uso de equipos tecnológicos</div></div>
+  </div>
+  <div class="box mnemo">
+    <div class="blabel">🧠 MNEMOTECNIA</div>
+    <div class="mnemo-word">J · C · A · D · C · E</div>
+    <p>"<b>J</b>efe, <b>C</b>uidado: <b>A</b>sí <b>D</b>esordenado <b>C</b>ualquiera se <b>E</b>nreda": <b>J</b>ornada · <b>C</b>ontrol · <b>A</b>ccidentes · <b>D</b>atos · <b>C</b>onfidencialidad · <b>E</b>quipos.</p>
+  </div>
+  <div class="box error">
+    <div class="blabel">🚫 NO CONFUNDIR</div>
+    <p><b>Obligaciones del empleador</b> (lo que debe hacer: HDSJ) ≠ <b>riesgos por no regular</b> (lo que puede salir mal: JCADCE). Comparten temas (datos, jornada), pero la pregunta es distinta.</p>
+  </div>
+
+  <h3 class="sub">📝 Las 5 preguntas del cuestionario</h3>
+  <div class="acc">
+    <div class="acc-item"><button class="acc-btn" type="button">P21 · Definición y características jurídicas<span class="chev">▾</span></button><div class="acc-panel"><div class="acc-panel-inner"><p>Modalidad de prestación de servicios realizada mediante <b>tecnologías de la información</b> <b>fuera del centro tradicional de trabajo</b>, manteniendo los <b>mismos derechos y obligaciones</b> laborales.</p><p><b>Palabras clave:</b> TI · fuera del centro · mismos derechos y obligaciones.</p></div></div></div>
+    <div class="acc-item"><button class="acc-btn" type="button">P22 · Principio de igualdad de trato<span class="chev">▾</span></button><div class="acc-panel"><div class="acc-panel-inner"><p>El teletrabajador recibe la <b>misma protección</b> que el presencial en materia <b>salarial</b>, <b>seguridad social</b>, <b>capacitación</b>, <b>estabilidad</b> y demás derechos laborales.</p><p><b>Palabras clave:</b> misma protección · S · S · C · E.</p></div></div></div>
+    <div class="acc-item"><button class="acc-btn" type="button">P23 · Obligaciones del empleador<span class="chev">▾</span></button><div class="acc-panel"><div class="acc-panel-inner"><p>Proporcionar <b>herramientas</b> cuando corresponda, proteger los <b>datos</b> e información, garantizar <b>seguridad y salud ocupacional</b> y respetar la <b>jornada</b> y el <b>derecho a la desconexión</b>.</p><p><b>Palabras clave:</b> H · D · S · J.</p></div></div></div>
+    <div class="acc-item"><button class="acc-btn" type="button">P24 · Importancia de la desconexión digital<span class="chev">▾</span></button><div class="acc-panel"><div class="acc-panel-inner"><p>Permite <b>no atender comunicaciones fuera de la jornada</b>, protegiendo el <b>descanso</b>, la <b>salud física y mental</b> y la <b>conciliación</b> entre la vida laboral y familiar.</p><p><b>Palabras clave:</b> fuera de la jornada · descanso · salud física y mental · conciliación.</p></div></div></div>
+    <div class="acc-item"><button class="acc-btn" type="button">P25 · Riesgos de no regular el teletrabajo<span class="chev">▾</span></button><div class="acc-panel"><div class="acc-panel-inner"><p>Conflictos sobre <b>jornada</b>, <b>control</b> del trabajo, <b>accidentes</b> laborales, protección de <b>datos</b>, <b>confidencialidad</b> y responsabilidades por el uso de <b>equipos</b> tecnológicos.</p><p><b>Palabras clave:</b> J · C · A · D · C · E.</p></div></div></div>
+  </div>
+
+  <div class="active why"><div class="alabel">🤔 ¿POR QUÉ?</div><p class="aqt">¿Por qué la igualdad de trato del teletrabajador es una aplicación del principio protector?</p><textarea class="note" data-note="t-tele-why" placeholder="Explícalo con tus palabras antes de ver la respuesta…" aria-label="Tu explicación"></textarea><details class="aq"><summary>Ver respuesta</summary><div class="aa">Porque el teletrabajo es una modalidad nueva y, sin esa regla, el trabajador remoto podría quedar con menos salario, seguridad social, capacitación o estabilidad. La igualdad de trato asegura que <b>cambiar de lugar no reduzca la protección</b>, que es lo que busca el principio protector del Derecho Laboral.</div></details></div>
+  <div class="active rec"><div class="alabel">🧠 RECUERDA SIN MIRAR</div>
+    <details class="aq"><summary>Las 4 obligaciones del empleador (HDSJ).</summary><div class="aa"><b>H</b>erramientas · <b>D</b>atos · <b>S</b>eguridad y salud ocupacional · <b>J</b>ornada y desconexión.</div></details>
+    <details class="aq"><summary>¿Qué tres cosas protege la desconexión digital?</summary><div class="aa">El <b>descanso</b>, la <b>salud física y mental</b> y la <b>conciliación</b> vida laboral y familiar.</div></details>
+    <details class="aq"><summary>Los 6 riesgos de no regular el teletrabajo (JCADCE).</summary><div class="aa">Jornada · control · accidentes · datos · confidencialidad · equipos.</div></details>
+  </div>
+</section>
+
+<div class="unit-label">UNIDAD VI · ANÁLISIS DE CASOS · PREGUNTAS 26–30</div>
+<section class="topic" id="t-analisis-de-casos" data-title="Análisis de casos">
+  <div class="topic-head">
+    <span class="topic-num">06</span>
+    <div>
+      <div class="topic-title">Análisis de casos</div>
+      <div class="topic-kicker">Reestructuración · equipo personal · traslado de operaciones · principio protector · IA y trabajo remoto</div>
+    </div>
+  </div>
+
+  <div class="active pre"><div class="alabel">🎯 ANTES DE LEER · <small>Intenta responder aunque no sepas</small></div>
+    <details class="aq"><summary>Si un despido por "reestructuración" no demuestra causa legal, ¿cómo se considera?</summary><div class="aa">Como despido <b>injustificado</b>: podría generar indemnización.</div></details>
+    <details class="aq"><summary>Ante una duda razonable sobre una norma laboral, ¿qué interpretación se prefiere?</summary><div class="aa">La que otorgue <b>mayor protección al trabajador</b>.</div></details>
+  </div>
+
+  <div class="box analogia">
+    <div class="blabel">💡 CÓMO SE RESUELVE UN CASO</div>
+    <p>Identifica el <b>tema</b> (¿despido?, ¿teletrabajo?, ¿globalización?) → recupera la <b>lista</b> que ya memorizaste de esa unidad → aplícala al caso. Los 5 casos reutilizan las unidades I a V.</p>
+  </div>
+
+  <h3 class="sub">🏢 Caso 26 · Despido por "reestructuración" sin causa legal (15 años)</h3>
+  <p class="body">Dependiendo del caso, podría tener derecho a:</p>
+  <div class="grid2">
+    <div class="card"><div class="ctitle">⚖️ Indemnización</div><div class="cdesc">por despido injustificado</div></div>
+    <div class="card"><div class="ctitle">⏳ Prima de antigüedad</div></div>
+    <div class="card"><div class="ctitle">🏖️ Vacaciones proporcionales</div></div>
+    <div class="card"><div class="ctitle">💰 Décimo tercer mes proporcional</div><div class="cdesc">y demás prestaciones de la legislación</div></div>
+  </div>
+  <div class="box mnemo">
+    <div class="blabel">🧠 MNEMOTECNIA</div>
+    <div class="mnemo-word">I · P · V · D</div>
+    <p>"<b>I</b>ndemniza, <b>P</b>aga, <b>V</b>a y <b>D</b>espídete": <b>I</b>ndemnización · <b>P</b>rima · <b>V</b>acaciones proporcionales · <b>D</b>écimo tercer mes proporcional.</p>
+  </div>
+
+  <h3 class="sub">💻 Caso 27 · Teletrabajador que usa su equipo personal</h3>
+  <p class="body">El empleador nunca le suministró herramientas. Aspectos jurídicos a analizar:</p>
+  <div class="flow">
+    <div class="step"><div class="circ">A</div><div class="steplabel">Acuerdos<br><span>entre las partes</span></div></div>
+    <div class="step"><div class="circ">O</div><div class="steplabel">Obligación de dar<br><span>herramientas</span></div></div>
+    <div class="step"><div class="circ">G</div><div class="steplabel">Reconocer<br><span>los gastos</span></div></div>
+    <div class="step"><div class="circ">S</div><div class="steplabel">Seguridad de la<br><span>información</span></div></div>
+    <div class="step"><div class="circ">M</div><div class="steplabel">Mantenimiento<br><span>de los equipos</span></div></div>
+  </div>
+  <div class="box mnemo">
+    <div class="blabel">🧠 MNEMOTECNIA</div>
+    <div class="mnemo-word">A · O · G · S · M</div>
+    <p>"<b>A</b>hora <b>O</b>tro <b>G</b>asto <b>S</b>ale de <b>M</b>i bolsillo": <b>A</b>cuerdos · <b>O</b>bligación de herramientas · <b>G</b>astos · <b>S</b>eguridad de la información · <b>M</b>antenimiento.</p>
+  </div>
+
+  <h3 class="sub">✈️ Caso 28 · Multinacional que traslada operaciones por costos</h3>
+  <div class="tblwrap"><table>
+    <thead><tr><th>Implicación negativa</th><th>Implicación positiva</th></tr></thead>
+    <tbody>
+      <tr><td><b>Reducción de empleos</b> o reestructuraciones</td><td>Impulsar la <b>modernización, capacitación y especialización</b> de la fuerza laboral para mantener la competitividad</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 class="sub">🛡️ Caso 29 · Principio protector en la interpretación</h3>
+  <blockquote class="q">Ante dudas razonables en la interpretación de la norma, debe preferirse aquella que otorgue mayor protección al trabajador, siempre dentro de los límites establecidos por el ordenamiento jurídico.</blockquote>
+  <div class="box critico">
+    <div class="blabel">⚠️ PUNTO CRÍTICO</div>
+    <p>Hay dos condiciones: debe haber <b>duda razonable</b>, y la protección va <b>dentro de los límites del ordenamiento jurídico</b>. No es "el trabajador siempre gana".</p>
+  </div>
+
+  <h3 class="sub">🤖 Caso 30 · IA, digitalización y trabajo remoto</h3>
+  <p class="body"><b>Por qué debe evolucionar:</b> las nuevas tecnologías transforman la <b>organización del trabajo</b>, crean <b>nuevas formas de contratación</b> y generan <b>riesgos inéditos</b> para los derechos laborales.</p>
+  <p class="body"><b>Para qué:</b> garantizar <b>condiciones de trabajo dignas</b>, <b>proteger la privacidad</b>, <b>regular el uso de algoritmos</b> y asegurar que la <b>innovación tecnológica no menoscabe los derechos fundamentales</b>.</p>
+  <div class="box mnemo">
+    <div class="blabel">🧠 MNEMOTECNIA</div>
+    <div class="mnemo-word">D · P · A · I</div>
+    <p>"<b>D</b>erecho <b>P</b>ara la <b>A</b>rtificial <b>I</b>nteligencia": condiciones <b>D</b>ignas · <b>P</b>rivacidad · <b>A</b>lgoritmos regulados · <b>I</b>nnovación sin menoscabar derechos.</p>
+  </div>
+
+  <h3 class="sub">📝 Las 5 preguntas del cuestionario</h3>
+  <div class="acc">
+    <div class="acc-item"><button class="acc-btn" type="button">P26 · Reestructuración sin causa legal: ¿qué prestaciones?<span class="chev">▾</span></button><div class="acc-panel"><div class="acc-panel-inner"><p>Dependiendo del caso: <b>indemnización</b> por despido injustificado, <b>prima de antigüedad</b>, <b>vacaciones proporcionales</b>, <b>décimo tercer mes proporcional</b> y demás prestaciones de la legislación.</p><p><b>Palabras clave:</b> I · P · V · D · "dependiendo del caso".</p></div></div></div>
+    <div class="acc-item"><button class="acc-btn" type="button">P27 · Teletrabajador con equipo personal<span class="chev">▾</span></button><div class="acc-panel"><div class="acc-panel-inner"><p>Los <b>acuerdos</b> entre las partes, la <b>obligación del empleador de proporcionar herramientas</b>, el <b>reconocimiento de gastos</b>, la <b>seguridad de la información</b> y la responsabilidad sobre el <b>mantenimiento</b> de los equipos.</p><p><b>Palabras clave:</b> A · O · G · S · M.</p></div></div></div>
+    <div class="acc-item"><button class="acc-btn" type="button">P28 · Traslado de operaciones: dos implicaciones<span class="chev">▾</span></button><div class="acc-panel"><div class="acc-panel-inner"><p>Puede producir <b>reducción de empleos</b> o reestructuraciones, pero también impulsar la <b>modernización, capacitación y especialización</b> de la fuerza laboral para mantener la competitividad.</p><p><b>Palabras clave:</b> reducción de empleos · modernización · capacitación · especialización.</p></div></div></div>
+    <div class="acc-item"><button class="acc-btn" type="button">P29 · Principio protector en prima e indemnización<span class="chev">▾</span></button><div class="acc-panel"><div class="acc-panel-inner"><p>Ante <b>dudas razonables</b> en la interpretación, se prefiere la norma que otorgue <b>mayor protección al trabajador</b>, siempre <b>dentro de los límites del ordenamiento jurídico</b>.</p><p><b>Palabras clave:</b> duda razonable · mayor protección · límites del ordenamiento.</p></div></div></div>
+    <div class="acc-item"><button class="acc-btn" type="button">P30 · ¿Por qué debe evolucionar el Derecho Laboral?<span class="chev">▾</span></button><div class="acc-panel"><div class="acc-panel-inner"><p>Porque las nuevas tecnologías transforman la <b>organización del trabajo</b>, crean <b>nuevas formas de contratación</b> y generan <b>riesgos inéditos</b>. La legislación debe adaptarse para garantizar <b>condiciones dignas</b>, proteger la <b>privacidad</b>, regular los <b>algoritmos</b> y asegurar que la <b>innovación</b> no menoscabe los derechos fundamentales.</p><p><b>Palabras clave:</b> organización · contratación · riesgos inéditos · D · P · A · I.</p></div></div></div>
+  </div>
+
+  <div class="active why"><div class="alabel">🤔 ¿POR QUÉ?</div><p class="aqt">En el caso 26, ¿por qué el trabajador puede cobrar indemnización <i>y</i> prima de antigüedad sin que sea un doble pago?</p><textarea class="note" data-note="t-casos-why" placeholder="Explícalo con tus palabras antes de ver la respuesta…" aria-label="Tu explicación"></textarea><details class="aq"><summary>Ver respuesta</summary><div class="aa">Porque cada prestación tiene una <b>naturaleza jurídica distinta</b> (P13): la prima <b>reconoce los 15 años de permanencia</b>, mientras que la indemnización <b>repara el perjuicio</b> de un despido sin causa legal (la "reestructuración" no demostrada). Además, la indemnización no es enriquecimiento injustificado: está <b>prevista por la ley</b>.</div></details></div>
+  <div class="active rec"><div class="alabel">🧠 RECUERDA SIN MIRAR</div>
+    <details class="aq"><summary>Las 4 prestaciones del caso 26 (IPVD).</summary><div class="aa"><b>I</b>ndemnización · <b>P</b>rima de antigüedad · <b>V</b>acaciones proporcionales · <b>D</b>écimo tercer mes proporcional.</div></details>
+    <details class="aq"><summary>Los 5 aspectos del caso del equipo personal (AOGSM).</summary><div class="aa"><b>A</b>cuerdos · <b>O</b>bligación de herramientas · <b>G</b>astos · <b>S</b>eguridad de la información · <b>M</b>antenimiento.</div></details>
+    <details class="aq"><summary>¿Qué cuatro metas debe garantizar la legislación ante la IA (DPAI)?</summary><div class="aa">Condiciones <b>dignas</b> · <b>privacidad</b> · regular <b>algoritmos</b> · que la <b>innovación</b> no menoscabe los derechos fundamentales.</div></details>
+  </div>
+</section>
+
+<div class="unit-label">INTEGRADOR · TODO EL CUESTIONARIO</div>
+<section class="topic" id="t-comparacion-de-prestaciones" data-title="Integrador: prestaciones y principios">
+  <div class="topic-head">
+    <span class="topic-num">07</span>
+    <div>
+      <div class="topic-title">Integrador: prestaciones y principios</div>
+      <div class="topic-kicker">Las 4 prestaciones lado a lado · principios que se repiten en todo el cuestionario</div>
+    </div>
+  </div>
+
+  <div class="active pre"><div class="alabel">🎯 ANTES DE LEER · <small>Intenta responder aunque no sepas</small></div>
+    <details class="aq"><summary>¿Qué principio aparece en la prima de antigüedad y en el caso 29?</summary><div class="aa">El <b>principio protector</b> del Derecho Laboral.</div></details>
+    <details class="aq"><summary>¿Cuál de las 4 prestaciones solo existe si el despido no tiene causa legal?</summary><div class="aa">La <b>indemnización</b>.</div></details>
+  </div>
+
+  <h3 class="sub">⚖️ Las 4 prestaciones comparadas</h3>
+  <div class="tblwrap"><table>
+    <thead><tr><th>Prestación</th><th>Qué protege o remunera</th><th>Naturaleza / momento</th></tr></thead>
+    <tbody>
+      <tr><td><b>Prima de antigüedad</b></td><td>La <b>permanencia</b>: tiempo acumulado de servicio</td><td>Derecho adquirido; exigible <b>al finalizar</b>, cualquiera sea la causa (salvo excepciones)</td></tr>
+      <tr><td><b>Indemnización</b></td><td>El <b>perjuicio</b> del despido sin causa justificada</td><td><b>Resarcitoria</b>; por regla general no hay si el despido es justificado</td></tr>
+      <tr><td><b>Vacaciones</b></td><td>El <b>descanso</b></td><td>Período <b>anual</b> de descanso remunerado (proporcionales al terminar)</td></tr>
+      <tr><td><b>Décimo tercer mes</b></td><td>Prestación <b>salarial</b></td><td><b>Periódica</b> (proporcional al terminar)</td></tr>
+    </tbody>
+  </table></div>
+  <p class="body">Y el <b>Fondo de Cesantía</b> no es una prestación más: es la <b>garantía</b> de que habrá recursos para pagar la prima y otras obligaciones.</p>
+
+  <h3 class="sub">🧩 Ideas que se repiten en el cuestionario</h3>
+  <div class="grid1">
+    <div class="card"><div class="cico">🛡️</div><div class="ctitle">Principio protector</div><div class="cdesc">Fundamenta la prima (P1) y guía la interpretación: ante duda razonable, la norma más protectora (P29).</div></div>
+    <div class="card"><div class="cico">🔒</div><div class="ctitle">Orden público laboral</div><div class="cdesc">Hace <b>nula</b> la renuncia anticipada a la prima (P5).</div></div>
+    <div class="card"><div class="cico">📜</div><div class="ctitle">Derechos mínimos</div><div class="cdesc">Constitución, ley y convenios internacionales: no se rebajan ni por competitividad (P20).</div></div>
+    <div class="card"><div class="cico">🏛️</div><div class="ctitle">Trabajo digno / decente</div><div class="cdesc">El Fondo hace efectivo el trabajo digno (P9); la OIT promueve el trabajo decente (P19); el Estado debe garantizarlo (P18); la ley debe adaptarse a la IA para condiciones dignas (P30).</div></div>
+    <div class="card"><div class="cico">🔄</div><div class="ctitle">La norma debe actualizarse</div><div class="cdesc">Por la globalización (P16, P18) y por la IA, la digitalización y el trabajo remoto (P30).</div></div>
+    <div class="card"><div class="cico">🔐</div><div class="ctitle">Datos y privacidad</div><div class="cdesc">Obligación del empleador en el teletrabajo (P23), riesgo si no se regula (P25), aspecto del caso 27 y meta ante la IA (P30).</div></div>
+  </div>
+  <div class="box error">
+    <div class="blabel">🚫 NO CONFUNDIR</div>
+    <p><b>Trabajo digno</b> (derecho constitucional, P9 y P30) y <b>trabajo decente</b> (principio de la <b>OIT</b>, P19 y P18). Usa la palabra que corresponda a cada pregunta.</p>
+  </div>
+
+  <div class="active why"><div class="alabel">🤔 ¿POR QUÉ?</div><p class="aqt">¿Qué tienen en común la nulidad de la renuncia a la prima (P5) y el rechazo a reducir derechos por competitividad (P20)?</p><textarea class="note" data-note="t-integ-why" placeholder="Explícalo con tus palabras antes de ver la respuesta…" aria-label="Tu explicación"></textarea><details class="aq"><summary>Ver respuesta</summary><div class="aa">Ambas dicen que hay un <b>piso de derechos que no se puede bajar</b>: ni por contrato (la cláusula es nula por orden público laboral) ni por razones económicas (se respetan los derechos mínimos de la Constitución, la ley y los convenios).</div></details></div>
+  <div class="active rec"><div class="alabel">🧠 RECUERDA SIN MIRAR</div>
+    <details class="aq"><summary>¿Qué prestación es periódica y salarial?</summary><div class="aa">El <b>décimo tercer mes</b>.</div></details>
+    <details class="aq"><summary>¿Qué prestación es resarcitoria?</summary><div class="aa">La <b>indemnización</b>.</div></details>
+    <details class="aq"><summary>¿Qué garantiza el Fondo de Cesantía?</summary><div class="aa">Los <b>recursos para pagar la prima de antigüedad</b> y otras obligaciones laborales.</div></details>
+  </div>
+</section>
+
+<section class="topic" id="t-glosario" data-title="Glosario del semestral">
+  <div class="topic-head">
+    <span class="topic-num">08</span>
+    <div>
+      <div class="topic-title">Glosario del semestral</div>
+      <div class="topic-kicker">20 términos del cuestionario · toca cada tarjeta para ver la definición</div>
+    </div>
+  </div>
+
+  <div class="active pre"><div class="alabel">🎯 ANTES DE LEER · <small>Intenta responder aunque no sepas</small></div>
+    <details class="aq"><summary>¿Qué significa OIT?</summary><div class="aa"><b>Organización Internacional del Trabajo</b>.</div></details>
+    <details class="aq"><summary>¿Qué es la tercerización?</summary><div class="aa">Una de las modalidades de trabajo que impulsó la <b>globalización</b> (P16).</div></details>
+  </div>
+
+  <div class="glo" id="glosario-grid">
+    <div class="glo-item"><div class="gs">Prima de antigüedad</div><div class="gn">Unidad I</div><div class="gm">Prestación económica que reconoce la permanencia del trabajador; una semana de salario por año completo, exigible al terminar.</div><div class="gtoggle">ver ▾</div></div>
+    <div class="glo-item"><div class="gs">Principio protector</div><div class="gn">P1 · P29</div><div class="gm">Fundamento del Derecho Laboral: ante duda razonable, se prefiere la norma que más proteja al trabajador, dentro del ordenamiento.</div><div class="gtoggle">ver ▾</div></div>
+    <div class="glo-item"><div class="gs">Derecho irrenunciable</div><div class="gn">P5</div><div class="gm">El trabajador no puede renunciar a él; la cláusula en contrario es nula.</div><div class="gtoggle">ver ▾</div></div>
+    <div class="glo-item"><div class="gs">Orden público laboral</div><div class="gn">P5</div><div class="gm">Normas que no se pueden contrariar por contrato; por eso la renuncia anticipada a la prima es nula.</div><div class="gtoggle">ver ▾</div></div>
+    <div class="glo-item"><div class="gs">Derecho adquirido</div><div class="gn">P3</div><div class="gm">La prima se gana por la duración de la relación laboral; no es una sanción ni una penalización.</div><div class="gtoggle">ver ▾</div></div>
+    <div class="glo-item"><div class="gs">Vacaciones</div><div class="gn">P2</div><div class="gm">Período anual de descanso remunerado.</div><div class="gtoggle">ver ▾</div></div>
+    <div class="glo-item"><div class="gs">Décimo tercer mes</div><div class="gn">P2</div><div class="gm">Prestación periódica de carácter salarial.</div><div class="gtoggle">ver ▾</div></div>
+    <div class="glo-item"><div class="gs">Fondo de Cesantía</div><div class="gn">Unidad II</div><div class="gm">Aportes patronales obligatorios que garantizan los recursos para pagar la prima y otras obligaciones laborales.</div><div class="gtoggle">ver ▾</div></div>
+    <div class="glo-item"><div class="gs">Insolvencia del empleador</div><div class="gn">P6</div><div class="gm">Riesgo frente al cual protege el Fondo de Cesantía.</div><div class="gtoggle">ver ▾</div></div>
+    <div class="glo-item"><div class="gs">Seguridad jurídica</div><div class="gn">P7</div><div class="gm">Principio que el fondo fortalece al reservar recursos para obligaciones futuras.</div><div class="gtoggle">ver ▾</div></div>
+    <div class="glo-item"><div class="gs">Indemnización</div><div class="gn">Unidad III</div><div class="gm">Compensación económica por despido sin causa justificada u otros supuestos de ley; naturaleza resarcitoria.</div><div class="gtoggle">ver ▾</div></div>
+    <div class="glo-item"><div class="gs">Resarcitoria</div><div class="gn">P11</div><div class="gm">Que busca reparar el perjuicio ocasionado por la terminación injustificada.</div><div class="gtoggle">ver ▾</div></div>
+    <div class="glo-item"><div class="gs">Despido justificado</div><div class="gn">P12</div><div class="gm">Hay causa legal atribuible al trabajador; por regla general no genera indemnización.</div><div class="gtoggle">ver ▾</div></div>
+    <div class="glo-item"><div class="gs">Despido injustificado</div><div class="gn">P12</div><div class="gm">Carece de causa legal; obliga al empleador a indemnizar.</div><div class="gtoggle">ver ▾</div></div>
+    <div class="glo-item"><div class="gs">Enriquecimiento injustificado</div><div class="gn">P15</div><div class="gm">Lo que la indemnización NO es: es una compensación prevista por la ley frente a un perjuicio.</div><div class="gtoggle">ver ▾</div></div>
+    <div class="glo-item"><div class="gs">Precarización laboral</div><div class="gn">P17</div><div class="gm">Desventaja de la globalización para los trabajadores.</div><div class="gtoggle">ver ▾</div></div>
+    <div class="glo-item"><div class="gs">OIT</div><div class="gn">Organización Internacional del Trabajo</div><div class="gm">Promueve el trabajo decente: derechos fundamentales, empleo productivo, protección social y diálogo social.</div><div class="gtoggle">ver ▾</div></div>
+    <div class="glo-item"><div class="gs">Teletrabajo</div><div class="gn">Unidad V</div><div class="gm">Prestación de servicios con tecnologías de la información fuera del centro tradicional, con los mismos derechos y obligaciones.</div><div class="gtoggle">ver ▾</div></div>
+    <div class="glo-item"><div class="gs">Igualdad de trato</div><div class="gn">P22</div><div class="gm">El teletrabajador recibe la misma protección que el presencial: salario, seguridad social, capacitación, estabilidad.</div><div class="gtoggle">ver ▾</div></div>
+    <div class="glo-item"><div class="gs">Desconexión digital</div><div class="gn">P24</div><div class="gm">Derecho a no atender comunicaciones laborales fuera de la jornada.</div><div class="gtoggle">ver ▾</div></div>
+  </div>
+
+  <div class="active why"><div class="alabel">🤔 ¿POR QUÉ?</div><p class="aqt">¿Por qué "derecho adquirido" y "resarcitoria" sirven para distinguir la prima de la indemnización?</p><textarea class="note" data-note="t-glosario-why" placeholder="Explícalo con tus palabras antes de ver la respuesta…" aria-label="Tu explicación"></textarea><details class="aq"><summary>Ver respuesta</summary><div class="aa">La prima es un <b>derecho adquirido</b> por los años trabajados (se gana con el tiempo); la indemnización es <b>resarcitoria</b> (repara el daño de un despido sin causa). Una premia el tiempo; la otra repara un perjuicio.</div></details></div>
+  <div class="active rec"><div class="alabel">🧠 RECUERDA SIN MIRAR</div>
+    <details class="aq"><summary>¿Qué es la seguridad jurídica en relación con el fondo?</summary><div class="aa">El principio que el fondo fortalece al tener <b>recursos previamente reservados</b> para obligaciones futuras.</div></details>
+    <details class="aq"><summary>¿Qué es la precarización laboral en el cuestionario?</summary><div class="aa">Una <b>desventaja</b> de la globalización para los trabajadores.</div></details>
+    <details class="aq"><summary>¿Qué es el despido justificado?</summary><div class="aa">El que tiene una <b>causa legal atribuible al trabajador</b>.</div></details>
+  </div>
+</section>
+
+<section class="topic" id="t-cierre" data-title="Cierre activo: repaso mezclado y plan">
+  <div class="topic-head">
+    <span class="topic-num">★</span>
+    <div>
+      <div class="topic-title">Cierre activo</div>
+      <div class="topic-kicker">Repaso mezclado · explícalo en 3 frases · plan de repaso espaciado</div>
+    </div>
+  </div>
+
+  <div class="active rec"><div class="alabel">🔀 REPASO MEZCLADO · <small>temas distintos, sin seguir el orden</small></div>
+    <details class="aq"><summary>¿Qué principio invalida la renuncia a la prima y qué principio guía la interpretación en caso de duda?</summary><div class="aa"><b>Orden público laboral</b> (P5); <b>principio protector</b> (P29).</div></details>
+    <details class="aq"><summary>¿Qué protege el Fondo de Cesantía y qué protege la desconexión digital?</summary><div class="aa">El fondo protege frente a la <b>insolvencia del empleador</b>; la desconexión protege el <b>descanso, la salud física y mental y la conciliación</b>.</div></details>
+    <details class="aq"><summary>¿Qué prestación es anual y cuál solo es exigible al terminar?</summary><div class="aa"><b>Vacaciones</b> (descanso anual); <b>prima de antigüedad</b> (al finalizar).</div></details>
+    <details class="aq"><summary>Una desventaja de la globalización y un riesgo de no regular el teletrabajo.</summary><div class="aa">Precarización o competencia; jornada, control, accidentes, datos, confidencialidad o equipos.</div></details>
+    <details class="aq"><summary>¿De dónde salen los aportes al fondo y quién debe proporcionar las herramientas al teletrabajador?</summary><div class="aa">De <b>aportes patronales</b>; el <b>empleador</b>, cuando corresponda.</div></details>
+    <details class="aq"><summary>¿Qué tienen en común las preguntas 9 y 30?</summary><div class="aa">Las dos hablan de condiciones de trabajo <b>dignas</b>: el fondo hace efectivo el <b>trabajo digno</b>, y la ley debe adaptarse a la IA para garantizar <b>condiciones dignas</b>.</div></details>
+    <details class="aq"><summary>¿Con qué se debe alcanzar la competitividad y qué podría pasar si una multinacional se va del país?</summary><div class="aa"><b>Innovación, productividad y eficiencia</b>; <b>reducción de empleos</b> o reestructuraciones, pero también modernización, capacitación y especialización.</div></details>
+    <details class="aq"><summary>¿Por qué ni la prima es una sanción ni la indemnización es un enriquecimiento injustificado?</summary><div class="aa">La prima es un <b>derecho adquirido</b> y una obligación legal; la indemnización es una <b>compensación prevista por la ley</b> frente al perjuicio del despido sin causa.</div></details>
+    <details class="aq"><summary>¿Qué cuatro elementos tiene el trabajo decente y cuáles son los cuatro de la igualdad de trato?</summary><div class="aa">Derechos fundamentales, empleo productivo, protección social, diálogo social (DEPD); salario, seguridad social, capacitación, estabilidad (SSCE).</div></details>
+    <details class="aq"><summary>Despido con causa legal atribuible al trabajador: ¿indemnización? ¿prima?</summary><div class="aa">Indemnización, por regla general <b>no</b>; la prima se reconoce independientemente de la causa de terminación, <b>salvo las excepciones de ley</b>.</div></details>
+  </div>
+
+  <div class="active why"><div class="alabel">✍️ EXPLÍCALO EN 3 FRASES</div>
+    <p class="aqt">Explica todo el cuestionario en tres frases: lo que se paga, cómo cambia el trabajo y cómo se resuelven los casos.</p>
+    <textarea class="note" data-note="cierre-3frases" placeholder="Frase 1… Frase 2… Frase 3…" aria-label="Tu explicación en 3 frases"></textarea>
+    <details class="aq"><summary>Ver una versión modelo</summary><div class="aa">1. Al terminar la relación laboral el trabajador cobra la prima de antigüedad (una semana por año, irrenunciable, garantizada por el Fondo de Cesantía que aporta el empleador) y, si el despido no tiene causa legal, también una indemnización resarcitoria, junto con vacaciones y décimo tercer mes proporcionales. 2. La globalización y la tecnología trajeron teletrabajo, tercerización, plataformas y contratación internacional, por lo que el Estado debe actualizar la ley, inspeccionar y garantizar trabajo decente, y el teletrabajador conserva los mismos derechos, incluida la desconexión digital. 3. En los casos se aplica el principio protector: ante la duda, la norma más protectora, sin rebajar los derechos mínimos por competitividad ni por innovación.</div></details>
+  </div>
+
+  <div class="active pre"><div class="alabel">📅 PLAN DE REPASO ESPACIADO</div>
+    <p class="aqt">Fecha del examen: <input type="date" id="planExam" class="kit-date" aria-label="Fecha del examen"></p>
+    <ul class="kit-plan" id="planList"></ul>
+  </div>
+
+  <div class="active rec"><div class="alabel">🚀 FRASE DE ARRANQUE · <small>toca para editarla</small></div>
+    <div class="kit-frase" id="frase" contenteditable="true" role="textbox" aria-label="Frase de arranque">Cuando me siente en el bus / llegue a la oficina, abro ▶ Continuar y respondo las preguntas de 🎯.</div>
+  </div>
+</section>
+
+<section class="topic" id="t-resumen" data-title="Resumen del semestral">
+  <div class="topic-head">
+    <span class="topic-num">✔</span>
+    <div>
+      <div class="topic-title">Resumen del semestral</div>
+      <div class="topic-kicker">Mapa mental de las 30 preguntas</div>
+    </div>
+  </div>
+
+  <div class="mm-center">🎓<br>Semestral<br>Ética</div>
+  <div class="mm-branches">
+    <div class="mm-branch" style="border-color:#265c3a;color:#4ade80;">⏳ Prima · 1 semana/año · irrenunciable</div>
+    <div class="mm-branch" style="border-color:#265c3a;color:#4ade80;">🏦 Fondo de Cesantía · insolvencia · S·R·D</div>
+    <div class="mm-branch" style="border-color:#5c4515;color:#f5b942;">⚖️ Indemnización · resarcitoria · E·D·C</div>
+    <div class="mm-branch" style="border-color:#1f4d5c;color:#5ecbe8;">🌐 Globalización · TTPC · LIDN · OIT</div>
+    <div class="mm-branch" style="border-color:#1f4d5c;color:#5ecbe8;">💻 Teletrabajo · SSCE · HDSJ · desconexión</div>
+    <div class="mm-branch" style="border-color:#453262;color:#c9a6f0;">🗂️ Casos · IPVD · AOGSM · protector · DPAI</div>
+  </div>
+
+  <ul class="plain" style="margin-top:16px;">
+    <li><b>Prima de antigüedad:</b> reconoce la permanencia; principio protector; 1 semana por año completo + proporcional; exigible al terminar; no es sanción; irrenunciable (cláusula nula, orden público).</li>
+    <li><b>Fondo de Cesantía:</b> aportes patronales obligatorios para pagar la prima; protege ante la insolvencia; seguridad jurídica; trabajo digno; si no se constituye: sanciones, reclamaciones y pago directo.</li>
+    <li><b>Indemnización:</b> por despido sin causa justificada; resarcitoria; se suma a prima, vacaciones y décimo tercer mes; estabilidad, desincentivo y compensación; no es enriquecimiento injustificado.</li>
+    <li><b>Globalización:</b> teletrabajo, tercerización, plataformas y contratación internacional; empleo internacional y tecnología vs. precarización y competencia; el Estado debe actualizar, inspeccionar, garantizar trabajo decente (OIT) y regular; la competitividad no justifica reducir derechos.</li>
+    <li><b>Teletrabajo:</b> con TI, fuera del centro, mismos derechos; igualdad de trato; herramientas, datos, seguridad y salud, jornada y desconexión; sin regulación, conflictos de jornada, control, accidentes, datos, confidencialidad y equipos.</li>
+    <li><b>Casos:</b> despido sin causa = IPVD; equipo personal = AOGSM; traslado = menos empleos pero más capacitación; ante la duda, la norma más protectora; el Derecho Laboral debe adaptarse a la IA y al trabajo remoto.</li>
+  </ul>
+</section>
+
+
+</main>
+
+<footer>
+  <p><b>Ética Profesional y Derecho</b> · Examen Semestral · II Semestre 2026</p>
+  <p>Universidad Tecnológica de Panamá · FISC</p>
+  <p>Guía de estudio generada solo a partir del Cuestionario Examen Semestral — uso académico.</p>
+</footer>
+
+<!-- ============================================================
+     TOC OVERLAY
+     ============================================================ -->
+<div id="tocOverlay">
+  <div class="toc-head">
+    <h2>Índice</h2>
+    <button id="tocClose" aria-label="Cerrar índice">✕</button>
+  </div>
+  <div class="toc-list" id="tocList"></div>
+</div>
+
+<!-- ============================================================
+     BOTTOM NAV
+     ============================================================ -->
+<div id="bottomnav">
+  <div class="navpill">
+    <button class="navbtn" id="btnTop"><span class="nico">↑</span>Inicio</button>
+    <button class="navbtn primary" id="btnToc"><span class="nico">☰</span>Índice</button>
+    <button class="navbtn" id="btnSearchFocus"><span class="nico">🔎</span>Buscar</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- PROGRESS BAR ---------- */
+  var progress = document.getElementById('progress');
+  function updateProgress(){
+    var h = document.documentElement;
+    var scrolled = h.scrollTop || document.body.scrollTop;
+    var height = (h.scrollHeight || document.body.scrollHeight) - h.clientHeight;
+    var pct = height > 0 ? (scrolled/height*100) : 0;
+    progress.style.width = pct + '%';
+  }
+  document.addEventListener('scroll', updateProgress, {passive:true});
+  window.addEventListener('resize', updateProgress);
+  updateProgress();
+
+  /* ---------- BUILD TOC ---------- */
+  var topics = Array.prototype.slice.call(document.querySelectorAll('section.topic'));
+  var tocList = document.getElementById('tocList');
+  topics.forEach(function(sec){
+    var num = sec.querySelector('.topic-num').textContent;
+    var title = sec.getAttribute('data-title') || sec.querySelector('.topic-title').textContent;
+    var a = document.createElement('a');
+    a.href = '#' + sec.id;
+    a.innerHTML = '<span class="tn">'+num+'</span><span>'+title+'</span>';
+    a.addEventListener('click', function(){ closeToc(); });
+    tocList.appendChild(a);
+  });
+
+  var tocOverlay = document.getElementById('tocOverlay');
+  function openToc(){ tocOverlay.classList.add('open'); document.body.style.overflow='hidden'; }
+  function closeToc(){ tocOverlay.classList.remove('open'); document.body.style.overflow=''; }
+  document.getElementById('btnToc').addEventListener('click', openToc);
+  document.getElementById('tocClose').addEventListener('click', closeToc);
+
+  document.getElementById('btnTop').addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+  document.getElementById('btnSearchFocus').addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+    setTimeout(function(){ document.getElementById('searchInput').focus(); }, 350);
+  });
+
+  /* ---------- ACCORDIONS (casos reales) ---------- */
+  document.querySelectorAll('.acc-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      btn.parentElement.classList.toggle('open');
+    });
+  });
+
+  /* ---------- GLOSSARY TOGGLE ---------- */
+  document.querySelectorAll('.glo-item').forEach(function(item){
+    item.addEventListener('click', function(){
+      item.classList.toggle('open');
+      var t = item.querySelector('.gtoggle');
+      t.textContent = item.classList.contains('open') ? 'ocultar ▴' : 'ver ▾';
+    });
+  });
+
+  /* ---------- SEARCH / FILTER ---------- */
+  var searchInput = document.getElementById('searchInput');
+  var searchCount = document.getElementById('searchcount');
+  var allTopics = topics;
+
+  function stripMarks(container){
+    container.querySelectorAll('mark.hit').forEach(function(m){
+      var parent = m.parentNode;
+      parent.replaceChild(document.createTextNode(m.textContent), m);
+      parent.normalize();
+    });
+  }
+
+  function highlightText(node, term){
+    if(node.nodeType === 3){
+      var idx = node.textContent.toLowerCase().indexOf(term);
+      if(idx >= 0){
+        var text = node.textContent;
+        var before = text.slice(0, idx);
+        var match = text.slice(idx, idx+term.length);
+        var after = text.slice(idx+term.length);
+        var frag = document.createDocumentFragment();
+        if(before) frag.appendChild(document.createTextNode(before));
+        var mark = document.createElement('mark');
+        mark.className = 'hit';
+        mark.textContent = match;
+        frag.appendChild(mark);
+        if(after) frag.appendChild(document.createTextNode(after));
+        node.parentNode.replaceChild(frag, node);
+        return true;
+      }
+      return false;
+    }
+    if(node.nodeType === 1 && node.tagName !== 'SCRIPT' && node.tagName !== 'STYLE'){
+      var found = false;
+      var children = Array.prototype.slice.call(node.childNodes);
+      for(var i=0;i<children.length;i++){
+        if(highlightText(children[i], term)) { found = true; break; }
+      }
+      return found;
+    }
+    return false;
+  }
+
+  var searchTimer;
+  searchInput.addEventListener('input', function(){
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(runSearch, 120);
+  });
+
+  function runSearch(){
+    var term = searchInput.value.trim().toLowerCase();
+
+    // reset
+    allTopics.forEach(function(sec){
+      stripMarks(sec);
+      sec.classList.remove('hidden-by-search');
+      sec.querySelectorAll('.acc-item, .glo-item, .card-wide').forEach(function(el){
+        el.classList.remove('hidden-by-search');
+      });
+    });
+
+    if(term.length < 2){
+      searchCount.textContent = '';
+      return;
+    }
+
+    var totalMatches = 0;
+    var sectionsMatched = 0;
+
+    allTopics.forEach(function(sec){
+      var text = sec.textContent.toLowerCase();
+      var sectionHasMatch = text.indexOf(term) >= 0;
+
+      // Granular filter for repeating item types
+      var items = sec.querySelectorAll('.acc-item, .glo-item, .card-wide');
+      var anyItemVisible = false;
+      if(items.length){
+        items.forEach(function(it){
+          var itText = it.textContent.toLowerCase();
+          if(itText.indexOf(term) >= 0){
+            anyItemVisible = true;
+            totalMatches++;
+          } else {
+            it.classList.add('hidden-by-search');
+          }
+        });
+      }
+
+      if(sectionHasMatch){
+        sectionsMatched++;
+        if(!items.length) totalMatches++;
+        // highlight first occurrence per block-level element for lightweight marking
+        sec.querySelectorAll('p, li, td, .ctitle, .cdesc, .cname, .gs, .gn').forEach(function(el){
+          highlightText(el, term);
+        });
+      } else if(!anyItemVisible){
+        sec.classList.add('hidden-by-search');
+      }
+    });
+
+    searchCount.innerHTML = sectionsMatched
+      ? '<b>'+sectionsMatched+'</b> sección(es) con coincidencias para "'+searchInput.value.trim()+'"'
+      : 'Sin resultados para "'+searchInput.value.trim()+'"';
+  }
+
+})();
+</script>
+
+<script>
+/* Ajustes de distribución para móvil */
+(function(){
+  "use strict";
+  // Tablas: 3+ columnas se apilan como tarjetas; 2 columnas se ajustan al ancho
+  document.querySelectorAll('.tblwrap table').forEach(function(t){
+    var ths = Array.prototype.map.call(t.querySelectorAll('thead th'), function(th){ return th.textContent.trim(); });
+    if(ths.length >= 3){
+      t.classList.add('stack');
+      t.parentElement.classList.add('stackwrap');
+      // Si la 1ª columna es un código corto (PC1, 3, KGI, S…), código + nombre van en una línea
+      var firsts = Array.prototype.map.call(t.querySelectorAll('tbody tr td:first-child'), function(td){ return td.textContent.trim().length; });
+      if(firsts.length && Math.max.apply(null, firsts) <= 6) t.classList.add('codefirst');
+      t.querySelectorAll('tbody tr').forEach(function(tr){
+        Array.prototype.forEach.call(tr.children, function(td, i){
+          if(ths[i]) td.setAttribute('data-label', ths[i]);
+        });
+      });
+    } else {
+      t.classList.add('fit');
+    }
+  });
+  // Grids de 2 columnas con descripciones largas → 1 columna en móvil
+  document.querySelectorAll('.grid2').forEach(function(g){
+    var long = Array.prototype.some.call(g.querySelectorAll('.cdesc'), function(d){ return d.textContent.trim().length > 70; });
+    if(long) g.classList.add('wide');
+  });
+  // Header compacto al hacer scroll
+  var header = document.querySelector('header');
+  function onScroll(){ header.classList.toggle('compact', window.scrollY > 60); }
+  document.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+})();
+</script>
+
+<script src="audio/guia.js"></script>
+<script src="audio/voz.js"></script>
+<script>
+/* Configuración del kit para la guía */
+window.KIT_CFG = {
+  prefix:"et_final", posKey:"et_final_guia_pos_v1",
+  sections:"section.topic", header:".header-inner",
+  chunk:true, foldTables:".tblwrap",
+  ttsBlocks:".topic-title, h3.sub, p, li, blockquote, .card, tbody tr, .flow .step, .acc-btn, .mnemo-word, .rpill, .glo-item, .mm-branch",
+  ttsTarget:function(sec){ return sec.querySelector(".topic-head"); },
+  titleOf:function(sec){ var t = sec.querySelector(".topic-title"); return t ? t.textContent : ""; },
+  onMode:function(m){
+    document.querySelectorAll(".acc-item").forEach(function(it){ it.classList.toggle("open", m === "office"); });
+  }
+};
+</script>
+<script>
+/* ============================================================
+   KIT DE ESTUDIO · modos Oficina/Transporte, continuar donde quedé,
+   pausas seguras, temporizador de pausas y lectura en voz alta
+   ============================================================ */
+(function(){
+  "use strict";
+  var CFG = window.KIT_CFG;
+  function load(k){ try{ var v = localStorage.getItem(k); return v ? JSON.parse(v) : null; }catch(e){ return null; } }
+  function save(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+  var root = document.documentElement;
+  var sections = Array.prototype.slice.call(document.querySelectorAll(CFG.sections));
+
+  /* ---------- barra de modo ---------- */
+  var bar = document.createElement("div");
+  bar.className = "kit-bar";
+  bar.innerHTML =
+    '<div class="kit-seg" role="group" aria-label="Modo de estudio">'+
+      '<button type="button" data-mode="office" aria-pressed="false">🏢 Oficina</button>'+
+      '<button type="button" data-mode="transit" aria-pressed="false">🚌 Transporte</button>'+
+    '</div>'+
+    '<button type="button" class="kit-btn kit-transit-only" id="kitCont">▶ Continuar donde quedé</button>'+
+    '<button type="button" class="kit-btn kit-office-only" id="kitPomo" title="Sugiere una pausa a los 25 minutos">⏱ Pomodoro 25 min</button>';
+  var note = document.createElement("div");
+  note.className = "kit-note";
+  note.innerHTML = '<span id="kitNoteTxt"></span><button type="button" aria-label="Ocultar aviso">✕</button>';
+  var host = document.querySelector(CFG.header);
+  host.appendChild(bar); host.appendChild(note);
+  note.querySelector("button").addEventListener("click", function(){ note.hidden = true; });
+
+  var NOTES = {
+    transit:"🚌 Activa No Molestar · música instrumental o silencio, nada con letra.",
+    office:"🏢 Teléfono fuera de la vista y notificaciones en silencio."
+  };
+  function setMode(m, persist){
+    root.setAttribute("data-mode", m);
+    Array.prototype.forEach.call(bar.querySelectorAll(".kit-seg button"), function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-mode")===m ? "true" : "false"); });
+    document.getElementById("kitNoteTxt").textContent = NOTES[m];
+    note.hidden = false;
+    if(persist) save(CFG.prefix+"_modo_v1", m);
+    if(CFG.onMode) CFG.onMode(m);
+    if(m !== "office") stopPomo();
+  }
+  bar.querySelector(".kit-seg").addEventListener("click", function(e){
+    var b = e.target.closest("button[data-mode]"); if(b) setMode(b.getAttribute("data-mode"), true);
+  });
+
+  /* ---------- pausas seguras (bloques de ~5–7 min) ---------- */
+  var checkpoints = [];
+  sections.forEach(function(sec){
+    sec.setAttribute("data-ck", sec.id);
+    checkpoints.push(sec);
+    if(!CFG.chunk) return;
+    var words = 0, n = 0;
+    var kids = Array.prototype.slice.call(CFG.chunkRoot ? sec.querySelector(CFG.chunkRoot).children : sec.children);
+    var total = kids.reduce(function(t,k){ return t + (k.textContent.trim().split(/\s+/).length); }, 0);
+    var seen = 0;
+    kids.forEach(function(k){
+      if(k.matches(".topic-head")) return;
+      var w = k.textContent.trim().split(/\s+/).length;
+      words += w; seen += w;
+      if(words >= 450 && total - seen >= 120){
+        n++;
+        var p = document.createElement("div");
+        p.className = "pausa"; p.id = sec.id+"-p"+n; p.setAttribute("data-ck", p.id);
+        p.textContent = "🚏 Pausa segura: si llegas a tu parada, retoma aquí";
+        k.parentNode.insertBefore(p, k.nextSibling);
+        checkpoints.push(p);
+        words = 0;
+      }
+    });
+  });
+  checkpoints.sort(function(a,b){ return a.compareDocumentPosition(b) & 4 ? -1 : 1; });
+
+  var POS = CFG.posKey;
+  var saveTimer;
+  function trackPos(){
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(function(){
+      var cur = null;
+      for(var i=0;i<checkpoints.length;i++){
+        var el = checkpoints[i];
+        if(el.offsetParent === null && !el.matches(CFG.sections)) continue;   // pausa oculta
+        if(el.getBoundingClientRect().top <= 160) cur = el; else break;
+      }
+      if(cur) save(POS, cur.id);
+    }, 250);
+  }
+  window.addEventListener("scroll", trackPos, {passive:true});
+  document.getElementById("kitCont").addEventListener("click", function(){
+    var id = load(POS), el = id && document.getElementById(id);
+    if(!el){ toast("Aún no hay una posición guardada: empieza a leer y se guardará sola."); return; }
+    var d = el.closest("details"); if(d) d.open = true;
+    if(el.tagName === "DETAILS") el.open = true;
+    el.scrollIntoView({behavior:"smooth", block:"start"});
+  });
+
+  /* ---------- tablas grandes plegadas en Transporte ---------- */
+  if(CFG.foldTables){
+    Array.prototype.forEach.call(document.querySelectorAll(CFG.foldTables), function(w){
+      var rows = w.querySelectorAll("tbody tr").length;
+      if(rows <= 5) return;
+      var f = document.createElement("div"); f.className = "kit-fold";
+      w.parentNode.insertBefore(f, w);
+      var b = document.createElement("button"); b.type = "button"; b.className = "kit-btn kit-foldbtn";
+      b.textContent = "📋 Ver tabla ("+rows+" filas)";
+      b.addEventListener("click", function(){ f.classList.toggle("open"); b.textContent = (f.classList.contains("open")?"🙈 Ocultar tabla":"📋 Ver tabla ("+rows+" filas)"); });
+      f.appendChild(b); f.appendChild(w);
+    });
+  }
+
+  /* ---------- notas escritas (Oficina) ---------- */
+  var NK = CFG.prefix+"_notas_v1", notes = load(NK) || {};
+  Array.prototype.forEach.call(document.querySelectorAll("textarea[data-note]"), function(t){
+    t.value = notes[t.getAttribute("data-note")] || "";
+    t.addEventListener("input", function(){ notes[t.getAttribute("data-note")] = t.value; save(NK, notes); });
+  });
+
+  /* ---------- toast + pomodoro ---------- */
+  var toastEl = document.createElement("div"); toastEl.id = "kitToast"; toastEl.setAttribute("role","status"); document.body.appendChild(toastEl);
+  var toastT;
+  function toast(msg){ toastEl.textContent = msg; toastEl.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(function(){ toastEl.classList.remove("show"); }, 6000); }
+  var pomoEnd = 0, pomoT = null, pomoBtn = document.getElementById("kitPomo");
+  function fmt(s){ s = Math.max(0, Math.round(s)); var m = Math.floor(s/60), x = s%60; return m+":"+(x<10?"0":"")+x; }
+  function stopPomo(){ clearInterval(pomoT); pomoT = null; pomoEnd = 0; pomoBtn.classList.remove("on"); pomoBtn.textContent = "⏱ Pomodoro 25 min"; }
+  pomoBtn.addEventListener("click", function(){
+    if(pomoT){ stopPomo(); return; }
+    pomoEnd = Date.now() + 25*60000;
+    pomoBtn.classList.add("on");
+    pomoT = setInterval(function(){
+      var left = (pomoEnd - Date.now())/1000;
+      pomoBtn.textContent = "⏱ "+fmt(left)+" · detener";
+      if(left <= 0){ stopPomo(); toast("☕ Llevas 25 minutos: toma una pausa de 5 minutos. Luego responde las preguntas 🧠 del último tema."); try{ navigator.vibrate && navigator.vibrate(300); }catch(e){} }
+    }, 1000);
+  });
+
+  /* ---------- lectura en voz alta (audio/voz.js: MP3 con pantalla apagada o voz del navegador) ---------- */
+  if(window.Voz){
+    Voz.init({
+      sections: sections,
+      key: function(sec){ return sec.id; },
+      title: CFG.titleOf,
+      blocks: CFG.ttsBlocks,
+      skip: ".active,.kit-bar,.pausa,#kitPlayer,.kit-foldbtn",
+      target: CFG.ttsTarget,
+      onOpen: function(sec){ if(sec.tagName === "DETAILS") sec.open = true; },
+      playerId: "kitPlayer", btnClass: "kit-tts", allClass: "kit-btn", allTarget: bar, allBefore: bar.children[1] || null,
+      rateKey: CFG.prefix+"_tts_rate_v1", artist: "Guía · ET Semestral"
+    });
+  }
+
+  /* ---------- modo inicial ---------- */
+  var m = load(CFG.prefix+"_modo_v1");
+  if(m !== "office" && m !== "transit") m = window.matchMedia("(max-width:560px)").matches ? "transit" : "office";
+  setMode(m, false);
+})();
+</script>
+
+<script>
+/* Índice lateral (PC), plan de repaso espaciado y frase de arranque */
+(function(){
+  "use strict";
+  function load(k){ try{ var v = localStorage.getItem(k); return v ? JSON.parse(v) : null; }catch(e){ return null; } }
+  function save(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+
+  // --- índice lateral ---
+  var side = document.createElement("nav"); side.id = "kitSide"; side.setAttribute("aria-label","Índice");
+  side.innerHTML = '<div class="sh">ÍNDICE</div>';
+  document.querySelectorAll("#tocList a").forEach(function(a){ side.appendChild(a.cloneNode(true)); });
+  document.body.appendChild(side);
+  var header = document.querySelector("header");
+  function hh(){ document.documentElement.style.setProperty("--hh", header.offsetHeight+"px"); }
+  hh(); window.addEventListener("resize", hh);
+  var links = side.querySelectorAll("a"), secs = document.querySelectorAll("section.topic");
+  var spyT;
+  window.addEventListener("scroll", function(){
+    clearTimeout(spyT);
+    spyT = setTimeout(function(){
+      var cur = null;
+      secs.forEach(function(s){ if(s.getBoundingClientRect().top <= 180) cur = s.id; });
+      links.forEach(function(a){
+        var on = a.getAttribute("href") === "#"+cur;
+        if(on && !a.classList.contains("on") && side.offsetParent){
+          var r = a.getBoundingClientRect(), sr = side.getBoundingClientRect();
+          if(r.top < sr.top || r.bottom > sr.bottom) a.scrollIntoView({block:"nearest"});
+        }
+        a.classList.toggle("on", on);
+      });
+    }, 120);
+  }, {passive:true});
+
+  // --- plan de repaso espaciado ---
+  var EX = "et_final_examen_v1", inp = document.getElementById("planExam"), list = document.getElementById("planList");
+  function day(d){ return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+  function add(d,n){ var x = day(d); x.setDate(x.getDate()+n); return x; }
+  function parse(s){ if(!s || !/^\d{4}-\d{2}-\d{2}$/.test(s)) return null; var p = s.split("-"); return new Date(+p[0], +p[1]-1, +p[2]); }
+  function lbl(d){ return d.toLocaleDateString("es-PA",{weekday:"short", day:"2-digit", month:"2-digit"}); }
+  function diff(a,b){ return Math.round((day(b)-day(a))/86400000); }
+  var NAMES = [
+    "📖 Lectura de la guía + preguntas 🎯 y 🧠",
+    "🔁 Repaso 1: 🧠 Recuerda sin mirar + tarjetas 📅 Hoy",
+    "🔁 Repaso 2: 🔀 Repaso mezclado + tarjetas 📅 Hoy",
+    "🔁 Repaso 3: Resumen express + tarjetas 📅 Hoy"
+  ];
+  function plan(){
+    var ex = parse(inp.value), today = day(new Date());
+    if(!ex){ list.innerHTML = '<li>Elige la fecha del examen para generar tu plan.</li>'; return; }
+    if(diff(today, ex) <= 0){ list.innerHTML = '<li>El examen es hoy o ya pasó: haz un ⚡ mini simulacro y repasa las siglas y "No confundir".</li>'; return; }
+    var eve = add(ex,-1), sim = add(ex,-2);
+    if(sim < today) sim = today;
+    // los repasos (+0, +1, +3, +7) se comprimen si no caben antes del simulacro
+    var span = Math.max(0, diff(today, sim) - 1);
+    var sc = span >= 7 ? 1 : span / 7;
+    var items = [], last = -1;
+    [0,1,3,7].forEach(function(o,i){
+      var n = Math.round(o * sc);
+      if(i > 0 && n <= last && last + 1 <= span) n = last + 1;
+      last = Math.max(last, n);
+      var d = add(today, n);
+      if(d > eve) d = eve;
+      items.push([d, NAMES[i]]);
+    });
+    items.push([sim, "📝 Simulacro completo (sin verificación, como el examen real)"]);
+    items.push([eve < today ? today : eve, "🔤 Siglas y mnemotecnias + cajas \"No confundir\""]);
+    items.sort(function(a,b){ return a[0]-b[0]; });
+    list.innerHTML = items.map(function(x){ return '<li><b>'+lbl(x[0])+'</b><span>'+x[1]+'</span></li>'; }).join("") +
+      (sc < 1 ? '<li><b>⚡</b><span>El examen está cerca: las fechas se comprimieron sin pasar del día anterior al examen.</span></li>' : '');
+  }
+  inp.value = load(EX) || "";
+  inp.addEventListener("change", function(){ save(EX, inp.value || null); plan(); });
+  plan();
+
+  // --- frase de arranque editable ---
+  var fr = document.getElementById("frase"), FK = "et_final_frase_v1", f = load(FK);
+  if(f) fr.textContent = f;
+  fr.addEventListener("input", function(){ save(FK, fr.textContent.trim()); });
+})();
+</script>
+</body>
+</html>
