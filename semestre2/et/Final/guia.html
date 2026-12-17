@@ -569,6 +569,18 @@ p.body,.box p,blockquote.q{max-width:70ch;}
 .rpill{white-space:normal;max-width:100%;}
 .cat-anchor{display:block;height:0;}
 </style>
+<style>
+.share-ic{width:44px;height:44px;flex-shrink:0;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;padding:0;border:1px solid var(--line,currentColor);background:var(--surface,transparent);color:var(--text,inherit);cursor:pointer;transition:filter .15s;}
+.share-tx{display:inline-flex;align-items:center;gap:6px;}
+.share-ic svg,.share-tx svg{width:18px;height:18px;}
+.share-fixed{right:68px !important;}
+.share-row{display:flex;justify-content:flex-end;margin:0 0 10px;}
+#shareToast{position:fixed;left:50%;top:calc(16px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:400;background:#151a17;color:#f2f5f3;border:1px solid #3a4a40;border-radius:12px;padding:10px 16px;font:600 .85rem system-ui,-apple-system,"Segoe UI",sans-serif;max-width:calc(100% - 32px);overflow-wrap:anywhere;display:none;}
+#shareToast.show{display:block;}
+.share-ic:focus-visible,.share-tx:focus-visible{outline:2px solid var(--accent,currentColor);outline-offset:2px;}
+@media (hover:hover){.share-ic:hover,.share-tx:hover{filter:brightness(1.2);}}
+@media (prefers-reduced-motion:reduce){.share-ic{transition:none;}}
+</style>
 </head>
 <body>
 
@@ -1784,6 +1796,42 @@ window.KIT_CFG = {
   var fr = document.getElementById("frase"), FK = "et_final_frase_v1", f = load(FK);
   if(f) fr.textContent = f;
   fr.addEventListener("input", function(){ save(FK, fr.textContent.trim()); });
+})();
+</script>
+<script>
+/* Botón Compartir: menú nativo del teléfono o copia el enlace */
+(function(){
+  "use strict";
+  var CFG = [{"host": ".kit-bar", "cls": "kit-btn share-tx", "text": "Compartir", "where": "second"}];
+  var SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>';
+  var t, el;
+  function toast(msg){
+    if(!el){ el = document.createElement("div"); el.id = "shareToast"; el.setAttribute("role","status"); document.body.appendChild(el); }
+    el.textContent = msg; el.classList.add("show"); clearTimeout(t); t = setTimeout(function(){ el.classList.remove("show"); }, 3500);
+  }
+  function fallback(url){
+    var a = document.createElement("textarea"); a.value = url; a.setAttribute("readonly",""); a.style.position = "fixed"; a.style.opacity = "0";
+    document.body.appendChild(a); a.select(); var ok = false; try{ ok = document.execCommand("copy"); }catch(e){} a.remove();
+    toast(ok ? "Enlace copiado" : "Copia este enlace: " + url);
+  }
+  function share(){
+    var url = location.href;
+    if(navigator.share){ navigator.share({title: document.title, url: url}).catch(function(){}); return; }
+    if(navigator.clipboard && window.isSecureContext){ navigator.clipboard.writeText(url).then(function(){ toast("Enlace copiado"); }, function(){ fallback(url); }); }
+    else fallback(url);
+  }
+  CFG.forEach(function(c){
+    var host = document.querySelector(c.host); if(!host) return;
+    var b = document.createElement("button"); b.type = "button"; b.className = c.cls;
+    b.setAttribute("aria-label", "Compartir el enlace de esta página"); b.title = "Compartir";
+    b.innerHTML = SVG + (c.text ? "<span>" + c.text + "</span>" : "");
+    b.addEventListener("click", share);
+    if(c.wrap){ var w = document.createElement("div"); w.className = c.wrap; w.appendChild(b); b = w; }
+    if(c.where === "prepend") host.insertBefore(b, host.firstChild);
+    else if(c.where === "second") host.insertBefore(b, host.children[1] || null);
+    else if(c.where && c.where.indexOf("before:") === 0) host.insertBefore(b, host.querySelector(c.where.slice(7)));
+    else host.appendChild(b);
+  });
 })();
 </script>
 </body>
