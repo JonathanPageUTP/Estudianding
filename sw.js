@@ -1,6 +1,6 @@
 // Service worker: red primero, caché como respaldo para poder estudiar sin conexión.
-const CACHE = "estudianding-v1";
-const PRECACHE = ["./", "./index.html", "./styles.css", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png"];
+const CACHE = "estudianding-v2";
+const PRECACHE = ["./", "./index.html", "./styles.css", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png", "./split.html", "./split.js", "./pdf.html"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(PRECACHE)).then(() => self.skipWaiting()));
