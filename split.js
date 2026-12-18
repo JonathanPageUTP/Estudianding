@@ -49,6 +49,60 @@
     return (rel || "index.html") + location.search + location.hash;
   }
 
+  function toRel(u) {
+    var p = u.pathname.indexOf(root.pathname) === 0 ? u.pathname.slice(root.pathname.length) : u.pathname;
+    return decodeURIComponent(p || "index.html") + u.search;
+  }
+  function isMenu(u) {
+    var name = u.pathname.split("/").pop();
+    return name === "" || /^index/i.test(name);
+  }
+  function sameFolder(u) {
+    return u.pathname.slice(0, u.pathname.lastIndexOf("/") + 1) ===
+      location.pathname.slice(0, location.pathname.lastIndexOf("/") + 1);
+  }
+
+  // El otro panel abre el menú en el que estabas: la misma página si ya es un
+  // menú, o el menú de su carpeta si es una guía, resumen, etc.
+  function findMenu() {
+    var here = new URL(location.href);
+    if (isMenu(here)) return Promise.resolve(toRel(here));
+
+    var candidates = [];
+    try {
+      var ref = new URL(document.referrer);
+      if (ref.origin === location.origin && isMenu(ref)) candidates.push(ref);
+    } catch (e) {}
+    var links = document.querySelectorAll("a[href]");
+    for (var i = 0; i < links.length; i++) {
+      try {
+        var u = new URL(links[i].getAttribute("href"), location.href);
+        if (u.origin === location.origin && isMenu(u) && sameFolder(u)) { candidates.push(u); break; }
+      } catch (e) {}
+    }
+    if (candidates.length) {
+      // Se prefiere el menú de la misma carpeta
+      var best = candidates.filter(sameFolder)[0] || candidates[0];
+      return Promise.resolve(toRel(best));
+    }
+
+    // Sin pistas: se prueban los nombres de menú que usa el sitio
+    // (index.html, indexPar1.html, indexAF.html…)
+    var parts = location.pathname.split("/");
+    var folder = decodeURIComponent(parts[parts.length - 2] || "");
+    var cap = folder.charAt(0).toUpperCase() + folder.slice(1);
+    var names = ["index.html", "index" + cap + ".html", "index" + folder.toUpperCase() + ".html"];
+    var i = 0;
+    function next() {
+      if (i >= names.length) return Promise.resolve("index.html");
+      var guess = new URL(names[i++], location.href);
+      return fetch(guess.href, { method: "HEAD" })
+        .then(function (r) { return r.ok ? toRel(guess) : next(); })
+        .catch(next);
+    }
+    return next();
+  }
+
   function mount() {
     if (document.getElementById("esSplitBtn")) return;
 
@@ -74,10 +128,12 @@
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' +
       '<rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M4 12h16"/></svg>';
     btn.addEventListener("click", function () {
-      var url = new URL("split.html", root);
-      url.searchParams.set("a", relativeToRoot());
-      url.searchParams.set("b", "index.html");
-      location.href = url.href;
+      findMenu().then(function (menu) {
+        var url = new URL("split.html", root);
+        url.searchParams.set("a", relativeToRoot());
+        url.searchParams.set("b", menu);
+        location.href = url.href;
+      });
     });
     document.body.appendChild(btn);
   }
