@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+<title>Mapa Visual · ET Semestral</title>
+<script>
+(function () {
+  var t = null;
+  try { t = localStorage.getItem("theme"); } catch (e) {}
+  if (!t) t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  document.documentElement.setAttribute("data-theme", t);
+})();
+</script>
+<style>
+:root{
+  --paper:#f4f0e6; --card:#fffdf8; --ink:#1d1b16; --dim:#5d584c; --faint:#938c7c; --line:#e2dccd; --soft:#ece6d7;
+  --s1:#b8741f; --s2:#1f6f80; --s3:#b23f33; --s4:#5b4fbf; --s5:#2f7d4e; --s6:#a3376a;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Consolas,Menlo,monospace;
+}
+html[data-theme="dark"]{
+  color-scheme:dark;
+  --paper:#141310; --card:#1c1a16; --ink:#efe9dc; --dim:#b3ab98; --faint:#7d7666; --line:#302c24; --soft:#25221c;
+  --s1:#e0a04a; --s2:#4fb3c6; --s3:#e8776a; --s4:#9c91f0; --s5:#62c48a; --s6:#e07aa8;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html{scroll-behavior:smooth;}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.45;padding-bottom:calc(40px + env(safe-area-inset-bottom,0px));}
+h1,h2,h3,p{margin:0;}
+svg.i{width:18px;height:18px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
+
+/* CABECERA */
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 92%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px);}
+.hd{max-width:820px;margin:0 auto;padding:10px 14px 6px;display:flex;align-items:center;gap:8px;}
+.rb{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;text-decoration:none;flex-shrink:0;}
+.rb:focus-visible,.pill:focus-visible,.chip:focus-visible,.know:focus-visible,.reveal:focus-visible{outline:2px solid var(--ink);outline-offset:2px;}
+.ttl{flex:1;min-width:0;}
+.ttl h1{font-family:var(--serif);font-size:1.12rem;font-weight:700;letter-spacing:.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.ttl small{display:block;font-size:.7rem;color:var(--faint);letter-spacing:.06em;text-transform:uppercase;}
+.prog{height:3px;background:var(--soft);max-width:820px;margin:0 auto;}
+.prog i{display:block;height:100%;width:0;background:var(--ink);transition:width .35s ease;}
+.tools{max-width:820px;margin:0 auto;display:flex;gap:6px;overflow-x:auto;padding:8px 14px 10px;scrollbar-width:none;}
+.tools::-webkit-scrollbar{display:none;}
+.pill{flex-shrink:0;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:30px;padding:7px 12px;font:600 .74rem var(--sans);cursor:pointer;}
+.pill[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+.pill svg.i{width:15px;height:15px;}
+.chip{flex-shrink:0;text-decoration:none;font:700 .72rem var(--sans);color:var(--c);border:1px solid color-mix(in srgb,var(--c) 40%,transparent);background:color-mix(in srgb,var(--c) 9%,var(--card));border-radius:30px;padding:7px 11px;}
+
+main{max-width:820px;margin:0 auto;padding:6px 14px 0;}
+.intro{font-size:.84rem;color:var(--dim);margin:14px 2px 4px;}
+
+/* SECCIÓN */
+.sec{margin-top:30px;scroll-margin-top:130px;}
+.sec-h{display:flex;align-items:center;gap:10px;padding:0 2px 10px;border-bottom:2px solid var(--c);}
+.sec-h .rn{font-family:var(--serif);font-size:1.6rem;font-weight:700;color:var(--c);line-height:1;}
+.sec-h h2{font-family:var(--serif);font-size:1.05rem;}
+.sec-h p{font-size:.72rem;color:var(--faint);}
+
+/* TARJETA */
+.q{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-top:12px;overflow:hidden;scroll-margin-top:130px;position:relative;}
+.q::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c);}
+.q-top{display:flex;gap:12px;padding:14px 14px 10px 18px;align-items:flex-start;}
+.num{font-family:var(--mono);font-size:.78rem;font-weight:800;color:var(--card);background:var(--c);border-radius:9px;min-width:32px;height:28px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.q-top h3{font-family:var(--serif);font-size:1rem;line-height:1.35;flex:1;}
+.know{border:1px solid var(--line);background:transparent;color:var(--faint);width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;flex-shrink:0;}
+.know[aria-pressed="true"]{background:var(--c);border-color:var(--c);color:var(--card);}
+.know svg.i{width:16px;height:16px;}
+.q-body{padding:2px 14px 14px 18px;}
+.viz{margin-top:4px;}
+
+/* ANCLA */
+.anchor{display:flex;gap:8px;align-items:flex-start;margin-top:12px;padding:9px 11px;border-radius:11px;background:color-mix(in srgb,var(--c) 10%,var(--card));border:1px dashed color-mix(in srgb,var(--c) 45%,transparent);font-size:.84rem;}
+.anchor svg.i{color:var(--c);margin-top:1px;}
+.anchor b{font-family:var(--serif);font-size:.92rem;}
+.ans{margin-top:10px;font-size:.84rem;color:var(--dim);}
+.ans b{color:var(--ink);}
+.note{margin-top:8px;font-size:.76rem;color:var(--dim);display:flex;gap:7px;align-items:flex-start;}
+.note svg.i{width:15px;height:15px;color:var(--c);margin-top:1px;}
+
+/* FLUJO */
+.flow{display:flex;flex-direction:column;align-items:stretch;gap:0;}
+.step{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--paper);}
+.step .ic{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--c) 14%,var(--card));color:var(--c);flex-shrink:0;}
+.step .tx{font-size:.84rem;font-weight:600;}
+.step .tx small{display:block;font-weight:400;color:var(--dim);font-size:.76rem;}
+.step.end{border-color:var(--c);background:color-mix(in srgb,var(--c) 8%,var(--card));}
+.step ul{margin:6px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:5px;}
+.step li{font-size:.72rem;font-weight:700;color:var(--c);border:1px solid color-mix(in srgb,var(--c) 40%,transparent);border-radius:20px;padding:2px 8px;background:var(--card);}
+.arr{display:flex;justify-content:center;color:var(--c);height:22px;align-items:center;}
+.arr svg.i{transform:rotate(90deg);width:16px;height:16px;}
+@media (min-width:640px){
+  .flow{flex-direction:row;align-items:stretch;}
+  .flow .step{flex:1;flex-direction:column;text-align:center;justify-content:flex-start;}
+  .flow .step ul{justify-content:center;}
+  .arr{height:auto;width:22px;}
+  .arr svg.i{transform:none;}
+}
+
+/* COMPARACIÓN */
+.cmp{display:grid;gap:8px;grid-template-columns:1fr;}
+.cmp.n2{grid-template-columns:1fr 1fr;}
+.cmp.n3{grid-template-columns:1fr;}
+@media (min-width:560px){ .cmp.n3{grid-template-columns:1fr 1fr 1fr;} }
+.col{border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--paper);min-width:0;}
+.col h4{margin:0 0 6px;display:flex;align-items:center;gap:7px;font-size:.84rem;}
+.col h4 .ic{width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--tone,var(--c)) 15%,var(--card));color:var(--tone,var(--c));flex-shrink:0;}
+.col h4 svg.i{width:16px;height:16px;}
+.col.good{--tone:#2f8a55;} .col.bad{--tone:#c2453a;}
+html[data-theme="dark"] .col.good{--tone:#62c48a;} html[data-theme="dark"] .col.bad{--tone:#ec7d70;}
+.col.hl{border-color:var(--tone,var(--c));}
+.col ul{margin:0;padding:0;list-style:none;}
+.col li{font-size:.78rem;color:var(--dim);padding:3px 0 3px 14px;position:relative;}
+.col li::before{content:"";position:absolute;left:2px;top:10px;width:5px;height:5px;border-radius:50%;background:var(--tone,var(--c));}
+.col .tag{display:inline-block;margin-top:6px;font:800 .68rem var(--mono);letter-spacing:.04em;color:var(--tone,var(--c));text-transform:uppercase;}
+.eq{display:flex;align-items:center;justify-content:center;font:800 1.3rem var(--mono);color:var(--c);}
+.cmp.eqv{grid-template-columns:1fr 28px 1fr;}
+
+/* VEREDICTO */
+.ver{display:flex;gap:12px;align-items:stretch;}
+.badge{flex-shrink:0;width:84px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font:800 1.25rem var(--mono);color:#fff;padding:10px 4px;}
+.badge.si{background:#2f8a55;} .badge.no{background:#c2453a;}
+html[data-theme="dark"] .badge.si{background:#2c7a4c;} html[data-theme="dark"] .badge.no{background:#b0453a;}
+.badge small{font:600 .62rem var(--sans);text-align:center;opacity:.9;line-height:1.2;}
+.badge svg.i{width:24px;height:24px;stroke-width:2.2;}
+.why{flex:1;display:flex;flex-direction:column;gap:6px;min-width:0;}
+.why div{display:flex;gap:8px;align-items:center;font-size:.8rem;padding:7px 9px;border-radius:10px;background:var(--paper);border:1px solid var(--line);}
+.why svg.i{color:var(--c);width:16px;height:16px;}
+
+/* NODO CENTRAL */
+.hub{display:flex;flex-direction:column;align-items:center;}
+.core{display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:30px;background:var(--c);color:var(--card);font-weight:800;font-size:.84rem;text-align:center;}
+.core svg.i{width:17px;height:17px;}
+.stem{width:2px;height:14px;background:var(--c);}
+.sats{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:7px;border-top:2px solid var(--c);padding-top:12px;position:relative;}
+.sats.n3{grid-template-columns:1fr 1fr 1fr;}
+.sat{display:flex;flex-direction:column;align-items:center;text-align:center;gap:5px;padding:9px 6px;border-radius:12px;border:1px solid var(--line);background:var(--paper);font-size:.76rem;font-weight:600;position:relative;}
+.sat::before{content:"";position:absolute;top:-13px;left:50%;width:2px;height:12px;background:var(--c);}
+.sat .ic{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--c) 14%,var(--card));color:var(--c);}
+.sat svg.i{width:16px;height:16px;}
+.sat .k{font:800 .9rem var(--mono);color:var(--c);}
+.sats.odd .sat:last-child{grid-column:1/-1;}
+@media (min-width:640px){ .sats{grid-template-columns:repeat(var(--n),1fr);} .sats.odd .sat:last-child{grid-column:auto;} }
+
+/* CÁLCULO */
+.calc{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--paper);}
+.crow{display:flex;align-items:center;gap:10px;padding:9px 12px;border-bottom:1px solid var(--line);font-size:.84rem;}
+.crow:last-child{border-bottom:0;}
+.crow .l{flex:1;color:var(--dim);}
+.crow .r{font:800 .86rem var(--mono);}
+.crow.tot{background:var(--c);color:var(--card);}
+.crow.tot .l{color:var(--card);font-weight:700;}
+.bars{display:flex;gap:3px;align-items:flex-end;height:44px;margin:10px 0 2px;}
+.bars span{flex:1;background:var(--c);border-radius:3px 3px 0 0;height:100%;}
+.bars span.p{height:100%;opacity:.35;flex:.67;}
+.bars-l{display:flex;justify-content:space-between;font:700 .66rem var(--mono);color:var(--faint);}
+
+/* MODO MEMORIZAR */
+.reveal{display:none;width:100%;margin-top:4px;border:1px dashed var(--c);background:color-mix(in srgb,var(--c) 7%,var(--card));color:var(--c);border-radius:12px;padding:14px;font:700 .8rem var(--sans);cursor:pointer;align-items:center;justify-content:center;gap:8px;}
+body.quiz .q:not(.shown) .q-body > :not(.reveal){display:none;}
+body.quiz .q:not(.shown) .reveal{display:flex;}
+body.hide-known .q.known{display:none;}
+
+.top{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);display:none;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 18px -6px rgba(0,0,0,.35);}
+.top.on{display:flex;}
+footer{text-align:center;font-size:.7rem;color:var(--faint);margin-top:30px;padding:0 16px;}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important;}}
+@media print{header,.top,.know,.reveal{display:none!important;} body.quiz .q .q-body > *{display:block!important;} .q{break-inside:avoid;}}
+</style>
+</head>
+<body>
+<header>
+  <div class="hd">
+    <a class="rb" href="index.html" aria-label="Volver al menú del semestral" title="Volver"><svg class="i" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></a>
+    <div class="ttl"><h1>Mapa visual · 30 preguntas</h1><small id="count">Ética Profesional y Derecho · Semestral</small></div>
+    <button class="rb" id="themeBtn" type="button" aria-label="Cambiar tema" title="Modo oscuro / claro"><svg class="i" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+  </div>
+  <div class="prog"><i id="bar"></i></div>
+  <div class="tools" id="tools">
+    <button class="pill" id="quizBtn" type="button" aria-pressed="false"><svg class="i" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M4 4l16 16"/></svg>Memorizar</button>
+    <button class="pill" id="hideBtn" type="button" aria-pressed="false"><svg class="i" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Ocultar las que domino</button>
+  </div>
+</header>
+
+<main id="main">
+  <p class="intro">Cada pregunta tiene un dibujo, una <b>frase ancla</b> para recordarla y la respuesta corta. En <b>Memorizar</b> solo ves la pregunta: intenta responderla y toca para revisar. Marca con el check las que ya dominas.</p>
+</main>
+<footer>Basado en el Cuestionario del Examen Semestral y el Repaso Fácil · Prof. Fernando Levy · 1LS241</footer>
+<button class="top" id="topBtn" type="button" aria-label="Volver arriba"><svg class="i" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+
+<script>
+(function(){
+"use strict";
+var P = {
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+  coins:'<circle cx="9" cy="9" r="6"/><path d="M15.4 9.6A6 6 0 1 1 9.6 15.4"/><path d="M9 6.5v5M7.5 8h3"/>',
+  shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+  scale:'<path d="M12 3v18M7 21h10M5 7h14M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/>',
+  ban:'<circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/>',
+  check:'<path d="M5 12l5 5 9-10"/>',
+  x:'<path d="M6 6l12 12M18 6L6 18"/>',
+  vault:'<rect x="3" y="4" width="18" height="15" rx="2"/><circle cx="12" cy="11.5" r="3.5"/><path d="M12 8v1M12 14v1M7 19v2M17 19v2"/>',
+  gavel:'<path d="M14 3l7 7M10 7l7 7M12.5 5.5l-4 4M18.5 11.5l-4 4M10.5 13.5L3 21"/>',
+  globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+  laptop:'<rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/>',
+  moon:'<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',
+  alert:'<path d="M12 3l10 18H2z"/><path d="M12 10v4M12 17.5v.01"/>',
+  users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-3.5 3.2-5.5 6.5-5.5s6 2 6.5 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14.5c2.4.2 4 1.8 4.5 4.5"/>',
+  user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4 4-6 8-6s7.2 2 8 6"/>',
+  building:'<rect x="5" y="3" width="14" height="18" rx="1"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2"/>',
+  plane:'<path d="M10.5 13.5L3 11l1.5-1.5 8 .5 4-4a2 2 0 0 1 3 3l-4 4 .5 8L14.5 22 12 14.5"/>',
+  cpu:'<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>',
+  doc:'<path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h8M9 17h6"/>',
+  heart:'<path d="M12 20s-8-4.5-8-10a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.5-8 10-8 10z"/>',
+  lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+  wrench:'<path d="M14.7 6.3a4 4 0 0 0 5 5l-9.4 9.4a2.1 2.1 0 0 1-3-3l9.4-9.4"/><path d="M14.7 6.3L17 4"/>',
+  up:'<path d="M3 17l6-6 4 4 8-8M15 7h6v6"/>',
+  down:'<path d="M3 7l6 6 4-4 8 8M15 17h6v-6"/>',
+  search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
+  calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+  home:'<path d="M3 10.5L12 3l9 7.5M5 9.5V21h14V9.5"/>',
+  landmark:'<path d="M3 21h18M5 21V10M9 21V10M15 21V10M19 21V10M2 10l10-6 10 6z"/>',
+  msg:'<path d="M4 5h16v11H8l-4 4z"/>',
+  spark:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6"/>',
+  layers:'<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',
+  cap:'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>',
+  link:'<path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/>',
+  pin:'<path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/>',
+  anchor:'<circle cx="12" cy="5" r="2.5"/><path d="M12 7.5V21M5 13a7 7 0 0 0 14 0M8 11h8"/>',
+  arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',
+  info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/>',
+  equal:'<path d="M5 9h14M5 15h14"/>',
+  piggy:'<path d="M19 11c0-3.3-3.1-6-7-6S5 7.7 5 11c0 1.8.9 3.4 2.4 4.5V19h3v-2h3v2h3v-3.5c1-.7 1.8-1.6 2.2-2.7H21v-3h-2.4"/><path d="M9 9h3"/>',
+  doorout:'<path d="M14 4h5v16h-5M10 16l4-4-4-4M14 12H4"/>'
+};
+function ic(n){ return '<svg class="i" viewBox="0 0 24 24" aria-hidden="true">'+(P[n]||P.info)+'</svg>'; }
+function esc(s){ return String(s); }
+
+var SECS = [
+  {id:"s1", r:"I", t:"Prima de antigüedad", d:"Preguntas 1 a 5", c:"--s1"},
+  {id:"s2", r:"II", t:"Fondo de Cesantía", d:"Preguntas 6 a 10", c:"--s2"},
+  {id:"s3", r:"III", t:"Indemnización", d:"Preguntas 11 a 15", c:"--s3"},
+  {id:"s4", r:"IV", t:"Globalización y Derecho Laboral", d:"Preguntas 16 a 20", c:"--s4"},
+  {id:"s5", r:"V", t:"Teletrabajo en Panamá", d:"Preguntas 21 a 25", c:"--s5"},
+  {id:"s6", r:"VI", t:"Análisis de casos", d:"Preguntas 26 a 30", c:"--s6"}
+];
+
+var Q = [
+/* I. PRIMA */
+{s:0, q:"Fundamento jurídico de la prima de antigüedad",
+ v:{k:"flow", steps:[["clock","Años de servicio","el trabajador permanece"],["shield","Principio protector","base del Derecho Laboral"],["coins","Prima al terminar","por cualquier causa*"]]},
+ a:"Premia el tiempo, no el motivo de salida.",
+ r:"Prestación que <b>reconoce la permanencia</b> del trabajador. Se funda en el <b>principio protector</b> y compensa los años de servicio, <b>sin importar la causa</b> de terminación, salvo excepciones de ley.",
+ n:"*Salvo las excepciones previstas por la ley."},
+{s:0, q:"Diferencia entre prima de antigüedad, vacaciones y décimo tercer mes",
+ v:{k:"cmp", n:3, cols:[
+   {h:"Prima", i:"clock", li:["Paga el tiempo acumulado","Se cobra al final de la relación"], tag:"Al final"},
+   {h:"Vacaciones", i:"sun", li:["Descanso remunerado","Un período cada año"], tag:"Cada año"},
+   {h:"Décimo", i:"calendar", li:["Prestación de carácter salarial","Se paga periódicamente"], tag:"Periódico"}]},
+ a:"Final · Anual · Periódico.",
+ r:"Cada una tiene una <b>finalidad jurídica distinta</b>: la prima remunera la antigüedad y solo es exigible al terminar; las vacaciones son descanso pagado anual; el décimo es una prestación salarial periódica."},
+{s:0, q:"¿Por qué la prima de antigüedad no es una sanción para el empleador?",
+ v:{k:"ver", y:false, lab:"¿Es sanción?", why:[["x","No nace de un incumplimiento del patrono"],["clock","Es un derecho ganado con el tiempo"],["doc","Es una obligación legal"]]},
+ a:"Sanción = falta. Prima = tiempo.",
+ r:"No surge por un <b>incumplimiento patronal</b>; es un <b>derecho adquirido</b> por la duración de la relación. Pagarla es una obligación legal, no una penalización."},
+{s:0, q:"12 años y 8 meses con salario semanal de B/.850: ¿cómo se calcula la prima?",
+ v:{k:"calc"},
+ a:"1 año = 1 semana de salario.",
+ r:"<b>Una semana de salario por cada año completo</b>, más la <b>parte proporcional</b> de los 8 meses. El cuestionario indica usar el salario semanal vigente al terminar el contrato.",
+ n:"Ojo: el Código de Trabajo usa el promedio semanal de los últimos 5 años. Si B/.850 es ese promedio, el resultado es el mismo: B/.10,766.67."},
+{s:0, q:"¿La prima es irrenunciable? ¿Qué pasa con una cláusula que diga lo contrario?",
+ v:{k:"ver", y:false, lab:"¿Se puede renunciar?", why:[["lock","Es un derecho irrenunciable"],["ban","La cláusula de renuncia es NULA"],["landmark","Choca con normas de orden público laboral"]]},
+ a:"Firmar que renuncias no vale: la cláusula es nula.",
+ r:"<b>Sí, es irrenunciable.</b> Cualquier cláusula en la que el trabajador renuncie por adelantado es <b>nula</b> por contrariar normas de <b>orden público laboral</b>."},
+
+/* II. FONDO */
+{s:1, q:"Finalidad económica y jurídica del Fondo de Cesantía",
+ v:{k:"flow", steps:[["building","El patrono aporta","de forma obligatoria"],["vault","Fondo de Cesantía","dinero reservado"],["shield","Pago garantizado","prima e indemnización", ["Aunque el patrono quiebre"]]]},
+ a:"Una alcancía obligatoria que llena el patrono.",
+ r:"Garantiza que haya <b>recursos para pagar la prima de antigüedad</b> y otras obligaciones laborales, protegiendo al trabajador frente a la <b>insolvencia del empleador</b>.",
+ n:"Dato extra: la ley nombra la prima y la indemnización."},
+{s:1, q:"¿Por qué el Fondo fortalece la seguridad jurídica?",
+ v:{k:"flow", steps:[["piggy","Dinero guardado antes","reservado por adelantado"],["down","Baja el riesgo","de que no paguen"],["scale","Seguridad jurídica","certeza de cobro"]]},
+ a:"Guardado antes = cobro seguro después.",
+ r:"Porque asegura que existan <b>recursos previamente reservados</b> para obligaciones futuras, <b>reduciendo el riesgo de incumplimiento</b>."},
+{s:1, q:"Consecuencias para el empleador que no constituye el Fondo",
+ v:{k:"hub", core:["alert","No constituye el fondo"], sats:[["gavel","Sanciones administrativas","S"],["doc","Reclamaciones laborales","R"],["coins","Paga directo lo adeudado","P"],["landmark","Otras responsabilidades legales","+"]]},
+ a:"S·R·P: Sanción, Reclamo, Pagar de su bolsillo.",
+ r:"<b>Sanciones administrativas</b>, <b>reclamaciones laborales</b> y la obligación de <b>responder directamente</b> por las prestaciones adeudadas, sin perjuicio de otras responsabilidades."},
+{s:1, q:"Relación entre el Fondo de Cesantía y la protección constitucional del trabajo",
+ v:{k:"flow", steps:[["landmark","Constitución","trabajo digno"],["vault","Fondo de Cesantía","protección patrimonial"],["check","Cobro oportuno","de las prestaciones"]]},
+ a:"La Constitución promete; el fondo lo hace realidad.",
+ r:"Es un <b>mecanismo de protección patrimonial</b> que hace efectivo el derecho constitucional al <b>trabajo digno</b> y al <b>cobro oportuno</b> de las prestaciones."},
+{s:1, q:"¿Por qué el Fondo de Cesantía no es un ahorro voluntario del trabajador?",
+ v:{k:"cmp", n:2, cols:[
+   {h:"Ahorro voluntario", i:"x", cls:"bad", li:["Lo decide el trabajador","Sale de su salario"], tag:"No es esto"},
+   {h:"Fondo de Cesantía", i:"check", cls:"good hl", li:["Lo impone la ley","Lo aporta el patrono","Solo para prestaciones"], tag:"Es esto"}]},
+ a:"Lo pone el patrono, no tu salario.",
+ r:"Es una <b>obligación legal del empleador</b>. Los recursos <b>no salen del salario</b> del trabajador: son aportes patronales destinados solo a garantizar prestaciones."},
+
+/* III. INDEMNIZACIÓN */
+{s:2, q:"Define la indemnización laboral y su naturaleza jurídica",
+ v:{k:"hub", core:["scale","Indemnización"], sats:[["doorout","Origen: despido sin causa justificada"],["wrench","Naturaleza: resarcitoria"],["heart","Fin: reparar el perjuicio"]]},
+ a:"Resarcir = reparar el daño.",
+ r:"<b>Compensación económica</b> por despido sin causa justificada (u otros casos de ley). Su naturaleza es <b>resarcitoria</b>: repara el perjuicio de la terminación injustificada."},
+{s:2, q:"Despido justificado vs. injustificado frente a la indemnización",
+ v:{k:"cmp", n:2, cols:[
+   {h:"Justificado", i:"check", cls:"good", li:["Hay causa legal","Atribuible al trabajador"], tag:"Por regla, no indemniza"},
+   {h:"Injustificado", i:"x", cls:"bad hl", li:["No hay causa legal","El patrono despide igual"], tag:"Sí indemniza"}]},
+ a:"Sin causa legal, el patrono paga.",
+ r:"El <b>justificado</b> tiene causa legal atribuible al trabajador y, por regla general, <b>no</b> genera indemnización. El <b>injustificado</b> carece de causa y <b>obliga a indemnizar</b>."},
+{s:2, q:"¿Se puede recibir a la vez indemnización, vacaciones, décimo y prima?",
+ v:{k:"ver", y:true, lab:"¿Todo a la vez?", why:[["scale","Indemnización"],["sun","Vacaciones proporcionales"],["calendar","Décimo proporcional"],["clock","Prima de antigüedad"]]},
+ a:"Cuatro derechos, cuatro bolsillos distintos.",
+ r:"<b>Sí.</b> Cada prestación tiene <b>naturaleza distinta</b> y protege un derecho diferente. Que concurran <b>depende de cómo terminó</b> el contrato."},
+{s:2, q:"Función social de la indemnización",
+ v:{k:"hub", core:["users","Función social"], sats:[["anchor","Protege la estabilidad en el empleo","E"],["ban","Frena despidos arbitrarios","F"],["coins","Compensa la pérdida de ingresos","C"]]},
+ a:"E·F·C: Estabiliza, Frena, Compensa.",
+ r:"Protege la <b>estabilidad en el empleo</b>, <b>desincentiva despidos arbitrarios</b> y <b>compensa</b> la pérdida inesperada de la fuente de ingresos."},
+{s:2, q:"¿Por qué la indemnización no es enriquecimiento injustificado?",
+ v:{k:"ver", y:false, lab:"¿Enriquecimiento injusto?", why:[["doc","La prevé la ley"],["heart","Compensa un daño real"],["doorout","Nace de un despido sin causa"]]},
+ a:"No es ganancia: es reparación.",
+ r:"Porque es una <b>compensación prevista por la ley</b> frente al <b>perjuicio económico</b> causado por el despido sin causa justificada."},
+
+/* IV. GLOBALIZACIÓN */
+{s:3, q:"¿Cómo modificó la globalización las relaciones laborales?",
+ v:{k:"hub", core:["globe","Globalización"], sats:[["laptop","Teletrabajo","T"],["layers","Tercerización","T"],["link","Plataformas digitales","P"],["plane","Contratación internacional","C"]], foot:"La ley debe actualizarse constantemente"},
+ a:"T·T·P·C: Teletrabajo, Tercerización, Plataformas, Contratos internacionales.",
+ r:"Impulsó el <b>teletrabajo</b>, la <b>tercerización</b>, el trabajo por <b>plataformas digitales</b> y la <b>contratación internacional</b>, exigiendo <b>actualizar</b> la normativa laboral."},
+{s:3, q:"Dos ventajas y dos desventajas de la globalización para los trabajadores",
+ v:{k:"cmp", n:2, cols:[
+   {h:"Ventajas", i:"up", cls:"good", li:["Acceso a empleo internacional","Transferencia tecnológica"]},
+   {h:"Desventajas", i:"down", cls:"bad", li:["Precarización laboral","Más competencia entre países"]}]},
+ a:"Más puertas y más tecnología, pero empleos más frágiles y más rivales.",
+ r:"<b>Ventajas:</b> empleo internacional y transferencia tecnológica. <b>Desventajas:</b> precarización y aumento de la competencia entre trabajadores de distintos países."},
+{s:3, q:"Desafíos del Estado panameño en un mercado globalizado",
+ v:{k:"hub", core:["landmark","Retos del Estado"], sats:[["doc","Actualizar la legislación","A"],["search","Fortalecer la inspección","F"],["shield","Garantizar trabajo decente","T"],["laptop","Regular nuevas modalidades","R"]]},
+ a:"A·F·T·R: Actualizar, Fiscalizar, Trabajo decente, Regular.",
+ r:"<b>Actualizar</b> la legislación, <b>fortalecer la inspección</b> laboral, garantizar <b>trabajo decente</b> y <b>regular</b> las nuevas modalidades de empleo."},
+{s:3, q:"Globalización y trabajo decente de la OIT",
+ v:{k:"hub", core:["globe","Crecer con trabajo decente (OIT)"], sats:[["scale","Derechos fundamentales"],["up","Empleo productivo"],["shield","Protección social"],["msg","Diálogo social"]]},
+ a:"Crecer sí, pero sobre los 4 pilares de la OIT.",
+ r:"El crecimiento económico debe ir con <b>derechos fundamentales</b>, <b>empleo productivo</b>, <b>protección social</b> y <b>diálogo social</b>."},
+{s:3, q:"¿La competitividad justifica reducir derechos laborales?",
+ v:{k:"ver", y:false, lab:"¿Recortar derechos?", why:[["spark","Se compite con innovación"],["up","Con productividad y eficiencia"],["landmark","Respetando el piso: Constitución, ley y convenios"]]},
+ a:"Se compite por encima del piso, nunca rompiéndolo.",
+ r:"<b>No.</b> La competitividad se logra con <b>innovación, productividad y eficiencia</b>, respetando los <b>derechos mínimos</b> de la Constitución, la ley y los convenios internacionales."},
+
+/* V. TELETRABAJO */
+{s:4, q:"Define el teletrabajo y sus características jurídicas",
+ v:{k:"hub", core:["laptop","Teletrabajo"], sats:[["cpu","Usa tecnologías de la información"],["home","Fuera del centro de trabajo"],["equal","Mismos derechos y obligaciones"]], foot:"Ley 126 de 2020"},
+ a:"Mismo trabajo, otro lugar, mismos derechos.",
+ r:"Prestación de servicios <b>mediante TIC</b>, <b>fuera del centro tradicional</b> de trabajo, manteniendo los <b>mismos derechos y obligaciones</b> laborales."},
+{s:4, q:"Igualdad de trato entre presenciales y teletrabajadores",
+ v:{k:"eq", l:["building","Presencial"], r:["home","Teletrabajador"], li:["Salario","Seguridad social","Capacitación","Estabilidad"]},
+ a:"Presencial = teletrabajador. Nada se pierde por trabajar en casa.",
+ r:"El teletrabajador recibe la <b>misma protección</b> en salario, seguridad social, capacitación, estabilidad y demás derechos."},
+{s:4, q:"Obligaciones del empleador en el teletrabajo",
+ v:{k:"hub", core:["building","El empleador debe"], sats:[["laptop","Dar herramientas","H"],["lock","Proteger los datos","D"],["heart","Seguridad y salud","S"],["moon","Respetar jornada y desconexión","J"]]},
+ a:"H·D·S·J: Herramientas, Datos, Salud, Jornada.",
+ r:"<b>Proporcionar herramientas</b> cuando corresponda, <b>proteger datos</b>, garantizar <b>seguridad y salud</b> ocupacional y respetar la <b>jornada y la desconexión</b>.",
+ n:"Ojo: la Ley 126 obliga a dar, instalar y mantener los equipos."},
+{s:4, q:"Importancia del derecho a la desconexión digital",
+ v:{k:"flow", steps:[["moon","Fuera de la jornada","terminó el horario"],["msg","No atender mensajes","ni requerimientos"],["heart","Protege", "", ["Descanso","Salud física y mental","Vida familiar"]]]},
+ a:"Terminó la jornada, se apaga el trabajo.",
+ r:"Permite <b>no atender comunicaciones fuera de la jornada</b>, protegiendo el <b>descanso</b>, la <b>salud física y mental</b> y la <b>conciliación</b> entre vida laboral y familiar."},
+{s:4, q:"Riesgos si la empresa no regula internamente el teletrabajo",
+ v:{k:"hub", core:["alert","Sin reglas internas"], sats:[["clock","Conflictos de jornada"],["eye","Control del trabajo"],["alert","Accidentes laborales"],["lock","Datos y confidencialidad"],["laptop","Uso de equipos"]]},
+ a:"Sin reglas: horario, control, accidentes, datos y equipos en disputa.",
+ r:"Conflictos sobre <b>jornada</b>, <b>control</b> del trabajo, <b>accidentes</b>, <b>protección de datos</b>, <b>confidencialidad</b> y responsabilidad por el <b>uso de equipos</b>."},
+
+/* VI. CASOS */
+{s:5, q:"Despido tras 15 años por \"reestructuración\" sin causa legal probada",
+ v:{k:"flow", steps:[["user","15 años de servicio","despido por reestructuración"],["search","No prueba causa legal","= injustificado"],["coins","Le corresponde","", ["Indemnización","Prima de antigüedad","Vacaciones proporcionales","Décimo proporcional","Demás de ley"]]]},
+ a:"Sin prueba de causa, todo lo de ley más la indemnización.",
+ r:"Según el caso: <b>indemnización</b> por despido injustificado, <b>prima de antigüedad</b>, <b>vacaciones</b> y <b>décimo</b> proporcionales y demás prestaciones de ley."},
+{s:5, q:"Teletrabajador usa su propio equipo porque nunca le dieron uno",
+ v:{k:"hub", core:["laptop","Equipo personal"], sats:[["doc","Acuerdos entre las partes"],["building","Deber de dar herramientas"],["coins","Reconocer los gastos"],["lock","Seguridad de la información"],["wrench","Mantenimiento del equipo"]]},
+ a:"Revisa: acuerdo, deber, gastos, seguridad y mantenimiento.",
+ r:"Analizar los <b>acuerdos</b>, la <b>obligación del empleador</b> de dar herramientas, el <b>reconocimiento de gastos</b>, la <b>seguridad de la información</b> y quién responde por el <b>mantenimiento</b>."},
+{s:5, q:"Multinacional traslada operaciones a otro país por costos laborales menores",
+ v:{k:"cmp", n:2, cols:[
+   {h:"Riesgo", i:"down", cls:"bad", li:["Reducción de empleos","Reestructuraciones"]},
+   {h:"Oportunidad", i:"cap", cls:"good", li:["Modernización","Capacitación y especialización","Mantener la competitividad"]}]},
+ a:"Se pierden puestos, pero empuja a capacitarse.",
+ r:"Puede <b>reducir empleos</b> o causar reestructuraciones, pero también impulsar la <b>modernización, capacitación y especialización</b> de la fuerza laboral."},
+{s:5, q:"Principio protector en la interpretación de prima e indemnización",
+ v:{k:"flow", steps:[["search","Duda razonable","sobre cómo leer la norma"],["scale","Comparar opciones","¿cuál protege más?"],["shield","Se aplica la más favorable","al trabajador, dentro de la ley"]]},
+ a:"En la duda, a favor del trabajador.",
+ r:"Ante <b>dudas razonables</b>, se prefiere la interpretación que dé <b>mayor protección al trabajador</b>, siempre dentro de los <b>límites del ordenamiento</b>."},
+{s:5, q:"¿Por qué el Derecho Laboral debe evolucionar ante la IA, la digitalización y el trabajo remoto?",
+ v:{k:"flow", steps:[["cpu","IA, digitalización y trabajo remoto","cambian cómo se trabaja"],["alert","Nuevas formas y riesgos","contratos y riesgos inéditos"],["doc","La ley se adapta","", ["Trabajo digno","Privacidad","Regular algoritmos","Derechos fundamentales"]]]},
+ a:"Cambia la tecnología, se actualiza la protección.",
+ r:"Las tecnologías <b>transforman la organización del trabajo</b> y crean <b>riesgos inéditos</b>. La ley debe garantizar <b>condiciones dignas</b>, proteger la <b>privacidad</b>, <b>regular algoritmos</b> y que la innovación no menoscabe los <b>derechos fundamentales</b>."}
+];
+P.eye = '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>';
+
+function viz(v){
+  var h = "";
+  if (v.k === "flow"){
+    h += '<div class="flow">';
+    v.steps.forEach(function(s, i){
+      if (i) h += '<div class="arr">'+ic("arrow")+'</div>';
+      var last = i === v.steps.length - 1;
+      h += '<div class="step'+(last?' end':'')+'"><span class="ic">'+ic(s[0])+'</span><div class="tx">'+s[1]+(s[2]?'<small>'+s[2]+'</small>':'');
+      if (s[3]) h += '<ul>'+s[3].map(function(x){return '<li>'+x+'</li>';}).join("")+'</ul>';
+      h += '</div></div>';
+    });
+    h += '</div>';
+  } else if (v.k === "cmp"){
+    h += '<div class="cmp n'+v.n+'">';
+    v.cols.forEach(function(c){
+      h += '<div class="col '+(c.cls||'')+'"><h4><span class="ic">'+ic(c.i)+'</span>'+c.h+'</h4><ul>'+c.li.map(function(x){return '<li>'+x+'</li>';}).join("")+'</ul>'+(c.tag?'<span class="tag">'+c.tag+'</span>':'')+'</div>';
+    });
+    h += '</div>';
+  } else if (v.k === "eq"){
+    var li = '<ul>'+v.li.map(function(x){return '<li>'+x+'</li>';}).join("")+'</ul>';
+    h += '<div class="cmp eqv"><div class="col"><h4><span class="ic">'+ic(v.l[0])+'</span>'+v.l[1]+'</h4>'+li+'</div><div class="eq">=</div><div class="col hl"><h4><span class="ic">'+ic(v.r[0])+'</span>'+v.r[1]+'</h4>'+li+'</div></div>';
+  } else if (v.k === "ver"){
+    h += '<div class="ver"><div class="badge '+(v.y?'si':'no')+'">'+ic(v.y?'check':'x')+(v.y?'SÍ':'NO')+'<small>'+v.lab+'</small></div><div class="why">';
+    v.why.forEach(function(w){ h += '<div>'+ic(w[0])+'<span>'+w[1]+'</span></div>'; });
+    h += '</div></div>';
+  } else if (v.k === "hub"){
+    var n = v.sats.length;
+    h += '<div class="hub"><div class="core">'+ic(v.core[0])+v.core[1]+'</div><div class="stem"></div><div class="sats'+(n===3?' n3':'')+(n%2&&n!==3?' odd':'')+'" style="--n:'+n+'">';
+    v.sats.forEach(function(s){
+      h += '<div class="sat"><span class="ic">'+ic(s[0])+'</span>'+(s[2]?'<span class="k">'+s[2]+'</span>':'')+'<span>'+s[1]+'</span></div>';
+    });
+    h += '</div>'+(v.foot?'<div class="note" style="justify-content:center">'+ic("info")+'<span>'+v.foot+'</span></div>':'')+'</div>';
+  } else if (v.k === "calc"){
+    var bars = ""; for (var i=0;i<12;i++) bars += '<span></span>'; bars += '<span class="p"></span>';
+    h += '<div class="bars" aria-hidden="true">'+bars+'</div><div class="bars-l"><span>año 1</span><span>año 12</span><span>+8 meses</span></div>';
+    h += '<div class="calc" style="margin-top:10px">'+
+      '<div class="crow"><span class="l">12 años completos</span><span class="r">12 semanas</span></div>'+
+      '<div class="crow"><span class="l">8 meses = 8 ÷ 12</span><span class="r">0.67 semana</span></div>'+
+      '<div class="crow"><span class="l">Total de semanas</span><span class="r">12.67</span></div>'+
+      '<div class="crow"><span class="l">12.67 × B/.850</span><span class="r">B/.10,766.67</span></div>'+
+      '<div class="crow tot"><span class="l">Prima de antigüedad</span><span class="r">≈ B/.10,766.67</span></div></div>';
+  }
+  return h;
+}
+
+/* Render */
+var main = document.getElementById("main"), tools = document.getElementById("tools");
+var known = {};
+try { known = JSON.parse(localStorage.getItem("et-mapa-known") || "{}") || {}; } catch (e) {}
+function save(){ try { localStorage.setItem("et-mapa-known", JSON.stringify(known)); } catch (e) {} }
+
+SECS.forEach(function(sec, si){
+  var chip = document.createElement("a");
+  chip.className = "chip"; chip.href = "#"+sec.id; chip.textContent = sec.r+" · "+sec.t.split(" ")[0];
+  chip.style.setProperty("--c", "var("+sec.c+")");
+  tools.appendChild(chip);
+
+  var wrap = document.createElement("section");
+  wrap.className = "sec"; wrap.id = sec.id; wrap.style.setProperty("--c", "var("+sec.c+")");
+  wrap.innerHTML = '<div class="sec-h"><span class="rn">'+sec.r+'</span><div><h2>'+sec.t+'</h2><p>'+sec.d+'</p></div></div>';
+  Q.forEach(function(q, qi){
+    if (q.s !== si) return;
+    var n = qi + 1;
+    var art = document.createElement("article");
+    art.className = "q"+(known[n]?" known":""); art.id = "q"+n;
+    art.innerHTML =
+      '<div class="q-top"><span class="num">'+n+'</span><h3>'+q.q+'</h3>'+
+      '<button class="know" type="button" aria-pressed="'+(known[n]?'true':'false')+'" aria-label="Marcar la pregunta '+n+' como dominada" title="Ya la domino">'+ic("check")+'</button></div>'+
+      '<div class="q-body"><button class="reveal" type="button">'+ic("eye")+'Piensa tu respuesta y toca para ver</button>'+
+      '<div class="viz">'+viz(q.v)+'</div>'+
+      '<div class="anchor">'+ic("anchor")+'<span><b>'+q.a+'</b></span></div>'+
+      '<p class="ans">'+q.r+'</p>'+
+      (q.n?'<p class="note">'+ic("info")+'<span>'+q.n+'</span></p>':'')+
+      '</div>';
+    wrap.appendChild(art);
+  });
+  main.appendChild(wrap);
+});
+
+function progress(){
+  var c = Object.keys(known).filter(function(k){ return known[k]; }).length;
+  document.getElementById("bar").style.width = (c / Q.length * 100) + "%";
+  document.getElementById("count").textContent = "Dominadas: " + c + " de " + Q.length;
+}
+progress();
+
+main.addEventListener("click", function(e){
+  var k = e.target.closest(".know");
+  if (k){
+    var art = k.closest(".q"), n = art.id.slice(1);
+    known[n] = !known[n]; if (!known[n]) delete known[n];
+    k.setAttribute("aria-pressed", known[n] ? "true" : "false");
+    art.classList.toggle("known", !!known[n]);
+    save(); progress(); return;
+  }
+  var r = e.target.closest(".reveal");
+  if (r) r.closest(".q").classList.add("shown");
+});
+
+function toggle(btn, cls, key){
+  var on = false;
+  try { on = localStorage.getItem(key) === "1"; } catch (e) {}
+  function apply(){ document.body.classList.toggle(cls, on); btn.setAttribute("aria-pressed", on ? "true" : "false"); }
+  apply();
+  btn.addEventListener("click", function(){
+    on = !on;
+    try { localStorage.setItem(key, on ? "1" : "0"); } catch (e) {}
+    if (cls === "quiz") Array.prototype.forEach.call(document.querySelectorAll(".q.shown"), function(q){ q.classList.remove("shown"); });
+    apply();
+  });
+}
+toggle(document.getElementById("quizBtn"), "quiz", "et-mapa-quiz");
+toggle(document.getElementById("hideBtn"), "hide-known", "et-mapa-hide");
+
+document.getElementById("themeBtn").addEventListener("click", function(){
+  var root = document.documentElement;
+  var t = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  root.setAttribute("data-theme", t);
+  try { localStorage.setItem("theme", t); } catch (e) {}
+});
+
+var top = document.getElementById("topBtn");
+window.addEventListener("scroll", function(){ top.classList.toggle("on", window.scrollY > 700); }, {passive:true});
+top.addEventListener("click", function(){ window.scrollTo(0, 0); });
+})();
+</script>
+<script src="../../../split.js" defer></script>
+</body>
+</html>
